@@ -241,7 +241,11 @@ function initCityVisualTabs(pins) {
   tabBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const target = btn.dataset.cityTab;
-      tabBtns.forEach((b) => b.classList.toggle('active', b === btn));
+      tabBtns.forEach((b) => {
+        const isSelected = b === btn;
+        b.classList.toggle('active', isSelected);
+        b.setAttribute('aria-selected', String(isSelected));
+      });
       panes.forEach((p) => p.classList.toggle('active', p.dataset.cityPane === target));
     });
   });
@@ -482,11 +486,16 @@ function initScrollSpy() {
 
   const onScroll = () => {
     let activeId = 'hero';
-    sections.forEach((sec) => {
-      if (window.scrollY >= sec.offsetTop - 130) {
-        activeId = sec.id;
-      }
-    });
+    const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+    if (nearBottom) {
+      activeId = sections[sections.length - 1].id;
+    } else {
+      sections.forEach((sec) => {
+        if (window.scrollY >= sec.offsetTop - 150) {
+          activeId = sec.id;
+        }
+      });
+    }
     navLinks.forEach((link) => {
       link.classList.toggle('active', link.getAttribute('href') === `#${activeId}`);
     });

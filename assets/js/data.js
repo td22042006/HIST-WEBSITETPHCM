@@ -13,8 +13,8 @@ window.HCMC_DATA = {
       origin: 'Huyện Cần Giờ',
       stars: 5,
       badge: 'OCOP 5★',
-      image: 'https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=400&q=80',
-      fallbackImage: 'https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=400&q=80',
+      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Honey_from_jar.jpg?width=500',
+      fallbackImage: 'https://commons.wikimedia.org/wiki/Special:FilePath/HoneyComb.jpg?width=500',
       description: 'Mật ong thiên nhiên thu hoạch từ rừng ngập mặn Cần Giờ — khu dự trữ sinh quyển thế giới, hương vị thanh khiết và giàu khoáng chất tự nhiên.',
       highlights: ['Chuẩn OCOP 5 sao', 'Khai thác bền vững', '100% nguyên chất']
     },
@@ -68,7 +68,7 @@ window.HCMC_DATA = {
       origin: 'Huyện Củ Chi',
       stars: 5,
       badge: 'OCOP 5★',
-      image: 'https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=400&q=80',
+      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Vietnamese_%22banh_trang_tron%22.JPG?width=500',
       fallbackImage: 'https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=400&q=80',
       description: 'Nghề tráng bánh truyền thống hơn 100 năm tuổi tại Phú Hòa Đông — Củ Chi, bánh mỏng dai, thơm vị gạo mới.',
       highlights: ['Di sản làng nghề', 'Không chất bảo quản', 'OCOP tiêu biểu']
@@ -106,7 +106,8 @@ window.HCMC_DATA = {
       category: 'Lịch sử & Làng nghề',
       duration: 'Nửa ngày – 1 ngày',
       highlightLabel: 'Di tích Quốc gia đặc biệt',
-      image: 'https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=700&q=80',
+      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Cu_Chi_Tunnel_Entry_(1).jpg?width=700',
+      fallbackImage: 'https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=700&q=80',
       description: 'Khám phá hệ thống địa đạo huyền thoại dài hơn 250 km cùng làng nghề bánh tráng truyền thống và nông trại xanh Củ Chi.',
       spots: ['Địa đạo Bến Dược', 'Địa đạo Bến Đình', 'Làng bánh tráng Phú Hòa Đông', 'Nông trại sinh thái']
     },
@@ -125,11 +126,12 @@ window.HCMC_DATA = {
     {
       id: 'binh-chanh',
       name: 'Bình Chánh — Làng Mai Bình Lợi',
-      area: 'Huyện Bình Chánh',
+      area: 'Bình Chánh',
       category: 'Làng nghề & Sinh thái',
       duration: '1 ngày • Miền Tây giữa Sài Gòn',
       highlightLabel: 'Mô hình du lịch cộng đồng',
-      image: 'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=700&q=80',
+      image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Hoa_mai.jpg?width=700',
+      fallbackImage: 'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=700&q=80',
       description: 'Vùng sinh thái thanh bình với Làng Mai Vàng Bình Lợi, Chùa Thanh Tâm, Công viên văn hóa Láng Le và các workshop trải nghiệm bản địa.',
       spots: ['Làng Mai Vàng Bình Lợi', 'Chùa Thanh Tâm', 'Công viên Láng Le', 'Vườn dừa Bonsai']
     },
