@@ -708,6 +708,60 @@ h1, h2, h3, h4 {
   text-overflow: ellipsis;
 }
 
+/* 4B. MARQUEE TICKER STRIP (discoverhcmc.com style)
+   ------------------------------------------------------------ */
+.leco-marquee-bar {
+  width: 100%;
+  background: linear-gradient(90deg, #7F1D1D 0%, #922724 50%, #7F1D1D 100%);
+  color: #ffffff;
+  border-top: 2px solid rgba(255, 200, 71, 0.45);
+  border-bottom: 2px solid rgba(255, 200, 71, 0.45);
+  padding: 13px 0;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 4px 14px rgba(146, 39, 36, 0.16);
+}
+
+.leco-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: lecoMarquee 26s linear infinite;
+}
+
+.leco-marquee-bar:hover .leco-marquee-track {
+  animation-play-state: paused;
+}
+
+.leco-marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+  white-space: nowrap;
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.leco-marquee-star {
+  color: var(--color-accent-light);
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+@keyframes lecoMarquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leco-marquee-track {
+    animation: none;
+  }
+}
+
 /* 5. SECTION 2A — SẢN PHẨM OCOP (Gọn vừa vặn theo Feedback 1)
    ------------------------------------------------------------ */
 .ocop-section {
