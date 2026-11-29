@@ -1,0 +1,243 @@
+<%
+  const s = siteData.settings || {};
+  let highlights = [];
+  if (Array.isArray(product.highlights)) {
+    highlights = product.highlights;
+  } else if (typeof product.highlights_json === 'string') {
+    try { highlights = JSON.parse(product.highlights_json) || []; } catch { highlights = []; }
+  }
+  const relList = Array.isArray(related) ? related : [];
+%>
+<style>
+  .pg-ocop-detail-wrap {
+    padding: 32px 0 64px;
+  }
+  .pg-detail-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+    margin-bottom: 24px;
+  }
+  .pg-detail-breadcrumb a:hover { color: var(--color-primary); text-decoration: underline; }
+  .pg-detail-breadcrumb span:last-child { color: var(--color-text-dark); font-weight: 600; }
+  .pg-ocop-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: 36px;
+    align-items: start;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 48px;
+  }
+  .pg-ocop-detail-media {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background: var(--color-surface-alt);
+    box-shadow: var(--shadow-sm);
+  }
+  .pg-ocop-detail-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .pg-ocop-detail-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: var(--color-accent);
+    color: #14120C;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: var(--radius-full);
+    box-shadow: var(--shadow-sm);
+  }
+  .pg-ocop-detail-origin {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--color-bg-green);
+    color: var(--color-green);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: var(--radius-full);
+    margin-bottom: 12px;
+  }
+  .pg-ocop-detail-title {
+    font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+    margin-bottom: 12px;
+  }
+  .pg-ocop-detail-stars {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--color-accent);
+    font-size: 1rem;
+    margin-bottom: 18px;
+  }
+  .pg-ocop-detail-stars span {
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    margin-left: 4px;
+  }
+  .pg-ocop-detail-desc {
+    font-size: var(--text-base);
+    color: var(--color-text-secondary);
+    line-height: 1.75;
+    margin-bottom: 22px;
+    white-space: pre-line;
+  }
+  .pg-ocop-detail-chips-title {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-text-muted);
+    margin-bottom: 10px;
+  }
+  .pg-ocop-detail-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 26px;
+  }
+  .pg-ocop-detail-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--color-primary-100);
+    color: var(--color-primary);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: var(--radius-full);
+  }
+  .pg-ocop-related-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 20px;
+  }
+  .pg-ocop-rel-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+    display: flex;
+    flex-direction: column;
+  }
+  .pg-ocop-rel-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+  .pg-ocop-rel-img {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    position: relative;
+  }
+  .pg-ocop-rel-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .pg-ocop-rel-body { padding: 15px; }
+  .pg-ocop-rel-body h3 { font-size: 0.96rem; margin-bottom: 4px; }
+  .pg-ocop-rel-body span { font-size: var(--text-xs); color: var(--color-text-secondary); }
+  @media (max-width: 900px) {
+    .pg-ocop-detail-grid { grid-template-columns: 1fr; padding: 20px; }
+    .pg-ocop-related-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 580px) {
+    .pg-ocop-related-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<main id="main-content">
+  <div class="container pg-ocop-detail-wrap">
+    <nav class="pg-detail-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Trang chủ</a>
+      <i class="fa-solid fa-chevron-right" style="font-size:0.65rem;"></i>
+      <a href="/ocop">Sản phẩm OCOP</a>
+      <i class="fa-solid fa-chevron-right" style="font-size:0.65rem;"></i>
+      <span><%= product.name %></span>
+    </nav>
+
+    <div class="pg-ocop-detail-grid">
+      <div class="pg-ocop-detail-media">
+        <img src="<%= product.image %>" alt="<%= product.name %>"
+             onerror="this.onerror=null;this.src='<%= product.fallbackImage || '/images/hero/hcmc-skyline.jpg' %>';" />
+        <span class="pg-ocop-detail-badge"><%= product.badge || ('OCOP ' + (product.stars || 4) + '★') %></span>
+      </div>
+
+      <div>
+        <span class="pg-ocop-detail-origin">
+          <i class="fa-solid fa-location-dot"></i> Xuất xứ: <%= product.origin %>
+        </span>
+        <h1 class="pg-ocop-detail-title"><%= product.name %></h1>
+
+        <div class="pg-ocop-detail-stars" aria-label="Đánh giá <%= product.stars || 5 %> sao">
+          <% for (let i = 0; i < (product.stars || 5); i++) { %>
+            <i class="fa-solid fa-star"></i>
+          <% } %>
+          <span>Chứng nhận OCOP <%= product.stars || 5 %>/5 sao</span>
+        </div>
+
+        <p class="pg-ocop-detail-desc"><%= product.description %></p>
+
+        <% if (highlights.length > 0) { %>
+          <div class="pg-ocop-detail-chips-title">Điểm nổi bật của sản phẩm</div>
+          <div class="pg-ocop-detail-chips">
+            <% highlights.forEach((h) => { %>
+              <span class="pg-ocop-detail-chip"><i class="fa-solid fa-check"></i> <%= h %></span>
+            <% }) %>
+          </div>
+        <% } %>
+
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="/ocop" class="btn btn-outline"><i class="fa-solid fa-arrow-left"></i> Tất cả sản phẩm OCOP</a>
+          <a href="/ban-do" class="btn btn-primary"><i class="fa-solid fa-map-location-dot"></i> Xem bản đồ vùng sản xuất</a>
+        </div>
+      </div>
+    </div>
+
+    <% if (relList.length > 0) { %>
+      <section aria-labelledby="related-ocop-heading">
+        <div class="section-heading--row">
+          <div>
+            <h2 class="section-title" id="related-ocop-heading">Sản phẩm liên quan</h2>
+            <p class="section-subtitle">Khám phá thêm những đặc sản OCOP tiêu biểu khác của TP.HCM.</p>
+          </div>
+          <a href="/ocop" class="btn btn-soft">Xem tất cả <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="pg-ocop-related-grid">
+          <% relList.forEach((item) => { %>
+            <a href="/ocop/<%= item.id %>" class="pg-ocop-rel-card">
+              <div class="pg-ocop-rel-img">
+                <img src="<%= item.image %>" alt="<%= item.name %>" loading="lazy"
+                     onerror="this.onerror=null;this.src='<%= item.fallbackImage || '/images/hero/hcmc-skyline.jpg' %>';" />
+                <span class="pg-ocop-card-badge" style="position:absolute;top:10px;left:10px;background:var(--color-accent);color:#14120C;font-size:0.68rem;font-weight:700;padding:3px 9px;border-radius:999px;"><%= item.badge %></span>
+              </div>
+              <div class="pg-ocop-rel-body">
+                <h3><%= item.name %></h3>
+                <span><i class="fa-solid fa-location-dot" style="color:var(--color-primary);"></i> <%= item.origin %></span>
+              </div>
+            </a>
+          <% }) %>
+        </div>
+      </section>
+    <% } %>
+  </div>
+</main>

@@ -1,7 +1,9 @@
 node_modules/
 .env
-.env.local
+data_app.sqlite
+data_app.sqlite-shm
+data_app.sqlite-wal
+public/uploads/media/*
+!public/uploads/media/.gitkeep
 .DS_Store
 Thumbs.db
-dist/
-.vscode/

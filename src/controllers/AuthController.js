@@ -1,0 +1,65 @@
+const bcrypt = require('bcryptjs');
+const db = require('../core/database');
+
+const AuthController = {
+  loginPage: (req, res) => {
+    if (req.session?.user) {
+      return res.redirect('/admin');
+    }
+    const ERROR_MAP = {
+      auth_required: 'Vui lòng đăng nhập để truy cập trang Quản trị.',
+      invalid_credentials: 'Email hoặc mật khẩu không chính xác.',
+      inactive: 'Tài khoản này đã bị tạm khóa.',
+      fill_fields: 'Vui lòng nhập đầy đủ email và mật khẩu.'
+    };
+    const rawError = req.query.error || '';
+    res.render('admin/login', {
+      layout: false,
+      title: 'Đăng nhập Quản trị — LECO-LINK',
+      error: rawError ? (ERROR_MAP[rawError] || rawError) : null
+    });
+  },
+
+  handleLogin: (req, res) => {
+    const email = (req.body?.email || '').trim().toLowerCase();
+    const password = req.body?.password || '';
+    const isAjax = req.xhr || (req.headers.accept || '').includes('application/json');
+
+    if (!email || !password) {
+      if (isAjax) return res.status(400).json({ success: false, message: 'Vui lòng nhập đầy đủ email và mật khẩu.' });
+      return res.redirect('/admin/login?error=fill_fields');
+    }
+
+    const user = db.get('SELECT * FROM users WHERE lower(email) = ?', [email]);
+    if (!user || !bcrypt.compareSync(password, user.password)) {
+      if (isAjax) return res.status(401).json({ success: false, message: 'Email hoặc mật khẩu không chính xác.' });
+      return res.redirect('/admin/login?error=invalid_credentials');
+    }
+
+    if (!user.is_active) {
+      if (isAjax) return res.status(403).json({ success: false, message: 'Tài khoản này đã bị tạm khóa.' });
+      return res.redirect('/admin/login?error=inactive');
+    }
+
+    req.session.user = {
+      id: user.id,
+      full_name: user.full_name,
+      email: user.email,
+      role: user.role,
+      avatar: user.avatar
+    };
+
+    if (isAjax) {
+      return res.json({ success: true, redirect: '/admin' });
+    }
+    return res.redirect('/admin');
+  },
+
+  logout: (req, res) => {
+    req.session.destroy(() => {
+      res.redirect('/admin/login');
+    });
+  }
+};
+
+module.exports = AuthController;

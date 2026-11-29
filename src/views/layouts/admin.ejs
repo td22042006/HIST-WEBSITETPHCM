@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= typeof title !== 'undefined' ? title + ' | LECO-LINK Admin' : 'LECO-LINK Admin' %></title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <style>
+    :root {
+      --sb-width: 260px;
+      --admin-bg: #fcf7f7;
+      --admin-surface: #ffffff;
+      --admin-border: rgba(146, 39, 36, 0.14);
+      --admin-text: #1c0b0a;
+      --admin-muted: #634948;
+      --admin-accent: #f0a500;
+      --admin-primary: #922724;
+    }
+    * { box-sizing: border-box; font-family: 'Lexend Deca', sans-serif !important; }
+    body { background: var(--admin-bg); color: var(--admin-text); margin: 0; }
+    .admin-wrap { display: flex; min-height: 100vh; }
+
+    /* Sidebar (Bình Lợi Admin Design System) */
+    .admin-sb { width: var(--sb-width); background: var(--admin-surface); border-right: 1px solid var(--admin-border); display: flex; flex-direction: column; position: fixed; top: 0; left: 0; height: 100vh; z-index: 100; }
+    .sb-brand { padding: 22px 20px; border-bottom: 1px solid var(--admin-border); }
+    .sb-brand-title { display: flex; align-items: center; gap: 10px; }
+    .sb-brand-mark { width: 34px; height: 34px; border: 1px solid var(--admin-border); border-radius: 10px; background: var(--admin-bg); color: var(--admin-primary); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .sb-brand h5 { font-weight: 800; font-size: 1.05rem; color: var(--admin-primary); margin: 0; letter-spacing: 0.5px; }
+    .sb-brand small { color: var(--admin-muted); font-size: 0.72rem; display: block; margin-top: 5px; }
+    .sb-nav { padding: 14px 12px; flex-grow: 1; overflow-y: auto; }
+    .sb-label { font-size: 0.65rem; font-weight: 700; color: var(--admin-muted); text-transform: uppercase; letter-spacing: 1.8px; padding: 8px 12px; margin-top: 10px; }
+    .sb-link { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 10px; color: var(--admin-muted); text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: all 0.2s; margin-bottom: 3px; }
+    .sb-link:hover { background: rgba(146, 39, 36, 0.06); color: var(--admin-text); }
+    .sb-link.active { background: var(--admin-primary); color: #fff; font-weight: 600; }
+    .sb-link i { font-size: 1.05rem; width: 20px; text-align: center; }
+    .sb-footer { padding: 16px; border-top: 1px solid var(--admin-border); }
+
+    /* Main Content */
+    .admin-main { margin-left: var(--sb-width); flex-grow: 1; min-width: 0; padding: 30px; min-height: 100vh; }
+
+    /* Cards & Tables */
+    .stat-card { background: var(--admin-surface); border: 1px solid var(--admin-border); border-radius: 16px; padding: 20px; }
+    .stat-card .stat-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+    .stat-card h3 { font-weight: 800; font-size: 1.7rem; margin: 0; }
+    .stat-card small { color: var(--admin-muted); font-size: 0.78rem; }
+    .chart-card { background: var(--admin-surface); border: 1px solid var(--admin-border); border-radius: 16px; padding: 24px; }
+    .admin-table { background: var(--admin-surface); border: 1px solid var(--admin-border); border-radius: 16px; overflow-x: auto; }
+    .admin-table table { min-width: 650px; margin-bottom: 0; }
+    .admin-table th { background: rgba(0,0,0,0.02); color: var(--admin-muted); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 14px 16px; border-bottom: 1px solid var(--admin-border); white-space: nowrap; }
+    .admin-table td { padding: 12px 16px; border-bottom: 1px solid var(--admin-border); font-size: 0.86rem; vertical-align: middle; }
+    .admin-table tr:last-child td { border-bottom: none; }
+    .admin-input { background: #ffffff; border: 1px solid #cbd5e1; color: var(--admin-text); border-radius: 10px; padding: 9px 13px; }
+    .admin-input:focus { border-color: var(--admin-primary); box-shadow: 0 0 0 3px rgba(146, 39, 36, 0.12); outline: none; }
+
+    .btn-admin-primary { background: var(--admin-primary); color: #fff; border: none; font-weight: 600; }
+    .btn-admin-primary:hover { background: #7f1d1d; color: #fff; }
+    .btn-admin-outline { border: 1.5px solid var(--admin-primary) !important; color: var(--admin-primary) !important; background: transparent !important; font-weight: 600; }
+    .btn-admin-outline:hover { background: var(--admin-primary) !important; color: #ffffff !important; }
+    .role-badge { padding: 4px 10px; border-radius: 20px; font-size: 0.72rem; font-weight: 600; }
+    .role-admin { background: rgba(146,39,36,0.12); color: #922724; }
+    .role-editor { background: rgba(30,90,62,0.12); color: #1e5a3e; }
+
+    .admin-mobile-topbar { background: var(--admin-surface); border-bottom: 1px solid var(--admin-border); padding: 10px 16px; margin: -16px -16px 20px -16px; position: sticky; top: 0; z-index: 990; }
+    .btn-admin-hamburger { width: 40px; height: 40px; border-radius: 10px; background: var(--admin-bg); border: 1.5px solid var(--admin-border); color: var(--admin-primary); display: inline-flex; align-items: center; justify-content: center; }
+
+    @media (max-width: 991px) {
+      .admin-sb { display: none !important; }
+      .admin-main { margin-left: 0 !important; padding: 16px !important; width: 100% !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-wrap">
+    <!-- Sidebar Desktop -->
+    <aside class="admin-sb">
+      <div class="sb-brand">
+        <div class="sb-brand-title">
+          <span class="sb-brand-mark"><i class="bi bi-buildings"></i></span>
+          <h5>LECO-LINK ADMIN</h5>
+        </div>
+        <small>Hệ thống Quản trị Nội dung CMS</small>
+      </div>
+
+      <nav class="sb-nav">
+        <div class="sb-label">Tổng quan</div>
+        <a href="/admin" class="sb-link <%= adminPage === 'dashboard' ? 'active' : '' %>">
+          <i class="bi bi-grid-1x2-fill"></i> Dashboard
+        </a>
+
+        <div class="sb-label">Giao diện &amp; Media</div>
+        <a href="/admin/settings" class="sb-link <%= adminPage === 'settings' ? 'active' : '' %>">
+          <i class="bi bi-image-fill"></i> Nền, Hero &amp; Content
+        </a>
+
+        <div class="sb-label">Quản lý Dữ liệu</div>
+        <a href="/admin/ocop" class="sb-link <%= adminPage === 'ocop' ? 'active' : '' %>">
+          <i class="bi bi-award-fill"></i> Sản phẩm OCOP
+        </a>
+        <a href="/admin/localities" class="sb-link <%= adminPage === 'localities' ? 'active' : '' %>">
+          <i class="bi bi-geo-alt-fill"></i> Địa phương &amp; Bản đồ
+        </a>
+        <a href="/admin/news" class="sb-link <%= adminPage === 'news' ? 'active' : '' %>">
+          <i class="bi bi-newspaper"></i> Tin tức &amp; Sự kiện
+        </a>
+        <a href="/admin/reviews" class="sb-link <%= adminPage === 'reviews' ? 'active' : '' %>">
+          <i class="bi bi-chat-heart-fill"></i> Đánh giá du khách
+        </a>
+
+        <% if (user && user.role === 'admin') { %>
+          <div class="sb-label">Hệ thống</div>
+          <a href="/admin/users" class="sb-link <%= adminPage === 'users' ? 'active' : '' %>">
+            <i class="bi bi-people-fill"></i> Tài khoản Team
+          </a>
+        <% } %>
+      </nav>
+
+      <div class="sb-footer">
+        <a href="/" target="_blank" class="btn btn-light w-100 rounded-pill btn-sm fw-bold mb-2 border text-dark">
+          <i class="bi bi-box-arrow-up-right me-1"></i>Xem Trang Chủ
+        </a>
+        <div class="d-flex align-items-center gap-2 mb-3 mt-2">
+          <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold text-white flex-shrink-0" style="width:36px;height:36px;background:var(--admin-primary);">
+            <%= (user?.full_name || 'A').charAt(0).toUpperCase() %>
+          </div>
+          <div class="min-w-0">
+            <div class="fw-bold text-truncate" style="font-size:0.82rem;"><%= user?.full_name %></div>
+            <div class="text-truncate" style="font-size:0.7rem;color:var(--admin-muted);"><%= user?.email %></div>
+          </div>
+        </div>
+        <a href="/admin/logout" class="btn btn-outline-danger w-100 rounded-pill btn-sm fw-bold">
+          <i class="bi bi-box-arrow-right me-1"></i>Đăng xuất
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="admin-main">
+      <!-- Mobile Topbar -->
+      <div class="d-lg-none d-flex justify-content-between align-items-center admin-mobile-topbar">
+        <div class="d-flex align-items-center gap-2">
+          <span class="sb-brand-mark"><i class="bi bi-buildings"></i></span>
+          <span class="fw-bold" style="color:var(--admin-primary);font-size:0.95rem;">LECO-LINK ADMIN</span>
+        </div>
+        <button type="button" class="btn-admin-hamburger" data-bs-toggle="offcanvas" data-bs-target="#adminMobileOffcanvas">
+          <i class="bi bi-list fs-4"></i>
+        </button>
+      </div>
+
+      <%- body %>
+    </main>
+  </div>
+
+  <!-- Mobile Offcanvas -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="adminMobileOffcanvas">
+    <div class="offcanvas-header border-bottom">
+      <h6 class="mb-0 fw-bold" style="color:var(--admin-primary);">LECO-LINK ADMIN</h6>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <nav class="flex-grow-1">
+        <a href="/admin" class="sb-link <%= adminPage === 'dashboard' ? 'active' : '' %>"><i class="bi bi-grid-1x2-fill"></i> Dashboard</a>
+        <a href="/admin/settings" class="sb-link <%= adminPage === 'settings' ? 'active' : '' %>"><i class="bi bi-image-fill"></i> Nền, Hero &amp; Content</a>
+        <a href="/admin/ocop" class="sb-link <%= adminPage === 'ocop' ? 'active' : '' %>"><i class="bi bi-award-fill"></i> Sản phẩm OCOP</a>
+        <a href="/admin/localities" class="sb-link <%= adminPage === 'localities' ? 'active' : '' %>"><i class="bi bi-geo-alt-fill"></i> Địa phương &amp; Bản đồ</a>
+        <a href="/admin/news" class="sb-link <%= adminPage === 'news' ? 'active' : '' %>"><i class="bi bi-newspaper"></i> Tin tức &amp; Sự kiện</a>
+        <a href="/admin/reviews" class="sb-link <%= adminPage === 'reviews' ? 'active' : '' %>"><i class="bi bi-chat-heart-fill"></i> Đánh giá du khách</a>
+        <% if (user && user.role === 'admin') { %>
+          <a href="/admin/users" class="sb-link <%= adminPage === 'users' ? 'active' : '' %>"><i class="bi bi-people-fill"></i> Tài khoản Team</a>
+        <% } %>
+      </nav>
+      <div class="pt-3 border-top">
+        <a href="/" target="_blank" class="btn btn-light w-100 rounded-pill btn-sm fw-bold mb-2 border">Xem Trang Chủ</a>
+        <a href="/admin/logout" class="btn btn-outline-danger w-100 rounded-pill btn-sm fw-bold">Đăng xuất</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div class="modal fade" id="adminConfirmModal" tabindex="-1" aria-hidden="true" style="z-index: 100000;">
+    <div class="modal-dialog modal-dialog-centered modal-sm" style="max-width:400px;">
+      <div class="modal-content border-0 rounded-4 shadow-lg overflow-hidden">
+        <div class="modal-body p-4 text-center">
+          <div class="mb-3 d-inline-flex align-items-center justify-content-center rounded-circle bg-danger bg-opacity-10 text-danger" style="width:56px;height:56px;">
+            <i class="bi bi-exclamation-triangle-fill fs-3"></i>
+          </div>
+          <h5 id="adminConfirmTitle" class="fw-bold mb-2">Xác nhận</h5>
+          <p id="adminConfirmMessage" class="text-muted small mb-4">Bạn có chắc chắn muốn thực hiện thao tác này?</p>
+          <div class="d-flex gap-2">
+            <button type="button" class="btn btn-light rounded-pill px-4 fw-bold flex-grow-1" data-bs-dismiss="modal">Hủy</button>
+            <button type="button" id="btnAdminConfirmSubmit" class="btn btn-danger rounded-pill px-4 fw-bold flex-grow-1">Xác nhận</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

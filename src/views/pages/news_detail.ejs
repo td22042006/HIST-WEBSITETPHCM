@@ -1,0 +1,136 @@
+<%
+  const s = siteData.settings || {};
+  const relList = Array.isArray(related) ? related : [];
+%>
+<style>
+  .pg-news-detail-hero {
+    position: relative;
+    height: 360px;
+    overflow: hidden;
+    background: #14120C;
+  }
+  .pg-news-detail-hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.65;
+  }
+  .pg-news-detail-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(20, 18, 12, 0.88) 0%, rgba(20, 18, 12, 0.3) 65%, rgba(20, 18, 12, 0.45) 100%);
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: 36px;
+  }
+  .pg-news-detail-overlay h1 {
+    color: #fff;
+    font-size: clamp(1.5rem, 3vw, 2.3rem);
+    max-width: 820px;
+    line-height: 1.25;
+  }
+  .pg-news-article-box {
+    max-width: 780px;
+    margin: 28px auto 52px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 22px;
+    padding: 34px;
+    box-shadow: var(--shadow-md);
+  }
+  .pg-news-article-content {
+    font-size: 1.02rem;
+    line-height: 1.85;
+    color: var(--color-text-dark);
+    white-space: pre-line;
+    margin: 20px 0 28px;
+  }
+  @media (max-width: 640px) {
+    .pg-news-article-box { padding: 22px; }
+    .pg-news-detail-hero { height: 260px; }
+  }
+</style>
+
+<main id="main-content">
+  <section class="pg-news-detail-hero">
+    <img src="<%= article.image || '/images/hero/hcmc-skyline.jpg' %>" alt="<%= article.title %>"
+         onerror="this.onerror=null;this.src='/images/hero/hcmc-skyline.jpg';" />
+    <div class="pg-news-detail-overlay">
+      <div class="container">
+        <span style="display:inline-block;background:var(--color-accent);color:#14120C;font-size:0.72rem;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:10px;">
+          <%= article.category || 'TIN TỨC' %>
+        </span>
+        <h1><%= article.title %></h1>
+      </div>
+    </div>
+  </section>
+
+  <div class="container" style="padding-top:26px;padding-bottom:64px;">
+    <nav style="max-width:780px;margin:0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:var(--text-xs);color:var(--color-text-secondary);" aria-label="Breadcrumb">
+      <a href="/">Trang chủ</a>
+      <i class="fa-solid fa-chevron-right" style="font-size:0.65rem;"></i>
+      <a href="/tin-tuc">Tin tức</a>
+      <i class="fa-solid fa-chevron-right" style="font-size:0.65rem;"></i>
+      <span style="color:var(--color-text-dark);font-weight:600;"><%= article.title %></span>
+    </nav>
+
+    <article class="pg-news-article-box">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--color-border);">
+        <span class="news-cat" style="margin:0;"><%= article.category || 'TIN TỨC' %></span>
+        <span style="font-size:var(--text-xs);color:var(--color-text-secondary);">
+          <i class="fa-regular fa-calendar"></i>
+          Ngày đăng: <%= article.published_date || ((article.day_badge || '06') + '/' + (article.month_badge || 'TH11')) %>
+        </span>
+      </div>
+
+      <% if (article.excerpt) { %>
+        <p style="font-size:1.05rem;font-weight:600;color:var(--color-primary-dark);margin-top:18px;line-height:1.6;">
+          <%= article.excerpt %>
+        </p>
+      <% } %>
+
+      <div class="pg-news-article-content"><%= article.content || article.excerpt %></div>
+
+      <div style="padding-top:20px;border-top:1px solid var(--color-border);display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="/tin-tuc" class="btn btn-outline"><i class="fa-solid fa-arrow-left"></i> Tất cả bài viết</a>
+        <a href="/dia-phuong" class="btn btn-primary"><i class="fa-solid fa-compass"></i> Khám phá địa phương</a>
+      </div>
+    </article>
+
+    <% if (relList.length > 0) { %>
+      <section aria-labelledby="related-news-heading">
+        <div class="section-heading--row">
+          <div>
+            <h2 class="section-title" id="related-news-heading">Bài viết liên quan</h2>
+            <p class="section-subtitle">Đọc thêm những câu chuyện và cẩm nang du lịch TP.HCM khác.</p>
+          </div>
+          <a href="/tin-tuc" class="btn btn-soft">Xem tất cả <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="news-grid" style="margin-top:20px;">
+          <% relList.forEach((item) => { %>
+            <article class="news-card">
+              <div class="news-card-media">
+                <img src="<%= item.image || '/images/hero/hcmc-skyline.jpg' %>" alt="<%= item.title %>" loading="lazy"
+                     onerror="this.onerror=null;this.src='/images/hero/hcmc-skyline.jpg';" />
+                <div class="news-date-badge">
+                  <strong><%= item.day_badge || '06' %></strong>
+                  <span><%= item.month_badge || 'TH11' %></span>
+                </div>
+              </div>
+              <div class="news-card-body">
+                <span class="news-cat"><%= item.category || 'TIN TỨC' %></span>
+                <h3 class="news-card-title"><%= item.title %></h3>
+                <div class="news-card-footer">
+                  <a href="/tin-tuc/<%= item.id %>" class="news-read-btn">
+                    Xem bài viết <i class="fa-solid fa-arrow-right"></i>
+                  </a>
+                </div>
+              </div>
+            </article>
+          <% }) %>
+        </div>
+      </section>
+    <% } %>
+  </div>
+</main>

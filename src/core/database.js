@@ -1,0 +1,555 @@
+const path = require('path');
+const fs = require('fs');
+const { DatabaseSync } = require('node:sqlite');
+const bcrypt = require('bcryptjs');
+const { v4: uuidv4 } = require('uuid');
+const config = require('../config/env');
+
+const DB_PATH = path.join(__dirname, '..', '..', 'data_app.sqlite');
+const db = new DatabaseSync(DB_PATH);
+
+db.exec('PRAGMA journal_mode = WAL;');
+db.exec('PRAGMA foreign_keys = ON;');
+
+function run(sql, params = []) {
+  const stmt = db.prepare(sql);
+  return stmt.run(...params);
+}
+
+function all(sql, params = []) {
+  const stmt = db.prepare(sql);
+  return stmt.all(...params);
+}
+
+function get(sql, params = []) {
+  const stmt = db.prepare(sql);
+  return stmt.get(...params);
+}
+
+function initSchema() {
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS settings (
+      key_name TEXT PRIMARY KEY,
+      key_value TEXT
+    );
+
+    CREATE TABLE IF NOT EXISTS ocop_products (
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      origin TEXT NOT NULL,
+      stars INTEGER DEFAULT 5,
+      badge TEXT DEFAULT 'OCOP 5★',
+      image TEXT,
+      fallback_image TEXT,
+      description TEXT,
+      highlights_json TEXT DEFAULT '[]',
+      sort_order INTEGER DEFAULT 0,
+      is_active INTEGER DEFAULT 1,
+      created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+      updated_at TEXT DEFAULT CURRENT_TIMESTAMP
+    );
+
+    CREATE TABLE IF NOT EXISTS localities (
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      area TEXT NOT NULL,
+      category TEXT DEFAULT 'Di sản & Đô thị',
+      duration TEXT DEFAULT '1 ngày',
+      highlight_label TEXT DEFAULT '',
+      image TEXT,
+      fallback_image TEXT,
+      description TEXT,
+      spots_json TEXT DEFAULT '[]',
+      lat REAL DEFAULT 10.7769,
+      lng REAL DEFAULT 106.7009,
+      pin_title TEXT,
+      pin_tag TEXT,
+      pin_desc TEXT,
+      sort_order INTEGER DEFAULT 0,
+      is_active INTEGER DEFAULT 1,
+      created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+      updated_at TEXT DEFAULT CURRENT_TIMESTAMP
+    );
+
+    CREATE TABLE IF NOT EXISTS news_articles (
+      id TEXT PRIMARY KEY,
+      title TEXT NOT NULL,
+      category TEXT DEFAULT 'TIN TỨC',
+      published_date TEXT DEFAULT '2026-11-17',
+      day_badge TEXT DEFAULT '17',
+      month_badge TEXT DEFAULT 'TH11',
+      image TEXT,
+      excerpt TEXT,
+      content TEXT,
+      is_featured INTEGER DEFAULT 1,
+      sort_order INTEGER DEFAULT 0,
+      is_active INTEGER DEFAULT 1,
+      created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+      updated_at TEXT DEFAULT CURRENT_TIMESTAMP
+    );
+
+    CREATE TABLE IF NOT EXISTS reviews (
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      city TEXT DEFAULT 'Du khách',
+      stars INTEGER DEFAULT 5,
+      text TEXT NOT NULL,
+      avatar TEXT,
+      sort_order INTEGER DEFAULT 0,
+      is_active INTEGER DEFAULT 1,
+      created_at TEXT DEFAULT CURRENT_TIMESTAMP
+    );
+
+    CREATE TABLE IF NOT EXISTS users (
+      id TEXT PRIMARY KEY,
+      full_name TEXT NOT NULL,
+      email TEXT UNIQUE NOT NULL,
+      password TEXT NOT NULL,
+      role TEXT DEFAULT 'admin',
+      avatar TEXT DEFAULT '',
+      is_active INTEGER DEFAULT 1,
+      created_at TEXT DEFAULT CURRENT_TIMESTAMP
+    );
+  `);
+}
+
+function seedDefaults() {
+  // 1. Default Settings
+  const defaultSettings = {
+    brand_name: 'LECO-LINK',
+    brand_subtext: 'Local Ecosystem Link',
+    brand_logo: '',
+    hero_title_line1: 'LECO-LINK:',
+    hero_title_highlight: 'LOCAL ECOSYSTEM LINK',
+    hero_title_line1_en: 'LECO-LINK:',
+    hero_title_highlight_en: 'LOCAL ECOSYSTEM LINK',
+    hero_desc: 'Điểm đến năng động bậc nhất Việt Nam — nơi giao thoa di sản 300 năm, văn hóa sông nước, sinh thái rừng biển và tinh hoa sản phẩm OCOP địa phương.',
+    hero_desc_en: 'Vietnam’s most vibrant metropolis — blending 300 years of heritage, riverfront culture, mangrove eco-reserves, and authentic local OCOP crafts.',
+    hero_bg_image: '',
+    hero_bg_opacity: '0.18',
+    hero_bg_blur: '3',
+    page_bg_image: '',
+    page_bg_opacity: '0.10',
+    page_bg_blur: '4',
+    hero_metric_1_num: '22',
+    hero_metric_1_label: 'Quận/Huyện & Thủ Đức',
+    hero_metric_2_num: '120+',
+    hero_metric_2_label: 'Sản phẩm OCOP 4–5★',
+    hero_metric_3_num: '500+',
+    hero_metric_3_label: 'Điểm văn hóa – sinh thái',
+    mosaic_1_image: '/images/hero/hcmc-skyline.jpg',
+    mosaic_1_caption: 'TP. Hồ Chí Minh',
+    mosaic_2_image: '/images/destinations/ben-nha-rong.jpg',
+    mosaic_2_caption: 'Bến Nhà Rồng',
+    mosaic_3_image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Independence_Palace_or_Reunification_Palace_(12110973526).jpg?width=600',
+    mosaic_3_caption: 'Dinh Độc Lập',
+    mosaic_4_image: '/images/destinations/can-gio.jpg',
+    mosaic_4_caption: 'Rừng Cần Giờ',
+    city_photo_image: '/images/hero/hcmc-skyline.jpg',
+    city_photo_caption: 'Toàn cảnh TP. Hồ Chí Minh & Sông Sài Gòn',
+    city_photo_badge: '300+ năm lịch sử',
+    news_eyebrow: 'TIN TỨC',
+    news_title: 'Nhịp sống & Trải nghiệm',
+    news_subtitle: 'Khám phá Thành phố qua những góc nhìn bản địa, cẩm nang thực tế và câu chuyện du lịch sống động từng khoảnh khắc.',
+    reviews_cover_image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ch%E1%BB%A3_B%E1%BA%BFn_Th%C3%A0nh,_2015.jpg?width=600',
+    reviews_rating_score: '4.9 / 5',
+    reviews_rating_count: '1,250+ đánh giá',
+    footer_brand: 'LECO-LINK: LOCAL ECOSYSTEM LINK',
+    footer_copyright: '© 2026 LECO-LINK TP.HCM — Hệ sinh thái Du lịch & OCOP Địa phương',
+    social_facebook: '',
+    social_instagram: '',
+    social_youtube: ''
+  };
+
+  const insertSetting = db.prepare('INSERT OR IGNORE INTO settings (key_name, key_value) VALUES (?, ?)');
+  for (const [k, v] of Object.entries(defaultSettings)) {
+    insertSetting.run(k, v);
+  }
+
+  // 2. Default Admin User
+  const existingUsers = get('SELECT COUNT(*) as total FROM users');
+  if (!existingUsers || existingUsers.total === 0) {
+    const hashed = bcrypt.hashSync(config.defaultAdmin.password, 10);
+    run(
+      `INSERT INTO users (id, full_name, email, password, role, is_active) VALUES (?, ?, ?, ?, 'admin', 1)`,
+      [uuidv4(), config.defaultAdmin.fullName, config.defaultAdmin.email.toLowerCase(), hashed]
+    );
+  }
+
+  // 3. Default OCOP Products
+  const ocopCount = get('SELECT COUNT(*) as total FROM ocop_products');
+  if (!ocopCount || ocopCount.total === 0) {
+    const ocopSeed = [
+      {
+        id: 'mat-ong-can-gio',
+        name: 'Mật ong rừng Cần Giờ',
+        origin: 'Huyện Cần Giờ',
+        stars: 5,
+        badge: 'OCOP 5★',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Honey_from_jar.jpg?width=500',
+        fallback_image: 'https://commons.wikimedia.org/wiki/Special:FilePath/HoneyComb.jpg?width=500',
+        description: 'Mật ong thiên nhiên thu hoạch từ rừng ngập mặn Cần Giờ — khu dự trữ sinh quyển thế giới, hương vị thanh khiết và giàu khoáng chất tự nhiên.',
+        highlights: ['Chuẩn OCOP 5 sao', 'Khai thác bền vững', '100% nguyên chất'],
+        sort_order: 1
+      },
+      {
+        id: 'rau-vietgap-cu-chi',
+        name: 'Rau sạch VietGAP',
+        origin: 'Huyện Củ Chi',
+        stars: 4,
+        badge: 'OCOP 4★',
+        image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=400&q=80',
+        fallback_image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=400&q=80',
+        description: 'Nông sản xanh đạt tiêu chuẩn VietGAP tại vùng đất nông nghiệp công nghệ cao Củ Chi, phục vụ chuỗi ẩm thực sạch của Thành phố.',
+        highlights: ['Chuẩn VietGAP', 'Nông nghiệp công nghệ cao', 'Truy xuất nguồn gốc'],
+        sort_order: 2
+      },
+      {
+        id: 'ca-phe-rang-xay',
+        name: 'Cà phê rang xay',
+        origin: 'Quận 1 & TP. Thủ Đức',
+        stars: 5,
+        badge: 'OCOP 5★',
+        image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=400&q=80',
+        fallback_image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=400&q=80',
+        description: 'Dòng cà phê đặc sản mang đậm văn hóa cà phê sữa đá Sài Gòn, rang mộc giữ trọn hương thơm nồng nàn.',
+        highlights: ['Rang mộc thủ công', 'Đặc sản quà tặng', 'Hương vị Sài Gòn'],
+        sort_order: 3
+      },
+      {
+        id: 'kho-ca-dua-can-gio',
+        name: 'Khô cá dứa Cần Giờ',
+        origin: 'Huyện Cần Giờ',
+        stars: 4,
+        badge: 'OCOP 4★',
+        image: 'https://images.unsplash.com/photo-1534604973900-c43ab4c2e0ab?auto=format&fit=crop&w=400&q=80',
+        fallback_image: 'https://images.unsplash.com/photo-1534604973900-c43ab4c2e0ab?auto=format&fit=crop&w=400&q=80',
+        description: 'Đặc sản trứ danh vùng cửa biển Cần Giờ với thịt cá dẻo thơm, ít mặn, được đóng gói hút chân không đạt chuẩn an toàn thực phẩm.',
+        highlights: ['Đặc sản cửa biển', 'Đóng gói hút chân không', 'Chuẩn OCOP 4 sao'],
+        sort_order: 4
+      },
+      {
+        id: 'thu-cong-my-nghe',
+        name: 'Thủ công mỹ nghệ',
+        origin: 'Bình Chánh & Quận 5',
+        stars: 4,
+        badge: 'OCOP 4★',
+        image: 'https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=400&q=80',
+        fallback_image: 'https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=400&q=80',
+        description: 'Sản phẩm mây tre đan, nhang trầm và gốm thủ công tinh xảo từ các làng nghề truyền thống lâu đời tại TP.HCM.',
+        highlights: ['Làng nghề truyền thống', 'Thân thiện môi trường', 'Quà lưu niệm văn hóa'],
+        sort_order: 5
+      },
+      {
+        id: 'banh-trang-cu-chi',
+        name: 'Bánh tráng Củ Chi',
+        origin: 'Huyện Củ Chi',
+        stars: 5,
+        badge: 'OCOP 5★',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Vietnamese_%22banh_trang_tron%22.JPG?width=500',
+        fallback_image: 'https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=400&q=80',
+        description: 'Nghề tráng bánh truyền thống hơn 100 năm tuổi tại Phú Hòa Đông — Củ Chi, bánh mỏng dai, thơm vị gạo mới.',
+        highlights: ['Di sản làng nghề', 'Không chất bảo quản', 'OCOP tiêu biểu'],
+        sort_order: 6
+      }
+    ];
+
+    const stmt = db.prepare(`
+      INSERT INTO ocop_products (id, name, origin, stars, badge, image, fallback_image, description, highlights_json, sort_order, is_active)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)
+    `);
+    for (const o of ocopSeed) {
+      stmt.run(o.id, o.name, o.origin, o.stars, o.badge, o.image, o.fallback_image, o.description, JSON.stringify(o.highlights), o.sort_order);
+    }
+  }
+
+  // 4. Default Localities (with real GPS coordinates for Leaflet map!)
+  const locCount = get('SELECT COUNT(*) as total FROM localities');
+  if (!locCount || locCount.total === 0) {
+    const locSeed = [
+      {
+        id: 'quan-1',
+        name: 'Quận 1 — Trung Tâm Di Sản',
+        area: 'Trung tâm Thành phố',
+        category: 'Di sản & Đô thị',
+        duration: '1 – 2 ngày • 25+ điểm đến',
+        highlight_label: 'Miễn phí tham quan phố đi bộ',
+        image: 'https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=700&q=80',
+        fallback_image: '/images/hero/hcmc-skyline.jpg',
+        description: 'Trái tim năng động của TP.HCM với Dinh Độc Lập, Nhà thờ Đức Bà, Bưu điện Thành phố, Chợ Bến Thành và Phố đi bộ Nguyễn Huệ.',
+        spots: ['Dinh Độc Lập', 'Chợ Bến Thành', 'Phố đi bộ Nguyễn Huệ', 'Nhà hát Thành phố'],
+        lat: 10.7769,
+        lng: 106.7009,
+        pin_title: 'Quận 1 & Trung tâm',
+        pin_tag: 'Trung tâm Di sản',
+        pin_desc: 'Dinh Độc Lập, Nhà thờ Đức Bà, Chợ Bến Thành, Phố đi bộ Nguyễn Huệ.',
+        sort_order: 1
+      },
+      {
+        id: 'can-gio',
+        name: 'Cần Giờ — Rừng Ngập Mặn',
+        area: 'Huyện Cần Giờ',
+        category: 'Du lịch Sinh thái',
+        duration: '1 ngày • 12+ điểm sinh thái',
+        highlight_label: 'Khu dự trữ sinh quyển',
+        image: '/images/destinations/can-gio.jpg',
+        fallback_image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=700&q=80',
+        description: 'Lá phổi xanh phía Đông Nam TP.HCM nổi bật với rừng đước bạt ngàn, Đảo Khỉ, chiến khu Rừng Sác và các sản phẩm OCOP biển rừng.',
+        spots: ['Khu du lịch Vàm Sát', 'Đảo Khỉ Cần Giờ', 'Chợ Hàng Dương', 'Lăng Ông Thủy Tướng'],
+        lat: 10.4114,
+        lng: 106.9547,
+        pin_title: 'Huyện Cần Giờ',
+        pin_tag: 'Sinh quyển Thế giới',
+        pin_desc: 'Rừng ngập mặn Vàm Sát, Đảo Khỉ, mật ong rừng và khô cá dứa OCOP.',
+        sort_order: 2
+      },
+      {
+        id: 'cu-chi',
+        name: 'Củ Chi — Đất Thép Thành Đồng',
+        area: 'Huyện Củ Chi',
+        category: 'Lịch sử & Làng nghề',
+        duration: 'Nửa ngày – 1 ngày',
+        highlight_label: 'Di tích Quốc gia đặc biệt',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Cu_Chi_Tunnel_Entry_(1).jpg?width=700',
+        fallback_image: 'https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=700&q=80',
+        description: 'Khám phá hệ thống địa đạo huyền thoại dài hơn 250 km cùng làng nghề bánh tráng truyền thống và nông trại xanh Củ Chi.',
+        spots: ['Địa đạo Bến Dược', 'Địa đạo Bến Đình', 'Làng bánh tráng Phú Hòa Đông', 'Nông trại sinh thái'],
+        lat: 11.1424,
+        lng: 106.4626,
+        pin_title: 'Huyện Củ Chi',
+        pin_tag: 'Di tích & OCOP',
+        pin_desc: 'Địa đạo Củ Chi, làng nghề bánh tráng 100 năm và nông sản VietGAP.',
+        sort_order: 3
+      },
+      {
+        id: 'quan-4',
+        name: 'Quận 4 — Bến Nhà Rồng',
+        area: 'Quận 4',
+        category: 'Văn hóa & Ẩm thực',
+        duration: '3 – 4 giờ • Ven sông Sài Gòn',
+        highlight_label: 'Bảo tàng Hồ Chí Minh',
+        image: '/images/destinations/ben-nha-rong.jpg',
+        fallback_image: 'https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=700&q=80',
+        description: 'Địa danh lịch sử thiêng liêng bên dòng sông Sài Gòn gắn liền với hành trình tìm đường cứu nước, kết hợp thiên đường ẩm thực đường phố.',
+        spots: ['Bến Nhà Rồng', 'Phố ẩm thực Vĩnh Khánh', 'Cầu Mống', 'Công viên ven sông'],
+        lat: 10.7682,
+        lng: 106.7068,
+        pin_title: 'Quận 4 — Bến Nhà Rồng',
+        pin_tag: 'Di sản & Ẩm thực',
+        pin_desc: 'Bến Nhà Rồng bên sông Sài Gòn và phố ẩm thực Vĩnh Khánh.',
+        sort_order: 4
+      },
+      {
+        id: 'binh-chanh',
+        name: 'Bình Chánh — Làng Mai Bình Lợi',
+        area: 'Bình Chánh',
+        category: 'Làng nghề & Sinh thái',
+        duration: '1 ngày • Miền Tây giữa Sài Gòn',
+        highlight_label: 'Mô hình du lịch cộng đồng',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Hoa_mai.jpg?width=700',
+        fallback_image: 'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=700&q=80',
+        description: 'Vùng sinh thái thanh bình với Làng Mai Vàng Bình Lợi, Chùa Thanh Tâm, Công viên văn hóa Láng Le và các workshop trải nghiệm bản địa.',
+        spots: ['Làng Mai Vàng Bình Lợi', 'Chùa Thanh Tâm', 'Công viên Láng Le', 'Vườn dừa Bonsai'],
+        lat: 10.7536,
+        lng: 106.5055,
+        pin_title: 'Bình Chánh (Bình Lợi)',
+        pin_tag: 'Sinh thái & Làng nghề',
+        pin_desc: 'Làng Mai Vàng Bình Lợi, Chùa Thanh Tâm, Công viên văn hóa Láng Le.',
+        sort_order: 5
+      },
+      {
+        id: 'thu-duc',
+        name: 'TP. Thủ Đức — Đô Thị Sáng Tạo',
+        area: 'TP. Thủ Đức',
+        category: 'Văn hóa & Sáng tạo',
+        duration: '1 ngày • Phía Đông Thành phố',
+        highlight_label: 'Công viên bờ sông & Bảo tàng',
+        image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=700&q=80',
+        fallback_image: '/images/hero/hcmc-skyline.jpg',
+        description: 'Không gian đô thị sáng tạo bên sông Sài Gòn với công viên bờ sông Thủ Thiêm, Bảo tàng Áo Dài và Khu du lịch văn hóa Suối Tiên.',
+        spots: ['Công viên Bờ sông Sài Gòn', 'Bảo tàng Áo Dài', 'Khu du lịch Suối Tiên', 'Chùa Bửu Long'],
+        lat: 10.8494,
+        lng: 106.7537,
+        pin_title: 'TP. Thủ Đức',
+        pin_tag: 'Đô thị Sáng tạo',
+        pin_desc: 'Bảo tàng Áo Dài, Công viên bờ sông Sài Gòn, Khu du lịch Suối Tiên.',
+        sort_order: 6
+      }
+    ];
+
+    const stmt = db.prepare(`
+      INSERT INTO localities (id, name, area, category, duration, highlight_label, image, fallback_image, description, spots_json, lat, lng, pin_title, pin_tag, pin_desc, sort_order, is_active)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)
+    `);
+    for (const l of locSeed) {
+      stmt.run(l.id, l.name, l.area, l.category, l.duration, l.highlight_label, l.image, l.fallback_image, l.description, JSON.stringify(l.spots), l.lat, l.lng, l.pin_title, l.pin_tag, l.pin_desc, l.sort_order);
+    }
+  }
+
+  // 5. Default News Articles (Feedback 3)
+  const newsCount = get('SELECT COUNT(*) as total FROM news_articles');
+  if (!newsCount || newsCount.total === 0) {
+    const newsSeed = [
+      {
+        id: 'he-sinh-thai-du-lich-leco-link',
+        title: 'THÀNH PHỐ HỒ CHÍ MINH: KHÁM PHÁ HỆ SINH THÁI DU LỊCH ĐA TRẢI NGHIỆM CÙNG LECO-LINK',
+        category: 'TIN TỨC',
+        published_date: '2026-11-17',
+        day_badge: '17',
+        month_badge: 'TH11',
+        image: '/images/hero/hcmc-skyline.jpg',
+        excerpt: 'LECO-LINK kết nối các điểm đến di sản nội đô, vùng sinh thái Cần Giờ – Bình Lợi và hệ thống sản phẩm OCOP đặc trưng của TP.HCM.',
+        content: 'Hệ sinh thái du lịch TP.HCM mang đến những hành trình đa sắc màu: từ di sản kiến trúc 300 năm ở Quận 1, ẩm thực đường phố Quận 4 – Chợ Lớn đến trải nghiệm sinh thái xanh tại Cần Giờ, Củ Chi và Làng Mai Bình Lợi.\n\nThông qua LECO-LINK (Local Ecosystem Link), du khách và cộng đồng có thể dễ dàng tra cứu điểm đến chuẩn bản địa, khám phá đặc sản OCOP 4–5 sao và theo dõi các sự kiện văn hóa nổi bật trong thành phố.',
+        is_featured: 1,
+        sort_order: 1
+      },
+      {
+        id: 'nha-tho-tan-dinh-sac-hong',
+        title: 'Nhà thờ Tân Định — Khám phá nhà thờ màu hồng nổi tiếng tại Thành phố Hồ Chí Minh',
+        category: 'TIN TỨC',
+        published_date: '2026-11-06',
+        day_badge: '06',
+        month_badge: 'TH11',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Tan_Dinh_Church_2022.jpg?width=700',
+        excerpt: 'Công trình kiến trúc Gothic – Romanesque hơn 140 năm tuổi nổi bật với gam màu hồng đặc trưng giữa lòng Quận 3.',
+        content: 'Tọa lạc trên đường Hai Bà Trưng, Nhà thờ Tân Định là một trong những công trình tôn giáo lâu đời và thu hút nhiều du khách quốc tế nhất tại Thành phố Hồ Chí Minh.\n\nKhánh thành từ năm 1876 và được khoác lên lớp sơn hồng từ năm 1957, công trình gây ấn tượng với tháp chuông cao vút, hàng cột vòm Gothic thanh thoát và không gian nội thất trang nghiêm.',
+        is_featured: 1,
+        sort_order: 2
+      },
+      {
+        id: 'bao-tang-my-thuat-tphcm',
+        title: 'Bảo tàng Mỹ thuật TP.HCM: Khám phá Dinh chú Hỏa và những kho báu nghệ thuật',
+        category: 'TIN TỨC',
+        published_date: '2026-11-06',
+        day_badge: '06',
+        month_badge: 'TH11',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ho_Chi_Minh_City_Museum_of_Fine_Arts_2018.jpg?width=700',
+        excerpt: 'Ngôi biệt thự cổ giao thoa kiến trúc Á – Âu giữa trung tâm Quận 1, lưu giữ hàng nghìn tác phẩm hội họa và điêu khắc quý giá.',
+        content: 'Bảo tàng Mỹ thuật Thành phố Hồ Chí Minh được xây dựng vào đầu thế kỷ 20 với lối kiến trúc Art Deco kết hợp hài hòa nét chạm khắc phương Đông.\n\nĐây là điểm dừng chân không thể bỏ qua cho người yêu nghệ thuật, nhiếp ảnh và lịch sử đô thị Sài Gòn – Gia Định.',
+        is_featured: 1,
+        sort_order: 3
+      },
+      {
+        id: 'ocop-binh-loi-can-gio',
+        title: 'Kết nối đặc sản OCOP Cần Giờ & Làng Mai Bình Lợi vào hành trình du lịch xanh',
+        category: 'TIN TỨC',
+        published_date: '2026-10-28',
+        day_badge: '28',
+        month_badge: 'TH10',
+        image: '/images/destinations/can-gio.jpg',
+        excerpt: 'Mật ong rừng ngập mặn, khô cá dứa và các sản phẩm thủ công làng nghề đang trở thành cầu nối văn hóa giữa người dân địa phương và du khách.',
+        content: 'Chương trình Mỗi xã một sản phẩm (OCOP) tại TP.HCM không chỉ nâng tầm chất lượng nông sản và thủ công mỹ nghệ bản địa mà còn gắn kết chặt chẽ với mô hình du lịch cộng đồng.\n\nDu khách đến Bình Lợi hay Cần Giờ đều có thể trực tiếp tham quan quy trình sản xuất, trải nghiệm workshop và mang về những món quà đậm chất địa phương.',
+        is_featured: 0,
+        sort_order: 4
+      }
+    ];
+
+    const stmt = db.prepare(`
+      INSERT INTO news_articles (id, title, category, published_date, day_badge, month_badge, image, excerpt, content, is_featured, sort_order, is_active)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)
+    `);
+    for (const n of newsSeed) {
+      stmt.run(n.id, n.title, n.category, n.published_date, n.day_badge, n.month_badge, n.image, n.excerpt, n.content, n.is_featured, n.sort_order);
+    }
+  }
+
+  // 6. Default Reviews
+  const reviewCount = get('SELECT COUNT(*) as total FROM reviews');
+  if (!reviewCount || reviewCount.total === 0) {
+    const revSeed = [
+      {
+        id: uuidv4(),
+        name: 'Nguyễn Thị Lan',
+        city: 'Du khách từ Hà Nội',
+        stars: 5,
+        text: 'Thành phố Hồ Chí Minh thật sự sôi động và ấm áp! Từ trung tâm Quận 1 hiện đại đến làng mai Bình Lợi, địa đạo Củ Chi — thông tin trên hệ thống rất rõ ràng và dễ tra cứu.',
+        avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&q=80',
+        sort_order: 1
+      },
+      {
+        id: uuidv4(),
+        name: 'Trần Minh Tuấn',
+        city: 'Du khách từ Đà Nẵng',
+        stars: 5,
+        text: 'Chuyến đi rừng ngập mặn Cần Giờ vượt ngoài mong đợi. Nhờ bản đồ địa phương và mục OCOP trên website mà gia đình tôi mua được mật ong rừng và khô cá dứa chính gốc.',
+        avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=80',
+        sort_order: 2
+      },
+      {
+        id: uuidv4(),
+        name: 'Lê Hương Giang',
+        city: 'Du khách từ Cần Thơ',
+        stars: 5,
+        text: 'Giao diện trang web rất trực quan, màu sắc hài hòa và có bản đồ thực tế từng khu vực ở TP.HCM. Chỉ mất vài phút là tôi đã lên xong lịch trình cuối tuần cho cả nhóm bạn.',
+        avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=160&q=80',
+        sort_order: 3
+      }
+    ];
+    const stmt = db.prepare(`
+      INSERT INTO reviews (id, name, city, stars, text, avatar, sort_order, is_active)
+      VALUES (?, ?, ?, ?, ?, ?, ?, 1)
+    `);
+    for (const r of revSeed) {
+      stmt.run(r.id, r.name, r.city, r.stars, r.text, r.avatar, r.sort_order);
+    }
+  }
+}
+
+initSchema();
+seedDefaults();
+
+function getSettingsMap() {
+  const rows = all('SELECT key_name, key_value FROM settings');
+  const map = {};
+  for (const row of rows) {
+    map[row.key_name] = row.key_value;
+  }
+  return map;
+}
+
+function getPublicSiteData() {
+  const settings = getSettingsMap();
+  const ocopRows = all('SELECT * FROM ocop_products WHERE is_active = 1 ORDER BY sort_order ASC, created_at ASC');
+  const locRows = all('SELECT * FROM localities WHERE is_active = 1 ORDER BY sort_order ASC, created_at ASC');
+  const newsRows = all('SELECT * FROM news_articles WHERE is_active = 1 ORDER BY sort_order ASC, published_date DESC');
+  const reviewRows = all('SELECT * FROM reviews WHERE is_active = 1 ORDER BY sort_order ASC, created_at DESC');
+
+  const safeJsonParse = (str, fallback = []) => {
+    try {
+      const parsed = JSON.parse(str);
+      return Array.isArray(parsed) ? parsed : fallback;
+    } catch {
+      return fallback;
+    }
+  };
+
+  const ocopProducts = ocopRows.map((o) => ({
+    ...o,
+    fallbackImage: o.fallback_image || o.image,
+    highlights: safeJsonParse(o.highlights_json, [])
+  }));
+
+  const localities = locRows.map((l) => ({
+    ...l,
+    fallbackImage: l.fallback_image || l.image,
+    highlightLabel: l.highlight_label,
+    spots: safeJsonParse(l.spots_json, [])
+  }));
+
+  return {
+    settings,
+    ocopProducts,
+    localities,
+    newsArticles: newsRows,
+    reviews: reviewRows
+  };
+}
+
+module.exports = {
+  db,
+  run,
+  all,
+  get,
+  getSettingsMap,
+  getPublicSiteData
+};

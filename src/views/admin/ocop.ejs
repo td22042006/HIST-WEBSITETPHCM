@@ -1,0 +1,184 @@
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+  <div>
+    <h4 class="fw-bold mb-1">Quản lý Sản phẩm OCOP</h4>
+    <p class="mb-0" style="color:var(--admin-muted);font-size:0.85rem;">Thêm, chỉnh sửa, đổi ảnh hoặc ẩn/hiện sản phẩm OCOP trên trang chủ.</p>
+  </div>
+  <button class="btn btn-admin-primary rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#ocopModal" onclick="openOcopForm()">
+    <i class="bi bi-plus-lg me-1"></i> Thêm Sản phẩm OCOP
+  </button>
+</div>
+
+<div class="admin-table">
+  <table class="table table-borderless mb-0">
+    <thead>
+      <tr>
+        <th>Sản phẩm</th>
+        <th>Xuất xứ</th>
+        <th>Hạng</th>
+        <th>Thứ tự</th>
+        <th>Hiển thị</th>
+        <th>Thao tác</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% products.forEach(p => { %>
+        <tr>
+          <td>
+            <div class="d-flex align-items-center gap-2">
+              <img src="<%= p.image || '/images/hero/hcmc-skyline.jpg' %>" class="rounded-circle border" style="width:46px;height:46px;object-fit:cover;">
+              <div>
+                <div class="fw-bold small"><%= p.name %></div>
+                <div style="font-size:0.72rem;color:var(--admin-muted);"><%= p.id %></div>
+              </div>
+            </div>
+          </td>
+          <td><%= p.origin %></td>
+          <td><span class="badge bg-warning text-dark rounded-pill"><%= p.badge %></span></td>
+          <td><%= p.sort_order %></td>
+          <td>
+            <div class="form-check form-switch">
+              <input class="form-check-input" type="checkbox" <%= p.is_active ? 'checked' : '' %> onchange="toggleOcop('<%= p.id %>', this.checked)">
+            </div>
+          </td>
+          <td>
+            <button class="btn btn-sm btn-outline-primary rounded-pill px-3 me-1" data-item="<%= encodeURIComponent(JSON.stringify(p)) %>" onclick="editOcop(this)">
+              <i class="bi bi-pencil"></i>
+            </button>
+            <button class="btn btn-sm btn-outline-danger rounded-pill px-3" onclick="deleteOcop('<%= p.id %>', '<%= p.name %>')">
+              <i class="bi bi-trash"></i>
+            </button>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<!-- Modal OCOP -->
+<div class="modal fade" id="ocopModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content border-0 rounded-4">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title fw-bold" id="ocopModalTitle">Thêm Sản phẩm OCOP</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <form id="ocopForm" onsubmit="saveOcop(event)">
+        <div class="modal-body">
+          <input type="hidden" id="o_id" name="id" />
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">Tên sản phẩm</label>
+              <input type="text" id="o_name" name="name" class="form-control admin-input" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">Xuất xứ (Quận/Huyện)</label>
+              <input type="text" id="o_origin" name="origin" class="form-control admin-input" required placeholder="Huyện Cần Giờ" />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-bold">Số sao (1–5)</label>
+              <input type="number" id="o_stars" name="stars" min="1" max="5" class="form-control admin-input" value="5" />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-bold">Nhãn Badge</label>
+              <input type="text" id="o_badge" name="badge" class="form-control admin-input" value="OCOP 5★" />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-bold">Thứ tự hiển thị</label>
+              <input type="number" id="o_sort" name="sort_order" class="form-control admin-input" value="1" />
+            </div>
+            <div class="col-12">
+              <label class="form-label small fw-bold">Ảnh sản phẩm</label>
+              <div class="d-flex align-items-center gap-3">
+                <img id="o_img_prev" src="/images/hero/hcmc-skyline.jpg" class="rounded-3 border" style="width:76px;height:76px;object-fit:cover;">
+                <div class="flex-grow-1">
+                  <div class="d-flex gap-2">
+                    <input type="text" id="o_image" name="image" class="form-control admin-input" placeholder="Dán URL hoặc upload ảnh..." />
+                    <button type="button" class="btn btn-admin-outline rounded-pill px-3 text-nowrap" onclick="document.getElementById('o_file').click()">
+                      <i class="bi bi-upload me-1"></i>Upload
+                    </button>
+                    <input type="file" id="o_file" class="d-none" accept="image/*" onchange="uploadAdminImage(this, 'o_image', 'o_img_prev')" />
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-12">
+              <label class="form-label small fw-bold">Điểm nổi bật (cách nhau bởi dấu phẩy)</label>
+              <input type="text" id="o_highlights" name="highlights" class="form-control admin-input" placeholder="Chuẩn OCOP 5 sao, 100% nguyên chất" />
+            </div>
+            <div class="col-12">
+              <label class="form-label small fw-bold">Mô tả chi tiết</label>
+              <textarea id="o_desc" name="description" class="form-control admin-input" rows="3"></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Hủy</button>
+          <button type="submit" class="btn btn-admin-primary rounded-pill px-4">Lưu Sản Phẩm</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openOcopForm() {
+    document.getElementById('ocopModalTitle').textContent = 'Thêm Sản phẩm OCOP';
+    document.getElementById('ocopForm').reset();
+    document.getElementById('o_id').value = '';
+    document.getElementById('o_img_prev').src = '/images/hero/hcmc-skyline.jpg';
+  }
+
+  function editOcop(btn) {
+    const p = JSON.parse(decodeURIComponent(btn.dataset.item));
+    document.getElementById('ocopModalTitle').textContent = 'Sửa: ' + p.name;
+    document.getElementById('o_id').value = p.id;
+    document.getElementById('o_name').value = p.name;
+    document.getElementById('o_origin').value = p.origin;
+    document.getElementById('o_stars').value = p.stars || 5;
+    document.getElementById('o_badge').value = p.badge || 'OCOP 5★';
+    document.getElementById('o_sort').value = p.sort_order || 0;
+    document.getElementById('o_image').value = p.image || '';
+    document.getElementById('o_img_prev').src = p.image || '/images/hero/hcmc-skyline.jpg';
+    document.getElementById('o_desc').value = p.description || '';
+    try {
+      const list = JSON.parse(p.highlights_json || '[]');
+      document.getElementById('o_highlights').value = Array.isArray(list) ? list.join(', ') : '';
+    } catch {
+      document.getElementById('o_highlights').value = '';
+    }
+    bootstrap.Modal.getOrCreateInstance(document.getElementById('ocopModal')).show();
+  }
+
+  async function saveOcop(e) {
+    e.preventDefault();
+    try {
+      const payload = Object.fromEntries(new FormData(e.target).entries());
+      const res = await window.postAdminJson('/api/admin/ocop/save', payload);
+      window.showAdminToast(res.message, 'success');
+      setTimeout(() => location.reload(), 500);
+    } catch (err) {
+      window.showAdminToast(err.message, 'error');
+    }
+  }
+
+  async function toggleOcop(id, is_active) {
+    try {
+      const res = await window.postAdminJson('/api/admin/ocop/toggle', { id, is_active });
+      window.showAdminToast(res.message, 'success');
+    } catch (err) {
+      window.showAdminToast(err.message, 'error');
+    }
+  }
+
+  function deleteOcop(id, name) {
+    window.showAdminConfirm(`Xóa sản phẩm "${name}"?`, async () => {
+      try {
+        const res = await window.postAdminJson('/api/admin/ocop/delete', { id });
+        window.showAdminToast(res.message, 'success');
+        setTimeout(() => location.reload(), 400);
+      } catch (err) {
+        window.showAdminToast(err.message, 'error');
+      }
+    });
+  }
+</script>

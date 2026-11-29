@@ -1,0 +1,237 @@
+<%
+  const s = siteData.settings || {};
+  const locs = Array.isArray(siteData.localities) ? siteData.localities : [];
+%>
+<style>
+  .pg-map-layout {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    height: calc(100vh - var(--navbar-h, 72px));
+    min-height: 540px;
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+  }
+  .pg-map-sidebar {
+    background: var(--color-surface);
+    border-right: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .pg-map-sidebar-head {
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface-alt);
+  }
+  .pg-map-sidebar-head h1 {
+    font-size: 1.15rem;
+    color: var(--color-primary);
+    margin-bottom: 4px;
+  }
+  .pg-map-sidebar-head p {
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+  }
+  .pg-map-sidebar-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .map-sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border-radius: 14px;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    cursor: pointer;
+    text-align: left;
+    transition: all var(--transition-fast);
+  }
+  .map-sidebar-item:hover,
+  .map-sidebar-item.active {
+    border-color: var(--color-primary);
+    background: rgba(146, 39, 36, 0.06);
+    box-shadow: var(--shadow-sm);
+  }
+  .map-sidebar-item img {
+    width: 60px;
+    height: 60px;
+    border-radius: 10px;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+  .map-sidebar-item strong {
+    display: block;
+    font-size: 0.86rem;
+    color: var(--color-text-dark);
+    margin-bottom: 2px;
+  }
+  .map-sidebar-item span {
+    display: block;
+    font-size: 0.74rem;
+    color: var(--color-text-secondary);
+  }
+  .map-sidebar-item small {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--color-green);
+    background: var(--color-bg-green);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .pg-map-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+  #fullpage-map {
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+  .pg-map-controls {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 500;
+    display: flex;
+    gap: 8px;
+  }
+  @media (max-width: 860px) {
+    .pg-map-layout {
+      grid-template-columns: 1fr;
+      grid-template-rows: 52vh auto;
+      height: auto;
+    }
+    .pg-map-sidebar {
+      order: 2;
+      border-right: none;
+      border-top: 1px solid var(--color-border);
+      max-height: 48vh;
+    }
+    .pg-map-stage {
+      order: 1;
+      height: 52vh;
+    }
+  }
+</style>
+
+<main id="main-content" class="pg-map-layout">
+  <aside class="pg-map-sidebar" aria-label="Danh sách địa phương trên bản đồ">
+    <div class="pg-map-sidebar-head">
+      <h1><i class="fa-solid fa-map-location-dot"></i> Bản Đồ Du Lịch TP.HCM</h1>
+      <p>Chọn địa phương bên dưới để định vị nhanh trên bản đồ thực tế.</p>
+    </div>
+
+    <div class="pg-map-sidebar-list">
+      <% locs.forEach((loc, idx) => { %>
+        <button type="button" class="map-sidebar-item <%= idx === 0 ? 'active' : '' %>" data-loc-id="<%= loc.id %>">
+          <img src="<%= loc.image %>" alt="<%= loc.name %>"
+               onerror="this.onerror=null;this.src='<%= loc.fallbackImage || '/images/hero/hcmc-skyline.jpg' %>';" />
+          <div style="min-width:0;flex:1;">
+            <strong><%= loc.name %></strong>
+            <span><i class="fa-solid fa-location-dot" style="color:var(--color-primary);"></i> <%= loc.area %></span>
+            <small><%= loc.category %></small>
+          </div>
+        </button>
+      <% }) %>
+    </div>
+  </aside>
+
+  <section class="pg-map-stage" aria-label="Bản đồ tương tác TP.HCM">
+    <div class="pg-map-controls">
+      <button type="button" id="map-reset" class="btn btn-primary" style="padding:8px 14px;font-size:0.76rem;">
+        <i class="fa-solid fa-compress"></i> Toàn cảnh TP.HCM
+      </button>
+      <a href="/dia-phuong" class="btn btn-outline" style="background:#fff;padding:8px 14px;font-size:0.76rem;">
+        <i class="fa-solid fa-list"></i> Danh sách
+      </a>
+    </div>
+    <div id="fullpage-map"></div>
+  </section>
+</main>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const localities = <%- JSON.stringify(locs).replace(/</g, '\\u003c') %>;
+    if (typeof L === 'undefined') return;
+
+    const map = L.map('fullpage-map').setView([10.7769, 106.7009], 11);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      attribution: '&copy; OpenStreetMap &copy; CARTO',
+      maxZoom: 18
+    }).addTo(map);
+
+    const markers = {};
+    const allMarkers = [];
+
+    localities.forEach((loc, idx) => {
+      const lat = parseFloat(loc.lat);
+      const lng = parseFloat(loc.lng);
+      if (Number.isNaN(lat) || Number.isNaN(lng)) return;
+
+      const icon = L.divIcon({
+        className: 'custom-leco-pin',
+        html: `<div class="leco-pin-dot ${idx === 0 ? 'active' : ''}" data-full-pin="${loc.id}"><i class="fa-solid fa-location-dot"></i></div>`,
+        iconSize: [28, 28],
+        iconAnchor: [14, 28],
+        popupAnchor: [0, -28]
+      });
+
+      const marker = L.marker([lat, lng], { icon }).addTo(map);
+      marker.bindPopup(`
+        <div style="font-family:'Lexend Deca',sans-serif;min-width:210px;">
+          <strong style="color:#922724;font-size:13.5px;display:block;margin-bottom:2px;">${loc.name}</strong>
+          <div style="font-size:11px;color:#1E5A3E;font-weight:600;margin-bottom:6px;">${loc.area} — ${loc.category}</div>
+          <p style="font-size:11.5px;color:#475569;line-height:1.45;margin:0 0 8px;">${loc.pin_desc || loc.description || ''}</p>
+          <a href="/dia-phuong/${loc.id}" style="color:#922724;font-weight:700;font-size:12px;">Xem chi tiết →</a>
+        </div>
+      `);
+
+      marker.on('click', () => {
+        document.querySelectorAll('.leco-pin-dot').forEach((d) => d.classList.remove('active'));
+        document.querySelector(`[data-full-pin="${loc.id}"]`)?.classList.add('active');
+        document.querySelectorAll('.map-sidebar-item').forEach((el) => {
+          el.classList.toggle('active', el.dataset.locId === loc.id);
+        });
+      });
+
+      markers[loc.id] = marker;
+      allMarkers.push(marker);
+    });
+
+    if (allMarkers.length > 0) {
+      map.fitBounds(L.featureGroup(allMarkers).getBounds().pad(0.16));
+    }
+
+    document.querySelectorAll('.map-sidebar-item').forEach((el) => {
+      el.addEventListener('click', () => {
+        const id = el.dataset.locId;
+        const loc = localities.find((l) => l.id === id);
+        if (loc && markers[id]) {
+          map.flyTo([parseFloat(loc.lat), parseFloat(loc.lng)], 14, { duration: 0.7 });
+          markers[id].openPopup();
+          document.querySelectorAll('.leco-pin-dot').forEach((d) => d.classList.remove('active'));
+          document.querySelector(`[data-full-pin="${id}"]`)?.classList.add('active');
+        }
+        document.querySelectorAll('.map-sidebar-item').forEach((x) => x.classList.remove('active'));
+        el.classList.add('active');
+      });
+    });
+
+    document.getElementById('map-reset')?.addEventListener('click', () => {
+      if (allMarkers.length > 0) {
+        map.fitBounds(L.featureGroup(allMarkers).getBounds().pad(0.16));
+      } else {
+        map.setView([10.7769, 106.7009], 11, { animate: true });
+      }
+    });
+  });
+</script>

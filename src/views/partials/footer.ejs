@@ -1,0 +1,45 @@
+<footer class="footer-main">
+  <div class="container">
+    <div class="footer-features-row">
+      <div class="footer-feature-item">
+        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+        <span>Thông tin kiểm duyệt chính thống</span>
+      </div>
+      <div class="footer-feature-item">
+        <i class="fa-solid fa-headset" aria-hidden="true"></i>
+        <span>Hỗ trợ du khách 24/7</span>
+      </div>
+      <div class="footer-feature-item">
+        <i class="fa-solid fa-leaf" aria-hidden="true"></i>
+        <span>Du lịch xanh bền vững</span>
+      </div>
+      <div class="footer-feature-item">
+        <i class="fa-solid fa-award" aria-hidden="true"></i>
+        <span>Đặc sản OCOP 4–5 sao</span>
+      </div>
+    </div>
+
+    <div class="footer-bottom-bar">
+      <div class="footer-brand-mini">
+        <strong><%= settings.footer_brand || 'LECO-LINK: LOCAL ECOSYSTEM LINK' %></strong>
+        <span><%= settings.footer_copyright || '© 2026 LECO-LINK TP.HCM — Hệ sinh thái Du lịch & OCOP Địa phương' %></span>
+      </div>
+
+      <nav class="footer-links" aria-label="Liên kết chân trang">
+        <a href="/">Trang chủ</a>
+        <a href="/ocop">Sản phẩm OCOP</a>
+        <a href="/dia-phuong">Địa phương</a>
+        <a href="/ban-do">Bản đồ</a>
+        <a href="/tin-tuc">Tin tức</a>
+        <a href="/danh-gia">Đánh giá</a>
+        <a href="/admin">Admin</a>
+      </nav>
+
+      <div class="social-icons" aria-label="Mạng xã hội">
+        <a href="<%= settings.social_facebook || '#' %>" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="<%= settings.social_instagram || '#' %>" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="<%= settings.social_youtube || '#' %>" class="social-icon" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>

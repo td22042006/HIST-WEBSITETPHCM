@@ -1,0 +1,173 @@
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+  <div>
+    <h4 class="fw-bold mb-1">Quản lý Tin tức &amp; Trải nghiệm</h4>
+    <p class="mb-0" style="color:var(--admin-muted);font-size:0.85rem;">Đăng bài viết mới, chỉnh sửa hình ảnh, ngày đăng và nội dung chi tiết cho mục Tin tức.</p>
+  </div>
+  <button class="btn btn-admin-primary rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#newsModal" onclick="openNewsForm()">
+    <i class="bi bi-plus-lg me-1"></i> Đăng Bài Viết Mới
+  </button>
+</div>
+
+<div class="admin-table">
+  <table class="table table-borderless mb-0">
+    <thead>
+      <tr>
+        <th>Bài viết</th>
+        <th>Ngày đăng</th>
+        <th>Chuyên mục</th>
+        <th>Thứ tự</th>
+        <th>Hiển thị</th>
+        <th>Thao tác</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% articles.forEach(a => { %>
+        <tr>
+          <td>
+            <div class="d-flex align-items-center gap-2">
+              <img src="<%= a.image || '/images/hero/hcmc-skyline.jpg' %>" class="rounded-3 border" style="width:58px;height:42px;object-fit:cover;">
+              <div>
+                <div class="fw-bold small text-truncate" style="max-width:340px;"><%= a.title %></div>
+                <div style="font-size:0.72rem;color:var(--admin-muted);" class="text-truncate"><%= a.excerpt || '' %></div>
+              </div>
+            </div>
+          </td>
+          <td><span class="badge bg-light text-dark border"><%= a.day_badge %>/<%= a.month_badge %> (<%= a.published_date %>)</span></td>
+          <td><span class="role-badge role-editor"><%= a.category %></span></td>
+          <td><%= a.sort_order %></td>
+          <td>
+            <div class="form-check form-switch">
+              <input class="form-check-input" type="checkbox" <%= a.is_active ? 'checked' : '' %> onchange="toggleNews('<%= a.id %>', this.checked)">
+            </div>
+          </td>
+          <td>
+            <button class="btn btn-sm btn-outline-primary rounded-pill px-3 me-1" data-item="<%= encodeURIComponent(JSON.stringify(a)) %>" onclick="editNews(this)">
+              <i class="bi bi-pencil"></i>
+            </button>
+            <button class="btn btn-sm btn-outline-danger rounded-pill px-3" onclick="deleteNews('<%= a.id %>', '<%= a.title.replace(/'/g, '') %>')">
+              <i class="bi bi-trash"></i>
+            </button>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<!-- Modal News -->
+<div class="modal fade" id="newsModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content border-0 rounded-4">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title fw-bold" id="newsModalTitle">Đăng Bài Viết Mới</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <form id="newsForm" onsubmit="saveNews(event)">
+        <div class="modal-body">
+          <input type="hidden" id="n_id" name="id" />
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label small fw-bold">Tiêu đề bài viết</label>
+              <input type="text" id="n_title" name="title" class="form-control admin-input" required />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-bold">Chuyên mục</label>
+              <input type="text" id="n_category" name="category" class="form-control admin-input" value="TIN TỨC" />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-bold">Ngày đăng</label>
+              <input type="date" id="n_date" name="published_date" class="form-control admin-input" value="2026-11-17" />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-bold">Thứ tự</label>
+              <input type="number" id="n_sort" name="sort_order" class="form-control admin-input" value="1" />
+            </div>
+            <div class="col-12">
+              <label class="form-label small fw-bold">Ảnh đại diện bài viết</label>
+              <div class="d-flex align-items-center gap-3">
+                <img id="n_img_prev" src="/images/hero/hcmc-skyline.jpg" class="rounded-3 border" style="width:96px;height:62px;object-fit:cover;">
+                <div class="flex-grow-1 d-flex gap-2">
+                  <input type="text" id="n_image" name="image" class="form-control admin-input" placeholder="Dán URL hoặc upload ảnh..." />
+                  <button type="button" class="btn btn-admin-outline rounded-pill px-3 text-nowrap" onclick="document.getElementById('n_file').click()">
+                    <i class="bi bi-upload me-1"></i>Upload
+                  </button>
+                  <input type="file" id="n_file" class="d-none" accept="image/*" onchange="uploadAdminImage(this, 'n_image', 'n_img_prev')" />
+                </div>
+              </div>
+            </div>
+            <div class="col-12">
+              <label class="form-label small fw-bold">Tóm tắt ngắn</label>
+              <input type="text" id="n_excerpt" name="excerpt" class="form-control admin-input" />
+            </div>
+            <div class="col-12">
+              <label class="form-label small fw-bold">Nội dung đầy đủ bài viết</label>
+              <textarea id="n_content" name="content" class="form-control admin-input" rows="5"></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Hủy</button>
+          <button type="submit" class="btn btn-admin-primary rounded-pill px-4">Lưu Bài Viết</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openNewsForm() {
+    document.getElementById('newsModalTitle').textContent = 'Đăng Bài Viết Mới';
+    document.getElementById('newsForm').reset();
+    document.getElementById('n_id').value = '';
+    document.getElementById('n_date').value = new Date().toISOString().slice(0, 10);
+    document.getElementById('n_img_prev').src = '/images/hero/hcmc-skyline.jpg';
+  }
+
+  function editNews(btn) {
+    const a = JSON.parse(decodeURIComponent(btn.dataset.item));
+    document.getElementById('newsModalTitle').textContent = 'Sửa Bài Viết';
+    document.getElementById('n_id').value = a.id;
+    document.getElementById('n_title').value = a.title;
+    document.getElementById('n_category').value = a.category || 'TIN TỨC';
+    document.getElementById('n_date').value = a.published_date || '2026-11-17';
+    document.getElementById('n_sort').value = a.sort_order || 0;
+    document.getElementById('n_image').value = a.image || '';
+    document.getElementById('n_img_prev').src = a.image || '/images/hero/hcmc-skyline.jpg';
+    document.getElementById('n_excerpt').value = a.excerpt || '';
+    document.getElementById('n_content').value = a.content || '';
+    bootstrap.Modal.getOrCreateInstance(document.getElementById('newsModal')).show();
+  }
+
+  async function saveNews(e) {
+    e.preventDefault();
+    try {
+      const payload = Object.fromEntries(new FormData(e.target).entries());
+      const res = await window.postAdminJson('/api/admin/news/save', payload);
+      window.showAdminToast(res.message, 'success');
+      setTimeout(() => location.reload(), 500);
+    } catch (err) {
+      window.showAdminToast(err.message, 'error');
+    }
+  }
+
+  async function toggleNews(id, is_active) {
+    try {
+      const res = await window.postAdminJson('/api/admin/news/toggle', { id, is_active });
+      window.showAdminToast(res.message, 'success');
+    } catch (err) {
+      window.showAdminToast(err.message, 'error');
+    }
+  }
+
+  function deleteNews(id, title) {
+    window.showAdminConfirm(`Xóa bài viết "${title}"?`, async () => {
+      try {
+        const res = await window.postAdminJson('/api/admin/news/delete', { id });
+        window.showAdminToast(res.message, 'success');
+        setTimeout(() => location.reload(), 400);
+      } catch (err) {
+        window.showAdminToast(err.message, 'error');
+      }
+    });
+  }
+</script>

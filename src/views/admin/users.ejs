@@ -1,0 +1,143 @@
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+  <div>
+    <h4 class="fw-bold mb-1">Quản lý Tài khoản Team</h4>
+    <p class="mb-0" style="color:var(--admin-muted);font-size:0.85rem;">Tạo tài khoản cho Designer / Content Editor để tự đăng nhập chỉnh nền, ảnh và bài viết.</p>
+  </div>
+  <button class="btn btn-admin-primary rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#userModal" onclick="openUserForm()">
+    <i class="bi bi-person-plus-fill me-1"></i> Tạo Tài Khoản Mới
+  </button>
+</div>
+
+<div class="admin-table">
+  <table class="table table-borderless mb-0">
+    <thead>
+      <tr>
+        <th>Thành viên</th>
+        <th>Email đăng nhập</th>
+        <th>Vai trò</th>
+        <th>Trạng thái</th>
+        <th>Thao tác</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% users.forEach(u => { %>
+        <tr>
+          <td class="fw-bold"><%= u.full_name %></td>
+          <td><%= u.email %></td>
+          <td><span class="role-badge role-<%= u.role %>"><%= u.role === 'admin' ? 'Super Admin' : 'Designer / Editor' %></span></td>
+          <td>
+            <span class="badge <%= u.is_active ? 'bg-success' : 'bg-secondary' %> rounded-pill">
+              <%= u.is_active ? 'Hoạt động' : 'Đã khóa' %>
+            </span>
+          </td>
+          <td>
+            <button class="btn btn-sm btn-outline-primary rounded-pill px-3 me-1" data-item="<%= encodeURIComponent(JSON.stringify(u)) %>" onclick="editUser(this)">
+              <i class="bi bi-pencil"></i>
+            </button>
+            <button class="btn btn-sm btn-outline-danger rounded-pill px-3" onclick="deleteUser('<%= u.id %>', '<%= u.email %>')">
+              <i class="bi bi-trash"></i>
+            </button>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<!-- Modal User -->
+<div class="modal fade" id="userModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 rounded-4">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title fw-bold" id="userModalTitle">Tạo Tài khoản Mới</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <form id="userForm" onsubmit="saveUser(event)">
+        <div class="modal-body">
+          <input type="hidden" id="u_id" name="id" />
+          <div class="mb-3">
+            <label class="form-label small fw-bold">Họ và tên</label>
+            <input type="text" id="u_name" name="full_name" class="form-control admin-input" required placeholder="VD: Designer Team" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-bold">Email đăng nhập</label>
+            <input type="email" id="u_email" name="email" class="form-control admin-input" required placeholder="designer@lecolink.vn" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-bold">Mật khẩu <span id="u_pwd_hint" class="text-muted fw-normal">(bắt buộc khi tạo mới)</span></label>
+            <input type="password" id="u_password" name="password" class="form-control admin-input" placeholder="Nhập mật khẩu..." />
+          </div>
+          <div class="row g-3">
+            <div class="col-6">
+              <label class="form-label small fw-bold">Vai trò</label>
+              <select id="u_role" name="role" class="form-select admin-input">
+                <option value="editor">Designer / Editor</option>
+                <option value="admin">Super Admin</option>
+              </select>
+            </div>
+            <div class="col-6">
+              <label class="form-label small fw-bold">Trạng thái</label>
+              <select id="u_active" name="is_active" class="form-select admin-input">
+                <option value="1">Hoạt động</option>
+                <option value="0">Tạm khóa</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Hủy</button>
+          <button type="submit" class="btn btn-admin-primary rounded-pill px-4">Lưu Tài Khoản</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openUserForm() {
+    document.getElementById('userModalTitle').textContent = 'Tạo Tài Khoản Mới';
+    document.getElementById('userForm').reset();
+    document.getElementById('u_id').value = '';
+    document.getElementById('u_password').required = true;
+    document.getElementById('u_pwd_hint').textContent = '(bắt buộc khi tạo mới)';
+  }
+
+  function editUser(btn) {
+    const u = JSON.parse(decodeURIComponent(btn.dataset.item));
+    document.getElementById('userModalTitle').textContent = 'Sửa Tài Khoản: ' + u.email;
+    document.getElementById('u_id').value = u.id;
+    document.getElementById('u_name').value = u.full_name;
+    document.getElementById('u_email').value = u.email;
+    document.getElementById('u_password').value = '';
+    document.getElementById('u_password').required = false;
+    document.getElementById('u_pwd_hint').textContent = '(để trống nếu giữ nguyên)';
+    document.getElementById('u_role').value = u.role || 'editor';
+    document.getElementById('u_active').value = String(u.is_active ?? 1);
+    bootstrap.Modal.getOrCreateInstance(document.getElementById('userModal')).show();
+  }
+
+  async function saveUser(e) {
+    e.preventDefault();
+    try {
+      const payload = Object.fromEntries(new FormData(e.target).entries());
+      const url = payload.id ? '/api/admin/users/update' : '/api/admin/users/create';
+      const res = await window.postAdminJson(url, payload);
+      window.showAdminToast(res.message, 'success');
+      setTimeout(() => location.reload(), 500);
+    } catch (err) {
+      window.showAdminToast(err.message, 'error');
+    }
+  }
+
+  function deleteUser(id, email) {
+    window.showAdminConfirm(`Xóa tài khoản "${email}"?`, async () => {
+      try {
+        const res = await window.postAdminJson('/api/admin/users/delete', { id });
+        window.showAdminToast(res.message, 'success');
+        setTimeout(() => location.reload(), 400);
+      } catch (err) {
+        window.showAdminToast(err.message, 'error');
+      }
+    });
+  }
+</script>

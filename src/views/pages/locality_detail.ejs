@@ -1,0 +1,223 @@
+<%
+  const s = siteData.settings || {};
+  let spots = [];
+  if (Array.isArray(locality.spots)) {
+    spots = locality.spots;
+  } else if (typeof locality.spots_json === 'string') {
+    try { spots = JSON.parse(locality.spots_json) || []; } catch { spots = []; }
+  }
+  const relList = Array.isArray(related) ? related : [];
+%>
+<style>
+  .pg-loc-detail-hero {
+    position: relative;
+    height: 360px;
+    overflow: hidden;
+    background: #14120C;
+  }
+  .pg-loc-detail-hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.72;
+  }
+  .pg-loc-detail-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(20, 18, 12, 0.85) 0%, rgba(20, 18, 12, 0.25) 60%, rgba(20, 18, 12, 0.4) 100%);
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: 36px;
+  }
+  .pg-loc-detail-hero-overlay h1 {
+    color: #fff;
+    font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+    margin-bottom: 8px;
+  }
+  .pg-loc-detail-hero-overlay p {
+    color: rgba(255, 255, 255, 0.88);
+    font-size: var(--text-base);
+  }
+  .pg-loc-detail-body { padding: 32px 0 64px; }
+  .pg-loc-detail-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 32px;
+    margin-bottom: 48px;
+  }
+  .pg-loc-card-box {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+    padding: 26px;
+    box-shadow: var(--shadow-sm);
+  }
+  .pg-loc-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .pg-loc-spots {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .pg-loc-spot-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--color-surface-alt);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 11px 14px;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-text-dark);
+  }
+  .pg-loc-spot-item i { color: var(--color-primary); }
+  #locality-map {
+    width: 100%;
+    height: 350px;
+    border-radius: 16px;
+    border: 1px solid var(--color-border);
+    overflow: hidden;
+    z-index: 1;
+  }
+  .pg-loc-related-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 20px;
+  }
+  @media (max-width: 960px) {
+    .pg-loc-detail-grid { grid-template-columns: 1fr; }
+    .pg-loc-related-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .pg-loc-spots { grid-template-columns: 1fr; }
+    .pg-loc-related-grid { grid-template-columns: 1fr; }
+    .pg-loc-detail-hero { height: 270px; }
+  }
+</style>
+
+<main id="main-content">
+  <section class="pg-loc-detail-hero">
+    <img src="<%= locality.image %>" alt="<%= locality.name %>"
+         onerror="this.onerror=null;this.src='<%= locality.fallbackImage || '/images/hero/hcmc-skyline.jpg' %>';" />
+    <div class="pg-loc-detail-hero-overlay">
+      <div class="container">
+        <span style="display:inline-block;background:var(--color-accent);color:#14120C;font-size:0.75rem;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:10px;">
+          <%= locality.category %>
+        </span>
+        <h1><%= locality.name %></h1>
+        <p><i class="fa-solid fa-location-dot"></i> <%= locality.area %></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="container pg-loc-detail-body">
+    <nav style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:var(--text-xs);color:var(--color-text-secondary);margin-bottom:24px;" aria-label="Breadcrumb">
+      <a href="/">Trang chủ</a>
+      <i class="fa-solid fa-chevron-right" style="font-size:0.65rem;"></i>
+      <a href="/dia-phuong">Địa phương</a>
+      <i class="fa-solid fa-chevron-right" style="font-size:0.65rem;"></i>
+      <span style="color:var(--color-text-dark);font-weight:600;"><%= locality.name %></span>
+    </nav>
+
+    <div class="pg-loc-detail-grid">
+      <div class="pg-loc-card-box">
+        <div class="pg-loc-badges">
+          <span class="badge-green"><i class="fa-solid fa-tag"></i> <%= locality.category %></span>
+          <span style="background:var(--color-primary-100);color:var(--color-primary);font-size:0.74rem;font-weight:700;padding:4px 12px;border-radius:999px;">
+            <i class="fa-regular fa-clock"></i> <%= locality.duration %>
+          </span>
+          <% if (locality.highlightLabel || locality.highlight_label) { %>
+            <span style="background:rgba(240,165,0,0.16);color:var(--color-accent-dark);font-size:0.74rem;font-weight:700;padding:4px 12px;border-radius:999px;">
+              <i class="fa-solid fa-sparkles"></i> <%= locality.highlightLabel || locality.highlight_label %>
+            </span>
+          <% } %>
+        </div>
+
+        <h2 style="font-size:1.3rem;margin-bottom:12px;">Giới thiệu địa phương</h2>
+        <p style="font-size:var(--text-base);color:var(--color-text-secondary);line-height:1.75;white-space:pre-line;margin-bottom:24px;">
+          <%= locality.description %>
+        </p>
+
+        <% if (spots.length > 0) { %>
+          <h3 style="font-size:1.05rem;margin-bottom:6px;">Điểm tham quan &amp; trải nghiệm nổi bật</h3>
+          <div class="pg-loc-spots">
+            <% spots.forEach((spot) => { %>
+              <div class="pg-loc-spot-item">
+                <i class="fa-solid fa-map-pin"></i>
+                <span><%= spot %></span>
+              </div>
+            <% }) %>
+          </div>
+        <% } %>
+
+        <div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="/dia-phuong" class="btn btn-outline"><i class="fa-solid fa-arrow-left"></i> Tất cả địa phương</a>
+          <a href="/ban-do" class="btn btn-primary"><i class="fa-solid fa-map"></i> Xem trên bản đồ lớn</a>
+        </div>
+      </div>
+
+      <div class="pg-loc-card-box">
+        <h2 style="font-size:1.15rem;margin-bottom:6px;"><i class="fa-solid fa-map-location-dot" style="color:var(--color-primary);"></i> Vị trí trên bản đồ</h2>
+        <p style="font-size:var(--text-xs);color:var(--color-text-secondary);margin-bottom:14px;">
+          <%= locality.pin_desc || locality.area %>
+        </p>
+        <div id="locality-map" aria-label="Bản đồ vị trí <%= locality.name %>"></div>
+        <div style="margin-top:12px;font-size:var(--text-xs);color:var(--color-text-secondary);display:flex;justify-content:space-between;">
+          <span>Tọa độ: <%= locality.lat || 10.7769 %>, <%= locality.lng || 106.7009 %></span>
+          <a href="/ban-do" style="color:var(--color-primary);font-weight:600;">Mở bản đồ toàn TP.HCM →</a>
+        </div>
+      </div>
+    </div>
+
+    <% if (relList.length > 0) { %>
+      <section aria-labelledby="related-loc-heading">
+        <div class="section-heading--row">
+          <div>
+            <h2 class="section-title" id="related-loc-heading">Địa phương khác tại TP.HCM</h2>
+            <p class="section-subtitle">Tiếp tục hành trình khám phá các quận, huyện lân cận.</p>
+          </div>
+          <a href="/dia-phuong" class="btn btn-soft">Xem tất cả <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="pg-loc-related-grid">
+          <% relList.forEach((item) => { %>
+            <a href="/dia-phuong/<%= item.id %>" style="background:var(--color-surface);border:1px solid var(--color-border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;">
+              <div style="position:relative;height:168px;overflow:hidden;">
+                <img src="<%= item.image %>" alt="<%= item.name %>" loading="lazy" style="width:100%;height:100%;object-fit:cover;"
+                     onerror="this.onerror=null;this.src='<%= item.fallbackImage || '/images/hero/hcmc-skyline.jpg' %>';" />
+                <span class="dest-badge"><%= item.category %></span>
+              </div>
+              <div style="padding:15px;">
+                <h3 style="font-size:1rem;margin-bottom:4px;"><%= item.name %></h3>
+                <span style="font-size:var(--text-xs);color:var(--color-text-secondary);"><%= item.area %></span>
+              </div>
+            </a>
+          <% }) %>
+        </div>
+      </section>
+    <% } %>
+  </div>
+</main>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const lat = <%= Number(locality.lat) || 10.7769 %>;
+    const lng = <%= Number(locality.lng) || 106.7009 %>;
+    if (typeof L === 'undefined') return;
+    const map = L.map('locality-map').setView([lat, lng], 14);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      attribution: '&copy; OpenStreetMap &copy; CARTO',
+      maxZoom: 18
+    }).addTo(map);
+    L.marker([lat, lng]).addTo(map)
+      .bindPopup('<strong><%= (locality.name || "").replace(/\'/g, "\\\'") %></strong><br><small><%= (locality.area || "").replace(/\'/g, "\\\'") %></small>')
+      .openPopup();
+  });
+</script>

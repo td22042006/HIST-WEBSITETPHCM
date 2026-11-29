@@ -1,0 +1,211 @@
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+  <div>
+    <h4 class="fw-bold mb-1">Quản lý Địa phương &amp; Bản đồ</h4>
+    <p class="mb-0" style="color:var(--admin-muted);font-size:0.85rem;">Chỉnh danh sách địa phương du lịch và tọa độ GPS hiển thị trên Bản đồ Leaflet thực tế.</p>
+  </div>
+  <button class="btn btn-admin-primary rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#locModal" onclick="openLocForm()">
+    <i class="bi bi-plus-lg me-1"></i> Thêm Địa phương
+  </button>
+</div>
+
+<div class="admin-table">
+  <table class="table table-borderless mb-0">
+    <thead>
+      <tr>
+        <th>Địa phương</th>
+        <th>Phân loại</th>
+        <th>Tọa độ GPS</th>
+        <th>Thứ tự</th>
+        <th>Hiển thị</th>
+        <th>Thao tác</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% localities.forEach(l => { %>
+        <tr>
+          <td>
+            <div class="d-flex align-items-center gap-2">
+              <img src="<%= l.image || '/images/hero/hcmc-skyline.jpg' %>" class="rounded-3 border" style="width:52px;height:42px;object-fit:cover;">
+              <div>
+                <div class="fw-bold small"><%= l.name %></div>
+                <div style="font-size:0.72rem;color:var(--admin-muted);"><%= l.area %> • <%= l.duration %></div>
+              </div>
+            </div>
+          </td>
+          <td><span class="role-badge role-editor"><%= l.category %></span></td>
+          <td class="small text-muted"><%= l.lat %>, <%= l.lng %></td>
+          <td><%= l.sort_order %></td>
+          <td>
+            <div class="form-check form-switch">
+              <input class="form-check-input" type="checkbox" <%= l.is_active ? 'checked' : '' %> onchange="toggleLoc('<%= l.id %>', this.checked)">
+            </div>
+          </td>
+          <td>
+            <button class="btn btn-sm btn-outline-primary rounded-pill px-3 me-1" data-item="<%= encodeURIComponent(JSON.stringify(l)) %>" onclick="editLoc(this)">
+              <i class="bi bi-pencil"></i>
+            </button>
+            <button class="btn btn-sm btn-outline-danger rounded-pill px-3" onclick="deleteLoc('<%= l.id %>', '<%= l.name %>')">
+              <i class="bi bi-trash"></i>
+            </button>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<!-- Modal Locality -->
+<div class="modal fade" id="locModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content border-0 rounded-4">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title fw-bold" id="locModalTitle">Thêm Địa phương</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <form id="locForm" onsubmit="saveLoc(event)">
+        <div class="modal-body">
+          <input type="hidden" id="l_id" name="id" />
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">Tên địa phương</label>
+              <input type="text" id="l_name" name="name" class="form-control admin-input" required placeholder="Cần Giờ — Rừng Ngập Mặn" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">Khu vực</label>
+              <input type="text" id="l_area" name="area" class="form-control admin-input" required placeholder="Huyện Cần Giờ" />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-bold">Phân loại</label>
+              <input type="text" id="l_category" name="category" class="form-control admin-input" value="Du lịch Sinh thái" />
+            </div>
+            <div class="col-md-5">
+              <label class="form-label small fw-bold">Thời lượng / Ghi chú ngắn</label>
+              <input type="text" id="l_duration" name="duration" class="form-control admin-input" value="1 ngày • 10+ điểm đến" />
+            </div>
+            <div class="col-md-3">
+              <label class="form-label small fw-bold">Thứ tự</label>
+              <input type="number" id="l_sort" name="sort_order" class="form-control admin-input" value="1" />
+            </div>
+            <div class="col-12">
+              <label class="form-label small fw-bold">Dán link Google Maps để tự lấy tọa độ GPS (tham khảo Bình Lợi)</label>
+              <input type="text" class="form-control admin-input" id="l_gmap_paste" placeholder="Ví dụ: https://www.google.com/maps/@10.7769,106.7009,15z" oninput="extractCoords(this.value)" />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-bold">Latitude (Vĩ độ)</label>
+              <input type="text" id="l_lat" name="lat" class="form-control admin-input" value="10.7769" />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-bold">Longitude (Kinh độ)</label>
+              <input type="text" id="l_lng" name="lng" class="form-control admin-input" value="106.7009" />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-bold">Nhãn trên Pin Bản đồ</label>
+              <input type="text" id="l_pin_tag" name="pin_tag" class="form-control admin-input" placeholder="Trung tâm Di sản" />
+            </div>
+            <div class="col-12">
+              <label class="form-label small fw-bold">Ảnh bìa địa phương</label>
+              <div class="d-flex align-items-center gap-3">
+                <img id="l_img_prev" src="/images/destinations/ben-nha-rong.jpg" class="rounded-3 border" style="width:96px;height:62px;object-fit:cover;">
+                <div class="flex-grow-1 d-flex gap-2">
+                  <input type="text" id="l_image" name="image" class="form-control admin-input" placeholder="Dán URL hoặc upload ảnh..." />
+                  <button type="button" class="btn btn-admin-outline rounded-pill px-3 text-nowrap" onclick="document.getElementById('l_file').click()">
+                    <i class="bi bi-upload me-1"></i>Upload
+                  </button>
+                  <input type="file" id="l_file" class="d-none" accept="image/*" onchange="uploadAdminImage(this, 'l_image', 'l_img_prev')" />
+                </div>
+              </div>
+            </div>
+            <div class="col-12">
+              <label class="form-label small fw-bold">Các điểm tham quan nổi bật (cách nhau dấu phẩy)</label>
+              <input type="text" id="l_spots" name="spots" class="form-control admin-input" placeholder="Dinh Độc Lập, Chợ Bến Thành, Phố đi bộ Nguyễn Huệ" />
+            </div>
+            <div class="col-12">
+              <label class="form-label small fw-bold">Mô tả chi tiết</label>
+              <textarea id="l_desc" name="description" class="form-control admin-input" rows="3"></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Hủy</button>
+          <button type="submit" class="btn btn-admin-primary rounded-pill px-4">Lưu Địa Phương</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  function extractCoords(url) {
+    if (!url) return;
+    const match = url.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/) || url.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/);
+    if (match) {
+      document.getElementById('l_lat').value = match[1];
+      document.getElementById('l_lng').value = match[2];
+      window.showAdminToast('Đã tự tách tọa độ GPS từ Google Maps!', 'success');
+    }
+  }
+
+  function openLocForm() {
+    document.getElementById('locModalTitle').textContent = 'Thêm Địa phương';
+    document.getElementById('locForm').reset();
+    document.getElementById('l_id').value = '';
+    document.getElementById('l_img_prev').src = '/images/destinations/ben-nha-rong.jpg';
+  }
+
+  function editLoc(btn) {
+    const l = JSON.parse(decodeURIComponent(btn.dataset.item));
+    document.getElementById('locModalTitle').textContent = 'Sửa: ' + l.name;
+    document.getElementById('l_id').value = l.id;
+    document.getElementById('l_name').value = l.name;
+    document.getElementById('l_area').value = l.area;
+    document.getElementById('l_category').value = l.category || '';
+    document.getElementById('l_duration').value = l.duration || '';
+    document.getElementById('l_sort').value = l.sort_order || 0;
+    document.getElementById('l_lat').value = l.lat || 10.7769;
+    document.getElementById('l_lng').value = l.lng || 106.7009;
+    document.getElementById('l_pin_tag').value = l.pin_tag || '';
+    document.getElementById('l_image').value = l.image || '';
+    document.getElementById('l_img_prev').src = l.image || '/images/destinations/ben-nha-rong.jpg';
+    document.getElementById('l_desc').value = l.description || '';
+    try {
+      const spots = JSON.parse(l.spots_json || '[]');
+      document.getElementById('l_spots').value = Array.isArray(spots) ? spots.join(', ') : '';
+    } catch {
+      document.getElementById('l_spots').value = '';
+    }
+    bootstrap.Modal.getOrCreateInstance(document.getElementById('locModal')).show();
+  }
+
+  async function saveLoc(e) {
+    e.preventDefault();
+    try {
+      const payload = Object.fromEntries(new FormData(e.target).entries());
+      const res = await window.postAdminJson('/api/admin/localities/save', payload);
+      window.showAdminToast(res.message, 'success');
+      setTimeout(() => location.reload(), 500);
+    } catch (err) {
+      window.showAdminToast(err.message, 'error');
+    }
+  }
+
+  async function toggleLoc(id, is_active) {
+    try {
+      const res = await window.postAdminJson('/api/admin/localities/toggle', { id, is_active });
+      window.showAdminToast(res.message, 'success');
+    } catch (err) {
+      window.showAdminToast(err.message, 'error');
+    }
+  }
+
+  function deleteLoc(id, name) {
+    window.showAdminConfirm(`Xóa địa phương "${name}"?`, async () => {
+      try {
+        const res = await window.postAdminJson('/api/admin/localities/delete', { id });
+        window.showAdminToast(res.message, 'success');
+        setTimeout(() => location.reload(), 400);
+      } catch (err) {
+        window.showAdminToast(err.message, 'error');
+      }
+    });
+  }
+</script>

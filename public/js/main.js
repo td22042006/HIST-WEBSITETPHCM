@@ -1,57 +1,44 @@
 /**
- * main.js — Controller chính cho Frontend Du Lịch & OCOP TP.HCM
+ * main.js — Controller chính cho Frontend LECO-LINK (Node.js + EJS Backend Data)
  */
-
 'use strict';
 
 document.addEventListener('DOMContentLoaded', () => {
-  const data = window.HCMC_DATA || {};
+  const data = window.LECO_SITE_DATA || {};
 
-  renderOcopGrid(data.ocopProducts || []);
-  renderDestinations(data.localities || []);
   initNavbar();
   initHamburgerMenu();
   initDestinationsCarousel();
-  initCityVisualTabs(data.mapPins || []);
+  initCityVisualTabs(data.localities || []);
   initReviewsCarousel(data.reviews || []);
-  initSearch(data);
-  initLangSwitcher(data.i18n || {});
+  initSearch();
+  initLangSwitcher(data.settings || {});
   initModal();
   initRevealAnimations();
   initScrollSpy();
 });
 
 /* ============================================================
-   1. RENDER OCOP & LOCALITIES FROM DATA
+   1. OCOP & DESTINATIONS MODAL HANDLERS
    ============================================================ */
-function renderOcopGrid(items) {
+function initOcopModalHandlers(items) {
   const grid = document.getElementById('ocop-grid');
   if (!grid || items.length === 0) return;
-
-  grid.innerHTML = items.map((item) => `
-    <li class="ocop-item" tabindex="0" role="button" data-ocop-id="${item.id}" aria-label="Xem chi tiết ${item.name}">
-      <div class="ocop-img-wrap">
-        <img src="${item.image}" alt="${item.name}" loading="lazy"
-             onerror="this.onerror=null;this.src='${item.fallbackImage}';" />
-        <span class="ocop-badge">${item.badge}</span>
-      </div>
-      <span class="ocop-label">${item.name}</span>
-      <span class="ocop-origin">${item.origin}</span>
-    </li>
-  `).join('');
 
   grid.querySelectorAll('.ocop-item').forEach((el) => {
     const open = () => {
       const found = items.find((i) => i.id === el.dataset.ocopId);
-      if (found) openDetailModal({
-        tag: `${found.badge} • ${found.origin}`,
-        title: found.name,
-        meta: [`⭐ Đánh giá: ${found.stars}/5 sao`, `📍 Xuất xứ: ${found.origin}`],
-        desc: found.description,
-        highlights: found.highlights,
-        image: found.image,
-        fallbackImage: found.fallbackImage
-      });
+      if (found) {
+        openDetailModal({
+          tag: `${found.badge} • ${found.origin}`,
+          title: found.name,
+          meta: [`⭐ Đánh giá: ${found.stars}/5 sao`, `📍 Xuất xứ: ${found.origin}`],
+          desc: found.description,
+          highlights: found.highlights || [],
+          image: found.image,
+          fallbackImage: found.fallbackImage || found.image
+        });
+      }
     };
     el.addEventListener('click', open);
     el.addEventListener('keydown', (e) => {
@@ -63,41 +50,24 @@ function renderOcopGrid(items) {
   });
 }
 
-function renderDestinations(items) {
+function initDestinationModalHandlers(items) {
   const track = document.getElementById('dest-carousel');
   if (!track || items.length === 0) return;
-
-  track.innerHTML = items.map((item) => `
-    <article class="dest-card" data-dest-id="${item.id}">
-      <div class="dest-card-img">
-        <img src="${item.image}" alt="${item.name}" loading="lazy"
-             onerror="this.onerror=null;this.src='${item.fallbackImage || item.image}';" />
-        <span class="dest-badge">${item.category}</span>
-        <span class="dest-pin-circle" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
-      </div>
-      <div class="dest-info">
-        <h3 class="dest-name">${item.name}</h3>
-        <p class="dest-meta">${item.duration}</p>
-        <div class="dest-footer">
-          <span class="dest-highlight">${item.area}</span>
-          <button type="button" class="btn btn-soft dest-detail-btn">Xem chi tiết</button>
-        </div>
-      </div>
-    </article>
-  `).join('');
 
   track.querySelectorAll('.dest-card').forEach((card) => {
     card.addEventListener('click', () => {
       const found = items.find((i) => i.id === card.dataset.destId);
-      if (found) openDetailModal({
-        tag: `${found.category} • ${found.area}`,
-        title: found.name,
-        meta: [`⏱️ ${found.duration}`, `✨ ${found.highlightLabel}`],
-        desc: found.description,
-        highlights: found.spots,
-        image: found.image,
-        fallbackImage: found.fallbackImage
-      });
+      if (found) {
+        openDetailModal({
+          tag: `${found.category} • ${found.area}`,
+          title: found.name,
+          meta: [`⏱️ ${found.duration}`, `✨ ${found.highlightLabel || found.area}`],
+          desc: found.description,
+          highlights: found.spots || [],
+          image: found.image,
+          fallbackImage: found.fallbackImage || found.image
+        });
+      }
     });
   });
 }
@@ -132,9 +102,7 @@ function initHamburgerMenu() {
     document.body.classList.toggle('no-scroll', isOpen);
   });
 
-  mobileMenu.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', closeMenu);
-  });
+  mobileMenu.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && mobileMenu.classList.contains('open')) closeMenu();
@@ -201,7 +169,6 @@ function initDestinationsCarousel() {
   prevBtn?.addEventListener('click', () => goTo(current - 1));
   nextBtn?.addEventListener('click', () => goTo(current + 1));
 
-  // Touch swipe
   let startX = 0;
   track.addEventListener('touchstart', (e) => { startX = e.changedTouches[0].clientX; }, { passive: true });
   track.addEventListener('touchend', (e) => {
@@ -211,7 +178,7 @@ function initDestinationsCarousel() {
 
   const startAuto = () => {
     clearInterval(timer);
-    timer = setInterval(() => goTo(current + 1), 4500);
+    timer = setInterval(() => goTo(current + 1), 5000);
   };
 
   track.parentElement?.addEventListener('mouseenter', () => clearInterval(timer));
@@ -228,15 +195,91 @@ function initDestinationsCarousel() {
 }
 
 /* ============================================================
-   4. SECTION 3 — CITY PHOTO / INTERACTIVE MAP TOGGLE
+   4. SECTION 3 — CITY PHOTO / REAL LEAFLET MAP (Feedback 2)
    ============================================================ */
-function initCityVisualTabs(pins) {
+function initCityVisualTabs(localities) {
   const tabBtns = document.querySelectorAll('[data-city-tab]');
   const panes = document.querySelectorAll('[data-city-pane]');
-  const pinEls = document.querySelectorAll('.map-pin');
   const titleEl = document.getElementById('map-pin-title');
   const tagEl = document.getElementById('map-pin-tag');
   const descEl = document.getElementById('map-pin-desc');
+  const resetBtn = document.getElementById('map-reset-btn');
+
+  let leafletMap = null;
+  const markers = [];
+
+  const ensureMapInitialized = () => {
+    const mapContainer = document.getElementById('hcmc-leaflet-map');
+    if (!mapContainer || typeof L === 'undefined') return;
+
+    if (!leafletMap) {
+      leafletMap = L.map(mapContainer, {
+        center: [10.74, 106.70],
+        zoom: 10,
+        zoomControl: true,
+        scrollWheelZoom: false
+      });
+
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; OpenStreetMap &copy; CARTO',
+        maxZoom: 18
+      }).addTo(leafletMap);
+
+      localities.forEach((loc, index) => {
+        const lat = parseFloat(loc.lat);
+        const lng = parseFloat(loc.lng);
+        if (Number.isNaN(lat) || Number.isNaN(lng)) return;
+
+        const icon = L.divIcon({
+          className: 'custom-leco-pin',
+          html: `<div class="leco-pin-dot ${index === 0 ? 'active' : ''}" data-pin-marker="${loc.id}"><i class="fa-solid fa-location-dot"></i></div>`,
+          iconSize: [28, 28],
+          iconAnchor: [14, 28],
+          popupAnchor: [0, -28]
+        });
+
+        const marker = L.marker([lat, lng], { icon }).addTo(leafletMap);
+        const pinTitle = loc.pin_title || loc.name;
+        const pinTag = loc.pin_tag || loc.category;
+        const pinDesc = loc.pin_desc || loc.description;
+
+        marker.bindPopup(`
+          <div style="font-family:'Lexend Deca',sans-serif;min-width:170px;">
+            <strong style="color:#922724;font-size:13px;">${pinTitle}</strong>
+            <div style="font-size:11px;color:#1E5A3E;font-weight:600;margin:2px 0 4px;">${pinTag}</div>
+            <div style="font-size:11px;color:#475569;line-height:1.4;">${pinDesc}</div>
+          </div>
+        `);
+
+        marker.on('click', () => {
+          document.querySelectorAll('.leco-pin-dot').forEach((d) => d.classList.remove('active'));
+          const activeDot = document.querySelector(`[data-pin-marker="${loc.id}"]`);
+          activeDot?.classList.add('active');
+          if (titleEl) titleEl.textContent = pinTitle;
+          if (tagEl) tagEl.textContent = pinTag;
+          if (descEl) descEl.textContent = pinDesc;
+          leafletMap.flyTo([lat, lng], 12, { duration: 0.7 });
+        });
+
+        markers.push(marker);
+      });
+
+      if (markers.length > 0) {
+        const group = L.featureGroup(markers);
+        leafletMap.fitBounds(group.getBounds().pad(0.18));
+      }
+    }
+
+    setTimeout(() => {
+      leafletMap?.invalidateSize();
+    }, 120);
+  };
+
+  resetBtn?.addEventListener('click', () => {
+    if (!leafletMap || markers.length === 0) return;
+    const group = L.featureGroup(markers);
+    leafletMap.fitBounds(group.getBounds().pad(0.18));
+  });
 
   tabBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -247,24 +290,55 @@ function initCityVisualTabs(pins) {
         b.setAttribute('aria-selected', String(isSelected));
       });
       panes.forEach((p) => p.classList.toggle('active', p.dataset.cityPane === target));
-    });
-  });
-
-  pinEls.forEach((pinEl) => {
-    pinEl.addEventListener('click', () => {
-      const pinData = pins.find((p) => p.id === pinEl.dataset.pinId);
-      if (!pinData) return;
-      pinEls.forEach((p) => p.classList.remove('active'));
-      pinEl.classList.add('active');
-      if (titleEl) titleEl.textContent = pinData.name;
-      if (tagEl) tagEl.textContent = pinData.tag;
-      if (descEl) descEl.textContent = pinData.desc;
+      if (target === 'map') {
+        ensureMapInitialized();
+      }
     });
   });
 }
 
 /* ============================================================
-   5. REVIEWS CAROUSEL
+   5. SECTION 4 — TIN TỨC (Feedback 3)
+   ============================================================ */
+function initNewsSection(articles) {
+  const grid = document.getElementById('news-grid');
+  const toggleBtn = document.getElementById('news-more-btn');
+  if (!grid || articles.length === 0) return;
+
+  grid.querySelectorAll('.news-read-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.news-card');
+      const found = articles.find((a) => a.id === card?.dataset.newsId);
+      if (found) {
+        openDetailModal({
+          tag: `${found.category || 'TIN TỨC'} • ${found.published_date || ''}`,
+          title: found.title,
+          meta: [`📅 Ngày đăng: ${found.day_badge}/${found.month_badge}`, `📍 LECO-LINK TP.HCM`],
+          desc: found.content || found.excerpt,
+          highlights: ['Tin tức nổi bật', 'Cẩm nang trải nghiệm'],
+          image: found.image,
+          fallbackImage: '/images/hero/hcmc-skyline.jpg'
+        });
+      }
+    });
+  });
+
+  if (toggleBtn) {
+    let expanded = false;
+    toggleBtn.addEventListener('click', () => {
+      expanded = !expanded;
+      grid.querySelectorAll('.news-card[data-extra="1"]').forEach((card) => {
+        card.classList.toggle('news-card--hidden', !expanded);
+      });
+      toggleBtn.innerHTML = expanded
+        ? 'Thu gọn <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>'
+        : 'Xem thêm <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>';
+    });
+  }
+}
+
+/* ============================================================
+   6. REVIEWS CAROUSEL
    ============================================================ */
 function initReviewsCarousel(reviews) {
   const box = document.querySelector('.reviews-carousel');
@@ -296,15 +370,15 @@ function initReviewsCarousel(reviews) {
       if (nameEl) nameEl.textContent = r.name;
       if (cityEl) cityEl.textContent = r.city;
       if (avatarEl) {
-        avatarEl.src = r.avatar;
+        avatarEl.src = r.avatar || '/images/hero/hcmc-skyline.jpg';
         avatarEl.alt = r.name;
       }
       if (starsEl) {
-        starsEl.innerHTML = Array.from({ length: r.stars }, () => '<i class="fa-solid fa-star"></i>').join('');
+        starsEl.innerHTML = Array.from({ length: r.stars || 5 }, () => '<i class="fa-solid fa-star"></i>').join('');
       }
       dotsWrap?.querySelectorAll('.review-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
       box.classList.remove('fading');
-    }, 200);
+    }, 180);
   };
 
   prevBtn?.addEventListener('click', () => {
@@ -328,66 +402,27 @@ function initReviewsCarousel(reviews) {
 }
 
 /* ============================================================
-   6. SEARCH BAR INTERACTION
+   7. SEARCH BAR INTERACTION (Redirects to multi-page results)
    ============================================================ */
-function initSearch(data) {
+function initSearch() {
   const form = document.getElementById('hero-search-form');
   if (!form) return;
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const query = (document.getElementById('search-destination')?.value || '').trim().toLowerCase();
+    const query = (document.getElementById('search-destination')?.value || '').trim();
     const type = document.getElementById('search-type')?.value || 'all';
-    const fieldWrap = document.getElementById('search-destination')?.closest('.search-field');
-
-    const allLocalities = data.localities || [];
-    const allOcop = data.ocopProducts || [];
-
-    if (!query && type === 'all') {
-      fieldWrap?.classList.add('has-error');
-      setTimeout(() => fieldWrap?.classList.remove('has-error'), 1200);
-      document.getElementById('diem-den')?.scrollIntoView({ behavior: 'smooth' });
-      return;
-    }
 
     if (type === 'ocop') {
-      const match = allOcop.find((o) => o.name.toLowerCase().includes(query) || o.origin.toLowerCase().includes(query)) || allOcop[0];
-      if (match) {
-        openDetailModal({
-          tag: `${match.badge} • ${match.origin}`,
-          title: match.name,
-          meta: [`⭐ ${match.stars}/5 sao`, `📍 ${match.origin}`],
-          desc: match.description,
-          highlights: match.highlights,
-          image: match.image,
-          fallbackImage: match.fallbackImage
-        });
-      }
+      window.location.href = `/ocop${query ? '?q=' + encodeURIComponent(query) : ''}`;
       return;
     }
-
-    const matchLoc = allLocalities.find((l) =>
-      l.name.toLowerCase().includes(query) ||
-      l.area.toLowerCase().includes(query) ||
-      l.description.toLowerCase().includes(query)
-    ) || allLocalities[0];
-
-    if (matchLoc) {
-      openDetailModal({
-        tag: `${matchLoc.category} • ${matchLoc.area}`,
-        title: matchLoc.name,
-        meta: [`⏱️ ${matchLoc.duration}`, `✨ ${matchLoc.highlightLabel}`],
-        desc: matchLoc.description,
-        highlights: matchLoc.spots,
-        image: matchLoc.image,
-        fallbackImage: matchLoc.fallbackImage
-      });
-    }
+    window.location.href = `/dia-phuong${query ? '?q=' + encodeURIComponent(query) : ''}`;
   });
 }
 
 /* ============================================================
-   7. DETAIL MODAL
+   8. DETAIL MODAL
    ============================================================ */
 let modalBackdrop, modalCloseBtn;
 
@@ -420,8 +455,8 @@ function openDetailModal(payload) {
   const highlights = document.getElementById('modal-highlights');
 
   if (img) {
-    img.src = payload.image;
-    img.alt = payload.title;
+    img.src = payload.image || '/images/hero/hcmc-skyline.jpg';
+    img.alt = payload.title || '';
     img.onerror = () => { if (payload.fallbackImage) img.src = payload.fallbackImage; };
   }
   if (tag) tag.textContent = payload.tag || '';
@@ -437,11 +472,46 @@ function openDetailModal(payload) {
 }
 
 /* ============================================================
-   8. BILINGUAL SWITCHER (VN / EN)
+   9. BILINGUAL SWITCHER (VN / EN)
    ============================================================ */
-function initLangSwitcher(dict) {
+function initLangSwitcher(settings) {
   const pills = document.querySelectorAll('.lang-pill');
   if (pills.length === 0) return;
+
+  const dict = {
+    vi: {
+      heroTitleStart: settings.hero_title_line1 || 'LECO-LINK:',
+      heroTitleHighlight: settings.hero_title_highlight || 'LOCAL ECOSYSTEM LINK',
+      heroDesc: settings.hero_desc || '',
+      searchBtn: 'Tìm Kiếm',
+      ocopTitle: 'Sản Phẩm OCOP Tiêu Biểu',
+      ocopSub: 'Tinh hoa đặc sản địa phương đạt chuẩn 4–5 sao của Thành phố Hồ Chí Minh.',
+      destTitle: 'Các Địa Phương Du Lịch',
+      destSub: 'Khám phá bản sắc riêng của từng quận, huyện và thành phố Thủ Đức.',
+      infoItem1Title: 'Giới Thiệu Hệ Sinh Thái LECO-LINK',
+      infoItem2Title: 'Kết Nối Sản Phẩm OCOP 4–5 Sao',
+      infoItem3Title: 'Bản Đồ & Hành Trình 22 Quận/Huyện',
+      newsTitle: settings.news_title || 'Nhịp sống & Trải nghiệm',
+      reviewsTitle: 'Cảm Nhận Du Khách',
+      reviewsSub: 'Chia sẻ thực tế từ những du khách đã trải nghiệm Thành phố Hồ Chí Minh.'
+    },
+    en: {
+      heroTitleStart: settings.hero_title_line1_en || 'LECO-LINK:',
+      heroTitleHighlight: settings.hero_title_highlight_en || 'LOCAL ECOSYSTEM LINK',
+      heroDesc: settings.hero_desc_en || '',
+      searchBtn: 'Search',
+      ocopTitle: 'Featured OCOP Products',
+      ocopSub: 'Signature 4–5 star certified local specialties from Ho Chi Minh City.',
+      destTitle: 'Tourism Localities',
+      destSub: 'Explore the distinct charm of districts across Ho Chi Minh City & Thu Duc.',
+      infoItem1Title: 'About LECO-LINK Ecosystem',
+      infoItem2Title: '4–5 Star OCOP Showcase',
+      infoItem3Title: '22 Districts & Interactive Map',
+      newsTitle: 'City Pulse & Stories',
+      reviewsTitle: 'Traveler Stories',
+      reviewsSub: 'Real experiences shared by visitors exploring Ho Chi Minh City.'
+    }
+  };
 
   pills.forEach((pill) => {
     pill.addEventListener('click', () => {
@@ -461,7 +531,7 @@ function initLangSwitcher(dict) {
 }
 
 /* ============================================================
-   9. SCROLL REVEAL & SCROLL SPY
+   10. SCROLL REVEAL & SCROLL SPY
    ============================================================ */
 function initRevealAnimations() {
   const els = document.querySelectorAll('[data-reveal]');
@@ -474,15 +544,16 @@ function initRevealAnimations() {
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.08 });
 
   els.forEach((el) => observer.observe(el));
 }
 
 function initScrollSpy() {
   const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
-  if (sections.length === 0 || navLinks.length === 0) return;
+  const hashLinks = Array.from(document.querySelectorAll('.navbar-nav .nav-link'))
+    .filter((link) => (link.getAttribute('href') || '').startsWith('#'));
+  if (sections.length === 0 || hashLinks.length === 0) return;
 
   const onScroll = () => {
     let activeId = 'hero';
@@ -491,12 +562,12 @@ function initScrollSpy() {
       activeId = sections[sections.length - 1].id;
     } else {
       sections.forEach((sec) => {
-        if (window.scrollY >= sec.offsetTop - 150) {
+        if (window.scrollY >= sec.offsetTop - 130) {
           activeId = sec.id;
         }
       });
     }
-    navLinks.forEach((link) => {
+    hashLinks.forEach((link) => {
       link.classList.toggle('active', link.getAttribute('href') === `#${activeId}`);
     });
   };

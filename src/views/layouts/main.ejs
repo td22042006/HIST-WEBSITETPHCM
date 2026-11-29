@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="<%= settings.hero_desc || 'LECO-LINK: Local Ecosystem Link — Cổng thông tin Du lịch, OCOP & Tin tức TP.HCM' %>" />
+  <meta name="theme-color" content="#922724" />
+  <title><%= title %></title>
+
+  <!-- Google Fonts: Lexend Deca (tham chiếu discoverhcmc.com) + Be Vietnam Pro fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend+Deca:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Leaflet Interactive Map (Feedback 2) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+
+  <!-- Project Styles -->
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body>
+  <% if (settings.page_bg_image) { %>
+    <div class="page-bg-layer"
+         style="background-image: url('<%= settings.page_bg_image %>'); --page-bg-opacity: <%= settings.page_bg_opacity || '0.10' %>; --page-bg-blur: <%= settings.page_bg_blur || '4' %>px;"
+         aria-hidden="true"></div>
+  <% } %>
+
+  <a href="#main-content" class="skip-link">Bỏ qua đến nội dung chính</a>
+
+  <%- include('../partials/navbar') %>
+
+  <%- body %>
+
+  <%- include('../partials/footer') %>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>
