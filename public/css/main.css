@@ -1747,6 +1747,13 @@ h1, h2, h3, h4 {
 /* 12. RESPONSIVE BREAKPOINTS
    ------------------------------------------------------------ */
 @media (max-width: 1024px) {
+  .navbar-nav,
+  .btn-nav-cta {
+    display: none;
+  }
+  .hamburger {
+    display: flex;
+  }
   .hero-grid {
     grid-template-columns: 1fr;
     gap: var(--space-8);

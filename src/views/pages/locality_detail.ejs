@@ -212,9 +212,9 @@
     const lng = <%= Number(locality.lng) || 106.7009 %>;
     if (typeof L === 'undefined') return;
     const map = L.map('locality-map').setView([lat, lng], 14);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-      attribution: '&copy; OpenStreetMap &copy; CARTO',
-      maxZoom: 18
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors',
+      maxZoom: 19
     }).addTo(map);
     L.marker([lat, lng]).addTo(map)
       .bindPopup('<strong><%= (locality.name || "").replace(/\'/g, "\\\'") %></strong><br><small><%= (locality.area || "").replace(/\'/g, "\\\'") %></small>')
