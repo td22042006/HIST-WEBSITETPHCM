@@ -1910,8 +1910,8 @@ h1, h2, h3, h4 {
 }
 
 /* Desktop Full-Viewport Section Fit (Feedback 1 & Hero Fold)
-   Đảm bảo mỗi section vừa khít khung nhìn, không bị lòi / cắt nửa chừng */
-@media (min-width: 1025px) and (min-height: 620px) {
+   Đảm bảo mỗi section vừa khít khung nhìn (kể cả laptop 1280x720 / 1366x768), không bị lòi / cắt nửa chừng */
+@media (min-width: 1025px) and (min-height: 500px) {
   .hero-viewport-fold {
     min-height: calc(100svh - var(--navbar-h));
     display: flex;
@@ -1921,14 +1921,18 @@ h1, h2, h3, h4 {
     flex: 1;
     display: flex;
     align-items: center;
-    padding: 20px 0 28px;
+    padding: clamp(10px, 2vh, 28px) 0 clamp(14px, 2.5vh, 32px);
   }
   .hero-viewport-fold .hero-section > .container {
     width: 100%;
   }
+  .hero-viewport-fold .hero-mosaic {
+    grid-template-rows: clamp(118px, 20vh, 160px) clamp(18px, 3vh, 30px) clamp(118px, 20vh, 160px);
+  }
   .hero-viewport-fold .leco-marquee-bar {
     flex-shrink: 0;
     margin-top: auto;
+    padding: clamp(9px, 1.4vh, 13px) 0;
   }
 
   .catalog-viewport-fold {
@@ -1936,13 +1940,32 @@ h1, h2, h3, h4 {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 10px 0;
+    padding: clamp(6px, 1vh, 12px) 0;
   }
   .catalog-viewport-fold .ocop-section {
-    padding: 14px 0 8px;
+    padding: clamp(6px, 1.2vh, 14px) 0 clamp(4px, 0.8vh, 8px);
   }
   .catalog-viewport-fold .dest-section {
-    padding: 8px 0 14px;
+    padding: clamp(4px, 0.8vh, 8px) 0 clamp(6px, 1.2vh, 14px);
+  }
+  .catalog-viewport-fold .section-heading {
+    margin-bottom: clamp(6px, 1.2vh, 12px);
+  }
+  .catalog-viewport-fold .ocop-img-wrap {
+    width: clamp(74px, 11vh, 96px);
+    height: clamp(74px, 11vh, 96px);
+  }
+  .catalog-viewport-fold .dest-card-img {
+    height: clamp(104px, 16vh, 136px);
+  }
+  .catalog-viewport-fold .dest-info {
+    padding: clamp(8px, 1.2vh, 12px) 13px;
+  }
+  .catalog-viewport-fold .dest-meta {
+    margin-bottom: 6px;
+  }
+  .catalog-viewport-fold .carousel-dots {
+    margin-top: clamp(8px, 1.4vh, 16px);
   }
 
   .info-section,
@@ -1951,14 +1974,27 @@ h1, h2, h3, h4 {
     min-height: calc(100svh - var(--navbar-h));
     display: flex;
     align-items: center;
-    padding: 24px 0;
+    padding: clamp(14px, 2.4vh, 28px) 0;
   }
   .info-section > .container,
   .news-section > .container,
   .reviews-section > .container {
     width: 100%;
   }
+  .info-panel {
+    padding: clamp(20px, 3vh, 32px);
+  }
   .info-visual-box {
-    height: 365px;
+    height: clamp(275px, 46vh, 380px);
+  }
+  .news-card-media {
+    aspect-ratio: auto;
+    height: clamp(145px, 24vh, 210px);
+  }
+  .news-card-body {
+    padding: clamp(12px, 2vh, 18px);
+  }
+  .news-more-wrap {
+    margin-top: clamp(14px, 2.2vh, 26px);
   }
 }
