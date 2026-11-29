@@ -59,6 +59,13 @@ function initSchema() {
       image TEXT,
       fallback_image TEXT,
       description TEXT,
+      story TEXT DEFAULT '',
+      gallery_json TEXT DEFAULT '[]',
+      open_hours TEXT DEFAULT 'Cả ngày',
+      cost TEXT DEFAULT 'Miễn phí',
+      best_time TEXT DEFAULT 'Sáng sớm / Hoàng hôn',
+      checkin_tip TEXT DEFAULT 'Mang trang phục thoải mái, đừng quên mũ và kem chống nắng.',
+      google_maps_url TEXT DEFAULT '',
       spots_json TEXT DEFAULT '[]',
       lat REAL DEFAULT 10.7769,
       lng REAL DEFAULT 106.7009,
@@ -111,6 +118,158 @@ function initSchema() {
       created_at TEXT DEFAULT CURRENT_TIMESTAMP
     );
   `);
+}
+
+function migrateSchema() {
+  // Safe migration: add new columns to localities if they don't exist
+  const cols = [
+    "ALTER TABLE localities ADD COLUMN story TEXT DEFAULT ''",
+    "ALTER TABLE localities ADD COLUMN gallery_json TEXT DEFAULT '[]'",
+    "ALTER TABLE localities ADD COLUMN open_hours TEXT DEFAULT 'Cả ngày'",
+    "ALTER TABLE localities ADD COLUMN cost TEXT DEFAULT 'Miễn phí'",
+    "ALTER TABLE localities ADD COLUMN best_time TEXT DEFAULT 'Sáng sớm / Hoàng hôn'",
+    "ALTER TABLE localities ADD COLUMN checkin_tip TEXT DEFAULT 'Mang trang phục thoải mái, đừng quên mũ và kem chống nắng.'",
+    "ALTER TABLE localities ADD COLUMN google_maps_url TEXT DEFAULT ''"
+  ];
+  for (const sql of cols) {
+    try { db.exec(sql); } catch (e) { /* column already exists — safe to ignore */ }
+  }
+
+  // Populate rich story content for existing localities (only if story is empty)
+  const localityRichData = [
+    {
+      id: 'quan-1',
+      story: `Quận 1 là trái tim đập nhịp sống của Thành phố Hồ Chí Minh — nơi lịch sử 300 năm Sài Gòn kết tinh vào từng con phố, mái ngói và góc vỉa hè.
+
+Bước chân xuống Phố đi bộ Nguyễn Huệ vào buổi chiều tà, bạn sẽ cảm nhận làn gió sông Sài Gòn mang theo hơi thở của một thành phố không bao giờ ngủ. Dinh Độc Lập hiện ra uy nghiêm giữa vòm cây xanh mát, lưu giữ ký ức về những tháng ngày lịch sử trọng đại nhất của dân tộc.
+
+Chợ Bến Thành — biểu tượng 100 năm tuổi — vẫn rộn ràng tiếng mặc cả, hương thơm đặc sản và sắc màu hàng thủ công từ khắp vùng đất phương Nam. Nhà thờ Đức Bà và Bưu điện Thành phố là hai kiệt tác kiến trúc Pháp vẫn đứng vững sau bao biến cố, nhắc nhở về giao thoa văn hóa độc đáo của vùng đất này.
+
+Về đêm, Bùi Viện bừng sáng như một bức tranh sống động: âm nhạc đường phố, craft beer, ánh đèn neon và tiếng cười của du khách bốn phương hòa quyện thành bản nhạc đô thị riêng có của Sài Gòn.`,
+      open_hours: '24/7 — Phố đi bộ: 19:00–23:00 T6-CN',
+      cost: 'Miễn phí tham quan phố đi bộ\nDinh Độc Lập: 40.000đ/người',
+      best_time: 'Chiều tà (17:00–19:00) & Đêm (20:00–22:00)',
+      checkin_tip: 'Đi bộ từ Nhà thờ Đức Bà → Bưu điện → Phố Nguyễn Huệ → Bến Bạch Đằng để có hành trình đẹp nhất. Thuê xe đạp điện nếu muốn khám phá nhiều điểm hơn.',
+      google_maps_url: 'https://www.google.com/maps/dir/?api=1&destination=10.7769,106.7009',
+      gallery_json: JSON.stringify([
+        'https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=900&q=80',
+        'https://commons.wikimedia.org/wiki/Special:FilePath/Independence_Palace_or_Reunification_Palace_(12110973526).jpg?width=600',
+        'https://commons.wikimedia.org/wiki/Special:FilePath/Ch%E1%BB%A3_B%E1%BA%BFn_Th%C3%A0nh,_2015.jpg?width=600'
+      ])
+    },
+    {
+      id: 'can-gio',
+      story: `Cần Giờ — Lá phổi xanh kỳ diệu phía Đông Nam Thành phố Hồ Chí Minh — là nơi thiên nhiên hoang sơ và lịch sử hào hùng giao thoa một cách kỳ diệu.
+
+Rừng ngập mặn Cần Giờ được UNESCO công nhận là Khu Dự trữ Sinh quyển Thế giới vào năm 2000, với diện tích hơn 75.000 ha, là hệ sinh thái rừng ngập mặn được phục hồi thành công nhất thế giới sau chiến tranh. Hành trình xuồng gỗ len lỏi qua những kênh rạch phủ bóng đước sẽ đưa bạn vào thế giới của chim chóc, khỉ, cá sấu và vô số loài sinh vật biển.
+
+Đảo Khỉ — điểm đến không thể bỏ qua — là nơi sinh sống của hàng ngàn con khỉ hoang dã, mang đến trải nghiệm giao tiếp với thiên nhiên thú vị bậc nhất vùng đất Nam Bộ.
+
+Chiến khu Rừng Sác huyền thoại nhắc nhớ về những người lính đặc công gan dạ từng chiến đấu giữa đầm lầy, bảo vệ từng mét rừng thiêng liêng. Hải sản Cần Giờ — tôm, cua, ghẹ, nghêu — tươi ngon đến mức chỉ cần hấp sơ với gừng sả đã thành món ngon khó quên.`,
+      open_hours: '7:00–17:30 hàng ngày (khu du lịch)',
+      cost: 'Vé Đảo Khỉ: 120.000đ/người\nVám Sát: 80.000đ/người\nHải sản: 200.000–500.000đ/người',
+      best_time: 'Tháng 11 – tháng 4 (mùa khô, nước trong)',
+      checkin_tip: 'Đặt xe sớm từ TP.HCM (phà Bình Khánh khởi hành từ 5:00). Mang thuốc chống muỗi, áo dài tay và giày kín khi vào rừng. Thưởng thức cơm hải sản tại chợ Hàng Dương để tiết kiệm chi phí.',
+      google_maps_url: 'https://www.google.com/maps/dir/?api=1&destination=10.4114,106.9547',
+      gallery_json: JSON.stringify([
+        '/images/destinations/can-gio.jpg',
+        'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80',
+        'https://commons.wikimedia.org/wiki/Special:FilePath/Honey_from_jar.jpg?width=400'
+      ])
+    },
+    {
+      id: 'cu-chi',
+      story: `Củ Chi — vùng Đất Thép Thành Đồng — là nơi ý chí kiên cường của con người Việt Nam được khắc ghi sâu đậm nhất trong lòng đất.
+
+Hệ thống địa đạo Củ Chi dài hơn 250 km nằm sâu trong lòng đất như một thành phố thu nhỏ: có phòng họp, bệnh xá, bếp Hoàng Cầm, kho vũ khí và hàng nghìn ô chiến đấu. Chỉ cần bước xuống những đường hầm chật hẹp này, bạn sẽ hiểu được ý chí phi thường của những người dân Củ Chi năm xưa.
+
+Rời khỏi không gian lịch sử, Củ Chi ngày nay còn là vựa nông sản xanh của thành phố. Làng nghề bánh tráng Phú Hòa Đông — nơi nghề tráng bánh đã tồn tại hơn 100 năm — vẫn giữ cách thức thủ công truyền thống: bột gạo, nước và bàn tay khéo léo của người thợ. Mỗi chiếc bánh tráng mỏng như tờ giấy, dẻo và thơm hương gạo mới, là sản phẩm OCOP 5 sao đặc trưng của vùng đất này.
+
+Các nông trại sinh thái Củ Chi mở cửa đón khách tham quan mô hình canh tác VietGAP, trải nghiệm hái rau sạch và học cách làm nông nghiệp công nghệ cao.`,
+      open_hours: '7:30–17:00 hàng ngày',
+      cost: 'Vé địa đạo: 90.000–110.000đ/người\nLàng nghề: Miễn phí tham quan',
+      best_time: 'Sáng sớm (7:30–10:00) để tránh nắng',
+      checkin_tip: 'Mặc quần áo tối màu, gọn nhẹ khi vào địa đạo. Kết hợp thăm làng bánh tráng buổi sáng sớm để xem thợ tráng bánh. Đừng quên mua bánh tráng Củ Chi làm quà — ngon và rẻ hơn nhiều so với trong thành phố.',
+      google_maps_url: 'https://www.google.com/maps/dir/?api=1&destination=11.1424,106.4626',
+      gallery_json: JSON.stringify([
+        'https://commons.wikimedia.org/wiki/Special:FilePath/Cu_Chi_Tunnel_Entry_(1).jpg?width=700',
+        'https://commons.wikimedia.org/wiki/Special:FilePath/Vietnamese_%22banh_trang_tron%22.JPG?width=500',
+        'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=500&q=80'
+      ])
+    },
+    {
+      id: 'quan-4',
+      story: `Quận 4 — mảnh đất nhỏ bé bên bờ sông Sài Gòn — lưu giữ trong mình hai linh hồn đối lập nhưng bổ sung cho nhau: lịch sử thiêng liêng và ẩm thực bình dân phong phú bậc nhất Thành phố.
+
+Bến Nhà Rồng — nơi ngày 5 tháng 6 năm 1911, người thanh niên Nguyễn Tất Thành bắt đầu hành trình 30 năm tìm đường cứu nước — nay là Bảo tàng Hồ Chí Minh Chi nhánh TP.HCM. Đứng bên mạn thuyền cũ nhìn ra dòng sông Sài Gòn lộng gió, cảm giác kính phục và tự hào dân tộc dâng lên mãnh liệt.
+
+Rời Bến Nhà Rồng, chỉ cần bước vài bước là lạc vào thế giới ẩm thực đường phố của Phố Vĩnh Khánh — "thiên đường hải sản nướng" về đêm, nơi mực, nghêu, ghẹ, ốc hương được nướng trực tiếp trên than hồng, tỏa hương thơm khắp phố. Hàng chục quán nhậu vỉa hè chen chúc, bia sủi bọt, tiếng cười rôm rả — đây là Sài Gòn chân thực và đáng yêu nhất.
+
+Cầu Mống — cây cầu sắt Pháp hơn 100 năm tuổi — giờ là điểm check-in lãng mạn bậc nhất ven sông, đặc biệt vào buổi hoàng hôn khi ánh đèn vàng phản chiếu trên mặt nước.`,
+      open_hours: 'Bảo tàng: 7:30–11:30, 13:30–17:00 (Thứ 2 nghỉ)\nPhố ẩm thực: 17:00–24:00',
+      cost: 'Bảo tàng: Miễn phí\nĂn uống: 100.000–300.000đ/người',
+      best_time: 'Chiều tối (17:00–21:00) cho ẩm thực & sông',
+      checkin_tip: 'Đi Grab hoặc xe buýt sông từ Bến Bạch Đằng sang Bến Nhà Rồng (10 phút, 15.000đ). Bắt đầu bằng Bảo tàng buổi chiều, rồi đi bộ qua Cầu Mống, kết thúc bằng bữa tối hải sản nướng Vĩnh Khánh.',
+      google_maps_url: 'https://www.google.com/maps/dir/?api=1&destination=10.7682,106.7068',
+      gallery_json: JSON.stringify([
+        '/images/destinations/ben-nha-rong.jpg',
+        'https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=600&q=80',
+        'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=600&q=80'
+      ])
+    },
+    {
+      id: 'binh-chanh',
+      story: `Bình Chánh — vùng ngoại ô xanh mướt phía Tây Thành phố Hồ Chí Minh — là nơi nhịp sống chậm rãi, thiên nhiên bình yên và truyền thống làng nghề vẫn còn hiện diện giữa vùng đô thị hoá nhanh chóng.
+
+Làng Mai Vàng Bình Lợi nổi tiếng khắp Nam Bộ với những vườn mai cổ thụ hàng chục năm tuổi, cành nhánh uốn lượn nghệ thuật, nụ hoa vàng rực rỡ mỗi dịp Tết đến xuân về. Nghề trồng mai ở đây không chỉ là mưu sinh — đó là nghệ thuật, là tình yêu được trao truyền qua nhiều thế hệ.
+
+Chùa Thanh Tâm ẩn mình trong cây xanh, là chốn bình yên để tĩnh tâm và chiêm ngưỡng kiến trúc Phật giáo truyền thống Nam Bộ. Công viên văn hóa Láng Le — Bàu Cò là điểm sinh thái nước ngọt với hàng chục loài chim quý, lý tưởng cho những ai yêu thiên nhiên và nhiếp ảnh.
+
+Trải nghiệm đặc biệt nhất tại Bình Chánh là các workshop trồng mai, làm đèn lồng và nấu ăn theo công thức gia truyền — những hoạt động du lịch cộng đồng được dàn dựng bởi chính những người dân bản địa, giúp du khách thực sự "chạm" vào văn hóa địa phương.`,
+      open_hours: 'Làng mai: 6:00–18:00\nChùa Thanh Tâm: 6:00–17:00\nCông viên Láng Le: 6:00–18:00',
+      cost: 'Vào cửa: Miễn phí – 30.000đ\nWorkshop: 150.000–300.000đ/người',
+      best_time: 'Tháng 11 – tháng 2 (mùa mai nở)\nSáng sớm để ngắm chim tại Láng Le',
+      checkin_tip: 'Thuê xe máy hoặc xe đạp điện để khám phá các vườn mai rải rác. Đặt trước workshop nếu muốn trải nghiệm làm vườn mai cùng nghệ nhân. Mang theo áo mưa vì vùng này hay có mưa chiều.',
+      google_maps_url: 'https://www.google.com/maps/dir/?api=1&destination=10.7536,106.5055',
+      gallery_json: JSON.stringify([
+        'https://commons.wikimedia.org/wiki/Special:FilePath/Hoa_mai.jpg?width=700',
+        'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=600&q=80',
+        'https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=600&q=80'
+      ])
+    },
+    {
+      id: 'thu-duc',
+      story: `TP. Thủ Đức — đô thị mới sáng tạo phía Đông Thành phố Hồ Chí Minh — là nơi tương lai được kiến tạo ngay trong hiện tại, nơi văn hóa truyền thống và sáng tạo đương đại song hành độc đáo.
+
+Bờ sông Sài Gòn đoạn Thủ Thiêm đang trở thành không gian công cộng đẹp nhất thành phố: công viên dải ven sông với view trực tiếp ra khu đô thị Thủ Thiêm lung linh ánh đèn về đêm, cầu Ba Son và cầu Thủ Thiêm 2 thanh thoát bắc qua dòng sông — tất cả tạo nên bức tranh đô thị hiện đại tráng lệ.
+
+Bảo tàng Áo Dài — bảo tàng tư nhân đầu tiên về áo dài Việt Nam — là điểm đến không thể bỏ qua cho bất kỳ ai muốn hiểu hành trình tiến hóa của trang phục truyền thống qua hàng trăm năm lịch sử. Bộ sưu tập hàng nghìn chiếc áo dài từ thời Chúa Nguyễn đến hiện đại được trưng bày trong không gian vườn nhiệt đới thơ mộng.
+
+Khu du lịch Suối Tiên — thiên đường giải trí lớn nhất Nam Bộ — kết hợp công viên nước, vườn thú, khu vực văn hóa tín ngưỡng và ẩm thực trong một không gian rộng hàng trăm hecta, lý tưởng cho gia đình có trẻ nhỏ.`,
+      open_hours: 'Bảo tàng Áo Dài: 8:00–17:00 (T2 nghỉ)\nSuối Tiên: 8:00–17:30\nCông viên ven sông: Cả ngày',
+      cost: 'Bảo tàng Áo Dài: 100.000đ/người\nSuối Tiên: 320.000–360.000đ/người\nCông viên ven sông: Miễn phí',
+      best_time: 'Chiều mát (15:00–18:00) dạo bờ sông\nCuối tuần cho Suối Tiên',
+      checkin_tip: 'Kết hợp Bảo tàng Áo Dài buổi sáng với dạo bờ sông Thủ Thiêm buổi chiều tối để có trải nghiệm trọn vẹn. Metro Bến Thành–Suối Tiên đã hoạt động — đây là cách di chuyển tiện nhất và thú vị nhất.',
+      google_maps_url: 'https://www.google.com/maps/dir/?api=1&destination=10.8494,106.7537',
+      gallery_json: JSON.stringify([
+        'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=600&q=80',
+        '/images/hero/hcmc-skyline.jpg'
+      ])
+    }
+  ];
+
+  const updateStmt = db.prepare(`
+    UPDATE localities SET
+      story = ?, gallery_json = ?, open_hours = ?, cost = ?,
+      best_time = ?, checkin_tip = ?, google_maps_url = ?
+    WHERE id = ? AND (story IS NULL OR story = '')
+  `);
+  for (const d of localityRichData) {
+    try {
+      updateStmt.run(d.story, d.gallery_json, d.open_hours, d.cost, d.best_time, d.checkin_tip, d.google_maps_url, d.id);
+    } catch (e) { /* ignore */ }
+  }
 }
 
 function seedDefaults() {
@@ -496,6 +655,7 @@ function seedDefaults() {
 }
 
 initSchema();
+migrateSchema();
 seedDefaults();
 
 function getSettingsMap() {
