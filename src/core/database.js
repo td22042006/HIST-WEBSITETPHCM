@@ -66,6 +66,7 @@ function initSchema() {
       best_time TEXT DEFAULT 'Sáng sớm / Hoàng hôn',
       checkin_tip TEXT DEFAULT 'Mang trang phục thoải mái, đừng quên mũ và kem chống nắng.',
       google_maps_url TEXT DEFAULT '',
+      external_url TEXT DEFAULT '',
       spots_json TEXT DEFAULT '[]',
       lat REAL DEFAULT 10.7769,
       lng REAL DEFAULT 106.7009,
@@ -129,7 +130,8 @@ function migrateSchema() {
     "ALTER TABLE localities ADD COLUMN cost TEXT DEFAULT 'Miễn phí'",
     "ALTER TABLE localities ADD COLUMN best_time TEXT DEFAULT 'Sáng sớm / Hoàng hôn'",
     "ALTER TABLE localities ADD COLUMN checkin_tip TEXT DEFAULT 'Mang trang phục thoải mái, đừng quên mũ và kem chống nắng.'",
-    "ALTER TABLE localities ADD COLUMN google_maps_url TEXT DEFAULT ''"
+    "ALTER TABLE localities ADD COLUMN google_maps_url TEXT DEFAULT ''",
+    "ALTER TABLE localities ADD COLUMN external_url TEXT DEFAULT ''"
   ];
   for (const sql of cols) {
     try { db.exec(sql); } catch (e) { /* column already exists — safe to ignore */ }
@@ -270,6 +272,11 @@ Khu du lịch Suối Tiên — thiên đường giải trí lớn nhất Nam B�
       updateStmt.run(d.story, d.gallery_json, d.open_hours, d.cost, d.best_time, d.checkin_tip, d.google_maps_url, d.id);
     } catch (e) { /* ignore */ }
   }
+
+  // Ensure Bình Lợi / Bình Chánh links directly to dulichbinhloi.com by default
+  try {
+    db.prepare(`UPDATE localities SET external_url = 'https://dulichbinhloi.com' WHERE id = 'binh-chanh' AND (external_url IS NULL OR external_url = '')`).run();
+  } catch (e) { /* ignore */ }
 }
 
 function seedDefaults() {
@@ -514,6 +521,7 @@ function seedDefaults() {
         pin_title: 'Bình Chánh (Bình Lợi)',
         pin_tag: 'Sinh thái & Làng nghề',
         pin_desc: 'Làng Mai Vàng Bình Lợi, Chùa Thanh Tâm, Công viên văn hóa Láng Le.',
+        external_url: 'https://dulichbinhloi.com',
         sort_order: 5
       },
       {
@@ -537,11 +545,11 @@ function seedDefaults() {
     ];
 
     const stmt = db.prepare(`
-      INSERT INTO localities (id, name, area, category, duration, highlight_label, image, fallback_image, description, spots_json, lat, lng, pin_title, pin_tag, pin_desc, sort_order, is_active)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)
+      INSERT INTO localities (id, name, area, category, duration, highlight_label, image, fallback_image, description, spots_json, lat, lng, pin_title, pin_tag, pin_desc, external_url, sort_order, is_active)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)
     `);
     for (const l of locSeed) {
-      stmt.run(l.id, l.name, l.area, l.category, l.duration, l.highlight_label, l.image, l.fallback_image, l.description, JSON.stringify(l.spots), l.lat, l.lng, l.pin_title, l.pin_tag, l.pin_desc, l.sort_order);
+      stmt.run(l.id, l.name, l.area, l.category, l.duration, l.highlight_label, l.image, l.fallback_image, l.description, JSON.stringify(l.spots), l.lat, l.lng, l.pin_title, l.pin_tag, l.pin_desc, l.external_url || '', l.sort_order);
     }
   }
 
@@ -657,6 +665,7 @@ function seedDefaults() {
 initSchema();
 migrateSchema();
 seedDefaults();
+migrateSchema();
 
 function getSettingsMap() {
   const rows = all('SELECT key_name, key_value FROM settings');
@@ -693,6 +702,7 @@ function getPublicSiteData() {
     ...l,
     fallbackImage: l.fallback_image || l.image,
     highlightLabel: l.highlight_label,
+    externalUrl: l.external_url || '',
     spots: safeJsonParse(l.spots_json, [])
   }));
 

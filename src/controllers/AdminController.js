@@ -156,7 +156,7 @@ const AdminController = {
 
   saveLocality: (req, res) => {
     try {
-      const { id, name, area, category, duration, highlight_label, image, fallback_image, description, spots, lat, lng, pin_title, pin_tag, pin_desc, sort_order, is_active } = req.body;
+      const { id, name, area, category, duration, highlight_label, image, fallback_image, description, spots, lat, lng, pin_title, pin_tag, pin_desc, external_url, sort_order, is_active } = req.body;
       if (!name || !area) {
         return res.status(400).json({ success: false, message: 'Vui lòng nhập tên địa phương và khu vực.' });
       }
@@ -167,13 +167,14 @@ const AdminController = {
       const parsedLng = parseFloat(lng) || 106.7009;
       const sortInt = parseInt(sort_order, 10) || 0;
       const activeInt = is_active === '0' || is_active === 0 || is_active === false ? 0 : 1;
+      const extUrl = (external_url || '').trim();
 
       if (id && db.get('SELECT id FROM localities WHERE id = ?', [id])) {
         db.run(
           `UPDATE localities
-           SET name = ?, area = ?, category = ?, duration = ?, highlight_label = ?, image = ?, fallback_image = ?, description = ?, spots_json = ?, lat = ?, lng = ?, pin_title = ?, pin_tag = ?, pin_desc = ?, sort_order = ?, is_active = ?, updated_at = CURRENT_TIMESTAMP
+           SET name = ?, area = ?, category = ?, duration = ?, highlight_label = ?, image = ?, fallback_image = ?, description = ?, spots_json = ?, lat = ?, lng = ?, pin_title = ?, pin_tag = ?, pin_desc = ?, external_url = ?, sort_order = ?, is_active = ?, updated_at = CURRENT_TIMESTAMP
            WHERE id = ?`,
-          [name.trim(), area.trim(), category || 'Du lịch', duration || '1 ngày', highlight_label || '', image || '', fallback_image || image || '', description || '', JSON.stringify(spotsList), parsedLat, parsedLng, pin_title || name.trim(), pin_tag || category || 'Điểm đến', pin_desc || description || '', sortInt, activeInt, id]
+          [name.trim(), area.trim(), category || 'Du lịch', duration || '1 ngày', highlight_label || '', image || '', fallback_image || image || '', description || '', JSON.stringify(spotsList), parsedLat, parsedLng, pin_title || name.trim(), pin_tag || category || 'Điểm đến', pin_desc || description || '', extUrl, sortInt, activeInt, id]
         );
         return res.json({ success: true, message: 'Đã cập nhật địa phương & ghim bản đồ!' });
       }
@@ -183,9 +184,9 @@ const AdminController = {
         newId = `${newId}-${Date.now().toString().slice(-4)}`;
       }
       db.run(
-        `INSERT INTO localities (id, name, area, category, duration, highlight_label, image, fallback_image, description, spots_json, lat, lng, pin_title, pin_tag, pin_desc, sort_order, is_active)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-        [newId, name.trim(), area.trim(), category || 'Du lịch', duration || '1 ngày', highlight_label || '', image || '/images/destinations/ben-nha-rong.jpg', fallback_image || image || '/images/hero/hcmc-skyline.jpg', description || '', JSON.stringify(spotsList), parsedLat, parsedLng, pin_title || name.trim(), pin_tag || category || 'Điểm đến', pin_desc || description || '', sortInt, activeInt]
+        `INSERT INTO localities (id, name, area, category, duration, highlight_label, image, fallback_image, description, spots_json, lat, lng, pin_title, pin_tag, pin_desc, external_url, sort_order, is_active)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [newId, name.trim(), area.trim(), category || 'Du lịch', duration || '1 ngày', highlight_label || '', image || '/images/destinations/ben-nha-rong.jpg', fallback_image || image || '/images/hero/hcmc-skyline.jpg', description || '', JSON.stringify(spotsList), parsedLat, parsedLng, pin_title || name.trim(), pin_tag || category || 'Điểm đến', pin_desc || description || '', extUrl, sortInt, activeInt]
       );
       return res.json({ success: true, message: 'Đã thêm địa phương mới lên bản đồ & trang chủ!' });
     } catch (err) {

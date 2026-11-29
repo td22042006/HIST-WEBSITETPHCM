@@ -234,20 +234,25 @@
 
       <div class="carousel-wrapper" data-reveal>
         <div class="dest-carousel" id="dest-carousel">
-          <% localities.forEach((item) => { %>
+          <% localities.forEach((item) => { 
+               const locHref = item.external_url ? item.external_url : ('/dia-phuong/' + item.id);
+               const isExternal = Boolean(item.external_url);
+          %>
             <article class="dest-card" data-dest-id="<%= item.id %>">
-              <a href="/dia-phuong/<%= item.id %>" class="dest-card-img" style="display:block;">
+              <a href="<%= locHref %>" <%- isExternal ? 'target="_blank" rel="noopener noreferrer"' : '' %> class="dest-card-img" style="display:block;">
                 <img src="<%= item.image %>" alt="<%= item.name %>" loading="lazy"
                      onerror="this.onerror=null;this.src='<%= item.fallbackImage || '/images/hero/hcmc-skyline.jpg' %>';" />
                 <span class="dest-badge"><%= item.category %></span>
                 <span class="dest-pin-circle" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
               </a>
               <div class="dest-info">
-                <h3 class="dest-name"><a href="/dia-phuong/<%= item.id %>"><%= item.name %></a></h3>
+                <h3 class="dest-name"><a href="<%= locHref %>" <%- isExternal ? 'target="_blank" rel="noopener noreferrer"' : '' %>><%= item.name %></a></h3>
                 <p class="dest-meta"><%= item.duration %></p>
                 <div class="dest-footer">
                   <span class="dest-highlight"><%= item.area %></span>
-                  <a href="/dia-phuong/<%= item.id %>" class="btn btn-soft dest-detail-btn">Xem chi tiết</a>
+                  <a href="<%= locHref %>" <%- isExternal ? 'target="_blank" rel="noopener noreferrer"' : '' %> class="btn btn-soft dest-detail-btn">
+                    Khám phá <% if (isExternal) { %><i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.65rem;"></i><% } %>
+                  </a>
                 </div>
               </div>
             </article>

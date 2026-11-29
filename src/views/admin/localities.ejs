@@ -29,6 +29,9 @@
               <div>
                 <div class="fw-bold small"><%= l.name %></div>
                 <div style="font-size:0.72rem;color:var(--admin-muted);"><%= l.area %> • <%= l.duration %></div>
+                <% if (l.external_url) { %>
+                  <div style="font-size:0.7rem;"><a href="<%= l.external_url %>" target="_blank" class="text-decoration-none"><i class="bi bi-box-arrow-up-right"></i> <%= l.external_url %></a></div>
+                <% } %>
               </div>
             </div>
           </td>
@@ -116,6 +119,10 @@
               </div>
             </div>
             <div class="col-12">
+              <label class="form-label small fw-bold">Link website riêng của địa phương (nếu có — bấm Khám phá sẽ nhảy sang trang này)</label>
+              <input type="url" id="l_external_url" name="external_url" class="form-control admin-input" placeholder="Ví dụ: https://dulichbinhloi.com" />
+            </div>
+            <div class="col-12">
               <label class="form-label small fw-bold">Các điểm tham quan nổi bật (cách nhau dấu phẩy)</label>
               <input type="text" id="l_spots" name="spots" class="form-control admin-input" placeholder="Dinh Độc Lập, Chợ Bến Thành, Phố đi bộ Nguyễn Huệ" />
             </div>
@@ -149,6 +156,7 @@
     document.getElementById('locModalTitle').textContent = 'Thêm Địa phương';
     document.getElementById('locForm').reset();
     document.getElementById('l_id').value = '';
+    document.getElementById('l_external_url').value = '';
     document.getElementById('l_img_prev').src = '/images/destinations/ben-nha-rong.jpg';
   }
 
@@ -164,6 +172,7 @@
     document.getElementById('l_lat').value = l.lat || 10.7769;
     document.getElementById('l_lng').value = l.lng || 106.7009;
     document.getElementById('l_pin_tag').value = l.pin_tag || '';
+    document.getElementById('l_external_url').value = l.external_url || '';
     document.getElementById('l_image').value = l.image || '';
     document.getElementById('l_img_prev').src = l.image || '/images/destinations/ben-nha-rong.jpg';
     document.getElementById('l_desc').value = l.description || '';

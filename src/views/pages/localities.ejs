@@ -221,22 +221,25 @@
       </div>
     <% } else { %>
       <div class="pg-loc-grid">
-        <% list.forEach((item) => { %>
+        <% list.forEach((item) => {
+             const locHref = item.external_url ? item.external_url : ('/dia-phuong/' + item.id);
+             const isExternal = Boolean(item.external_url);
+        %>
           <article class="pg-loc-card">
-            <div class="pg-loc-card-img">
+            <a href="<%= locHref %>" <%- isExternal ? 'target="_blank" rel="noopener noreferrer"' : '' %> class="pg-loc-card-img" style="display:block;">
               <img src="<%= item.image %>" alt="<%= item.name %>" loading="lazy"
                    onerror="this.onerror=null;this.src='<%= item.fallbackImage || '/images/hero/hcmc-skyline.jpg' %>';" />
               <span class="dest-badge"><%= item.category %></span>
               <span class="dest-pin-circle" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
-            </div>
+            </a>
             <div class="pg-loc-card-body">
               <span class="pg-loc-card-area"><%= item.area %></span>
-              <h2 class="pg-loc-card-title"><%= item.name %></h2>
+              <h2 class="pg-loc-card-title"><a href="<%= locHref %>" <%- isExternal ? 'target="_blank" rel="noopener noreferrer"' : '' %>><%= item.name %></a></h2>
               <div class="pg-loc-card-duration"><i class="fa-regular fa-clock"></i> <%= item.duration %></div>
               <p class="pg-loc-card-desc"><%= item.description %></p>
               <div class="pg-loc-card-footer">
-                <a href="/dia-phuong/<%= item.id %>" class="btn btn-primary" style="width:100%;">
-                  Khám phá <i class="fa-solid fa-arrow-right"></i>
+                <a href="<%= locHref %>" <%- isExternal ? 'target="_blank" rel="noopener noreferrer"' : '' %> class="btn btn-primary" style="width:100%;">
+                  Khám phá <i class="fa-solid <%= isExternal ? 'fa-arrow-up-right-from-square' : 'fa-arrow-right' %>"></i>
                 </a>
               </div>
             </div>

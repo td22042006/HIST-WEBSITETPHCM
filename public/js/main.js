@@ -242,12 +242,15 @@ function initCityVisualTabs(localities) {
         const pinTitle = loc.pin_title || loc.name;
         const pinTag = loc.pin_tag || loc.category;
         const pinDesc = loc.pin_desc || loc.description;
+        const locHref = loc.external_url ? loc.external_url : `/dia-phuong/${loc.id}`;
+        const extAttr = loc.external_url ? 'target="_blank" rel="noopener noreferrer"' : '';
 
         marker.bindPopup(`
           <div style="font-family:'Lexend Deca',sans-serif;min-width:170px;">
             <strong style="color:#922724;font-size:13px;">${pinTitle}</strong>
             <div style="font-size:11px;color:#1E5A3E;font-weight:600;margin:2px 0 4px;">${pinTag}</div>
-            <div style="font-size:11px;color:#475569;line-height:1.4;">${pinDesc}</div>
+            <div style="font-size:11px;color:#475569;line-height:1.4;margin-bottom:6px;">${pinDesc}</div>
+            <a href="${locHref}" ${extAttr} style="color:#922724;font-weight:700;font-size:11.5px;text-decoration:none;">Khám phá →</a>
           </div>
         `);
 

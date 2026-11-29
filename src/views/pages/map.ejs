@@ -186,12 +186,14 @@
       });
 
       const marker = L.marker([lat, lng], { icon }).addTo(map);
+      const locUrl = loc.external_url ? loc.external_url : `/dia-phuong/${loc.id}`;
+      const extAttr = loc.external_url ? 'target="_blank" rel="noopener noreferrer"' : '';
       marker.bindPopup(`
         <div style="font-family:'Lexend Deca',sans-serif;min-width:210px;">
           <strong style="color:#922724;font-size:13.5px;display:block;margin-bottom:2px;">${loc.name}</strong>
           <div style="font-size:11px;color:#1E5A3E;font-weight:600;margin-bottom:6px;">${loc.area} — ${loc.category}</div>
           <p style="font-size:11.5px;color:#475569;line-height:1.45;margin:0 0 8px;">${loc.pin_desc || loc.description || ''}</p>
-          <a href="/dia-phuong/${loc.id}" style="color:#922724;font-weight:700;font-size:12px;">Xem chi tiết →</a>
+          <a href="${locUrl}" ${extAttr} style="color:#922724;font-weight:700;font-size:12px;">Khám phá →</a>
         </div>
       `);
 
