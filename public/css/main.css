@@ -46,7 +46,7 @@ body.no-scroll {
 
 /* Ensure clicking any nav tag lands cleanly below sticky navbar */
 section[id] {
-  scroll-margin-top: calc(var(--navbar-h) + 6px);
+  scroll-margin-top: var(--navbar-h);
 }
 
 img {
@@ -603,7 +603,7 @@ h1, h2, h3, h4 {
 .hero-metrics {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 14px 18px;
   margin-top: var(--space-5);
   flex-wrap: wrap;
 }
@@ -611,18 +611,18 @@ h1, h2, h3, h4 {
 .hero-metric {
   display: flex;
   align-items: baseline;
-  gap: 6px;
+  gap: 5px;
   white-space: nowrap;
 }
 
 .hero-metric strong {
-  font-size: var(--text-xl);
+  font-size: 1.05rem;
   font-weight: 700;
   color: var(--color-primary);
 }
 
 .hero-metric span {
-  font-size: var(--text-xs);
+  font-size: 0.7rem;
   color: var(--color-text-secondary);
   font-weight: 500;
 }
@@ -766,8 +766,13 @@ h1, h2, h3, h4 {
 /* 5. SECTION 2A — SẢN PHẨM OCOP (Gọn vừa vặn theo Feedback 1)
    ------------------------------------------------------------ */
 .ocop-section {
-  padding: 28px 0 18px;
+  padding: 18px 0 10px;
   background: transparent;
+}
+
+.ocop-section .section-heading,
+.dest-section .section-heading {
+  margin-bottom: var(--space-3);
 }
 
 .ocop-grid {
@@ -793,8 +798,8 @@ h1, h2, h3, h4 {
 
 .ocop-img-wrap {
   position: relative;
-  width: 112px;
-  height: 112px;
+  width: 96px;
+  height: 96px;
   border-radius: 50%;
   overflow: hidden;
   border: 3px solid var(--color-border);
@@ -851,7 +856,7 @@ h1, h2, h3, h4 {
 /* 6. SECTION 2B — CÁC ĐỊA PHƯƠNG DU LỊCH (Fit gọn trong khung nhìn)
    ------------------------------------------------------------ */
 .dest-section {
-  padding: 18px 0 42px;
+  padding: 12px 0 22px;
   background: transparent;
 }
 
@@ -887,7 +892,7 @@ h1, h2, h3, h4 {
 
 .dest-card-img {
   position: relative;
-  height: 152px;
+  height: 136px;
   overflow: hidden;
   background: var(--color-surface-alt);
 }
@@ -932,7 +937,7 @@ h1, h2, h3, h4 {
 }
 
 .dest-info {
-  padding: 13px 14px;
+  padding: 11px 13px;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -1901,5 +1906,59 @@ h1, h2, h3, h4 {
   .ocop-img-wrap {
     width: 100px;
     height: 100px;
+  }
+}
+
+/* Desktop Full-Viewport Section Fit (Feedback 1 & Hero Fold)
+   Đảm bảo mỗi section vừa khít khung nhìn, không bị lòi / cắt nửa chừng */
+@media (min-width: 1025px) and (min-height: 620px) {
+  .hero-viewport-fold {
+    min-height: calc(100svh - var(--navbar-h));
+    display: flex;
+    flex-direction: column;
+  }
+  .hero-viewport-fold .hero-section {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 20px 0 28px;
+  }
+  .hero-viewport-fold .hero-section > .container {
+    width: 100%;
+  }
+  .hero-viewport-fold .leco-marquee-bar {
+    flex-shrink: 0;
+    margin-top: auto;
+  }
+
+  .catalog-viewport-fold {
+    min-height: calc(100svh - var(--navbar-h));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 10px 0;
+  }
+  .catalog-viewport-fold .ocop-section {
+    padding: 14px 0 8px;
+  }
+  .catalog-viewport-fold .dest-section {
+    padding: 8px 0 14px;
+  }
+
+  .info-section,
+  .news-section,
+  .reviews-section {
+    min-height: calc(100svh - var(--navbar-h));
+    display: flex;
+    align-items: center;
+    padding: 24px 0;
+  }
+  .info-section > .container,
+  .news-section > .container,
+  .reviews-section > .container {
+    width: 100%;
+  }
+  .info-visual-box {
+    height: 365px;
   }
 }
