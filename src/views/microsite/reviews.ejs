@@ -1,139 +1,219 @@
 <%
-  const base = '/dia-phuong/' + locality.id;
+  const shortTitle = (locality.name || 'ĐỊA PHƯƠNG').split('—')[0].trim();
+  const fallbackImg = locality.fallback_image || locality.image || '/images/hero/hcmc-skyline.jpg';
+  const currentUser = user || { full_name: 'Du khách trải nghiệm', avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&q=80' };
 %>
-
-<!-- Header -->
-<section class="py-5 text-white" style="margin-top: var(--ms-navbar-height); background: linear-gradient(135deg, #922724 0%, #631614 100%);">
-  <div class="container py-2">
-    <nav aria-label="breadcrumb" class="mb-2">
-      <ol class="breadcrumb mb-0" style="font-size:0.8rem;">
-        <li class="breadcrumb-item"><a href="/" class="text-white-50 text-decoration-none">LECO-LINK</a></li>
-        <li class="breadcrumb-item"><a href="<%= base %>/" class="text-white-50 text-decoration-none"><%= locality.name %></a></li>
-        <li class="breadcrumb-item active text-white" aria-current="page">Cộng đồng</li>
-      </ol>
-    </nav>
-    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
-      <div>
-        <h1 class="fw-black mb-1" style="font-size: clamp(1.6rem, 3.2vw, 2.4rem);">Cộng đồng <%= locality.name %></h1>
-        <p class="mb-0 opacity-75">Chia sẻ trải nghiệm, hình ảnh và đánh giá thực tế từ du khách.</p>
-      </div>
-      <div class="bg-white bg-opacity-10 rounded-4 px-4 py-3 text-center">
-        <div class="fw-black fs-3 lh-1"><%= stats.avgRating %>/5.0</div>
-        <div class="small opacity-75"><%= stats.reviews %> đánh giá</div>
-      </div>
+<section class="py-4 py-md-5" style="background: #f4f6f5; margin-top: var(--navbar-height, 84px); min-height: 90vh;">
+  <div class="container py-3" style="max-width: 680px;">
+    <!-- Header -->
+    <div class="text-center mb-4 reveal-up">
+      <span class="badge bg-success bg-opacity-10 text-success rounded-pill px-3 py-2 mb-2 text-uppercase fw-bold" style="letter-spacing: 1px; font-size: 0.72rem;">
+        <i class="bi bi-chat-heart-fill me-1"></i> Cộng đồng <%= shortTitle %>
+      </span>
+      <h2 class="fw-black text-dark mb-1">Bảng Tin Check-in</h2>
+      <p class="text-muted small mb-0">Chia sẻ khoảnh khắc tuyệt vời tại <%= locality.name %></p>
     </div>
-  </div>
-</section>
 
-<!-- Main Feed + Submit Form -->
-<section class="ms-reviews-section">
-  <div class="container">
-    <div class="row g-4">
-      <!-- Submit Form -->
-      <div class="col-lg-4 order-lg-2">
-        <div class="ms-review-form sticky-top" style="top: calc(var(--ms-navbar-height) + 20px);">
-          <h5 class="fw-black mb-3" style="color:var(--ms-dark);">Gửi cảm nhận của bạn</h5>
-          <form id="msReviewForm">
-            <div class="mb-3">
-              <label for="revName" class="form-label small fw-bold">Họ tên của bạn</label>
-              <input type="text" id="revName" class="form-control rounded-3" placeholder="VD: Nguyễn Văn A" required>
-            </div>
-            <div class="mb-3">
-              <label for="revRating" class="form-label small fw-bold">Đánh giá</label>
-              <select id="revRating" class="form-select rounded-3">
-                <option value="5">5 sao — Tuyệt vời</option>
-                <option value="4">4 sao — Rất hài lòng</option>
-                <option value="3">3 sao — Khá ổn</option>
-                <option value="2">2 sao — Cần cải thiện</option>
-                <option value="1">1 sao — Chưa hài lòng</option>
-              </select>
-            </div>
-            <div class="mb-3">
-              <label for="revContent" class="form-label small fw-bold">Cảm nhận trải nghiệm</label>
-              <textarea id="revContent" rows="4" class="form-control rounded-3" placeholder="Chia sẻ điều bạn ấn tượng nhất tại <%= locality.name %>..." required></textarea>
-            </div>
-            <div id="revFeedback" class="small mb-3 d-none"></div>
-            <button type="submit" class="btn btn-ms-primary w-100 py-2">
-              <i class="bi bi-send-fill me-1"></i> Gửi đánh giá
-            </button>
-          </form>
+    <!-- Facebook-Style Compose Bar (Matches Bình Lợi) -->
+    <div class="card border-0 shadow-sm rounded-4 p-3 mb-4 reveal-up bg-white">
+      <div class="d-flex align-items-center gap-3 pb-2.5 border-bottom" style="border-color: #e4e6eb !important;">
+        <img src="<%= currentUser.avatar %>" class="rounded-circle flex-shrink-0" style="width: 44px; height: 44px; object-fit: cover;">
+        <div class="flex-grow-1 cursor-pointer rounded-pill ps-3.5 pe-4 py-2 text-muted small d-flex align-items-center"
+          data-bs-toggle="modal" data-bs-target="#fbCreatePostModal"
+          style="font-size: 0.95rem; background: #f0f2f5; min-height: 42px;">
+          <span class="ps-1"><%= user ? user.full_name : 'Bạn' %> ơi, chuyến đi <%= shortTitle %> thế nào?</span>
         </div>
       </div>
+      <div class="d-flex align-items-center justify-content-around pt-2 px-1">
+        <button type="button" class="btn btn-sm btn-link text-decoration-none d-flex align-items-center gap-2 p-1.5 rounded-3 flex-grow-1 justify-content-center" data-bs-toggle="modal" data-bs-target="#fbCreatePostModal">
+          <i class="bi bi-images text-success fs-5"></i><span class="fw-semibold small text-dark">Ảnh check-in</span>
+        </button>
+        <button type="button" class="btn btn-sm btn-link text-decoration-none d-flex align-items-center gap-2 p-1.5 rounded-3 flex-grow-1 justify-content-center" data-bs-toggle="modal" data-bs-target="#fbCreatePostModal">
+          <i class="bi bi-geo-alt-fill text-danger fs-5"></i><span class="fw-semibold small text-dark">Gắn địa điểm</span>
+        </button>
+        <button type="button" class="btn btn-sm btn-link text-decoration-none d-flex align-items-center gap-2 p-1.5 rounded-3 flex-grow-1 justify-content-center" data-bs-toggle="modal" data-bs-target="#fbCreatePostModal">
+          <i class="bi bi-star-fill text-warning fs-5"></i><span class="fw-semibold small text-dark">Đánh giá</span>
+        </button>
+      </div>
+    </div>
 
-      <!-- Reviews Feed -->
-      <div class="col-lg-8 order-lg-1">
-        <div id="reviewsList">
-          <% if (reviews && reviews.length > 0) { %>
-            <% reviews.forEach((r) => { %>
-              <div class="ms-review-card">
-                <div class="ms-review-header justify-content-between">
-                  <div class="d-flex align-items-center gap-3">
-                    <img src="<%= r.avatar || 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&q=80' %>"
-                      alt="<%= r.full_name %>" class="ms-review-avatar"
-                      onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&q=80';">
-                    <div>
-                      <div class="ms-review-name"><%= r.full_name %></div>
-                      <div class="ms-review-date"><i class="bi bi-geo-alt-fill text-danger me-1"></i><%= locality.name %> · <%= new Date(r.created_at).toLocaleDateString('vi-VN') %></div>
-                    </div>
-                  </div>
-                  <div class="ms-review-stars">
-                    <% for (let i = 0; i < (r.rating || 5); i++) { %><i class="bi bi-star-fill"></i><% } %>
-                  </div>
-                </div>
-                <div class="ms-review-content"><%= r.content %></div>
-                <div class="ms-review-footer">
-                  <span class="ms-review-action"><i class="bi bi-heart-fill text-danger"></i> <%= r.likes_count || 0 %> yêu thích</span>
-                  <span class="ms-review-action"><i class="bi bi-chat-fill text-primary"></i> <%= r.comments_count || 0 %> bình luận</span>
-                </div>
+    <!-- Feed List -->
+    <div class="d-flex flex-column gap-4 mb-5" id="communityFeed">
+      <% (reviews || []).forEach((r) => { %>
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white reveal-up" id="post-<%= r.id %>">
+          <div class="d-flex align-items-start justify-content-between gap-2 p-3 p-sm-4 pb-2">
+            <div class="d-flex align-items-center gap-3 flex-grow-1 min-w-0">
+              <img src="<%= r.avatar || currentUser.avatar %>" class="rounded-circle flex-shrink-0" style="width: 44px; height: 44px; object-fit: cover; border: 2px solid var(--primary-100);">
+              <div class="min-w-0 flex-grow-1">
+                <span class="fw-bold d-block text-truncate" style="font-size: 0.92rem; color: #333;"><%= r.full_name %></span>
+                <span class="text-muted d-block text-truncate" style="font-size: 0.72rem;">
+                  <% if (r.destination_name) { %>
+                    <span class="text-danger fw-bold"><i class="bi bi-geo-alt-fill me-1"></i><%= r.destination_name %></span> ·
+                  <% } %>
+                  <%= new Date(r.created_at).toLocaleDateString('vi-VN') %>
+                </span>
               </div>
-            <% }) %>
-          <% } else { %>
-            <div class="text-center p-5 bg-white rounded-4 border">
-              <p class="text-muted mb-0">Chưa có đánh giá nào. Hãy gửi cảm nhận đầu tiên ở khung bên phải!</p>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0 pt-1">
+              <div class="text-warning" style="font-size: 0.75rem;">
+                <% for (let s = 0; s < (r.rating || 5); s++) { %><i class="bi bi-star-fill"></i><% } %>
+              </div>
+              <% if (r.visitor_key && r.visitor_key === visitorKey) { %>
+                <button class="btn btn-sm btn-light text-danger rounded-circle p-1" style="width: 30px; height: 30px;" onclick="deletePost('<%= r.id %>')" title="Xóa bài">
+                  <i class="bi bi-trash3-fill"></i>
+                </button>
+              <% } %>
+            </div>
+          </div>
+
+          <div class="px-3 px-sm-4 pb-2">
+            <p class="mb-0" style="font-size: 0.92rem; line-height: 1.7; color: #444;"><%= r.content %></p>
+          </div>
+
+          <%
+            let imgs = [];
+            try { imgs = JSON.parse(r.images || '[]'); } catch(e) { imgs = []; }
+            imgs = Array.isArray(imgs) ? imgs.filter(Boolean) : [];
+            if (imgs.length > 0) {
+              const galleryJson = JSON.stringify(imgs);
+          %>
+            <div class="px-3 px-sm-4 py-2">
+              <div class="rounded-4 overflow-hidden border bg-light cursor-pointer" style="max-height: 460px;" onclick='openImageLightbox("<%= imgs[0] %>", <%- galleryJson %>, 0)'>
+                <img src="<%= imgs[0] %>" class="w-100 h-100 object-fit-cover" style="max-height: 460px;" alt="Ảnh check-in" onerror="this.onerror=null;this.src='<%= fallbackImg %>';">
+              </div>
             </div>
           <% } %>
+
+          <!-- Like & Comment Interactive Footer -->
+          <div class="d-flex align-items-center gap-3 px-3 px-sm-4 py-2.5 border-top" style="font-size: 0.85rem;">
+            <button type="button" class="btn btn-sm btn-light rounded-pill px-3 fw-bold d-flex align-items-center gap-1 <%= r.has_liked ? 'text-danger bg-danger-subtle' : 'text-dark' %>" onclick="togglePostLike('<%= r.id %>', this)">
+              <i class="bi <%= r.has_liked ? 'bi-heart-fill text-danger' : 'bi-heart' %>"></i>
+              <span class="like-num"><%= r.likes_count || 0 %></span> Thích
+            </button>
+            <button type="button" class="btn btn-sm btn-light rounded-pill px-3 fw-bold d-flex align-items-center gap-1 text-dark" onclick="document.getElementById('cmt-box-<%= r.id %>').classList.toggle('d-none')">
+              <i class="bi bi-chat-dots text-primary"></i>
+              <span id="cmt-count-<%= r.id %>"><%= (r.comments || []).length %></span> Bình luận
+            </button>
+          </div>
+
+          <!-- Comments Drawer -->
+          <div class="px-3 px-sm-4 pb-3 pt-2 bg-light border-top <%= (r.comments && r.comments.length > 0) ? '' : 'd-none' %>" id="cmt-box-<%= r.id %>">
+            <div class="d-flex flex-column gap-2 mb-2" id="cmt-list-<%= r.id %>">
+              <% (r.comments || []).forEach((c) => { %>
+                <div class="bg-white rounded-3 p-2.5 px-3 shadow-2xs small">
+                  <strong class="text-dark"><%= c.full_name %></strong>
+                  <div class="text-secondary"><%= c.content %></div>
+                </div>
+              <% }) %>
+            </div>
+            <form class="d-flex gap-2" onsubmit="submitComment(event, '<%= r.id %>')">
+              <input type="text" class="form-control form-control-sm rounded-pill px-3" placeholder="Viết bình luận..." required>
+              <button type="submit" class="btn btn-sm btn-primary rounded-pill px-3 fw-bold" style="background: var(--primary); border: none;">Gửi</button>
+            </form>
+          </div>
         </div>
-      </div>
+      <% }) %>
     </div>
   </div>
 </section>
 
+<!-- Facebook-Style Create Post Modal -->
+<div class="modal fade" id="fbCreatePostModal" tabindex="-1" aria-hidden="true" style="z-index: 1060;">
+  <div class="modal-dialog modal-dialog-centered" style="max-width: 520px;">
+    <div class="modal-content border-0 rounded-4 shadow-2xl overflow-hidden bg-white">
+      <div class="modal-header border-bottom py-2.5 px-3 position-relative text-center d-block">
+        <h5 class="modal-title fw-bold text-dark fs-6 mb-0">Tạo bài viết Check-in</h5>
+        <button type="button" class="btn-close position-absolute end-0 top-50 translate-middle-y me-3" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-4">
+        <form id="reviewForm" enctype="multipart/form-data">
+          <div class="mb-3">
+            <label class="form-label small fw-bold">Tên của bạn</label>
+            <input type="text" name="full_name" class="form-control rounded-3" value="<%= user ? user.full_name : '' %>" placeholder="VD: Minh Anh" required>
+          </div>
+          <div class="row g-2 mb-3">
+            <div class="col-7">
+              <label class="form-label small fw-bold">Địa điểm Check-in</label>
+              <select name="destination_id" class="form-select rounded-3">
+                <option value="">📍 Chung tại <%= shortTitle %></option>
+                <% (destinations || []).forEach(d => { %>
+                  <option value="<%= d.id %>"><%= d.name %></option>
+                <% }) %>
+              </select>
+            </div>
+            <div class="col-5">
+              <label class="form-label small fw-bold">Đánh giá</label>
+              <select name="rating" class="form-select rounded-3">
+                <option value="5" selected>5 sao ⭐⭐⭐⭐⭐</option>
+                <option value="4">4 sao ⭐⭐⭐⭐</option>
+                <option value="3">3 sao ⭐⭐⭐</option>
+              </select>
+            </div>
+          </div>
+          <div class="mb-3">
+            <textarea name="content" rows="4" class="form-control rounded-3" placeholder="Chia sẻ cảm nhận & trải nghiệm của bạn..." required></textarea>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-bold">Tải ảnh từ máy (tùy chọn)</label>
+            <input type="file" name="image" accept="image/*" class="form-control rounded-3">
+          </div>
+          <button type="submit" class="btn btn-primary w-100 rounded-pill py-2.5 fw-bold" style="background: #1877f2; border: none;">Đăng bài viết</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
-document.addEventListener('DOMContentLoaded', () => {
-  const form = document.getElementById('msReviewForm');
-  const feedback = document.getElementById('revFeedback');
-  if (!form) return;
-
-  form.addEventListener('submit', async (e) => {
+  document.getElementById('reviewForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const full_name = document.getElementById('revName').value.trim();
-    const rating = document.getElementById('revRating').value;
-    const content = document.getElementById('revContent').value.trim();
-
-    feedback.className = 'small mb-3 text-muted';
-    feedback.textContent = 'Đang gửi...';
-    feedback.classList.remove('d-none');
-
-    try {
-      const resp = await fetch('<%= base %>/api/reviews', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ full_name, rating, content })
-      });
-      const data = await resp.json();
-      if (data.success) {
-        feedback.className = 'small mb-3 text-success fw-bold';
-        feedback.textContent = data.message || 'Cảm ơn bạn đã gửi đánh giá!';
-        form.reset();
-        setTimeout(() => window.location.reload(), 900);
-      } else {
-        feedback.className = 'small mb-3 text-danger fw-bold';
-        feedback.textContent = data.message || 'Không thể gửi đánh giá.';
-      }
-    } catch (err) {
-      feedback.className = 'small mb-3 text-danger fw-bold';
-      feedback.textContent = 'Lỗi kết nối máy chủ.';
+    const formData = new FormData(e.target);
+    const res = await fetch('<%= base %>/api/reviews', { method: 'POST', body: formData }).then(r => r.json());
+    if (res.success) {
+      showMsToast(res.message);
+      setTimeout(() => window.location.reload(), 700);
+    } else {
+      showMsToast(res.message || 'Lỗi đăng bài');
     }
   });
-});
+
+  async function togglePostLike(id, btn) {
+    const res = await fetch('<%= base %>/api/reviews/like', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ review_id: id })
+    }).then(r => r.json());
+    if (res.success) {
+      btn.querySelector('.like-num').textContent = res.likes_count;
+      btn.classList.toggle('text-danger', res.liked);
+      btn.classList.toggle('bg-danger-subtle', res.liked);
+      btn.querySelector('i').className = res.liked ? 'bi bi-heart-fill text-danger' : 'bi bi-heart';
+    }
+  }
+
+  async function submitComment(e, id) {
+    e.preventDefault();
+    const input = e.target.querySelector('input');
+    const content = input.value.trim();
+    if (!content) return;
+    const res = await fetch('<%= base %>/api/reviews/comment', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ review_id: id, content })
+    }).then(r => r.json());
+    if (res.success && res.comment) {
+      const list = document.getElementById('cmt-list-' + id);
+      list.insertAdjacentHTML('beforeend', `<div class="bg-white rounded-3 p-2.5 px-3 shadow-2xs small"><strong class="text-dark">${res.comment.full_name}</strong><div class="text-secondary">${res.comment.content}</div></div>`);
+      const cnt = document.getElementById('cmt-count-' + id);
+      if (cnt) cnt.textContent = parseInt(cnt.textContent || '0', 10) + 1;
+      input.value = '';
+    }
+  }
+
+  async function deletePost(id) {
+    if (!confirm('Xóa bài viết này?')) return;
+    const res = await fetch('<%= base %>/api/reviews/delete', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ review_id: id })
+    }).then(r => r.json());
+    if (res.success) document.getElementById('post-' + id)?.remove();
+  }
 </script>

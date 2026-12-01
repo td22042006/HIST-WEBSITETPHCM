@@ -1,79 +1,107 @@
 <%
-  const base = '/dia-phuong/' + locality.id;
-  const activeType = typeFilter || 'all';
-  const typeLabelMap = {
-    all: 'Tất cả',
-    temple: 'Tâm linh',
-    nature: 'Sinh thái',
-    craft: 'Làng nghề',
-    food: 'Ẩm thực',
-    culture: 'Văn hóa & Di sản'
-  };
+  const shortTitle = (locality.name || 'ĐỊA PHƯƠNG').split('—')[0].trim();
   const fallbackImg = locality.fallback_image || locality.image || '/images/hero/hcmc-skyline.jpg';
 %>
-
-<!-- Header Banner -->
-<section class="py-5 text-white" style="margin-top: var(--ms-navbar-height); background: linear-gradient(135deg, #922724 0%, #631614 100%);">
-  <div class="container py-2">
-    <nav aria-label="breadcrumb" class="mb-2">
-      <ol class="breadcrumb mb-0" style="font-size:0.8rem;">
-        <li class="breadcrumb-item"><a href="/" class="text-white-50 text-decoration-none">LECO-LINK</a></li>
-        <li class="breadcrumb-item"><a href="<%= base %>/" class="text-white-50 text-decoration-none"><%= locality.name %></a></li>
-        <li class="breadcrumb-item active text-white" aria-current="page">Khám phá</li>
-      </ol>
-    </nav>
-    <h1 class="fw-black mb-2" style="font-size: clamp(1.6rem, 3.2vw, 2.4rem);">Khám phá <%= locality.name %></h1>
-    <p class="mb-0 opacity-75" style="max-width:650px;">Tổng hợp những điểm tham quan, di sản, ẩm thực và không gian trải nghiệm đặc sắc nhất tại <%= locality.name %>.</p>
-  </div>
-</section>
-
-<!-- Filter Tabs & Spots Grid -->
-<section class="py-5" style="background: var(--ms-bg-section); min-height: 60vh;">
-  <div class="container">
-    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
-      <div class="d-flex flex-wrap gap-2">
-        <a href="<%= base %>/kham-pha?type=all" class="ms-filter-tab <%= activeType === 'all' ? 'active' : '' %>">Tất cả</a>
-        <% (types || []).forEach((t) => { %>
-          <a href="<%= base %>/kham-pha?type=<%= encodeURIComponent(t) %>" class="ms-filter-tab <%= activeType === t ? 'active' : '' %>">
-            <%= typeLabelMap[t] || t %>
-          </a>
-        <% }) %>
-      </div>
-      <a href="<%= base %>/ban-do" class="btn btn-ms-outline btn-sm px-3 py-2">
-        <i class="bi bi-map-fill me-1"></i> Xem trên bản đồ
-      </a>
+<section class="py-4 py-md-5" style="background: #f8faf9; margin-top: var(--navbar-height, 84px);">
+  <div class="container py-3">
+    <!-- Hero Header -->
+    <div class="mb-5 text-center px-3" style="padding-top: 12px;">
+      <h1 class="fw-black text-dark mb-3 font-display display-5">Khám Phá <%= shortTitle %></h1>
+      <p class="text-dark mx-auto small mb-0 fw-semibold" style="max-width: 560px; font-size: 0.95rem; color: #334155 !important; line-height: 1.6;">
+        <%= locality.description || 'Địa điểm văn hóa, di sản & trải nghiệm sinh thái' %>
+      </p>
     </div>
 
-    <% if (!spots || spots.length === 0) { %>
-      <div class="text-center p-5 bg-white rounded-4 border">
-        <i class="bi bi-compass fs-1 text-muted d-block mb-2"></i>
-        <h5>Chưa có điểm đến nào trong mục này</h5>
-        <a href="<%= base %>/kham-pha" class="btn btn-ms-primary mt-2 px-4 py-2">Xem tất cả điểm đến</a>
-      </div>
-    <% } else { %>
-      <div class="row g-4">
-        <% spots.forEach((spot) => { %>
-          <div class="col-md-6 col-lg-4">
-            <a href="<%= base %>/kham-pha/<%= spot.slug %>" class="text-decoration-none d-block h-100">
-              <div class="ms-spot-card card">
-                <div class="position-relative overflow-hidden">
-                  <img src="<%= spot.cover_image || fallbackImg %>" class="card-img-top" alt="<%= spot.name %>" loading="lazy"
-                    onerror="this.onerror=null;this.src='<%= fallbackImg %>';">
-                  <span class="ms-spot-type-badge"><%= typeLabelMap[spot.type] || 'ĐIỂM ĐẾN' %></span>
-                </div>
-                <div class="card-body d-flex flex-column">
-                  <h5 class="ms-spot-name"><%= spot.name %></h5>
-                  <p class="ms-spot-desc mb-3"><%= spot.description %></p>
-                  <div class="mt-auto pt-2 border-top d-flex align-items-center justify-content-between small">
-                    <span class="text-muted text-truncate me-2"><i class="bi bi-clock me-1 text-danger"></i><%= (spot.open_hours || 'Cả ngày').split('\n')[0] %></span>
-                    <span class="fw-bold text-danger flex-shrink-0">Chi tiết <i class="bi bi-arrow-right"></i></span>
-                  </div>
+    <!-- Search & Capsule Category Filter Bar (Identical to Bình Lợi) -->
+    <div class="card border-0 shadow-premium rounded-4 p-4 mb-5 bg-white reveal-up">
+      <form action="<%= base %>/kham-pha" method="GET" id="exploreSearchForm">
+        <div class="position-relative mb-4">
+          <i class="bi bi-search position-absolute top-50 translate-middle-y text-muted" style="left: 20px;"></i>
+          <input type="text" name="q" class="form-control border-0 bg-light rounded-pill py-3 ps-5 pe-5 shadow-none"
+            placeholder="Tìm kiếm địa điểm tại <%= shortTitle %>..." value="<%= searchQuery || '' %>" style="font-size: 0.95rem; height: 52px;">
+          <button type="submit" class="btn btn-primary rounded-pill fw-bold text-white btn-premium position-absolute end-0 top-50 translate-middle-y me-2"
+            style="background: var(--primary); font-size: 0.88rem; padding: 8px 20px;">
+            Tìm kiếm
+          </button>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 justify-content-center justify-content-md-between align-items-center w-100">
+          <button type="button" onclick="setFilterType('')" class="btn-filter-capsule <%= !currentType || currentType === 'all' ? 'active' : '' %>">Tất cả</button>
+          <button type="button" onclick="setFilterType('temple')" class="btn-filter-capsule <%= currentType === 'temple' ? 'active' : '' %>">Tâm linh</button>
+          <button type="button" onclick="setFilterType('nature')" class="btn-filter-capsule <%= currentType === 'nature' ? 'active' : '' %>">Sinh thái</button>
+          <button type="button" onclick="setFilterType('culture')" class="btn-filter-capsule <%= currentType === 'culture' ? 'active' : '' %>">Văn hóa & Di sản</button>
+          <button type="button" onclick="setFilterType('craft')" class="btn-filter-capsule <%= currentType === 'craft' ? 'active' : '' %>">Làng nghề & Ẩm thực</button>
+        </div>
+        <input type="hidden" name="type" id="filterTypeInput" value="<%= currentType || '' %>">
+
+        <% if (searchQuery || (currentType && currentType !== 'all')) { %>
+          <div class="text-center mt-3 mb-0">
+            <a href="<%= base %>/kham-pha" class="text-danger small fw-bold text-decoration-none"><i class="bi bi-x-circle me-1"></i>Xóa bộ lọc</a>
+          </div>
+        <% } %>
+      </form>
+    </div>
+
+    <script>
+      function setFilterType(val) {
+        document.getElementById('filterTypeInput').value = val;
+        document.getElementById('exploreSearchForm').submit();
+      }
+    </script>
+
+    <!-- Destination Bento Cards -->
+    <div class="row g-2 g-md-4">
+      <% destinations.forEach(dest => { %>
+        <div class="col-4 col-md-6 col-lg-4 reveal-up px-1 px-sm-2 mb-2 mb-md-3">
+          <a href="<%= base %>/kham-pha/<%= dest.slug %>" class="text-decoration-none card-heal-wrapper">
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden position-relative hover-lift home-dest-card" style="transition: all 0.3s ease;">
+              <div class="home-dest-img-wrap position-relative">
+                <img src="<%= dest.cover_image || fallbackImg %>" alt="<%= dest.name %>" class="w-100 h-100 object-fit-cover" loading="lazy"
+                  onerror="this.onerror=null;this.src='<%= fallbackImg %>';">
+                <div class="position-absolute top-0 start-0 w-100 h-100 home-dest-overlay"></div>
+                <div class="position-absolute top-0 end-0 m-1 m-md-3" style="z-index: 5;">
+                  <span class="badge rounded-3 px-1.5 py-1 px-md-2.5 py-md-1.5 fw-black text-uppercase shadow-sm"
+                    style="font-size: 0.55rem; letter-spacing: 0.5px; background: rgba(21, 128, 61, 0.92) !important; color: #ffffff !important;">
+                    <%= (dest.type === 'temple' ? 'TÂM LINH' : (dest.type === 'nature' ? 'SINH THÁI' : (dest.type === 'craft' ? 'LÀNG NGHỀ' : 'VĂN HÓA'))) %>
+                  </span>
                 </div>
               </div>
-            </a>
-          </div>
-        <% }) %>
+              <div class="home-dest-body p-2 p-md-4 d-flex flex-column justify-content-end" style="z-index: 5;">
+                <h5 class="font-black mb-0 font-display home-dest-title"><%= dest.name %></h5>
+              </div>
+            </div>
+          </a>
+        </div>
+      <% }) %>
+    </div>
+
+    <% if (destinations.length === 0) { %>
+      <div class="card border-0 shadow-sm rounded-4 p-5 text-center bg-white reveal-up">
+        <i class="bi bi-compass-fill display-1 text-muted opacity-25 mb-3 d-block"></i>
+        <h4 class="fw-bold text-dark">Không tìm thấy địa điểm nào phù hợp</h4>
+        <p class="text-muted small mb-4">Vui lòng thử lại với từ khóa khác hoặc xóa bớt các tiêu chí lọc.</p>
+        <a href="<%= base %>/kham-pha" class="btn btn-primary-bl rounded-pill px-4 py-2 fw-bold small">XÓA BỘ LỌC & XEM TẤT CẢ</a>
       </div>
     <% } %>
   </div>
 </section>
+
+<style>
+  .home-dest-card { height: 340px; background: #ffffff; border-radius: 16px; }
+  .home-dest-img-wrap { width: 100%; height: 100%; position: absolute; top: 0; left: 0; }
+  .home-dest-overlay { background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.15) 60%, transparent 100%); z-index: 2; }
+  .home-dest-body { position: absolute; bottom: 0; left: 0; width: 100%; }
+  .home-dest-title { color: #ffffff; font-size: 1.15rem; font-weight: 800; font-family: 'Inter', sans-serif; }
+  .btn-filter-capsule {
+    background: #ffffff; border: 1px solid rgba(0, 0, 0, 0.08); color: var(--text-secondary);
+    padding: 8px 20px; border-radius: 50px; font-weight: 600; font-size: 0.88rem;
+    display: inline-flex; align-items: center; gap: 6px; transition: all 0.25s ease; cursor: pointer;
+  }
+  .btn-filter-capsule:hover { background: var(--primary-50); border-color: var(--primary-200); color: var(--primary); }
+  .btn-filter-capsule.active { background: var(--primary); color: #ffffff; border-color: var(--primary); box-shadow: 0 4px 12px rgba(146, 39, 36, 0.15); }
+  @media (max-width: 767.98px) {
+    .home-dest-card { height: 140px !important; border-radius: 12px !important; }
+    .home-dest-body { padding: 4px 5px !important; }
+    .home-dest-title { font-size: 0.72rem !important; font-weight: 700 !important; text-align: center !important; display: -webkit-box !important; -webkit-line-clamp: 2 !important; -webkit-box-orient: vertical !important; overflow: hidden !important; }
+  }
+</style>

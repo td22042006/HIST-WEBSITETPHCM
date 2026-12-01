@@ -13,12 +13,50 @@ router.get('/ocop', HomeController.ocopList);
 router.get('/ocop/:id', HomeController.ocopDetail);
 router.get('/dia-phuong', HomeController.localitiesList);
 
-// Locality Microsite Engine (/dia-phuong/:slug/...)
+// Locality Microsite Engine — Full Bình Lợi Feature Parity (/dia-phuong/:slug/...)
+router.get('/dia-phuong/:slug/kham-pha/audio/:spotSlug', MicrositeController.exploreAudio);
 router.get('/dia-phuong/:slug/kham-pha/:spotSlug', MicrositeController.exploreShow);
 router.get('/dia-phuong/:slug/kham-pha', MicrositeController.exploreList);
+
+router.get('/dia-phuong/:slug/shop', MicrositeController.shopList);
+router.get('/dia-phuong/:slug/shop/:shopId', MicrositeController.shopShow);
+router.get('/dia-phuong/:slug/my-shops', MicrositeController.myShops);
+router.post('/dia-phuong/:slug/api/shop/book', MicrositeController.bookShop);
+router.post('/dia-phuong/:slug/api/shop/cancel', MicrositeController.cancelShopBooking);
+
 router.get('/dia-phuong/:slug/cong-dong', MicrositeController.reviews);
-router.post('/dia-phuong/:slug/api/reviews', MicrositeController.submitReview);
+router.post('/dia-phuong/:slug/api/reviews', upload.single('image'), MicrositeController.createReview);
+router.post('/dia-phuong/:slug/api/reviews/like', MicrositeController.toggleReviewLike);
+router.post('/dia-phuong/:slug/api/reviews/comment', MicrositeController.addReviewComment);
+router.post('/dia-phuong/:slug/api/reviews/delete', MicrositeController.deleteReview);
+
+router.post('/dia-phuong/:slug/api/spot/like', MicrositeController.toggleSpotLike);
+router.post('/dia-phuong/:slug/api/spot/save', MicrositeController.toggleSpotSave);
+
+router.get('/dia-phuong/:slug/hanh-trinh', MicrositeController.journeyHome);
+router.get('/dia-phuong/:slug/onboarding', MicrositeController.onboarding);
+router.get('/dia-phuong/:slug/hanh-trinh-cua-toi', MicrositeController.myJourney);
+router.post('/dia-phuong/:slug/api/journey/generate', MicrositeController.generateJourney);
+router.post('/dia-phuong/:slug/api/journey/add-spot', MicrositeController.addSpotToJourney);
+router.post('/dia-phuong/:slug/api/journey/lock-toggle', MicrositeController.toggleJourneyLock);
+router.post('/dia-phuong/:slug/api/journey/complete-stop', MicrositeController.toggleJourneyStop);
+router.post('/dia-phuong/:slug/api/journey/delete', MicrositeController.deleteJourney);
+
+router.get('/dia-phuong/:slug/su-kien/:eventId', MicrositeController.eventShow);
 router.get('/dia-phuong/:slug/ban-do', MicrositeController.mapPage);
+router.get('/dia-phuong/:slug/checkin', MicrositeController.checkinPage);
+router.post('/dia-phuong/:slug/api/checkin', MicrositeController.checkinApi);
+router.get('/dia-phuong/:slug/passport', MicrositeController.passportPage);
+
+router.get('/dia-phuong/:slug/dang-nhap', MicrositeController.loginPage);
+router.post('/dia-phuong/:slug/dang-nhap', MicrositeController.handleLogin);
+router.get('/dia-phuong/:slug/dang-xuat', MicrositeController.logout);
+router.get('/dia-phuong/:slug/ho-so', MicrositeController.profilePage);
+router.get('/dia-phuong/:slug/ho-tro', MicrositeController.chatPage);
+router.get('/dia-phuong/:slug/api/chat', MicrositeController.chatGetApi);
+router.post('/dia-phuong/:slug/api/chat', MicrositeController.chatSendApi);
+router.get('/dia-phuong/:slug/api/stats/realtime', MicrositeController.realtimeStatsApi);
+
 router.get('/dia-phuong/:slug', MicrositeController.home);
 
 router.get('/dia-phuong/:id', HomeController.localityDetail);

@@ -1,0 +1,60 @@
+<%
+  const fallbackImg = locality.fallback_image || locality.image || '/images/hero/hcmc-skyline.jpg';
+%>
+<section class="py-5" style="margin-top: var(--navbar-height, 84px); background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%); min-height: 80vh;">
+  <div class="container py-3" style="max-width: 720px;">
+    <a href="<%= base %>/kham-pha/<%= dest.slug %>" class="btn btn-sm btn-outline-light rounded-pill px-3 mb-4">
+      <i class="bi bi-arrow-left me-1"></i> Quay lại <%= dest.name %>
+    </a>
+
+    <div class="card border-0 rounded-4 overflow-hidden shadow-lg bg-white">
+      <div class="position-relative">
+        <img src="<%= dest.cover_image || fallbackImg %>" class="w-100 object-fit-cover" style="height: 280px;" alt="<%= dest.name %>">
+        <div class="position-absolute bottom-0 start-0 w-100 p-4 text-white" style="background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);">
+          <span class="badge bg-danger rounded-pill px-3 py-1 mb-2"><i class="bi bi-headphones me-1"></i> AUDIO GUIDE</span>
+          <h2 class="fw-black mb-0"><%= dest.name %></h2>
+        </div>
+      </div>
+
+      <div class="p-4 p-md-5">
+        <div class="p-4 rounded-4 bg-light border mb-4 text-center">
+          <p class="small text-muted mb-3">Nghe thuyết minh tự động bằng giọng đọc tiếng Việt trình duyệt</p>
+          <div class="d-flex justify-content-center gap-2 flex-wrap">
+            <button id="btnPlayAudio" class="btn btn-primary-bl rounded-pill px-4 py-2 fw-bold" onclick="playGuide()">
+              <i class="bi bi-play-fill me-1"></i> Phát thuyết minh
+            </button>
+            <button class="btn btn-outline-secondary rounded-pill px-4 py-2 fw-bold" onclick="stopGuide()">
+              <i class="bi bi-stop-fill me-1"></i> Dừng
+            </button>
+          </div>
+          <div id="audioStatus" class="small text-success fw-semibold mt-2"></div>
+        </div>
+
+        <h5 class="fw-bold mb-3">Nội dung thuyết minh</h5>
+        <div id="audioScriptText" style="line-height: 1.85; color: #334155; white-space: pre-line;"><%= dest.story || dest.description %></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function playGuide() {
+    if (!('speechSynthesis' in window)) {
+      document.getElementById('audioStatus').textContent = 'Trình duyệt không hỗ trợ đọc giọng nói.';
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const text = document.getElementById('audioScriptText').innerText;
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'vi-VN';
+    utter.rate = 0.95;
+    utter.onstart = () => { document.getElementById('audioStatus').textContent = 'Đang phát thuyết minh...'; };
+    utter.onend = () => { document.getElementById('audioStatus').textContent = 'Đã hoàn thành thuyết minh.'; };
+    window.speechSynthesis.speak(utter);
+  }
+  function stopGuide() {
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    document.getElementById('audioStatus').textContent = 'Đã dừng.';
+  }
+  window.addEventListener('beforeunload', stopGuide);
+</script>

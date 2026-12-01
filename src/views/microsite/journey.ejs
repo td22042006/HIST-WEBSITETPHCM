@@ -1,0 +1,135 @@
+<%
+  const shortTitle = (locality.name || 'ĐỊA PHƯƠNG').split('—')[0].trim();
+  const fallbackImg = locality.fallback_image || locality.image || '/images/hero/hcmc-skyline.jpg';
+  const stops = activeJourney ? (activeJourney.stops || []) : [];
+  const completedCount = stops.filter(s => s.completed).length;
+%>
+<style>
+  .b3-hero-banner { background: linear-gradient(135deg, #6e1b19 0%, #922724 50%, #7f1d1d 100%); padding: 40px 0 35px; color: #fff; margin-top: var(--navbar-height, 84px); }
+  .metric-glass-box { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25); border-radius: 20px; padding: 16px 12px; text-align: center; color: #fff; }
+  .metric-val-num { font-size: 1.65rem; font-weight: 900; line-height: 1; margin-bottom: 4px; }
+  .metric-lbl-text { font-size: 0.72rem; font-weight: 800; opacity: 0.85; text-transform: uppercase; }
+  .timeline-wrapper-relative { position: relative; max-width: 720px; margin: 0 auto; }
+  .timeline-spine-line { position: absolute; top: 25px; bottom: 40px; left: 20px; width: 3px; background: #cbd5e1; z-index: 1; }
+  .timeline-stop-row { display: flex; gap: 18px; margin-bottom: 24px; position: relative; z-index: 2; }
+  .stop-num-badge-circle { width: 42px; height: 42px; border-radius: 50%; background: #15803d; color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 12px rgba(21,128,61,0.3); }
+  .stop-card-item { background: #fff; border: 1.5px solid #eee7dd; border-radius: 20px; padding: 16px; flex: 1; display: flex; gap: 16px; align-items: center; box-shadow: 0 6px 20px rgba(0,0,0,0.03); }
+  .stop-img-thumb { width: 92px; height: 92px; border-radius: 14px; object-fit: cover; flex-shrink: 0; }
+  @media (max-width: 575.98px) { .stop-card-item { flex-direction: column; align-items: flex-start; } .stop-img-thumb { width: 100%; height: 150px; } }
+</style>
+
+<!-- Banner Header -->
+<section class="b3-hero-banner">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+      <div>
+        <span class="badge bg-white bg-opacity-25 rounded-pill px-3 py-1 mb-2 fw-bold">STORY MODE • <%= shortTitle.toUpperCase() %></span>
+        <h1 class="fw-black mb-0" style="font-size: clamp(1.6rem, 3vw, 2.4rem);">
+          <%= activeJourney ? activeJourney.title : ('Hành Trình ' + shortTitle) %>
+        </h1>
+      </div>
+      <div class="d-flex gap-2 flex-wrap">
+        <a href="<%= base %>/onboarding" class="btn btn-light rounded-pill px-4 py-2 fw-bold text-danger">
+          <i class="bi bi-plus-circle-fill me-1"></i> Tạo hành trình mới
+        </a>
+        <% if (activeJourney) { %>
+          <button class="btn btn-outline-light rounded-pill px-3 py-2 fw-bold" onclick="toggleLock('<%= activeJourney.id %>', this)">
+            <i class="bi <%= activeJourney.is_locked ? 'bi-lock-fill' : 'bi-unlock' %>"></i>
+            <span><%= activeJourney.is_locked ? 'Đã khóa' : 'Khóa' %></span>
+          </button>
+          <button class="btn btn-outline-warning rounded-pill px-3 py-2 fw-bold" onclick="deleteJourney('<%= activeJourney.id %>')">
+            <i class="bi bi-trash"></i>
+          </button>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-4">
+        <div class="metric-glass-box">
+          <div class="metric-val-num"><%= stops.length %></div>
+          <div class="metric-lbl-text">Điểm dừng</div>
+        </div>
+      </div>
+      <div class="col-4">
+        <div class="metric-glass-box">
+          <div class="metric-val-num"><%= completedCount %>/<%= stops.length %></div>
+          <div class="metric-lbl-text">Đã hoàn thành</div>
+        </div>
+      </div>
+      <div class="col-4">
+        <div class="metric-glass-box">
+          <div class="metric-val-num"><%= activeJourney ? activeJourney.duration : '1 ngày' %></div>
+          <div class="metric-lbl-text">Thời lượng</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Vertical Timeline -->
+<section class="py-5" style="background: #faf8f5; min-height: 55vh;">
+  <div class="container">
+    <% if (!activeJourney || stops.length === 0) { %>
+      <div class="text-center p-5 bg-white rounded-4 border shadow-sm mx-auto" style="max-width: 600px;">
+        <i class="bi bi-signpost-2 display-1 text-muted opacity-25 mb-3 d-block"></i>
+        <h4 class="fw-bold">Bạn chưa có hành trình nào tại <%= shortTitle %></h4>
+        <p class="text-muted small mb-4">Hãy trả lời vài câu hỏi nhỏ để chúng tôi gợi ý lịch trình khám phá hợp gu nhất!</p>
+        <a href="<%= base %>/onboarding" class="btn btn-primary-bl rounded-pill px-4 py-2 fw-bold">Thiết kế hành trình ngay</a>
+      </div>
+    <% } else { %>
+      <div class="timeline-wrapper-relative">
+        <div class="timeline-spine-line"></div>
+        <% stops.forEach((st, idx) => { %>
+          <div class="timeline-stop-row">
+            <div class="stop-num-badge-circle <%= st.completed ? 'bg-success' : '' %>">
+              <%- st.completed ? '<i class="bi bi-check-lg"></i>' : (idx + 1) %>
+            </div>
+            <div class="stop-card-item">
+              <img src="<%= st.cover_image || fallbackImg %>" class="stop-img-thumb" alt="<%= st.name %>" onerror="this.onerror=null;this.src='<%= fallbackImg %>';">
+              <div class="flex-grow-1 min-w-0">
+                <span class="badge bg-light text-dark border rounded-pill px-2.5 py-1 mb-1 fw-bold" style="font-size: 0.72rem;">
+                  <i class="bi bi-clock text-danger me-1"></i><%= st.time_slot %>
+                </span>
+                <h5 class="fw-black text-dark mb-1"><%= st.name %></h5>
+                <p class="small text-muted mb-2"><%= st.description %></p>
+                <div class="d-flex flex-wrap gap-2">
+                  <a href="<%= base %>/kham-pha/<%= st.slug %>" class="btn btn-sm btn-outline-danger rounded-pill px-3 fw-bold">Xem chi tiết</a>
+                  <a href="<%= base %>/checkin?dest=<%= st.slug %>" class="btn btn-sm btn-outline-success rounded-pill px-3 fw-bold">Check-in QR</a>
+                  <button type="button" class="btn btn-sm <%= st.completed ? 'btn-success' : 'btn-light border' %> rounded-pill px-3 fw-bold" onclick="toggleStop('<%= activeJourney.id %>', '<%= st.spot_id %>')">
+                    <%= st.completed ? 'Đã đi qua ✓' : 'Đánh dấu hoàn thành' %>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<script>
+  async function toggleLock(id, btn) {
+    const res = await fetch('<%= base %>/api/journey/lock-toggle', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ journey_id: id })
+    }).then(r => r.json());
+    if (res.success) window.location.reload();
+  }
+  async function toggleStop(journeyId, spotId) {
+    const res = await fetch('<%= base %>/api/journey/complete-stop', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ journey_id: journeyId, spot_id: spotId })
+    }).then(r => r.json());
+    if (res.success) window.location.reload();
+  }
+  async function deleteJourney(id) {
+    if (!confirm('Xóa hành trình này?')) return;
+    const res = await fetch('<%= base %>/api/journey/delete', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ journey_id: id })
+    }).then(r => r.json());
+    if (res.success) window.location.href = '<%= base %>/onboarding';
+  }
+</script>

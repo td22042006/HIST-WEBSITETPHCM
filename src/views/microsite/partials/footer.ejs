@@ -1,66 +1,109 @@
 <%
-  const base = '/dia-phuong/' + locality.id;
+  const shortTitle = (locality.name || 'ĐỊA PHƯƠNG').split('—')[0].trim().toUpperCase();
 %>
-<footer class="ms-footer">
+<footer class="footer-main py-5" style="background: #922724; color: rgba(255,255,255,0.8); font-size: 0.88rem; border-top: 1px solid rgba(255,255,255,0.1);">
   <div class="container">
-    <div class="row g-4">
-      <div class="col-lg-4">
+    <div class="row g-5">
+      <!-- Brand Column -->
+      <div class="col-lg-3">
         <div class="d-flex align-items-center gap-2 mb-3">
-          <div class="bg-white rounded-circle d-flex align-items-center justify-content-center shadow-sm flex-shrink-0"
-            style="width:42px;height:42px;color:var(--ms-primary);font-size:1.2rem;">
+          <div class="bg-white rounded-circle p-1 d-flex align-items-center justify-content-center shadow-sm flex-shrink-0" style="width: 44px; height: 44px; color: var(--primary); font-size: 1.2rem;">
             <i class="bi bi-compass-fill"></i>
           </div>
-          <div>
-            <span class="d-block fw-black text-white" style="font-size:1.15rem;"><%= (locality.name || '').toUpperCase() %></span>
-            <span class="d-block" style="font-family:'Dancing Script',cursive;color:rgba(255,255,255,0.9);font-size:0.95rem;"><%= locality.category || 'Bản sắc du lịch TP.HCM' %></span>
+          <div class="d-flex flex-column justify-content-center">
+            <span class="d-block fw-black" style="font-family: 'Inter', sans-serif; font-size: 1.18rem; font-weight: 900; letter-spacing: 0.5px; color: #ffffff; line-height: 1.25;"><%= shortTitle %></span>
+            <span class="d-block" style="font-family: 'Dancing Script', cursive; font-size: 1.05rem; color: rgba(255,255,255,0.9); font-weight: 700;"><%= locality.category || 'Chạm sắc bản nguyên' %></span>
           </div>
         </div>
-        <p class="mb-3" style="line-height:1.7;color:rgba(255,255,255,0.78);">
-          <%= locality.description || ('Hành trình khám phá ' + locality.name + ' thuộc hệ sinh thái du lịch LECO-LINK TP. Hồ Chí Minh.') %>
+        <p class="mb-4" style="line-height: 1.8; color: rgba(255,255,255,0.75);">
+          Hành trình khám phá <%= shortTitle %> bắt đầu từ đây
         </p>
         <div class="d-flex gap-2">
-          <a href="#" class="ms-footer-social" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
-          <a href="#" class="ms-footer-social" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-          <a href="#" class="ms-footer-social" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
-          <a href="<%= base %>/ban-do" class="ms-footer-social" aria-label="Bản đồ"><i class="bi bi-geo-alt-fill"></i></a>
+          <a href="#" class="footer-social-btn" title="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="footer-social-btn" title="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="footer-social-btn" title="TikTok"><i class="bi bi-tiktok"></i></a>
+          <a href="<%= base %>/ban-do" class="footer-social-btn" title="Bản đồ"><i class="bi bi-geo-alt-fill"></i></a>
         </div>
       </div>
 
-      <div class="col-6 col-md-4 col-lg-3">
-        <h6>KHÁM PHÁ</h6>
+      <!-- Features Links (exact 6 Bình Lợi items) -->
+      <div class="col-6 col-md-3 col-lg-2">
+        <h6 class="fw-bold mb-3 text-uppercase tracking-widest text-white" style="font-size: 0.8rem; color: #ffffff !important;">TÍNH NĂNG</h6>
         <ul class="list-unstyled d-flex flex-column gap-2">
-          <li><a href="<%= base %>/">Trang chủ <%= locality.name %></a></li>
-          <li><a href="<%= base %>/kham-pha">Điểm đến nổi bật</a></li>
-          <li><a href="<%= base %>/cong-dong">Cộng đồng du khách</a></li>
-          <li><a href="<%= base %>/ban-do">Bản đồ tương tác</a></li>
+          <li><a href="<%= base %>/" class="footer-link-premium">Trang chủ</a></li>
+          <li><a href="<%= base %>/kham-pha" class="footer-link-premium">Khám phá</a></li>
+          <li><a href="<%= base %>/shop" class="footer-link-premium">Shop</a></li>
+          <li><a href="<%= base %>/cong-dong" class="footer-link-premium">Cộng đồng</a></li>
+          <li><a href="<%= base %>/hanh-trinh" class="footer-link-premium">Hành trình</a></li>
+          <li><a href="<%= base %>/ban-do" class="footer-link-premium">Bản đồ</a></li>
         </ul>
       </div>
 
-      <div class="col-6 col-md-4 col-lg-2">
-        <h6>HỆ SINH THÁI</h6>
+      <!-- Support -->
+      <div class="col-6 col-md-3 col-lg-2">
+        <h6 class="fw-bold mb-3 text-uppercase tracking-widest text-white" style="font-size: 0.8rem; color: #ffffff !important;">HỖ TRỢ</h6>
         <ul class="list-unstyled d-flex flex-column gap-2">
-          <li><a href="/">Cổng LECO-LINK</a></li>
-          <li><a href="/dia-phuong">Tất cả địa phương</a></li>
-          <li><a href="/ocop">Sản phẩm OCOP</a></li>
-          <li><a href="/ban-do">Bản đồ TP.HCM</a></li>
+          <li><a href="<%= base %>/checkin" class="footer-link-premium">Check-in QR</a></li>
+          <li><a href="<%= base %>/passport" class="footer-link-premium">Hộ chiếu du khách</a></li>
+          <li><a href="<%= base %>/ho-tro" class="footer-link-premium">Hộp thư hỗ trợ</a></li>
+          <li><a href="/" class="footer-link-premium">Cổng LECO-LINK</a></li>
         </ul>
       </div>
 
-      <div class="col-md-4 col-lg-3">
-        <h6>THÔNG TIN ĐỊA PHƯƠNG</h6>
-        <ul class="list-unstyled d-flex flex-column gap-2" style="color:rgba(255,255,255,0.78);">
-          <li class="d-flex gap-2"><i class="bi bi-geo-alt text-white"></i><span><%= locality.area || locality.name %>, TP. Hồ Chí Minh</span></li>
-          <li class="d-flex gap-2"><i class="bi bi-clock text-white"></i><span><%= locality.open_hours || 'Mở cửa hàng ngày' %></span></li>
-          <li class="d-flex gap-2"><i class="bi bi-cash-coin text-white"></i><span><%= (locality.cost || 'Miễn phí').split('\n')[0] %></span></li>
+      <!-- Contact -->
+      <div class="col-md-6 col-lg-3">
+        <h6 class="fw-bold mb-3 text-uppercase tracking-widest text-white" style="font-size: 0.8rem; color: #ffffff !important;">Liên hệ với chúng tôi</h6>
+        <ul class="list-unstyled d-flex flex-column gap-3" style="color: rgba(255,255,255,0.75);">
+          <li class="d-flex gap-2">
+            <i class="bi bi-geo-alt text-white" style="margin-top: 2px;"></i>
+            <span><%= locality.area || locality.name %>, TP. Hồ Chí Minh</span>
+          </li>
+          <li class="d-flex gap-2">
+            <i class="bi bi-clock text-white"></i>
+            <span><%= locality.open_hours || 'Mở cửa hàng ngày' %></span>
+          </li>
+          <li class="d-flex gap-2">
+            <i class="bi bi-envelope text-white"></i>
+            <span>contact@lecolink-hcmc.vn</span>
+          </li>
         </ul>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="col-md-6 col-lg-2">
+        <h6 class="fw-bold mb-3 text-uppercase tracking-widest text-white" style="font-size: 0.8rem; color: #ffffff !important;">Đăng kí nhận tin</h6>
+        <p class="mb-3" style="color: rgba(255,255,255,0.75); line-height: 1.6; font-size: 0.8rem;">
+          Cập nhật thông tin mới nhất về <%= shortTitle %> và các trải nghiệm hấp dẫn.
+        </p>
+        <form onsubmit="event.preventDefault(); showMsToast('Cảm ơn bạn đã đăng ký nhận tin!'); this.reset();">
+          <div class="input-group" style="max-width: 240px;">
+            <input type="email" class="form-control border-0 ps-3 py-2" placeholder="Email..." required style="border-radius: 8px 0 0 8px; font-size: 0.8rem; background: #ffffff; height: 38px;">
+            <button class="btn btn-danger d-flex align-items-center justify-content-center" type="submit" style="background: var(--primary); border: 1px solid rgba(255,255,255,0.2); border-left: none; border-radius: 0 8px 8px 0; width: 40px; height: 38px;">
+              <i class="bi bi-arrow-right text-white"></i>
+            </button>
+          </div>
+        </form>
       </div>
     </div>
 
-    <hr class="my-4" style="border-color:rgba(255,255,255,0.16);">
+    <hr class="my-4" style="border-color: rgba(255,255,255,0.15);">
 
-    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2" style="color:rgba(255,255,255,0.68);font-size:0.8rem;">
-      <span>© <%= new Date().getFullYear() %> <%= locality.name %> — Hệ sinh thái du lịch LECO-LINK TP.HCM.</span>
-      <a href="/" class="text-white fw-semibold"><i class="bi bi-arrow-left me-1"></i>Quay lại cổng LECO-LINK</a>
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 pe-lg-5 me-lg-4" style="color: rgba(255,255,255,0.6); font-size: 0.8rem;">
+      <span>© <%= new Date().getFullYear() %> <%= locality.name %> — Hệ sinh thái LECO-LINK. Mọi quyền được bảo lưu.</span>
+      <a href="/" class="fw-bold text-white text-decoration-none"><i class="bi bi-arrow-left me-1"></i>Quay về Cổng LECO-LINK TP.HCM</a>
     </div>
   </div>
 </footer>
+
+<style>
+  .footer-social-btn {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08); color: #ffffff;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s ease; font-size: 1rem; text-decoration: none;
+  }
+  .footer-social-btn:hover { background: #ffffff; color: var(--primary) !important; transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); }
+  .footer-link-premium { color: rgba(255, 255, 255, 0.75); text-decoration: none; transition: all 0.2s ease; }
+  .footer-link-premium:hover { color: #ffffff !important; padding-left: 4px; }
+  .tracking-widest { letter-spacing: 1.5px !important; }
+</style>

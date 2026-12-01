@@ -1,0 +1,104 @@
+<%
+  const shortTitle = (locality.name || 'ĐỊA PHƯƠNG').split('—')[0].trim();
+  const activeVisitor = user || { id: visitorKey, full_name: 'Du khách trải nghiệm', avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&q=80' };
+  const unlockedCount = (allBadges || []).filter(b => b.unlocked).length;
+%>
+<section class="passport-page min-vh-100 py-5" style="margin-top: var(--navbar-height, 84px); background: #f0f2f5;">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-xl-10">
+        <!-- Passport Card (Bình Lợi Style) -->
+        <div class="card border-0 shadow-premium rounded-5 overflow-hidden mb-5">
+          <div class="p-4 p-md-5 text-white d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-4" style="background: linear-gradient(135deg, #1a4d2e 0%, #34a853 100%);">
+            <div class="d-flex align-items-center gap-4">
+              <div class="position-relative">
+                <img src="<%= activeVisitor.avatar %>" class="rounded-4 border border-3 border-white object-fit-cover" style="width: 96px; height: 96px;" alt="Avatar">
+                <div class="position-absolute bottom-0 end-0 translate-middle-y bg-warning text-dark fw-black rounded-circle d-flex align-items-center justify-content-center border border-2 border-white" style="width: 34px; height: 34px;"><%= level %></div>
+              </div>
+              <div>
+                <h2 class="fw-black mb-1 text-uppercase text-white" style="color: #ffffff !important;"><%= activeVisitor.full_name %></h2>
+                <p class="mb-0 fw-bold text-white" style="color: rgba(255,255,255,0.88) !important;"><i class="bi bi-shield-check me-2"></i>Hộ Chiếu Du Lịch <%= shortTitle %> • Hạng <%= level >= 3 ? 'Elite' : 'Explorer' %></p>
+              </div>
+            </div>
+            <div class="text-md-end">
+              <div class="x-small text-uppercase fw-bold opacity-75 mb-1">Tiến trình Level</div>
+              <div class="progress bg-white bg-opacity-25 rounded-pill mb-1" style="height: 10px; width: 200px;">
+                <div class="progress-bar bg-warning" style="width: <%= progress %>%"></div>
+              </div>
+              <div class="x-small fw-bold"><%= xp %> / <%= nextLevelXp %> XP</div>
+            </div>
+          </div>
+
+          <div class="bg-white p-4 p-md-5">
+            <div class="row g-4">
+              <div class="col-lg-4 border-end">
+                <div class="text-center mb-4">
+                  <div class="bg-light p-3 rounded-4 d-inline-block mb-3">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=<%= encodeURIComponent(activeVisitor.id || 'guest') %>" width="140" height="140" alt="QR Passport">
+                  </div>
+                  <h6 class="fw-bold mb-1">MÃ ĐỊNH DANH DU KHÁCH</h6>
+                  <p class="x-small text-muted mb-0">Dùng để check-in tích điểm & đổi ưu đãi</p>
+                </div>
+
+                <div class="row g-2">
+                  <div class="col-6">
+                    <div class="p-3 bg-light rounded-4 text-center">
+                      <div class="h3 fw-black text-primary mb-0"><%= history.length %></div>
+                      <div class="x-small text-muted text-uppercase fw-bold">Đã Check-in</div>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="p-3 bg-light rounded-4 text-center">
+                      <div class="h3 fw-black text-success mb-0"><%= unlockedCount %></div>
+                      <div class="x-small text-muted text-uppercase fw-bold">Huy hiệu</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-8 ps-lg-4">
+                <h5 class="fw-black mb-4"><i class="bi bi-award-fill text-warning me-2"></i>BỘ SƯU TẬP HUY HIỆU</h5>
+                <div class="row g-3">
+                  <% (allBadges || []).forEach(badge => { %>
+                    <div class="col-6 col-md-4">
+                      <div class="p-3 rounded-4 text-center h-100 border <%= badge.unlocked ? 'bg-success-subtle border-success-subtle' : 'bg-light opacity-50' %>">
+                        <div class="fs-1 mb-1"><%= badge.icon %></div>
+                        <h6 class="small fw-bold mb-1"><%= badge.name %></h6>
+                        <div class="x-small text-muted"><%= badge.unlocked ? 'Đã mở khóa ✓' : 'Chưa mở' %></div>
+                      </div>
+                    </div>
+                  <% }) %>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Check-in History Timeline -->
+        <div>
+          <h4 class="fw-black mb-3">LỊCH SỬ CHECK-IN TẠI <%= shortTitle.toUpperCase() %></h4>
+          <div class="card border-0 rounded-4 p-4 bg-white shadow-sm">
+            <% if (history && history.length > 0) { %>
+              <div class="d-flex flex-column gap-3">
+                <% history.forEach((entry) => { %>
+                  <div class="d-flex align-items-center justify-content-between p-3 rounded-4 bg-light">
+                    <div>
+                      <h6 class="fw-bold text-primary mb-0"><%= entry.name %></h6>
+                      <small class="text-muted"><%= new Date(entry.created_at).toLocaleString('vi-VN') %></small>
+                    </div>
+                    <span class="badge bg-white text-success border border-success">+<%= entry.points || 50 %> XP</span>
+                  </div>
+                <% }) %>
+              </div>
+            <% } else { %>
+              <div class="text-center py-4">
+                <p class="text-muted mb-3">Bạn chưa check-in điểm nào tại <%= shortTitle %>.</p>
+                <a href="<%= base %>/checkin" class="btn btn-primary-bl rounded-pill px-4 py-2 fw-bold">QUÉT QR CHECK-IN NGAY</a>
+              </div>
+            <% } %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,122 +1,170 @@
 <%
-  const base = '/dia-phuong/' + locality.id;
-  const typeLabelMap = {
-    temple: 'Tâm linh',
-    nature: 'Sinh thái',
-    craft: 'Làng nghề',
-    food: 'Ẩm thực',
-    culture: 'Văn hóa & Di sản'
-  };
   const fallbackImg = locality.fallback_image || locality.image || '/images/hero/hcmc-skyline.jpg';
+  const typeNames = { nature: 'SINH THÁI', temple: 'TÂM LINH', culture: 'VĂN HÓA', craft: 'LÀNG NGHỀ', food: 'ẨM THỰC' };
+  const displayType = typeNames[(dest.type || '').toLowerCase()] || 'ĐIỂM ĐẾN';
 %>
+<section class="py-4 py-md-5" style="background: #f8faf9; margin-top: var(--navbar-height, 84px);">
+  <div class="container py-2">
+    <nav aria-label="breadcrumb" class="mb-3">
+      <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item"><a href="<%= base %>/" class="text-decoration-none text-muted">Trang chủ</a></li>
+        <li class="breadcrumb-item"><a href="<%= base %>/kham-pha" class="text-decoration-none text-muted">Khám phá</a></li>
+        <li class="breadcrumb-item active text-truncate" aria-current="page" style="max-width: 260px;"><%= dest.name %></li>
+      </ol>
+    </nav>
 
-<!-- Detail Hero Banner -->
-<section class="ms-detail-hero">
-  <img src="<%= spot.cover_image || fallbackImg %>" alt="<%= spot.name %>"
-    onerror="this.onerror=null;this.src='<%= fallbackImg %>';">
-  <div class="ms-detail-hero-overlay">
-    <div class="container">
-      <nav aria-label="breadcrumb" class="mb-2">
-        <ol class="breadcrumb mb-0" style="font-size:0.8rem;">
-          <li class="breadcrumb-item"><a href="<%= base %>/" class="text-white-50 text-decoration-none"><%= locality.name %></a></li>
-          <li class="breadcrumb-item"><a href="<%= base %>/kham-pha" class="text-white-50 text-decoration-none">Khám phá</a></li>
-          <li class="breadcrumb-item active text-white" aria-current="page"><%= spot.name %></li>
-        </ol>
-      </nav>
-      <span class="badge rounded-pill px-3 py-1 mb-2 fw-bold text-uppercase" style="background:var(--ms-green);font-size:0.7rem;">
-        <%= typeLabelMap[spot.type] || 'ĐIỂM ĐẾN' %>
-      </span>
-      <h1 class="ms-detail-title mb-1"><%= spot.name %></h1>
-      <p class="mb-0 opacity-90" style="max-width:720px;"><%= spot.description %></p>
-    </div>
-  </div>
-</section>
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4 bg-white reveal-up">
+      <div class="position-relative overflow-hidden rounded-top-4 cursor-pointer" onclick="openImageLightbox(this.querySelector('img').src)">
+        <img src="<%= dest.cover_image || fallbackImg %>" class="w-100 object-fit-cover" style="max-height: 460px;" alt="<%= dest.name %>"
+          onerror="this.onerror=null;this.src='<%= fallbackImg %>';">
+      </div>
 
-<!-- Main Story + Sidebar -->
-<section class="py-5 bg-light">
-  <div class="container">
-    <div class="row g-4">
-      <div class="col-lg-8">
-        <div class="bg-white rounded-4 p-4 p-md-5 shadow-sm border">
-          <h3 class="fw-black mb-3" style="color:var(--ms-dark);">Giới thiệu & Câu chuyện</h3>
-          <div style="white-space: pre-line; line-height: 1.85; font-size: 0.98rem; color: var(--ms-text);">
-            <%= spot.story || spot.description %>
+      <div class="p-4 p-md-5">
+        <div class="mb-3 pb-3 border-bottom">
+          <span class="badge bg-primary text-white mb-2 px-3 py-1.5 rounded-pill fw-bold text-uppercase" style="font-size: 0.75rem; background: var(--primary) !important;">
+            <i class="bi bi-tag-fill me-1"></i> <%= displayType %>
+          </span>
+          <h1 class="display-6 fw-black text-dark mb-3 font-display"><%= dest.name %></h1>
+          <div class="lead opacity-90 d-flex align-items-start gap-2 mb-4 text-muted" style="font-size: 1.05rem;">
+            <i class="bi bi-geo-alt-fill text-danger mt-1 flex-shrink-0"></i>
+            <span><%= dest.short_desc || dest.description %></span>
           </div>
 
-          <% if (gallery && gallery.length > 0) { %>
-            <hr class="my-4">
-            <h5 class="fw-bold mb-3">Thư viện hình ảnh</h5>
-            <div class="row g-3">
-              <% gallery.forEach((imgUrl) => { %>
-                <div class="col-6 col-md-4">
-                  <img src="<%= imgUrl %>" alt="<%= spot.name %>" class="w-100 rounded-3 object-fit-cover" style="height:150px;"
-                    onerror="this.onerror=null;this.src='<%= fallbackImg %>';">
-                </div>
-              <% }) %>
+          <!-- 5 Interactive Bình Lợi Actions -->
+          <div class="d-flex flex-wrap align-items-center gap-2 gap-md-3 my-3">
+            <button id="btnLikeSpot" class="btn btn-outline-danger rounded-pill px-4 py-2 fw-bold d-flex align-items-center gap-2 <%= hasLiked ? 'active bg-danger text-white' : '' %>" onclick="handleLikeToggle('<%= dest.id %>')">
+              <i class="bi <%= hasLiked ? 'bi-heart-fill' : 'bi-heart' %>"></i> Thích (<span id="likes-count"><%= totalLikes %></span>)
+            </button>
+            <button id="btnSaveSpot" class="btn btn-outline-primary rounded-pill px-4 py-2 fw-bold d-flex align-items-center gap-2 <%= hasSaved ? 'active bg-primary text-white' : '' %>" onclick="handleSaveToggle('<%= dest.id %>')">
+              <i class="bi <%= hasSaved ? 'bi-bookmark-fill' : 'bi-bookmark' %>"></i> <span id="save-label"><%= hasSaved ? 'Đã lưu' : 'Lưu điểm đến' %></span>
+            </button>
+            <button class="btn btn-outline-success rounded-pill px-4 py-2 fw-bold d-flex align-items-center gap-2" onclick="shareSpot('<%= dest.name %>', '<%= baseUrl %>/kham-pha/<%= dest.slug %>')">
+              <i class="bi bi-share-fill"></i> Chia sẻ
+            </button>
+            <button class="btn btn-primary rounded-pill px-4 py-2 fw-bold text-white d-flex align-items-center gap-2" style="background: var(--primary); border: none;" onclick="addToJourney('<%= dest.id %>')">
+              <i class="bi bi-signpost-split-fill"></i> Thêm vào hành trình
+            </button>
+            <a href="<%= base %>/kham-pha/audio/<%= dest.slug %>" class="btn btn-outline-dark rounded-pill px-4 py-2 fw-bold d-flex align-items-center gap-2">
+              <i class="bi bi-headphones"></i> Nghe thuyết minh
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+      <!-- Main Content: Story, Highlight, Gallery -->
+      <div class="col-lg-8">
+        <div class="card border-0 shadow-sm rounded-4 p-4 p-md-4 mb-4 bg-white">
+          <h3 class="fw-black text-danger mb-3 border-bottom pb-2 font-display">
+            <i class="bi bi-book-half me-2"></i>Câu chuyện Văn hóa
+          </h3>
+          <div class="story-text-rich" style="font-size: 1.05rem; line-height: 1.85; color: #334155; text-align: justify;">
+            <%- (dest.story || dest.description || '').replace(/\n/g, '<br><br>') %>
+          </div>
+
+          <% if (dest.highlight) { %>
+            <div class="p-4 rounded-4 mt-4 position-relative overflow-hidden bg-light border-start border-4 border-danger">
+              <i class="bi bi-quote fs-3 position-absolute top-0 end-0 me-3 mt-3 opacity-25 text-danger"></i>
+              <h5 class="mb-2 fw-bold text-dark"><i class="bi bi-stars text-warning me-2"></i> Điểm nhấn</h5>
+              <p class="mb-0 fst-italic text-muted" style="font-size: 0.98rem; line-height: 1.6;"><%= dest.highlight %></p>
             </div>
           <% } %>
         </div>
+
+        <!-- Gallery -->
+        <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mb-4">
+          <div class="mb-3">
+            <h4 class="fw-bold mb-1 text-dark"><i class="bi bi-camera-fill text-danger me-2"></i>Góc nhìn Nghệ thuật</h4>
+            <p class="text-muted small mb-0">Khoảnh khắc thực tế tại <%= dest.name %></p>
+          </div>
+          <div class="row g-3">
+            <% (galleryImages || []).slice(0, 3).forEach((imgUrl, idx) => { %>
+              <div class="col-md-<%= idx === 0 ? '8' : '4' %>">
+                <div class="rounded-4 overflow-hidden shadow-sm ratio ratio-4x3 cursor-pointer" onclick='openImageLightbox("<%= imgUrl %>", <%- JSON.stringify(galleryImages) %>, <%= idx %>)'>
+                  <img src="<%= imgUrl %>" class="w-100 h-100 object-fit-cover" alt="<%= dest.name %>" onerror="this.onerror=null;this.src='<%= fallbackImg %>';">
+                </div>
+              </div>
+            <% }) %>
+          </div>
+        </div>
       </div>
 
+      <!-- Sidebar: Useful Info & QR Check-in -->
       <div class="col-lg-4">
-        <div class="ms-info-box sticky-top" style="top: calc(var(--ms-navbar-height) + 20px);">
-          <h5 class="fw-black mb-3" style="color:var(--ms-dark);">Thông tin tham quan</h5>
-          <div class="ms-info-row">
-            <div class="ms-info-icon" style="background:var(--ms-primary-50);color:var(--ms-primary);"><i class="bi bi-clock-fill"></i></div>
-            <div>
-              <div class="ms-info-label">Giờ mở cửa</div>
-              <div class="ms-info-value"><%= spot.open_hours || 'Cả ngày' %></div>
-            </div>
-          </div>
-          <div class="ms-info-row">
-            <div class="ms-info-icon" style="background:#ecfdf5;color:var(--ms-green);"><i class="bi bi-ticket-perforated-fill"></i></div>
-            <div>
-              <div class="ms-info-label">Chi phí / Giá vé</div>
-              <div class="ms-info-value"><%= spot.cost || 'Miễn phí' %></div>
-            </div>
-          </div>
-          <% if (spot.tips) { %>
-            <div class="ms-info-row">
-              <div class="ms-info-icon" style="background:#fefce8;color:#ca8a04;"><i class="bi bi-lightbulb-fill"></i></div>
+        <div class="sticky-top" style="top: 96px; z-index: 10;">
+          <div class="card p-4 mb-4 shadow-sm border-0 rounded-4 bg-white">
+            <h6 class="text-primary fw-black mb-4 text-uppercase tracking-widest border-bottom pb-3 d-flex align-items-center justify-content-between">
+              <span><i class="bi bi-info-circle-fill me-2 text-primary"></i> Thông tin hữu ích</span>
+              <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1 fw-bold">+<%= dest.points || 50 %> ĐIỂM</span>
+            </h6>
+
+            <div class="d-flex align-items-center gap-3 mb-3 p-2 rounded-3">
+              <div class="bg-primary-subtle text-primary rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 44px; height: 44px;"><i class="bi bi-clock-fill fs-5"></i></div>
               <div>
-                <div class="ms-info-label">Mẹo cho du khách</div>
-                <div class="ms-info-value"><%= spot.tips %></div>
+                <div class="x-small text-muted fw-bold text-uppercase">Giờ mở cửa</div>
+                <div class="fw-bold text-dark"><%= dest.open_hours || 'Cả ngày' %></div>
               </div>
             </div>
-          <% } %>
 
-          <div class="mt-4 d-grid gap-2">
-            <% if (spot.lat && spot.lng) { %>
-              <a href="https://www.google.com/maps/dir/?api=1&destination=<%= spot.lat %>,<%= spot.lng %>"
-                target="_blank" rel="noopener noreferrer" class="btn btn-ms-primary py-2">
-                <i class="bi bi-sign-turn-right-fill me-1"></i> Chỉ đường Google Maps
+            <div class="d-flex align-items-center gap-3 mb-3 p-2 rounded-3">
+              <div class="bg-success-subtle text-success rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 44px; height: 44px;"><i class="bi bi-ticket-perforated-fill fs-5"></i></div>
+              <div>
+                <div class="x-small text-muted fw-bold text-uppercase">Chi phí dự kiến</div>
+                <div class="fw-bold text-dark"><%= dest.cost || 'Miễn phí' %></div>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-3 mb-3 p-2 rounded-3">
+              <div class="bg-warning-subtle text-warning rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 44px; height: 44px;"><i class="bi bi-sun-fill fs-5"></i></div>
+              <div>
+                <div class="x-small text-muted fw-bold text-uppercase">Thời điểm đẹp nhất</div>
+                <div class="fw-bold text-dark"><%= dest.best_time || 'Sáng sớm / Hoàng hôn' %></div>
+              </div>
+            </div>
+
+            <div class="bg-light p-3 rounded-4 mt-2 border-start border-4 border-primary">
+              <div class="small fw-bold text-dark mb-1"><i class="bi bi-lightbulb-fill text-warning me-1"></i> Mẹo Check-in</div>
+              <p class="x-small text-muted mb-0" style="line-height: 1.6;"><%= dest.checkin_tip %></p>
+            </div>
+          </div>
+
+          <!-- QR Check-in & Maps Card -->
+          <div class="card p-4 mb-4 shadow-lg border-0 rounded-4 text-white text-center" style="background: linear-gradient(135deg, var(--primary) 0%, #6e1d1b 100%);">
+            <span class="bg-white bg-opacity-25 text-white d-inline-flex align-items-center justify-content-center gap-2 px-3 py-1 rounded-pill x-small fw-bold mb-3 mx-auto">
+              <i class="bi bi-qr-code-scan"></i> CHECK-IN NHẬN ĐIỂM
+            </span>
+            <div class="bg-white p-2 rounded-4 d-inline-block mx-auto mb-3">
+              <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=<%= encodeURIComponent(dest.slug) %>" width="140" height="140" alt="QR <%= dest.name %>">
+            </div>
+            <div class="d-grid gap-2">
+              <a href="<%= base %>/checkin?dest=<%= dest.slug %>" class="btn btn-light rounded-pill py-2 fw-bold text-danger">
+                <i class="bi bi-qr-code-scan me-1"></i> Check-in tại điểm này
               </a>
-            <% } %>
-            <a href="<%= base %>/ban-do" class="btn btn-ms-outline py-2">
-              <i class="bi bi-map-fill me-1"></i> Xem trên bản đồ <%= locality.name %>
-            </a>
-            <a href="<%= base %>/kham-pha" class="btn btn-light rounded-pill py-2 fw-semibold">
-              <i class="bi bi-arrow-left me-1"></i> Tất cả điểm đến
-            </a>
+              <% if (dest.lat && dest.lng) { %>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=<%= dest.lat %>,<%= dest.lng %>" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light rounded-pill py-2 fw-bold">
+                  <i class="bi bi-sign-turn-right-fill me-1"></i> Chỉ đường Google Maps
+                </a>
+              <% } %>
+            </div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Related Spots -->
+    <!-- Related -->
     <% if (related && related.length > 0) { %>
-      <div class="mt-5">
-        <h4 class="fw-black mb-4">Điểm đến khác tại <%= locality.name %></h4>
+      <div class="mt-4">
+        <h4 class="fw-black mb-4">Địa điểm khác tại <%= locality.name %></h4>
         <div class="row g-4">
           <% related.forEach((rel) => { %>
             <div class="col-md-4">
               <a href="<%= base %>/kham-pha/<%= rel.slug %>" class="text-decoration-none d-block h-100">
-                <div class="ms-spot-card card">
-                  <img src="<%= rel.cover_image || fallbackImg %>" class="card-img-top" alt="<%= rel.name %>" loading="lazy"
-                    onerror="this.onerror=null;this.src='<%= fallbackImg %>';">
-                  <div class="card-body">
-                    <h6 class="ms-spot-name"><%= rel.name %></h6>
-                    <p class="ms-spot-desc mb-0"><%= rel.description %></p>
+                <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 hover-lift bg-white">
+                  <img src="<%= rel.cover_image || fallbackImg %>" class="w-100 object-fit-cover" style="height: 200px;" alt="<%= rel.name %>" onerror="this.onerror=null;this.src='<%= fallbackImg %>';">
+                  <div class="p-3">
+                    <h6 class="fw-bold text-dark mb-1"><%= rel.name %></h6>
+                    <p class="small text-muted mb-0 text-truncate"><%= rel.description %></p>
                   </div>
                 </div>
               </a>
@@ -127,3 +175,49 @@
     <% } %>
   </div>
 </section>
+
+<script>
+  async function handleLikeToggle(spotId) {
+    const res = await fetch('<%= base %>/api/spot/like', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ spot_id: spotId })
+    }).then(r => r.json());
+    if (res.success) {
+      const btn = document.getElementById('btnLikeSpot');
+      document.getElementById('likes-count').textContent = res.totalLikes;
+      btn.classList.toggle('active', res.hasLiked);
+      btn.classList.toggle('bg-danger', res.hasLiked);
+      btn.classList.toggle('text-white', res.hasLiked);
+      btn.querySelector('i').className = res.hasLiked ? 'bi bi-heart-fill' : 'bi bi-heart';
+    }
+  }
+  async function handleSaveToggle(spotId) {
+    const res = await fetch('<%= base %>/api/spot/save', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ spot_id: spotId })
+    }).then(r => r.json());
+    if (res.success) {
+      const btn = document.getElementById('btnSaveSpot');
+      document.getElementById('save-label').textContent = res.hasSaved ? 'Đã lưu' : 'Lưu điểm đến';
+      btn.classList.toggle('active', res.hasSaved);
+      btn.classList.toggle('bg-primary', res.hasSaved);
+      btn.classList.toggle('text-white', res.hasSaved);
+      showMsToast(res.hasSaved ? 'Đã lưu vào danh sách yêu thích!' : 'Đã bỏ lưu điểm đến.');
+    }
+  }
+  async function addToJourney(spotId) {
+    const res = await fetch('<%= base %>/api/journey/add-spot', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ spot_id: spotId })
+    }).then(r => r.json());
+    showMsToast(res.message || 'Đã thêm vào hành trình!');
+  }
+  function shareSpot(title, url) {
+    if (navigator.share) {
+      navigator.share({ title, url }).catch(() => {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(url);
+      showMsToast('Đã sao chép liên kết điểm đến!');
+    }
+  }
+</script>

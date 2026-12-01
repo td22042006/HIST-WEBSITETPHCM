@@ -1,0 +1,155 @@
+<%
+  const shortTitle = (locality.name || 'ĐỊA PHƯƠNG').split('—')[0].trim();
+  const fallbackImg = locality.fallback_image || locality.image || '/images/hero/hcmc-skyline.jpg';
+%>
+<style>
+  .onboarding-page-container { padding: 36px 12px 100px; background: #faf8f5; min-height: 90vh; margin-top: var(--navbar-height, 84px); }
+  .onboarding-card-wrapper { background: #fff; border-radius: 24px; border: 1px solid #eee7dd; padding: 32px 28px; box-shadow: 0 10px 30px rgba(0,0,0,0.04); max-width: 900px; margin: 0 auto; }
+  .section-badge-num { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #922724 0%, #7f1d1d 100%); color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .vibe-card-item { background: #fff; border: 2px solid #e2e8f0; border-radius: 18px; padding: 18px 12px; text-align: center; cursor: pointer; position: relative; transition: all 0.25s ease; height: 100%; }
+  .vibe-card-item:hover { border-color: #cbd5e1; transform: translateY(-3px); }
+  .vibe-card-item.selected { border-color: #922724 !important; background: #fff5f5 !important; box-shadow: 0 8px 20px rgba(146, 39, 36, 0.15) !important; }
+  .option-pill-btn { border-radius: 50px; padding: 9px 14px; font-size: 0.82rem; font-weight: 700; background: #faf8f5; color: #334155; border: 1.5px solid #e2e8f0; cursor: pointer; transition: all 0.2s ease; }
+  .option-pill-btn.active { border-color: #922724; background: #922724; color: #fff; }
+</style>
+
+<section class="onboarding-page-container">
+  <div class="container">
+    <div class="text-center mb-4">
+      <span class="badge rounded-pill px-3 py-2 mb-2 text-uppercase fw-bold" style="background: var(--primary-100); color: var(--primary); font-size: 0.72rem;">
+        <i class="bi bi-signpost-split-fill me-1"></i> THIẾT KẾ LỊCH TRÌNH CÁ NHÂN HÓA
+      </span>
+      <h1 class="fw-black text-dark mb-1">Tạo Hành Trình <%= shortTitle %></h1>
+      <p class="text-muted small">Chọn phong cách bạn yêu thích — hệ thống sẽ sắp xếp lộ trình chuẩn gu dành riêng cho bạn.</p>
+    </div>
+
+    <div class="onboarding-card-wrapper">
+      <!-- Bước 1: Vibe -->
+      <div class="d-flex align-items-center gap-3 mb-3">
+        <div class="section-badge-num">1</div>
+        <div>
+          <div class="fw-bold fs-5 text-dark">Bạn muốn trải nghiệm điều gì nhất?</div>
+          <div class="text-muted small">Chọn chủ đề chính cho chuyến đi <%= shortTitle %></div>
+        </div>
+      </div>
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+          <div class="vibe-card-item selected" data-vibe="explore" onclick="selectVibe(this, 'explore')">
+            <div class="fs-2 mb-1">🧭</div>
+            <div class="fw-bold small">TOÀN DIỆN</div>
+            <div class="text-muted" style="font-size: 0.74rem;">Kết hợp tất cả</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="vibe-card-item" data-vibe="nature" onclick="selectVibe(this, 'nature')">
+            <div class="fs-2 mb-1">🌿</div>
+            <div class="fw-bold small">SINH THÁI</div>
+            <div class="text-muted" style="font-size: 0.74rem;">Thiên nhiên xanh mát</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="vibe-card-item" data-vibe="culture" onclick="selectVibe(this, 'culture')">
+            <div class="fs-2 mb-1">🏛️</div>
+            <div class="fw-bold small">DI SẢN</div>
+            <div class="text-muted" style="font-size: 0.74rem;">Lịch sử & Kiến trúc</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="vibe-card-item" data-vibe="craft" onclick="selectVibe(this, 'craft')">
+            <div class="fs-2 mb-1">🍜</div>
+            <div class="fw-bold small">ẨM THỰC & NGHỀ</div>
+            <div class="text-muted" style="font-size: 0.74rem;">Đặc sản địa phương</div>
+          </div>
+        </div>
+      </div>
+
+      <hr class="my-4">
+
+      <!-- Bước 2: Thời lượng & Nhịp độ -->
+      <div class="row g-4 mb-4">
+        <div class="col-md-6">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <div class="section-badge-num">2</div>
+            <div class="fw-bold text-dark">Thời lượng dự kiến</div>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="option-pill-btn" onclick="selectDuration(this, 'half')">Nửa ngày (2 điểm)</button>
+            <button type="button" class="option-pill-btn active" onclick="selectDuration(this, '1 ngày')">1 ngày (4 điểm)</button>
+            <button type="button" class="option-pill-btn" onclick="selectDuration(this, '2days')">2N1Đ (Trọn bộ)</button>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <div class="section-badge-num">3</div>
+            <div class="fw-bold text-dark">Nhịp độ di chuyển</div>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="option-pill-btn active" onclick="selectPace(this, 'balanced')">Thư thả chữa lành</button>
+            <button type="button" class="option-pill-btn" onclick="selectPace(this, 'active')">Khám phá năng động</button>
+          </div>
+        </div>
+      </div>
+
+      <hr class="my-4">
+
+      <!-- Bước 3: Chọn thêm điểm muốn ghé -->
+      <div class="d-flex align-items-center gap-3 mb-3">
+        <div class="section-badge-num">4</div>
+        <div>
+          <div class="fw-bold text-dark">Hoặc tự tick chọn điểm bạn muốn đi (tùy chọn)</div>
+          <div class="text-muted small">Nếu để trống, hệ thống sẽ tự đề xuất tối ưu theo chủ đề bạn đã chọn</div>
+        </div>
+      </div>
+      <div class="row g-2 mb-4">
+        <% (destinations || []).forEach((d) => { %>
+          <div class="col-md-6">
+            <label class="d-flex align-items-center gap-2 p-2.5 rounded-3 border bg-light cursor-pointer">
+              <input type="checkbox" class="form-check-input mt-0 spot-check" value="<%= d.id %>">
+              <img src="<%= d.cover_image || fallbackImg %>" class="rounded-2 object-fit-cover" style="width: 40px; height: 40px;">
+              <span class="small fw-bold text-dark text-truncate"><%= d.name %></span>
+            </label>
+          </div>
+        <% }) %>
+      </div>
+
+      <button type="button" id="btnGenerateJourney" class="btn btn-primary w-100 rounded-pill py-3 fw-black fs-6 shadow" style="background: var(--primary); border: none;" onclick="submitOnboarding()">
+        <i class="bi bi-magic me-2"></i> TẠO HÀNH TRÌNH CỦA TÔI NGAY
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  let selectedVibe = 'explore', selectedDuration = '1 ngày', selectedPace = 'balanced';
+  function selectVibe(el, val) {
+    document.querySelectorAll('.vibe-card-item').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedVibe = val;
+  }
+  function selectDuration(el, val) {
+    el.parentElement.querySelectorAll('.option-pill-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    selectedDuration = val;
+  }
+  function selectPace(el, val) {
+    el.parentElement.querySelectorAll('.option-pill-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    selectedPace = val;
+  }
+  async function submitOnboarding() {
+    const spot_ids = Array.from(document.querySelectorAll('.spot-check:checked')).map(cb => cb.value);
+    const btn = document.getElementById('btnGenerateJourney');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> Đang khởi tạo lộ trình...';
+    const res = await fetch('<%= base %>/api/journey/generate', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ vibe: selectedVibe, duration: selectedDuration, pace: selectedPace, spot_ids })
+    }).then(r => r.json());
+    if (res.success && res.redirectUrl) {
+      window.location.href = res.redirectUrl;
+    } else {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="bi bi-magic me-2"></i> TẠO HÀNH TRÌNH CỦA TÔI NGAY';
+    }
+  }
+</script>

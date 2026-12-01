@@ -1,0 +1,44 @@
+<%
+  const shortTitle = (locality.name || 'ĐỊA PHƯƠNG').split('—')[0].trim();
+  const activeVisitor = user || { full_name: 'Du khách trải nghiệm', email: 'Chưa đăng nhập tài khoản riêng', avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&q=80', xp: 120 };
+%>
+<section class="py-5" style="margin-top: var(--navbar-height, 84px); background: #f8faf9; min-height: 85vh;">
+  <div class="container py-3" style="max-width: 960px;">
+    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 bg-white">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div class="d-flex align-items-center gap-3">
+          <img src="<%= activeVisitor.avatar %>" class="rounded-circle object-fit-cover" style="width: 72px; height: 72px; border: 3px solid var(--primary-100);">
+          <div>
+            <h4 class="fw-black mb-1"><%= activeVisitor.full_name %></h4>
+            <p class="text-muted small mb-0"><%= activeVisitor.email %> • <strong class="text-success"><%= activeVisitor.xp || 120 %> XP</strong></p>
+          </div>
+        </div>
+        <div class="d-flex gap-2">
+          <a href="<%= base %>/passport" class="btn btn-primary-bl rounded-pill px-4 py-2 fw-bold"><i class="bi bi-award-fill me-1"></i> Hộ chiếu</a>
+          <a href="<%= base %>/hanh-trinh" class="btn btn-outline-danger rounded-pill px-4 py-2 fw-bold">Hành trình</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4 p-4 text-center bg-white h-100">
+          <div class="display-5 fw-black text-danger"><%= (checkins || []).length %></div>
+          <div class="small fw-bold text-muted text-uppercase">Điểm đã Check-in</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4 p-4 text-center bg-white h-100">
+          <div class="display-5 fw-black text-success"><%= (journeys || []).length %></div>
+          <div class="small fw-bold text-muted text-uppercase">Hành trình đã tạo</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm rounded-4 p-4 text-center bg-white h-100">
+          <div class="display-5 fw-black text-primary"><%= (bookings || []).length %></div>
+          <div class="small fw-bold text-muted text-uppercase">Đơn đặt tại <%= shortTitle %></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

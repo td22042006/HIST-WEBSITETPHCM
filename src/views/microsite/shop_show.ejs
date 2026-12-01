@@ -1,0 +1,117 @@
+<%
+  const shortTitle = (locality.name || 'ĐỊA PHƯƠNG').split('—')[0].trim();
+  const fallbackImg = locality.fallback_image || locality.image || '/images/hero/hcmc-skyline.jpg';
+%>
+<section class="py-4 py-md-5" style="background: #f8faf9; margin-top: var(--navbar-height, 84px);">
+  <div class="container py-3">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <nav aria-label="breadcrumb" class="mb-4">
+          <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="<%= base %>/" class="text-decoration-none text-muted">Trang chủ</a></li>
+            <li class="breadcrumb-item"><a href="<%= base %>/shop" class="text-decoration-none text-muted">Shop & Sản phẩm</a></li>
+            <li class="breadcrumb-item active text-truncate" aria-current="page" style="max-width: 240px;"><%= workshop.title %></li>
+          </ol>
+        </nav>
+
+        <div class="card border-0 shadow-premium rounded-4 overflow-hidden mb-5 bg-white reveal-up">
+          <div class="w-100 bg-dark p-2 text-center">
+            <img src="<%= workshop.image || fallbackImg %>" class="img-fluid rounded-3 shadow" style="max-height: 500px; width: 100%; object-fit: contain; background: #0f172a;" alt="<%= workshop.title %>" onerror="this.onerror=null;this.src='<%= fallbackImg %>';">
+          </div>
+
+          <div class="p-4 p-md-5">
+            <div class="mb-4 pb-3 border-bottom">
+              <span class="badge bg-dark text-white mb-2 px-3 py-1.5 rounded-pill fw-bold text-uppercase" style="font-size: 0.75rem;">
+                ✨ <%= workshop.destination_name || shortTitle %>
+              </span>
+              <h1 class="display-6 fw-black text-dark mb-3 font-display"><%= workshop.title %></h1>
+
+              <div class="d-flex flex-wrap align-items-center gap-3 text-muted" style="font-size: 0.95rem;">
+                <div class="d-flex align-items-center gap-2">
+                  <i class="bi bi-tag-fill text-warning fs-5"></i>
+                  <span class="fw-black text-dark fs-5"><%= (!workshop.price || workshop.price <= 0) ? 'Liên hệ' : new Intl.NumberFormat('vi-VN').format(workshop.price) + 'đ' %></span>
+                </div>
+                <span>·</span>
+                <div class="d-flex align-items-center gap-2">
+                  <i class="bi bi-clock text-primary fs-5"></i>
+                  <span class="fw-semibold"><%= workshop.duration || 'Quy cách chuẩn' %></span>
+                </div>
+                <span>·</span>
+                <div class="d-flex align-items-center gap-2">
+                  <i class="bi bi-geo-alt-fill text-danger fs-5"></i>
+                  <% if (workshop.destination_slug) { %>
+                    <a href="<%= base %>/kham-pha/<%= workshop.destination_slug %>" class="text-decoration-none text-dark fw-bold"><%= workshop.destination_name %></a>
+                  <% } else { %>
+                    <span class="fw-semibold"><%= workshop.destination_name || shortTitle %></span>
+                  <% } %>
+                </div>
+              </div>
+            </div>
+
+            <h4 class="fw-bold mb-3 text-primary font-display">Thông tin sản phẩm & trải nghiệm</h4>
+            <div class="text-secondary mb-5" style="font-size: 1.05rem; line-height: 1.8;"><%= workshop.description %></div>
+
+            <!-- Booking Box -->
+            <div class="mt-4 p-4 rounded-4 bg-light border">
+              <h5 class="fw-bold mb-3" style="color: var(--primary);"><i class="bi bi-bag-check-fill me-2"></i> Đặt mua & Đăng ký trải nghiệm</h5>
+              <form id="shopBookForm">
+                <div class="row g-3 mb-3">
+                  <div class="col-md-6">
+                    <label class="form-label small fw-bold">Họ tên người đặt</label>
+                    <input type="text" id="bookName" class="form-control rounded-3" value="<%= user ? user.full_name : '' %>" placeholder="Nhập họ tên..." required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small fw-bold">Số điện thoại liên hệ</label>
+                    <input type="tel" id="bookPhone" class="form-control rounded-3" placeholder="09xx xxx xxx" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small fw-bold">Ngày nhận / Trải nghiệm</label>
+                    <input type="date" id="bookDate" class="form-control rounded-3" value="<%= new Date().toISOString().split('T')[0] %>">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small fw-bold">Số lượng</label>
+                    <input type="number" id="bookQty" class="form-control rounded-3" min="1" max="50" value="1">
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label small fw-bold">Ghi chú thêm</label>
+                    <input type="text" id="bookNote" class="form-control rounded-3" placeholder="Khung giờ mong muốn hoặc yêu cầu riêng...">
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 rounded-pill py-3 fw-bold btn-premium" style="background: var(--primary);">
+                  <i class="bi bi-cart-check-fill me-2"></i> XÁC NHẬN ĐẶT NGAY
+                </button>
+              </form>
+              <div class="text-center mt-3">
+                <a href="<%= base %>/my-shops" class="small fw-bold text-danger text-decoration-none"><i class="bi bi-list-check me-1"></i>Xem danh sách đơn đã đặt (<%= (userBookings || []).length %>)</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.getElementById('shopBookForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const res = await fetch('<%= base %>/api/shop/book', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        shop_id: '<%= workshop.id %>',
+        full_name: document.getElementById('bookName').value,
+        phone: document.getElementById('bookPhone').value,
+        booking_date: document.getElementById('bookDate').value,
+        quantity: document.getElementById('bookQty').value,
+        note: document.getElementById('bookNote').value
+      })
+    }).then(r => r.json());
+    if (res.success) {
+      showMsToast(res.message);
+      setTimeout(() => window.location.href = '<%= base %>/my-shops', 900);
+    } else {
+      showMsToast(res.message || 'Không thể đặt đơn.');
+    }
+  });
+</script>

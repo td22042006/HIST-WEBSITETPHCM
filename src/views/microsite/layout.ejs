@@ -3,37 +3,174 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><%= typeof title !== 'undefined' ? title : 'LECO-LINK' %></title>
+  <title><%= typeof title !== 'undefined' ? title : (locality.name + ' — LECO-LINK') %></title>
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <!-- Bootstrap 5 CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bình Lợi Design System CSS -->
+  <link rel="stylesheet" href="/css/binhloi-theme.css">
+  <!-- Microsite Helper Overrides -->
+  <link rel="stylesheet" href="/css/microsite.css">
   <!-- Bootstrap Icons -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Montserrat:wght@600;700;800&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Animate.css -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
   <!-- Leaflet CSS -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <!-- Microsite CSS -->
-  <link rel="stylesheet" href="/css/microsite.css">
 
   <meta name="theme-color" content="#922724">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <script>
+    window.MICROSITE_BASE = '<%= base %>';
+  </script>
 </head>
-<body class="ms-body">
+<body>
 
-  <%- include('partials/navbar', { locality, activePage: typeof activePage !== 'undefined' ? activePage : 'home' }) %>
+  <%- include('partials/navbar', { locality, base, activePage: typeof activePage !== 'undefined' ? activePage : 'home', user: typeof user !== 'undefined' ? user : null }) %>
+
+  <!-- Floating QR Scan Button (Desktop) -->
+  <a href="<%= base %>/checkin" class="fab-qr d-none d-lg-flex" title="Quét mã QR Check-in">
+    <i class="bi bi-qr-code-scan"></i>
+  </a>
 
   <main>
     <%- body %>
   </main>
 
-  <%- include('partials/footer', { locality }) %>
+  <%- include('partials/footer', { locality, base }) %>
 
-  <!-- Bootstrap 5 JS -->
+  <!-- Mobile Bottom Centered QR Scan FAB -->
+  <div class="mobile-bottom-qr-container d-lg-none position-fixed bottom-0 start-50 translate-middle-x" style="z-index: 1030; margin-bottom: 20px; padding-bottom: env(safe-area-inset-bottom, 0);">
+    <a href="<%= base %>/checkin" class="mobile-qr-fab d-flex align-items-center justify-content-center text-white text-decoration-none rounded-circle shadow-lg" title="Check-in QR">
+      <i class="bi bi-qr-code-scan fs-4"></i>
+    </a>
+  </div>
+
+  <!-- Global Image Lightbox Modal -->
+  <div class="modal fade" id="globalImageLightbox" tabindex="-1" aria-hidden="true" style="z-index: 100050;">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+      <div class="modal-content bg-transparent border-0 shadow-none text-center position-relative">
+        <button type="button" class="btn-close btn-close-white position-fixed top-0 end-0 m-4 p-2 bg-dark bg-opacity-50 rounded-circle" data-bs-dismiss="modal" aria-label="Đóng" style="z-index: 100060;"></button>
+        <img id="lightboxImg" src="" class="img-fluid rounded-4 shadow-lg mx-auto" style="max-height: 85vh; object-fit: contain;" alt="Preview">
+        <div class="d-flex justify-content-center gap-3 mt-3" id="lightboxNav">
+          <button type="button" class="btn btn-dark bg-opacity-75 rounded-pill px-3" onclick="stepLightbox(-1)"><i class="bi bi-chevron-left"></i> Trước</button>
+          <button type="button" class="btn btn-dark bg-opacity-75 rounded-pill px-3" onclick="stepLightbox(1)">Sau <i class="bi bi-chevron-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Toast -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 100070;">
+    <div id="msToast" class="toast align-items-center text-white border-0 rounded-4 shadow-lg" role="alert" style="background: #0f172a;">
+      <div class="d-flex">
+        <div class="toast-body fw-semibold small" id="msToastBody">Thành công!</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
-  <!-- Leaflet JS -->
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js" defer></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+
+  <script>
+    // Reveal-up Intersection Observer (immediately reveal anything inside/above viewport)
+    document.addEventListener('DOMContentLoaded', () => {
+      const items = document.querySelectorAll('.reveal-up');
+      items.forEach(item => {
+        const rect = item.getBoundingClientRect();
+        if (rect.top < window.innerHeight + 80) item.classList.add('active');
+      });
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('active');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.05, rootMargin: '0px 0px 40px 0px' });
+        items.forEach(item => { if (!item.classList.contains('active')) observer.observe(item); });
+      } else {
+        items.forEach(item => item.classList.add('active'));
+      }
+    });
+
+    // Navbar scroll shadow
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('.navbar-premium');
+      if (!nav) return;
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+      nav.classList.toggle('shadow-premium', window.scrollY > 40);
+    }, { passive: true });
+
+    // Lightbox helper
+    let _lbList = [], _lbIndex = 0;
+    window.openImageLightbox = function(src, list, idx) {
+      _lbList = Array.isArray(list) && list.length > 0 ? list : [src];
+      _lbIndex = typeof idx === 'number' ? idx : 0;
+      const img = document.getElementById('lightboxImg');
+      const nav = document.getElementById('lightboxNav');
+      if (img) img.src = _lbList[_lbIndex] || src;
+      if (nav) nav.style.display = _lbList.length > 1 ? 'flex' : 'none';
+      const el = document.getElementById('globalImageLightbox');
+      if (el && typeof bootstrap !== 'undefined') bootstrap.Modal.getOrCreateInstance(el).show();
+    };
+    window.stepLightbox = function(delta) {
+      if (!_lbList.length) return;
+      _lbIndex = (_lbIndex + delta + _lbList.length) % _lbList.length;
+      const img = document.getElementById('lightboxImg');
+      if (img) img.src = _lbList[_lbIndex];
+    };
+
+    window.showMsToast = function(msg) {
+      const body = document.getElementById('msToastBody');
+      const el = document.getElementById('msToast');
+      if (body) body.textContent = msg;
+      if (el && typeof bootstrap !== 'undefined') bootstrap.Toast.getOrCreateInstance(el, { delay: 2600 }).show();
+    };
+  </script>
+
+  <style>
+    .mobile-qr-fab {
+      width: 56px; height: 56px;
+      background: linear-gradient(135deg, var(--primary) 0%, #15803d 100%);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .mobile-qr-fab:hover { transform: scale(1.1); }
+    .fab-qr {
+      position: fixed !important;
+      bottom: 32px !important;
+      right: 32px !important;
+      width: 60px !important;
+      height: 60px !important;
+      border-radius: 50% !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      border: 3px solid white !important;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18) !important;
+      z-index: 1040;
+      background: var(--grad-nature) !important;
+      color: white !important;
+      font-size: 1.5rem !important;
+      text-decoration: none !important;
+      transition: all 0.3s ease !important;
+    }
+    .fab-qr:hover { transform: scale(1.1) !important; }
+    @media (max-width: 991.98px) {
+      .footer-main { padding-bottom: 90px !important; }
+      .fab-qr { display: none !important; }
+    }
+  </style>
 </body>
 </html>

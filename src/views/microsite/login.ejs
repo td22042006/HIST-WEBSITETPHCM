@@ -1,0 +1,45 @@
+<%
+  const shortTitle = (locality.name || 'ĐỊA PHƯƠNG').split('—')[0].trim();
+%>
+<section class="py-5" style="margin-top: var(--navbar-height, 84px); background: #f8faf9; min-height: 82vh;">
+  <div class="container py-4" style="max-width: 460px;">
+    <div class="card border-0 shadow-premium rounded-4 p-4 p-md-5 bg-white">
+      <div class="text-center mb-4">
+        <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 56px; height: 56px; background: var(--primary); color: #fff; font-size: 1.5rem;">
+          <i class="bi bi-person-badge-fill"></i>
+        </div>
+        <h3 class="fw-black text-dark mb-1">Tài Khoản Du Khách</h3>
+        <p class="text-muted small mb-0">Đăng nhập hoặc tạo tài khoản nhanh để lưu Hành trình & Hộ chiếu tại <%= shortTitle %></p>
+      </div>
+
+      <% if (error) { %>
+        <div class="alert alert-danger rounded-3 small py-2 mb-3"><%= error %></div>
+      <% } %>
+
+      <form action="<%= base %>/dang-nhap" method="POST">
+        <div class="mb-3">
+          <label class="form-label small fw-bold">Họ tên (nếu đăng ký mới)</label>
+          <input type="text" name="full_name" class="form-control rounded-3" placeholder="VD: Nguyễn Minh Anh">
+        </div>
+        <div class="mb-3">
+          <label class="form-label small fw-bold">Email</label>
+          <input type="email" name="email" class="form-control rounded-3" placeholder="email@example.com" required>
+        </div>
+        <div class="mb-4">
+          <label class="form-label small fw-bold">Mật khẩu</label>
+          <input type="password" name="password" class="form-control rounded-3" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn btn-primary-bl w-100 rounded-pill py-2.5 fw-bold mb-3">ĐĂNG NHẬP / ĐĂNG KÝ</button>
+      </form>
+
+      <div class="text-center text-muted small mb-3">Hoặc trải nghiệm ngay không cần tạo mật khẩu</div>
+
+      <form action="<%= base %>/dang-nhap" method="POST">
+        <input type="hidden" name="demo" value="1">
+        <button type="submit" class="btn btn-outline-success w-100 rounded-pill py-2.5 fw-bold">
+          <i class="bi bi-lightning-charge-fill me-1"></i> Dùng tài khoản Du Khách Trải Nghiệm
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
