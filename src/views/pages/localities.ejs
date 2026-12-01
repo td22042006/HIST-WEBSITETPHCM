@@ -222,7 +222,7 @@
     <% } else { %>
       <div class="pg-loc-grid">
         <% list.forEach((item) => {
-             const locHref = item.external_url ? item.external_url : ('/dia-phuong/' + item.id);
+             const locHref = item.external_url ? item.external_url : ('/dia-phuong/' + item.id + '/');
              const isExternal = Boolean(item.external_url);
         %>
           <article class="pg-loc-card">

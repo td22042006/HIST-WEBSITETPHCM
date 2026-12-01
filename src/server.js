@@ -8,6 +8,7 @@ const expressLayouts = require('express-ejs-layouts');
 
 const config = require('./config/env');
 require('./core/database'); // Initialize SQLite schema & seed data
+require('./core/microsite'); // Initialize Microsite tables & seed data
 const { attachLocals } = require('./middleware/auth');
 const routes = require('./routes');
 

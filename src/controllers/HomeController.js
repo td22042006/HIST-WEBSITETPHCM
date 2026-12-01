@@ -99,15 +99,7 @@ const HomeController = {
     if (locality.external_url && /^https?:\/\//i.test(locality.external_url)) {
       return res.redirect(locality.external_url);
     }
-    const related = siteData.localities.filter((l) => l.id !== locality.id).slice(0, 3);
-    res.render('pages/locality_detail', {
-      layout: 'layouts/main',
-      activePage: 'localities',
-      title: `${locality.name} — LECO-LINK`,
-      siteData,
-      locality,
-      related
-    });
+    return res.redirect(`/dia-phuong/${locality.id}/`);
   },
 
   mapPage: (_req, res) => {

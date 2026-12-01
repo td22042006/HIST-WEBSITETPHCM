@@ -1,0 +1,90 @@
+<%
+  const base = '/dia-phuong/' + locality.id;
+  const page = typeof activePage !== 'undefined' ? activePage : 'home';
+  const brandTitle = (locality.name || 'ĐỊA PHƯƠNG').toUpperCase();
+  const brandSub = locality.category || 'Khám phá bản sắc TP.HCM';
+%>
+<nav class="navbar navbar-expand-xl ms-navbar fixed-top">
+  <div class="container d-flex align-items-center justify-content-between">
+    <!-- Left: Hamburger (mobile) + Brand -->
+    <div class="d-flex align-items-center gap-2">
+      <button class="navbar-toggler border-0 shadow-none p-2 d-xl-none" type="button"
+        data-bs-toggle="offcanvas" data-bs-target="#msMobileMenu" aria-controls="msMobileMenu" aria-label="Menu"
+        style="background:#f8fafc;border-radius:8px;">
+        <i class="bi bi-list fs-4" style="color: var(--ms-primary);"></i>
+      </button>
+
+      <a class="navbar-brand m-0 p-0 text-decoration-none" href="<%= base %>/">
+        <div class="d-flex align-items-center justify-content-center rounded-3 flex-shrink-0"
+          style="width:38px;height:38px;background:var(--ms-primary);color:#fff;font-size:1.1rem;">
+          <i class="bi bi-compass-fill"></i>
+        </div>
+        <div class="d-flex flex-column justify-content-center lh-1 ms-1">
+          <span class="fw-black" style="font-size:1.05rem;color:var(--ms-primary);letter-spacing:0.4px;"><%= brandTitle %></span>
+          <small class="d-none d-sm-block" style="font-family:'Dancing Script',cursive;color:var(--ms-green);font-size:0.88rem;font-weight:700;"><%= brandSub %></small>
+        </div>
+      </a>
+    </div>
+
+    <!-- Center: Desktop Nav -->
+    <div class="d-none d-xl-flex align-items-center justify-content-center flex-grow-1">
+      <ul class="navbar-nav gap-1">
+        <li class="nav-item">
+          <a class="nav-link <%= page === 'home' ? 'active' : '' %>" href="<%= base %>/">Trang chủ</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link <%= page === 'explore' ? 'active' : '' %>" href="<%= base %>/kham-pha">Khám phá</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link <%= page === 'reviews' ? 'active' : '' %>" href="<%= base %>/cong-dong">Cộng đồng</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link <%= page === 'map' ? 'active' : '' %>" href="<%= base %>/ban-do">Bản đồ</a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Right: Back to LECO-LINK + Quick Explore CTA -->
+    <div class="d-flex align-items-center gap-2 flex-shrink-0">
+      <a href="/" class="ms-back-link d-none d-md-inline-flex px-2 py-1 rounded-pill border bg-light" title="Quay về cổng du lịch LECO-LINK TP.HCM">
+        <i class="bi bi-arrow-left-circle-fill text-danger"></i>
+        <span>LECO-LINK TP.HCM</span>
+      </a>
+      <a href="<%= base %>/kham-pha" class="btn btn-ms-primary btn-sm px-3 py-2">
+        <i class="bi bi-geo-alt-fill me-1"></i> Điểm đến
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Offcanvas Menu -->
+<div class="offcanvas offcanvas-start border-0 shadow-lg" tabindex="-1" id="msMobileMenu" style="width: 290px;">
+  <div class="offcanvas-header border-bottom">
+    <div class="d-flex align-items-center gap-2">
+      <div class="d-flex align-items-center justify-content-center rounded-3"
+        style="width:32px;height:32px;background:var(--ms-primary);color:#fff;">
+        <i class="bi bi-compass-fill"></i>
+      </div>
+      <span class="fw-bold" style="color:var(--ms-primary);"><%= brandTitle %></span>
+    </div>
+    <button type="button" class="btn-close shadow-none" data-bs-dismiss="offcanvas" aria-label="Đóng"></button>
+  </div>
+  <div class="offcanvas-body d-flex flex-column gap-2 p-3">
+    <a class="btn text-start fw-bold py-2 px-3 rounded-3 <%= page === 'home' ? 'bg-danger-subtle text-danger' : 'text-dark' %>" href="<%= base %>/">
+      <i class="bi bi-house-door-fill me-2"></i> Trang chủ
+    </a>
+    <a class="btn text-start fw-bold py-2 px-3 rounded-3 <%= page === 'explore' ? 'bg-danger-subtle text-danger' : 'text-dark' %>" href="<%= base %>/kham-pha">
+      <i class="bi bi-compass-fill me-2"></i> Khám phá điểm đến
+    </a>
+    <a class="btn text-start fw-bold py-2 px-3 rounded-3 <%= page === 'reviews' ? 'bg-danger-subtle text-danger' : 'text-dark' %>" href="<%= base %>/cong-dong">
+      <i class="bi bi-chat-heart-fill me-2"></i> Cộng đồng & Đánh giá
+    </a>
+    <a class="btn text-start fw-bold py-2 px-3 rounded-3 <%= page === 'map' ? 'bg-danger-subtle text-danger' : 'text-dark' %>" href="<%= base %>/ban-do">
+      <i class="bi bi-map-fill me-2"></i> Bản đồ địa phương
+    </a>
+    <hr class="my-2">
+    <a class="btn btn-outline-secondary text-start fw-semibold py-2 px-3 rounded-3" href="/">
+      <i class="bi bi-arrow-left me-2"></i> Về LECO-LINK TP.HCM
+    </a>
+  </div>
+</div>

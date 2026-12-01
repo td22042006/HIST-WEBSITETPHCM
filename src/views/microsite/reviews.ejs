@@ -1,0 +1,139 @@
+<%
+  const base = '/dia-phuong/' + locality.id;
+%>
+
+<!-- Header -->
+<section class="py-5 text-white" style="margin-top: var(--ms-navbar-height); background: linear-gradient(135deg, #922724 0%, #631614 100%);">
+  <div class="container py-2">
+    <nav aria-label="breadcrumb" class="mb-2">
+      <ol class="breadcrumb mb-0" style="font-size:0.8rem;">
+        <li class="breadcrumb-item"><a href="/" class="text-white-50 text-decoration-none">LECO-LINK</a></li>
+        <li class="breadcrumb-item"><a href="<%= base %>/" class="text-white-50 text-decoration-none"><%= locality.name %></a></li>
+        <li class="breadcrumb-item active text-white" aria-current="page">Cộng đồng</li>
+      </ol>
+    </nav>
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+      <div>
+        <h1 class="fw-black mb-1" style="font-size: clamp(1.6rem, 3.2vw, 2.4rem);">Cộng đồng <%= locality.name %></h1>
+        <p class="mb-0 opacity-75">Chia sẻ trải nghiệm, hình ảnh và đánh giá thực tế từ du khách.</p>
+      </div>
+      <div class="bg-white bg-opacity-10 rounded-4 px-4 py-3 text-center">
+        <div class="fw-black fs-3 lh-1"><%= stats.avgRating %>/5.0</div>
+        <div class="small opacity-75"><%= stats.reviews %> đánh giá</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Main Feed + Submit Form -->
+<section class="ms-reviews-section">
+  <div class="container">
+    <div class="row g-4">
+      <!-- Submit Form -->
+      <div class="col-lg-4 order-lg-2">
+        <div class="ms-review-form sticky-top" style="top: calc(var(--ms-navbar-height) + 20px);">
+          <h5 class="fw-black mb-3" style="color:var(--ms-dark);">Gửi cảm nhận của bạn</h5>
+          <form id="msReviewForm">
+            <div class="mb-3">
+              <label for="revName" class="form-label small fw-bold">Họ tên của bạn</label>
+              <input type="text" id="revName" class="form-control rounded-3" placeholder="VD: Nguyễn Văn A" required>
+            </div>
+            <div class="mb-3">
+              <label for="revRating" class="form-label small fw-bold">Đánh giá</label>
+              <select id="revRating" class="form-select rounded-3">
+                <option value="5">5 sao — Tuyệt vời</option>
+                <option value="4">4 sao — Rất hài lòng</option>
+                <option value="3">3 sao — Khá ổn</option>
+                <option value="2">2 sao — Cần cải thiện</option>
+                <option value="1">1 sao — Chưa hài lòng</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="revContent" class="form-label small fw-bold">Cảm nhận trải nghiệm</label>
+              <textarea id="revContent" rows="4" class="form-control rounded-3" placeholder="Chia sẻ điều bạn ấn tượng nhất tại <%= locality.name %>..." required></textarea>
+            </div>
+            <div id="revFeedback" class="small mb-3 d-none"></div>
+            <button type="submit" class="btn btn-ms-primary w-100 py-2">
+              <i class="bi bi-send-fill me-1"></i> Gửi đánh giá
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Reviews Feed -->
+      <div class="col-lg-8 order-lg-1">
+        <div id="reviewsList">
+          <% if (reviews && reviews.length > 0) { %>
+            <% reviews.forEach((r) => { %>
+              <div class="ms-review-card">
+                <div class="ms-review-header justify-content-between">
+                  <div class="d-flex align-items-center gap-3">
+                    <img src="<%= r.avatar || 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&q=80' %>"
+                      alt="<%= r.full_name %>" class="ms-review-avatar"
+                      onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&q=80';">
+                    <div>
+                      <div class="ms-review-name"><%= r.full_name %></div>
+                      <div class="ms-review-date"><i class="bi bi-geo-alt-fill text-danger me-1"></i><%= locality.name %> · <%= new Date(r.created_at).toLocaleDateString('vi-VN') %></div>
+                    </div>
+                  </div>
+                  <div class="ms-review-stars">
+                    <% for (let i = 0; i < (r.rating || 5); i++) { %><i class="bi bi-star-fill"></i><% } %>
+                  </div>
+                </div>
+                <div class="ms-review-content"><%= r.content %></div>
+                <div class="ms-review-footer">
+                  <span class="ms-review-action"><i class="bi bi-heart-fill text-danger"></i> <%= r.likes_count || 0 %> yêu thích</span>
+                  <span class="ms-review-action"><i class="bi bi-chat-fill text-primary"></i> <%= r.comments_count || 0 %> bình luận</span>
+                </div>
+              </div>
+            <% }) %>
+          <% } else { %>
+            <div class="text-center p-5 bg-white rounded-4 border">
+              <p class="text-muted mb-0">Chưa có đánh giá nào. Hãy gửi cảm nhận đầu tiên ở khung bên phải!</p>
+            </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const form = document.getElementById('msReviewForm');
+  const feedback = document.getElementById('revFeedback');
+  if (!form) return;
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const full_name = document.getElementById('revName').value.trim();
+    const rating = document.getElementById('revRating').value;
+    const content = document.getElementById('revContent').value.trim();
+
+    feedback.className = 'small mb-3 text-muted';
+    feedback.textContent = 'Đang gửi...';
+    feedback.classList.remove('d-none');
+
+    try {
+      const resp = await fetch('<%= base %>/api/reviews', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ full_name, rating, content })
+      });
+      const data = await resp.json();
+      if (data.success) {
+        feedback.className = 'small mb-3 text-success fw-bold';
+        feedback.textContent = data.message || 'Cảm ơn bạn đã gửi đánh giá!';
+        form.reset();
+        setTimeout(() => window.location.reload(), 900);
+      } else {
+        feedback.className = 'small mb-3 text-danger fw-bold';
+        feedback.textContent = data.message || 'Không thể gửi đánh giá.';
+      }
+    } catch (err) {
+      feedback.className = 'small mb-3 text-danger fw-bold';
+      feedback.textContent = 'Lỗi kết nối máy chủ.';
+    }
+  });
+});
+</script>

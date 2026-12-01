@@ -1,0 +1,66 @@
+<%
+  const base = '/dia-phuong/' + locality.id;
+%>
+<footer class="ms-footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <div class="bg-white rounded-circle d-flex align-items-center justify-content-center shadow-sm flex-shrink-0"
+            style="width:42px;height:42px;color:var(--ms-primary);font-size:1.2rem;">
+            <i class="bi bi-compass-fill"></i>
+          </div>
+          <div>
+            <span class="d-block fw-black text-white" style="font-size:1.15rem;"><%= (locality.name || '').toUpperCase() %></span>
+            <span class="d-block" style="font-family:'Dancing Script',cursive;color:rgba(255,255,255,0.9);font-size:0.95rem;"><%= locality.category || 'Bản sắc du lịch TP.HCM' %></span>
+          </div>
+        </div>
+        <p class="mb-3" style="line-height:1.7;color:rgba(255,255,255,0.78);">
+          <%= locality.description || ('Hành trình khám phá ' + locality.name + ' thuộc hệ sinh thái du lịch LECO-LINK TP. Hồ Chí Minh.') %>
+        </p>
+        <div class="d-flex gap-2">
+          <a href="#" class="ms-footer-social" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="ms-footer-social" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="ms-footer-social" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+          <a href="<%= base %>/ban-do" class="ms-footer-social" aria-label="Bản đồ"><i class="bi bi-geo-alt-fill"></i></a>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-3">
+        <h6>KHÁM PHÁ</h6>
+        <ul class="list-unstyled d-flex flex-column gap-2">
+          <li><a href="<%= base %>/">Trang chủ <%= locality.name %></a></li>
+          <li><a href="<%= base %>/kham-pha">Điểm đến nổi bật</a></li>
+          <li><a href="<%= base %>/cong-dong">Cộng đồng du khách</a></li>
+          <li><a href="<%= base %>/ban-do">Bản đồ tương tác</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-2">
+        <h6>HỆ SINH THÁI</h6>
+        <ul class="list-unstyled d-flex flex-column gap-2">
+          <li><a href="/">Cổng LECO-LINK</a></li>
+          <li><a href="/dia-phuong">Tất cả địa phương</a></li>
+          <li><a href="/ocop">Sản phẩm OCOP</a></li>
+          <li><a href="/ban-do">Bản đồ TP.HCM</a></li>
+        </ul>
+      </div>
+
+      <div class="col-md-4 col-lg-3">
+        <h6>THÔNG TIN ĐỊA PHƯƠNG</h6>
+        <ul class="list-unstyled d-flex flex-column gap-2" style="color:rgba(255,255,255,0.78);">
+          <li class="d-flex gap-2"><i class="bi bi-geo-alt text-white"></i><span><%= locality.area || locality.name %>, TP. Hồ Chí Minh</span></li>
+          <li class="d-flex gap-2"><i class="bi bi-clock text-white"></i><span><%= locality.open_hours || 'Mở cửa hàng ngày' %></span></li>
+          <li class="d-flex gap-2"><i class="bi bi-cash-coin text-white"></i><span><%= (locality.cost || 'Miễn phí').split('\n')[0] %></span></li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="my-4" style="border-color:rgba(255,255,255,0.16);">
+
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2" style="color:rgba(255,255,255,0.68);font-size:0.8rem;">
+      <span>© <%= new Date().getFullYear() %> <%= locality.name %> — Hệ sinh thái du lịch LECO-LINK TP.HCM.</span>
+      <a href="/" class="text-white fw-semibold"><i class="bi bi-arrow-left me-1"></i>Quay lại cổng LECO-LINK</a>
+    </div>
+  </div>
+</footer>

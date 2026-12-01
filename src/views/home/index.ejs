@@ -235,7 +235,7 @@
       <div class="carousel-wrapper" data-reveal>
         <div class="dest-carousel" id="dest-carousel">
           <% localities.forEach((item) => { 
-               const locHref = item.external_url ? item.external_url : ('/dia-phuong/' + item.id);
+               const locHref = item.external_url ? item.external_url : ('/dia-phuong/' + item.id + '/');
                const isExternal = Boolean(item.external_url);
           %>
             <article class="dest-card" data-dest-id="<%= item.id %>">

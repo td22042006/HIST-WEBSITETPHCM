@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const HomeController = require('../controllers/HomeController');
+const MicrositeController = require('../controllers/MicrositeController');
 const AuthController = require('../controllers/AuthController');
 const AdminController = require('../controllers/AdminController');
 const { ensureAdmin, ensureSuperAdmin } = require('../middleware/auth');
@@ -11,6 +12,15 @@ router.get('/', HomeController.index);
 router.get('/ocop', HomeController.ocopList);
 router.get('/ocop/:id', HomeController.ocopDetail);
 router.get('/dia-phuong', HomeController.localitiesList);
+
+// Locality Microsite Engine (/dia-phuong/:slug/...)
+router.get('/dia-phuong/:slug/kham-pha/:spotSlug', MicrositeController.exploreShow);
+router.get('/dia-phuong/:slug/kham-pha', MicrositeController.exploreList);
+router.get('/dia-phuong/:slug/cong-dong', MicrositeController.reviews);
+router.post('/dia-phuong/:slug/api/reviews', MicrositeController.submitReview);
+router.get('/dia-phuong/:slug/ban-do', MicrositeController.mapPage);
+router.get('/dia-phuong/:slug', MicrositeController.home);
+
 router.get('/dia-phuong/:id', HomeController.localityDetail);
 router.get('/ban-do', HomeController.mapPage);
 router.get('/tin-tuc', HomeController.newsList);

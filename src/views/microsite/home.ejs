@@ -1,0 +1,263 @@
+<%
+  const base = '/dia-phuong/' + locality.id;
+  const posterList = (posters && posters.length > 0) ? posters : [
+    { title: locality.name, image_url: locality.image || '/images/hero/hcmc-skyline.jpg' }
+  ];
+  const typeLabelMap = {
+    temple: 'TÂM LINH',
+    nature: 'SINH THÁI',
+    craft: 'LÀNG NGHỀ',
+    food: 'ẨM THỰC',
+    culture: 'VĂN HÓA'
+  };
+  const fallbackImg = locality.fallback_image || locality.image || '/images/hero/hcmc-skyline.jpg';
+%>
+
+<!-- 1. HERO POSTER CAROUSEL (Bình Lợi Style) -->
+<section class="ms-hero">
+  <div id="heroPosterCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="5000" data-bs-pause="false">
+    <% if (posterList.length > 1) { %>
+      <div class="carousel-indicators">
+        <% posterList.forEach((p, idx) => { %>
+          <button type="button" data-bs-target="#heroPosterCarousel" data-bs-slide-to="<%= idx %>"
+            class="<%= idx === 0 ? 'active' : '' %>" aria-current="<%= idx === 0 ? 'true' : 'false' %>"
+            aria-label="Slide <%= idx + 1 %>"></button>
+        <% }) %>
+      </div>
+    <% } %>
+
+    <div class="carousel-inner">
+      <% posterList.forEach((p, idx) => { %>
+        <div class="carousel-item <%= idx === 0 ? 'active' : '' %>">
+          <div class="position-relative">
+            <img src="<%= p.image_url %>" alt="<%= p.title || locality.name %>"
+              onerror="this.onerror=null;this.src='<%= fallbackImg %>';"
+              style="min-height: 280px;">
+            <div class="position-absolute top-0 start-0 w-100 h-100"
+              style="background: linear-gradient(to top, rgba(15,23,42,0.82) 0%, rgba(15,23,42,0.28) 55%, rgba(15,23,42,0.12) 100%);"></div>
+            <div class="position-absolute bottom-0 start-0 w-100 pb-4 pb-md-5">
+              <div class="container text-white">
+                <span class="badge rounded-pill px-3 py-1 mb-2 fw-bold text-uppercase"
+                  style="background: rgba(146,39,36,0.9); letter-spacing: 1px; font-size: 0.72rem;">
+                  <%= locality.category || 'ĐỊA PHƯƠNG TP.HCM' %>
+                </span>
+                <h1 class="fw-black mb-1" style="font-size: clamp(1.6rem, 3.8vw, 2.8rem); text-shadow: 0 2px 10px rgba(0,0,0,0.4);">
+                  <%= p.title || locality.name %>
+                </h1>
+                <p class="mb-3 opacity-90" style="max-width: 640px; font-size: clamp(0.85rem, 1.3vw, 1rem);">
+                  <%= locality.description %>
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                  <a href="<%= base %>/kham-pha" class="btn btn-ms-primary px-4 py-2">
+                    <i class="bi bi-compass-fill me-1"></i> Khám phá <%= locality.name %>
+                  </a>
+                  <a href="<%= base %>/ban-do" class="btn btn-light rounded-pill px-4 py-2 fw-bold" style="font-size:0.85rem;">
+                    <i class="bi bi-map-fill me-1 text-danger"></i> Xem bản đồ
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+
+    <% if (posterList.length > 1) { %>
+      <button class="carousel-control-prev" type="button" data-bs-target="#heroPosterCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Trước</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#heroPosterCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Sau</span>
+      </button>
+    <% } %>
+  </div>
+</section>
+
+<!-- 2. STATS BAR -->
+<section class="ms-stats">
+  <div class="container">
+    <div class="row g-3 text-center">
+      <div class="col-6 col-md-3">
+        <div class="ms-stat-item">
+          <div class="ms-stat-number"><%= stats.spots %>+</div>
+          <div class="ms-stat-label">ĐIỂM ĐẾN TRỌNG TÂM</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="ms-stat-item">
+          <div class="ms-stat-number"><%= locality.duration || '1 ngày' %></div>
+          <div class="ms-stat-label">THỜI LƯỢNG GỢI Ý</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="ms-stat-item">
+          <div class="ms-stat-number"><%= stats.reviews %>+</div>
+          <div class="ms-stat-label">CẢM NHẬN DU KHÁCH</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="ms-stat-item">
+          <div class="ms-stat-number"><%= stats.avgRating %>/5.0</div>
+          <div class="ms-stat-label">ĐÁNH GIÁ TRUNG BÌNH</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. SPOTS / BENTO DESTINATION GRID -->
+<section class="ms-spots-section">
+  <div class="container">
+    <div class="row align-items-end mb-4">
+      <div class="col-md-8">
+        <span class="ms-section-label"><i class="bi bi-stars me-1"></i> ĐIỂM DỪNG CHÂN TẠI <%= (locality.name || '').toUpperCase() %></span>
+        <h2 class="ms-section-title">Điểm dừng chân trọng tâm</h2>
+        <p class="ms-section-desc">Những địa danh đặc sắc nhất làm nên bản sắc văn hóa, lịch sử và trải nghiệm tại <%= locality.name %>.</p>
+      </div>
+      <div class="col-md-4 text-md-end mt-3 mt-md-0">
+        <a href="<%= base %>/kham-pha" class="btn btn-ms-outline px-4 py-2" style="font-size:0.85rem;">
+          XEM TẤT CẢ ĐIỂM ĐẾN <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+      </div>
+    </div>
+
+    <div class="row g-3 g-md-4">
+      <% spots.slice(0, 6).forEach((spot) => { %>
+        <div class="col-6 col-lg-4">
+          <a href="<%= base %>/kham-pha/<%= spot.slug %>" class="text-decoration-none d-block h-100">
+            <div class="ms-bento-card shadow-sm">
+              <img src="<%= spot.cover_image || fallbackImg %>" alt="<%= spot.name %>" loading="lazy"
+                onerror="this.onerror=null;this.src='<%= fallbackImg %>';">
+              <span class="ms-spot-type-badge"><%= typeLabelMap[spot.type] || 'ĐIỂM ĐẾN' %></span>
+              <div class="ms-bento-overlay">
+                <h5 class="ms-bento-title"><%= spot.name %></h5>
+                <p class="text-white-50 small mb-0 d-none d-md-block text-truncate"><%= spot.description %></p>
+              </div>
+            </div>
+          </a>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- 4. STORY & LOCAL GUIDE -->
+<% if (locality.story) { %>
+<section class="py-5 bg-white border-top border-bottom">
+  <div class="container">
+    <div class="row g-4 align-items-start">
+      <div class="col-lg-8">
+        <span class="ms-section-label"><i class="bi bi-book-half me-1"></i> CÂU CHUYỆN ĐỊA PHƯƠNG</span>
+        <h2 class="ms-section-title mb-3">Khám phá hồn cốt <%= locality.name %></h2>
+        <div style="white-space: pre-line; line-height: 1.85; color: var(--ms-text); font-size: 0.96rem;">
+          <%= locality.story %>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="ms-info-box">
+          <h5 class="fw-black mb-3" style="color:var(--ms-dark);">Cẩm nang nhanh</h5>
+          <div class="ms-info-row">
+            <div class="ms-info-icon" style="background:var(--ms-primary-50);color:var(--ms-primary);"><i class="bi bi-clock-fill"></i></div>
+            <div>
+              <div class="ms-info-label">Giờ mở cửa gợi ý</div>
+              <div class="ms-info-value"><%= locality.open_hours || 'Cả ngày' %></div>
+            </div>
+          </div>
+          <div class="ms-info-row">
+            <div class="ms-info-icon" style="background:#ecfdf5;color:var(--ms-green);"><i class="bi bi-wallet2"></i></div>
+            <div>
+              <div class="ms-info-label">Chi phí tham khảo</div>
+              <div class="ms-info-value"><%= locality.cost || 'Miễn phí' %></div>
+            </div>
+          </div>
+          <div class="ms-info-row">
+            <div class="ms-info-icon" style="background:#fefce8;color:#ca8a04;"><i class="bi bi-sun-fill"></i></div>
+            <div>
+              <div class="ms-info-label">Thời điểm đẹp nhất</div>
+              <div class="ms-info-value"><%= locality.best_time || 'Sáng sớm / Hoàng hôn' %></div>
+            </div>
+          </div>
+          <% if (locality.checkin_tip) { %>
+            <div class="ms-info-row">
+              <div class="ms-info-icon" style="background:#eff6ff;color:#2563eb;"><i class="bi bi-lightbulb-fill"></i></div>
+              <div>
+                <div class="ms-info-label">Mẹo trải nghiệm</div>
+                <div class="ms-info-value"><%= locality.checkin_tip %></div>
+              </div>
+            </div>
+          <% } %>
+          <div class="mt-3 d-grid gap-2">
+            <a href="<%= base %>/ban-do" class="btn btn-ms-primary py-2">
+              <i class="bi bi-map-fill me-1"></i> Mở bản đồ <%= locality.name %>
+            </a>
+            <% if (locality.google_maps_url) { %>
+              <a href="<%= locality.google_maps_url %>" target="_blank" rel="noopener noreferrer" class="btn btn-outline-secondary rounded-pill py-2 fw-semibold" style="font-size:0.84rem;">
+                <i class="bi bi-sign-turn-right-fill me-1"></i> Chỉ đường Google Maps
+              </a>
+            <% } %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<!-- 5. SOCIAL FEED: COMMUNITY REVIEWS -->
+<section class="ms-reviews-section">
+  <div class="container">
+    <div class="text-center mb-4">
+      <span class="ms-section-label">LIVE FROM <%= (locality.name || '').toUpperCase() %></span>
+      <h2 class="ms-section-title">Khoảnh khắc & Cảm nhận du khách</h2>
+      <p class="ms-section-desc">Những chia sẻ thực tế từ cộng đồng đã trải nghiệm tại <%= locality.name %>.</p>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <% if (reviews && reviews.length > 0) { %>
+          <% reviews.forEach((r) => { %>
+            <div class="ms-review-card">
+              <div class="ms-review-header justify-content-between">
+                <div class="d-flex align-items-center gap-3">
+                  <img src="<%= r.avatar || 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&q=80' %>"
+                    alt="<%= r.full_name %>" class="ms-review-avatar"
+                    onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&q=80';">
+                  <div>
+                    <div class="ms-review-name"><%= r.full_name %></div>
+                    <div class="ms-review-date"><i class="bi bi-geo-alt-fill text-danger me-1"></i><%= locality.name %> · <%= new Date(r.created_at).toLocaleDateString('vi-VN') %></div>
+                  </div>
+                </div>
+                <div class="ms-review-stars">
+                  <% for (let i = 0; i < (r.rating || 5); i++) { %><i class="bi bi-star-fill"></i><% } %>
+                </div>
+              </div>
+              <div class="ms-review-content"><%= r.content %></div>
+              <div class="ms-review-footer justify-content-between">
+                <div class="d-flex gap-3">
+                  <span class="ms-review-action"><i class="bi bi-heart-fill text-danger"></i> <%= r.likes_count || 0 %> yêu thích</span>
+                  <span class="ms-review-action"><i class="bi bi-chat-fill text-primary"></i> <%= r.comments_count || 0 %> bình luận</span>
+                </div>
+                <a href="<%= base %>/cong-dong" class="btn btn-sm btn-light rounded-pill px-3 fw-bold text-danger" style="font-size:0.78rem;">
+                  Tham gia cộng đồng <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+              </div>
+            </div>
+          <% }) %>
+        <% } else { %>
+          <div class="text-center p-5 bg-white rounded-4 border">
+            <p class="text-muted mb-3">Chưa có đánh giá nào cho <%= locality.name %>. Hãy là người đầu tiên chia sẻ!</p>
+            <a href="<%= base %>/cong-dong" class="btn btn-ms-primary px-4 py-2">Viết đánh giá ngay</a>
+          </div>
+        <% } %>
+
+        <div class="text-center mt-4">
+          <a href="<%= base %>/cong-dong" class="btn btn-ms-outline px-4 py-2">
+            Xem tất cả & Viết cảm nhận <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

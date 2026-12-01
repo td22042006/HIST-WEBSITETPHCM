@@ -1,0 +1,79 @@
+<%
+  const base = '/dia-phuong/' + locality.id;
+  const activeType = typeFilter || 'all';
+  const typeLabelMap = {
+    all: 'Tất cả',
+    temple: 'Tâm linh',
+    nature: 'Sinh thái',
+    craft: 'Làng nghề',
+    food: 'Ẩm thực',
+    culture: 'Văn hóa & Di sản'
+  };
+  const fallbackImg = locality.fallback_image || locality.image || '/images/hero/hcmc-skyline.jpg';
+%>
+
+<!-- Header Banner -->
+<section class="py-5 text-white" style="margin-top: var(--ms-navbar-height); background: linear-gradient(135deg, #922724 0%, #631614 100%);">
+  <div class="container py-2">
+    <nav aria-label="breadcrumb" class="mb-2">
+      <ol class="breadcrumb mb-0" style="font-size:0.8rem;">
+        <li class="breadcrumb-item"><a href="/" class="text-white-50 text-decoration-none">LECO-LINK</a></li>
+        <li class="breadcrumb-item"><a href="<%= base %>/" class="text-white-50 text-decoration-none"><%= locality.name %></a></li>
+        <li class="breadcrumb-item active text-white" aria-current="page">Khám phá</li>
+      </ol>
+    </nav>
+    <h1 class="fw-black mb-2" style="font-size: clamp(1.6rem, 3.2vw, 2.4rem);">Khám phá <%= locality.name %></h1>
+    <p class="mb-0 opacity-75" style="max-width:650px;">Tổng hợp những điểm tham quan, di sản, ẩm thực và không gian trải nghiệm đặc sắc nhất tại <%= locality.name %>.</p>
+  </div>
+</section>
+
+<!-- Filter Tabs & Spots Grid -->
+<section class="py-5" style="background: var(--ms-bg-section); min-height: 60vh;">
+  <div class="container">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+      <div class="d-flex flex-wrap gap-2">
+        <a href="<%= base %>/kham-pha?type=all" class="ms-filter-tab <%= activeType === 'all' ? 'active' : '' %>">Tất cả</a>
+        <% (types || []).forEach((t) => { %>
+          <a href="<%= base %>/kham-pha?type=<%= encodeURIComponent(t) %>" class="ms-filter-tab <%= activeType === t ? 'active' : '' %>">
+            <%= typeLabelMap[t] || t %>
+          </a>
+        <% }) %>
+      </div>
+      <a href="<%= base %>/ban-do" class="btn btn-ms-outline btn-sm px-3 py-2">
+        <i class="bi bi-map-fill me-1"></i> Xem trên bản đồ
+      </a>
+    </div>
+
+    <% if (!spots || spots.length === 0) { %>
+      <div class="text-center p-5 bg-white rounded-4 border">
+        <i class="bi bi-compass fs-1 text-muted d-block mb-2"></i>
+        <h5>Chưa có điểm đến nào trong mục này</h5>
+        <a href="<%= base %>/kham-pha" class="btn btn-ms-primary mt-2 px-4 py-2">Xem tất cả điểm đến</a>
+      </div>
+    <% } else { %>
+      <div class="row g-4">
+        <% spots.forEach((spot) => { %>
+          <div class="col-md-6 col-lg-4">
+            <a href="<%= base %>/kham-pha/<%= spot.slug %>" class="text-decoration-none d-block h-100">
+              <div class="ms-spot-card card">
+                <div class="position-relative overflow-hidden">
+                  <img src="<%= spot.cover_image || fallbackImg %>" class="card-img-top" alt="<%= spot.name %>" loading="lazy"
+                    onerror="this.onerror=null;this.src='<%= fallbackImg %>';">
+                  <span class="ms-spot-type-badge"><%= typeLabelMap[spot.type] || 'ĐIỂM ĐẾN' %></span>
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <h5 class="ms-spot-name"><%= spot.name %></h5>
+                  <p class="ms-spot-desc mb-3"><%= spot.description %></p>
+                  <div class="mt-auto pt-2 border-top d-flex align-items-center justify-content-between small">
+                    <span class="text-muted text-truncate me-2"><i class="bi bi-clock me-1 text-danger"></i><%= (spot.open_hours || 'Cả ngày').split('\n')[0] %></span>
+                    <span class="fw-bold text-danger flex-shrink-0">Chi tiết <i class="bi bi-arrow-right"></i></span>
+                  </div>
+                </div>
+              </div>
+            </a>
+          </div>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</section>

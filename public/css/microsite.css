@@ -1,0 +1,574 @@
+/* ═══════════════════════════════════════════════════════════════════
+   MICROSITE CSS — Bootstrap 5 Theme for Locality Microsites
+   Matches Bình Lợi (dulichbinhloi.com) design language
+   ═══════════════════════════════════════════════════════════════════ */
+
+:root {
+  --ms-primary: #922724;
+  --ms-primary-light: #b13330;
+  --ms-primary-50: #fdf2f2;
+  --ms-primary-100: #fbe5e5;
+  --ms-green: #15803d;
+  --ms-green-light: #22c55e;
+  --ms-dark: #0f172a;
+  --ms-text: #334155;
+  --ms-text-muted: #64748b;
+  --ms-bg: #ffffff;
+  --ms-bg-alt: #f8fafc;
+  --ms-bg-section: #eef6fc;
+  --ms-border: rgba(0,0,0,0.08);
+  --ms-radius: 16px;
+  --ms-radius-sm: 8px;
+  --ms-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  --ms-shadow-lg: 0 8px 30px rgba(0,0,0,0.12);
+  --ms-transition: all 0.3s ease;
+  --ms-navbar-height: 72px;
+}
+
+/* ── Reset & Base ──────────────────────────────────────────────── */
+.ms-body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--ms-text);
+  background: var(--ms-bg);
+}
+
+.ms-body main {
+  padding-top: 0;
+  margin-top: 0;
+}
+
+/* ── Navbar ────────────────────────────────────────────────────── */
+.ms-navbar {
+  background: #fff !important;
+  height: var(--ms-navbar-height);
+  box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+  z-index: 1030;
+}
+.ms-navbar .navbar-brand {
+  font-family: 'Inter', sans-serif;
+  font-weight: 900;
+  color: var(--ms-primary) !important;
+  letter-spacing: 0.5px;
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ms-navbar .navbar-brand small {
+  font-family: 'Dancing Script', cursive;
+  color: var(--ms-green);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.ms-navbar .nav-link {
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--ms-text) !important;
+  padding: 8px 14px !important;
+  border-radius: 8px;
+  transition: var(--ms-transition);
+  white-space: nowrap;
+}
+.ms-navbar .nav-link:hover,
+.ms-navbar .nav-link.active {
+  color: var(--ms-primary) !important;
+  background: var(--ms-primary-50);
+}
+.ms-navbar .btn-ms-primary {
+  background: var(--ms-primary);
+  color: #fff !important;
+  border: none;
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 8px 20px;
+  border-radius: 50px;
+  transition: var(--ms-transition);
+}
+.ms-navbar .btn-ms-primary:hover {
+  background: var(--ms-primary-light);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(146,39,36,0.3);
+}
+.ms-back-link {
+  font-size: 0.78rem;
+  color: var(--ms-text-muted) !important;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: var(--ms-transition);
+}
+.ms-back-link:hover { color: var(--ms-primary) !important; }
+
+/* ── Hero Poster Carousel ──────────────────────────────────────── */
+.ms-hero {
+  margin-top: var(--ms-navbar-height);
+  background: var(--ms-dark);
+  position: relative;
+  overflow: hidden;
+}
+.ms-hero .carousel-item img {
+  width: 100%;
+  height: auto;
+  max-height: 520px;
+  object-fit: cover;
+  object-position: center;
+}
+.ms-hero .carousel-indicators button {
+  width: 10px !important;
+  height: 10px !important;
+  border-radius: 50% !important;
+  border: none !important;
+  background: rgba(255,255,255,0.5) !important;
+  margin: 0 3px !important;
+  opacity: 0.8 !important;
+  transition: var(--ms-transition);
+}
+.ms-hero .carousel-indicators button.active {
+  background: var(--ms-primary) !important;
+  opacity: 1 !important;
+  transform: scale(1.2);
+  box-shadow: 0 0 8px rgba(146,39,36,0.6);
+}
+
+/* ── Stats Section ─────────────────────────────────────────────── */
+.ms-stats {
+  background: var(--ms-dark);
+  border-top: 3px solid var(--ms-primary);
+  border-bottom: 3px solid var(--ms-primary);
+  padding: 28px 0;
+}
+.ms-stat-item {
+  text-align: center;
+  color: #fff;
+}
+.ms-stat-number {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+}
+.ms-stat-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: rgba(255,255,255,0.7);
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+/* ── Spots / Destination Grid ──────────────────────────────────── */
+.ms-spots-section {
+  background: var(--ms-bg-section);
+  padding: 48px 0 56px;
+}
+.ms-section-label {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--ms-primary);
+  background: var(--ms-primary-100);
+  border: 1px solid rgba(146,39,36,0.15);
+  padding: 5px 14px;
+  border-radius: 50px;
+  margin-bottom: 10px;
+}
+.ms-section-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 900;
+  font-size: 1.75rem;
+  color: var(--ms-dark);
+  margin-bottom: 6px;
+}
+.ms-section-desc {
+  color: var(--ms-text-muted);
+  font-size: 0.92rem;
+  margin-bottom: 0;
+}
+
+.ms-spot-card {
+  border: none;
+  border-radius: var(--ms-radius);
+  overflow: hidden;
+  box-shadow: var(--ms-shadow);
+  transition: var(--ms-transition);
+  height: 100%;
+  background: #fff;
+}
+.ms-spot-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--ms-shadow-lg);
+}
+.ms-spot-card .card-img-top {
+  height: 220px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.ms-spot-card:hover .card-img-top {
+  transform: scale(1.05);
+}
+.ms-spot-card .card-body {
+  padding: 18px;
+}
+.ms-spot-type-badge {
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 6px;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 5;
+  background: rgba(21,128,61,0.92);
+  color: #fff;
+  backdrop-filter: blur(8px);
+}
+.ms-spot-name {
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--ms-dark);
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+.ms-spot-desc {
+  font-size: 0.84rem;
+  color: var(--ms-text-muted);
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Bento Home Card (tall overlay style) */
+.ms-bento-card {
+  border-radius: var(--ms-radius);
+  overflow: hidden;
+  position: relative;
+  height: 300px;
+  transition: var(--ms-transition);
+}
+.ms-bento-card:hover { transform: translateY(-4px); }
+.ms-bento-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.ms-bento-card:hover img { transform: scale(1.06); }
+.ms-bento-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 16px;
+  background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.1) 70%, transparent 100%);
+  z-index: 2;
+}
+.ms-bento-title {
+  color: #fff;
+  font-weight: 800;
+  font-size: 1rem;
+  margin-bottom: 0;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+}
+
+/* ── Reviews / Social Feed ─────────────────────────────────────── */
+.ms-reviews-section {
+  background: #f8faf9;
+  padding: 48px 0 56px;
+}
+.ms-review-card {
+  background: #fff;
+  border: none;
+  border-radius: var(--ms-radius);
+  box-shadow: var(--ms-shadow);
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+.ms-review-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px 8px;
+}
+.ms-review-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--ms-primary-100);
+}
+.ms-review-name {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--ms-dark);
+}
+.ms-review-date {
+  font-size: 0.72rem;
+  color: var(--ms-text-muted);
+}
+.ms-review-stars {
+  color: #f59e0b;
+  font-size: 0.8rem;
+}
+.ms-review-content {
+  padding: 4px 20px 16px;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--ms-text);
+}
+.ms-review-footer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 20px;
+  border-top: 1px solid rgba(0,0,0,0.04);
+  font-size: 0.82rem;
+}
+.ms-review-action {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ms-text-muted);
+  font-weight: 600;
+}
+
+/* ── Review Form ───────────────────────────────────────────────── */
+.ms-review-form {
+  background: #fff;
+  border: 1px solid var(--ms-border);
+  border-radius: var(--ms-radius);
+  padding: 24px;
+  box-shadow: var(--ms-shadow);
+}
+
+/* ── Map Section ───────────────────────────────────────────────── */
+.ms-map-section {
+  padding: 0;
+}
+.ms-map-container {
+  height: calc(100vh - var(--ms-navbar-height));
+  width: 100%;
+}
+.ms-map-sidebar {
+  background: #fff;
+  border-left: 1px solid var(--ms-border);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 20px;
+}
+.ms-map-spot-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--ms-radius-sm);
+  transition: var(--ms-transition);
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--ms-text);
+  max-width: 100%;
+  overflow: hidden;
+}
+.ms-map-spot-item:hover {
+  background: var(--ms-bg-alt);
+  color: var(--ms-primary);
+}
+.ms-map-spot-img {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--ms-radius-sm);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* ── Explore Detail ────────────────────────────────────────────── */
+.ms-detail-hero {
+  margin-top: var(--ms-navbar-height);
+  height: 400px;
+  position: relative;
+  overflow: hidden;
+}
+.ms-detail-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ms-detail-hero-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 32px;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+  color: #fff;
+}
+.ms-detail-title {
+  font-weight: 900;
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+.ms-info-box {
+  background: #fff;
+  border: 1px solid var(--ms-border);
+  border-radius: var(--ms-radius);
+  padding: 20px;
+  box-shadow: var(--ms-shadow);
+}
+.ms-info-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+.ms-info-row:last-child { border-bottom: none; }
+.ms-info-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 0.9rem;
+}
+.ms-info-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 700;
+  color: var(--ms-text-muted);
+}
+.ms-info-value {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ms-dark);
+  white-space: pre-line;
+}
+
+/* ── Footer ────────────────────────────────────────────────────── */
+.ms-footer {
+  background: var(--ms-primary);
+  color: rgba(255,255,255,0.8);
+  padding: 40px 0 24px;
+  font-size: 0.88rem;
+}
+.ms-footer h6 {
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.ms-footer a {
+  color: rgba(255,255,255,0.75);
+  text-decoration: none;
+  transition: var(--ms-transition);
+}
+.ms-footer a:hover {
+  color: #fff;
+  padding-left: 4px;
+}
+.ms-footer-social {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--ms-transition);
+}
+.ms-footer-social:hover {
+  background: #fff;
+  color: var(--ms-primary) !important;
+  transform: translateY(-3px);
+}
+
+/* ── Buttons ───────────────────────────────────────────────────── */
+.btn-ms-primary {
+  background: var(--ms-primary) !important;
+  color: #fff !important;
+  border: none;
+  font-weight: 700;
+  border-radius: 50px;
+  transition: var(--ms-transition);
+}
+.btn-ms-primary:hover {
+  background: var(--ms-primary-light) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(146,39,36,0.3);
+}
+.btn-ms-outline {
+  background: transparent;
+  color: var(--ms-primary);
+  border: 2px solid var(--ms-primary);
+  font-weight: 700;
+  border-radius: 50px;
+  transition: var(--ms-transition);
+}
+.btn-ms-outline:hover {
+  background: var(--ms-primary);
+  color: #fff;
+}
+
+/* ── Explore List Filter Tabs ──────────────────────────────────── */
+.ms-filter-tab {
+  display: inline-block;
+  padding: 6px 16px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  border-radius: 50px;
+  border: 1px solid var(--ms-border);
+  color: var(--ms-text);
+  text-decoration: none;
+  transition: var(--ms-transition);
+  background: #fff;
+}
+.ms-filter-tab:hover {
+  border-color: var(--ms-primary);
+  color: var(--ms-primary);
+}
+.ms-filter-tab.active {
+  background: var(--ms-primary);
+  color: #fff;
+  border-color: var(--ms-primary);
+}
+
+/* ── Responsive ────────────────────────────────────────────────── */
+@media (max-width: 991.98px) {
+  .ms-hero .carousel-item img { max-height: 360px; }
+  .ms-stat-number { font-size: 1.5rem; }
+  .ms-bento-card { height: 220px; }
+  .ms-detail-hero { height: 300px; }
+  .ms-detail-title { font-size: 1.5rem; }
+}
+
+@media (max-width: 767.98px) {
+  :root { --ms-navbar-height: 60px; }
+  .ms-hero .carousel-item img { max-height: 240px; }
+  .ms-stat-number { font-size: 1.25rem; }
+  .ms-stat-label { font-size: 0.6rem; letter-spacing: 1px; }
+  .ms-spots-section,
+  .ms-reviews-section { padding: 32px 0 40px; }
+  .ms-section-title { font-size: 1.35rem; }
+  .ms-bento-card { height: 160px; }
+  .ms-bento-title { font-size: 0.78rem; }
+  .ms-spot-card .card-img-top { height: 180px; }
+  .ms-detail-hero { height: 220px; }
+  .ms-detail-title { font-size: 1.25rem; }
+  .ms-map-container { height: calc(100vh - 60px); }
+  .ms-navbar .navbar-brand { font-size: 1rem; }
+}
+
+@media (max-width: 575.98px) {
+  .ms-bento-card { height: 140px; }
+  .ms-bento-title { font-size: 0.7rem; }
+}

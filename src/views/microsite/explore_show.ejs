@@ -1,0 +1,129 @@
+<%
+  const base = '/dia-phuong/' + locality.id;
+  const typeLabelMap = {
+    temple: 'Tâm linh',
+    nature: 'Sinh thái',
+    craft: 'Làng nghề',
+    food: 'Ẩm thực',
+    culture: 'Văn hóa & Di sản'
+  };
+  const fallbackImg = locality.fallback_image || locality.image || '/images/hero/hcmc-skyline.jpg';
+%>
+
+<!-- Detail Hero Banner -->
+<section class="ms-detail-hero">
+  <img src="<%= spot.cover_image || fallbackImg %>" alt="<%= spot.name %>"
+    onerror="this.onerror=null;this.src='<%= fallbackImg %>';">
+  <div class="ms-detail-hero-overlay">
+    <div class="container">
+      <nav aria-label="breadcrumb" class="mb-2">
+        <ol class="breadcrumb mb-0" style="font-size:0.8rem;">
+          <li class="breadcrumb-item"><a href="<%= base %>/" class="text-white-50 text-decoration-none"><%= locality.name %></a></li>
+          <li class="breadcrumb-item"><a href="<%= base %>/kham-pha" class="text-white-50 text-decoration-none">Khám phá</a></li>
+          <li class="breadcrumb-item active text-white" aria-current="page"><%= spot.name %></li>
+        </ol>
+      </nav>
+      <span class="badge rounded-pill px-3 py-1 mb-2 fw-bold text-uppercase" style="background:var(--ms-green);font-size:0.7rem;">
+        <%= typeLabelMap[spot.type] || 'ĐIỂM ĐẾN' %>
+      </span>
+      <h1 class="ms-detail-title mb-1"><%= spot.name %></h1>
+      <p class="mb-0 opacity-90" style="max-width:720px;"><%= spot.description %></p>
+    </div>
+  </div>
+</section>
+
+<!-- Main Story + Sidebar -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div class="bg-white rounded-4 p-4 p-md-5 shadow-sm border">
+          <h3 class="fw-black mb-3" style="color:var(--ms-dark);">Giới thiệu & Câu chuyện</h3>
+          <div style="white-space: pre-line; line-height: 1.85; font-size: 0.98rem; color: var(--ms-text);">
+            <%= spot.story || spot.description %>
+          </div>
+
+          <% if (gallery && gallery.length > 0) { %>
+            <hr class="my-4">
+            <h5 class="fw-bold mb-3">Thư viện hình ảnh</h5>
+            <div class="row g-3">
+              <% gallery.forEach((imgUrl) => { %>
+                <div class="col-6 col-md-4">
+                  <img src="<%= imgUrl %>" alt="<%= spot.name %>" class="w-100 rounded-3 object-fit-cover" style="height:150px;"
+                    onerror="this.onerror=null;this.src='<%= fallbackImg %>';">
+                </div>
+              <% }) %>
+            </div>
+          <% } %>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="ms-info-box sticky-top" style="top: calc(var(--ms-navbar-height) + 20px);">
+          <h5 class="fw-black mb-3" style="color:var(--ms-dark);">Thông tin tham quan</h5>
+          <div class="ms-info-row">
+            <div class="ms-info-icon" style="background:var(--ms-primary-50);color:var(--ms-primary);"><i class="bi bi-clock-fill"></i></div>
+            <div>
+              <div class="ms-info-label">Giờ mở cửa</div>
+              <div class="ms-info-value"><%= spot.open_hours || 'Cả ngày' %></div>
+            </div>
+          </div>
+          <div class="ms-info-row">
+            <div class="ms-info-icon" style="background:#ecfdf5;color:var(--ms-green);"><i class="bi bi-ticket-perforated-fill"></i></div>
+            <div>
+              <div class="ms-info-label">Chi phí / Giá vé</div>
+              <div class="ms-info-value"><%= spot.cost || 'Miễn phí' %></div>
+            </div>
+          </div>
+          <% if (spot.tips) { %>
+            <div class="ms-info-row">
+              <div class="ms-info-icon" style="background:#fefce8;color:#ca8a04;"><i class="bi bi-lightbulb-fill"></i></div>
+              <div>
+                <div class="ms-info-label">Mẹo cho du khách</div>
+                <div class="ms-info-value"><%= spot.tips %></div>
+              </div>
+            </div>
+          <% } %>
+
+          <div class="mt-4 d-grid gap-2">
+            <% if (spot.lat && spot.lng) { %>
+              <a href="https://www.google.com/maps/dir/?api=1&destination=<%= spot.lat %>,<%= spot.lng %>"
+                target="_blank" rel="noopener noreferrer" class="btn btn-ms-primary py-2">
+                <i class="bi bi-sign-turn-right-fill me-1"></i> Chỉ đường Google Maps
+              </a>
+            <% } %>
+            <a href="<%= base %>/ban-do" class="btn btn-ms-outline py-2">
+              <i class="bi bi-map-fill me-1"></i> Xem trên bản đồ <%= locality.name %>
+            </a>
+            <a href="<%= base %>/kham-pha" class="btn btn-light rounded-pill py-2 fw-semibold">
+              <i class="bi bi-arrow-left me-1"></i> Tất cả điểm đến
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Related Spots -->
+    <% if (related && related.length > 0) { %>
+      <div class="mt-5">
+        <h4 class="fw-black mb-4">Điểm đến khác tại <%= locality.name %></h4>
+        <div class="row g-4">
+          <% related.forEach((rel) => { %>
+            <div class="col-md-4">
+              <a href="<%= base %>/kham-pha/<%= rel.slug %>" class="text-decoration-none d-block h-100">
+                <div class="ms-spot-card card">
+                  <img src="<%= rel.cover_image || fallbackImg %>" class="card-img-top" alt="<%= rel.name %>" loading="lazy"
+                    onerror="this.onerror=null;this.src='<%= fallbackImg %>';">
+                  <div class="card-body">
+                    <h6 class="ms-spot-name"><%= rel.name %></h6>
+                    <p class="ms-spot-desc mb-0"><%= rel.description %></p>
+                  </div>
+                </div>
+              </a>
+            </div>
+          <% }) %>
+        </div>
+      </div>
+    <% } %>
+  </div>
+</section>
