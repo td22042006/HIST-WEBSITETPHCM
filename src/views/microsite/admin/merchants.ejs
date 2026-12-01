@@ -1,0 +1,143 @@
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+  <div>
+    <h4 class="fw-bold mb-1">Chủ Bán Hàng &amp; Người Dùng — <%= locality.name %></h4>
+    <p class="mb-0 text-muted small">Cấp tài khoản Chủ bán hàng và <strong>duyệt hồ sơ đăng ký bán hàng</strong> trước khi họ được phép đăng bán lên Shop.</p>
+  </div>
+  <button class="btn btn-admin-primary rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#merchantModal">
+    <i class="bi bi-person-plus-fill me-1"></i> Cấp Tài Khoản Chủ Bán Hàng
+  </button>
+</div>
+
+<!-- Merchants Approval & List -->
+<div class="admin-table mb-4">
+  <table class="table table-borderless mb-0">
+    <thead>
+      <tr>
+        <th>Chủ tài khoản</th>
+        <th>Hồ sơ đăng ký bán hàng</th>
+        <th>Trạng thái duyệt</th>
+        <th>Thao tác duyệt / quản lý</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (merchants.length === 0) { %>
+        <tr><td colspan="4" class="text-center text-muted py-4 small">Chưa có tài khoản Chủ bán hàng nào tại địa phương này.</td></tr>
+      <% } else { %>
+        <% merchants.forEach(m => { %>
+          <tr>
+            <td>
+              <div class="fw-bold small"><%= m.full_name %></div>
+              <div class="text-muted" style="font-size:0.75rem;"><%= m.email %></div>
+            </td>
+            <td>
+              <% if (m.shop_name) { %>
+                <div class="fw-bold text-dark small"><i class="bi bi-shop text-danger me-1"></i><%= m.shop_name %></div>
+                <div class="text-muted" style="font-size:0.75rem;">SĐT: <%= m.shop_phone %> · <%= m.shop_category %></div>
+                <div class="text-secondary" style="font-size:0.75rem;"><%= m.shop_desc %></div>
+              <% } else { %>
+                <span class="text-muted small fst-italic">Tài khoản mới được cấp, chưa nộp đơn đăng ký gian hàng.</span>
+              <% } %>
+            </td>
+            <td>
+              <% if (m.merchant_status === 'approved') { %>
+                <span class="badge bg-success rounded-pill px-3 py-1.5">Đã duyệt bán ✓</span>
+              <% } else if (m.merchant_status === 'pending') { %>
+                <span class="badge bg-warning text-dark rounded-pill px-3 py-1.5">Chờ duyệt bán</span>
+              <% } else if (m.merchant_status === 'rejected') { %>
+                <span class="badge bg-danger rounded-pill px-3 py-1.5">Từ chối</span>
+              <% } else { %>
+                <span class="badge bg-secondary rounded-pill px-3 py-1.5">Chưa đăng ký</span>
+              <% } %>
+            </td>
+            <td>
+              <div class="d-flex flex-wrap gap-1">
+                <% if (m.merchant_status !== 'approved') { %>
+                  <button class="btn btn-sm btn-success rounded-pill px-3 fw-bold" onclick="reviewMerchant('<%= m.id %>', 'approve')">
+                    <i class="bi bi-check-lg"></i> Duyệt cho bán
+                  </button>
+                <% } %>
+                <% if (m.merchant_status === 'pending' || m.merchant_status === 'approved') { %>
+                  <button class="btn btn-sm btn-outline-warning rounded-pill px-3 fw-bold" onclick="reviewMerchant('<%= m.id %>', 'reject')">
+                    Thu hồi / Từ chối
+                  </button>
+                <% } %>
+                <button class="btn btn-sm btn-outline-danger rounded-pill px-2" onclick="deleteMerchant('<%= m.id %>')"><i class="bi bi-trash"></i></button>
+              </div>
+            </td>
+          </tr>
+        <% }) %>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+
+<!-- Check-in Visitors Summary -->
+<h5 class="fw-bold mb-3">Du khách đã Check-in tại <%= locality.name %></h5>
+<div class="admin-table">
+  <table class="table table-borderless mb-0">
+    <thead><tr><th>Du khách</th><th>Số điểm đã Check-in</th><th>Lần gần nhất</th></tr></thead>
+    <tbody>
+      <% if (checkins.length === 0) { %>
+        <tr><td colspan="3" class="text-center text-muted py-4 small">Chưa có lượt check-in nào.</td></tr>
+      <% } else { %>
+        <% checkins.forEach(c => { %>
+          <tr>
+            <td class="fw-bold small"><%= c.full_name %></td>
+            <td><span class="badge bg-success rounded-pill"><%= c.total %> điểm</span></td>
+            <td class="small text-muted"><%= new Date(c.last_at).toLocaleString('vi-VN') %></td>
+          </tr>
+        <% }) %>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+
+<!-- Modal Cấp tài khoản Chủ bán hàng -->
+<div class="modal fade" id="merchantModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 rounded-4">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title fw-bold">Cấp Tài Khoản Chủ Bán Hàng</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <form onsubmit="createMerchant(event)">
+        <div class="modal-body">
+          <div class="mb-3"><label class="form-label small fw-bold">Họ tên Chủ bán hàng</label><input type="text" name="full_name" class="form-control admin-input" required placeholder="VD: Cô Ba Đặc Sản" /></div>
+          <div class="mb-3"><label class="form-label small fw-bold">Email đăng nhập</label><input type="email" name="email" class="form-control admin-input" required placeholder="coba@lecolink.vn" /></div>
+          <div class="mb-3"><label class="form-label small fw-bold">Mật khẩu khởi tạo</label><input type="password" name="password" class="form-control admin-input" required value="123456" /></div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="auto_approve" value="1" id="autoApproveCheck">
+            <label class="form-check-label small" for="autoApproveCheck">Duyệt bán ngay (bỏ check để chủ shop tự gửi đơn đăng ký và bạn duyệt sau)</label>
+          </div>
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Hủy</button>
+          <button type="submit" class="btn btn-admin-primary rounded-pill px-4">Cấp Tài Khoản</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  async function createMerchant(e) {
+    e.preventDefault();
+    try {
+      const payload = Object.fromEntries(new FormData(e.target).entries());
+      const res = await window.postLocJson('<%= base %>/api/admin/merchants/create', payload);
+      window.locToast(res.message);
+      setTimeout(() => location.reload(), 600);
+    } catch (err) { alert(err.message); }
+  }
+  async function reviewMerchant(id, decision) {
+    const note = decision === 'reject' ? (prompt('Nhập lý do từ chối (tùy chọn):') || '') : '';
+    const res = await window.postLocJson('<%= base %>/api/admin/merchants/review', { id, decision, note });
+    window.locToast(res.message);
+    setTimeout(() => location.reload(), 500);
+  }
+  async function deleteMerchant(id) {
+    if (!confirm('Xóa tài khoản Chủ bán hàng này?')) return;
+    await window.postLocJson('<%= base %>/api/admin/merchants/delete', { id });
+    location.reload();
+  }
+</script>

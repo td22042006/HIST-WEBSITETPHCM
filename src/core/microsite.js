@@ -196,7 +196,9 @@ function migrateColumns() {
     "ALTER TABLE locality_spots ADD COLUMN checkin_tip TEXT DEFAULT 'Mang trang phục thoải mái để trải nghiệm trọn vẹn.'",
     "ALTER TABLE locality_spots ADD COLUMN points INTEGER DEFAULT 50",
     "ALTER TABLE locality_spots ADD COLUMN likes_base INTEGER DEFAULT 18",
-    "ALTER TABLE locality_reviews ADD COLUMN visitor_key TEXT DEFAULT ''"
+    "ALTER TABLE locality_reviews ADD COLUMN visitor_key TEXT DEFAULT ''",
+    "ALTER TABLE locality_shops ADD COLUMN merchant_id TEXT DEFAULT ''",
+    "ALTER TABLE locality_shops ADD COLUMN approval_status TEXT DEFAULT 'approved'"
   ];
   for (const sql of cols) {
     try { db.exec(sql); } catch (e) { /* exists */ }
@@ -510,19 +512,19 @@ function getEventById(localityId, eventId) {
 }
 
 function getLocalityShops(localityId, q) {
-  let sql = 'SELECT * FROM locality_shops WHERE locality_id = ? AND is_active = 1';
+  let sql = "SELECT * FROM locality_shops WHERE locality_id = ? AND is_active = 1 AND (approval_status = 'approved' OR approval_status IS NULL OR approval_status = '')";
   const params = [localityId];
   if (q && q.trim()) {
     sql += ' AND (LOWER(title) LIKE ? OR LOWER(description) LIKE ? OR LOWER(destination_name) LIKE ?)';
     const like = `%${q.trim().toLowerCase()}%`;
     params.push(like, like, like);
   }
-  sql += ' ORDER BY sort_order ASC';
+  sql += ' ORDER BY sort_order ASC, created_at DESC';
   return all(sql, params);
 }
 
 function getShopById(localityId, shopId) {
-  return get('SELECT * FROM locality_shops WHERE id = ? AND locality_id = ? AND is_active = 1', [shopId, localityId]);
+  return get("SELECT * FROM locality_shops WHERE id = ? AND locality_id = ? AND is_active = 1 AND (approval_status = 'approved' OR approval_status IS NULL OR approval_status = '')", [shopId, localityId]);
 }
 
 function createShopBooking({ localityId, shopId, visitorKey, fullName, phone, quantity, bookingDate, note }) {
@@ -831,12 +833,135 @@ function getLocalityStats(localityId) {
   };
 }
 
+// ─── Seed Default Locality Admins & Sample Merchants ──────────────
+function seedRoleAccounts() {
+  const defaultPwdHash = bcrypt.hashSync('123456', 8);
+  const accounts = [
+    { full_name: 'Admin Chính Quận 1', email: 'admin.quan1@lecolink.vn', role: 'locality_admin', locality_id: 'quan-1', merchant_status: 'none' },
+    { full_name: 'Admin Chính Cần Giờ', email: 'admin.cangio@lecolink.vn', role: 'locality_admin', locality_id: 'can-gio', merchant_status: 'none' },
+    { full_name: 'Admin Chính Củ Chi', email: 'admin.cuchi@lecolink.vn', role: 'locality_admin', locality_id: 'cu-chi', merchant_status: 'none' },
+    { full_name: 'Admin Chính Quận 4', email: 'admin.quan4@lecolink.vn', role: 'locality_admin', locality_id: 'quan-4', merchant_status: 'none' },
+    { full_name: 'Admin Chính Thủ Đức', email: 'admin.thuduc@lecolink.vn', role: 'locality_admin', locality_id: 'thu-duc', merchant_status: 'none' },
+    {
+      full_name: 'Chủ Gian Hàng Cà Phê Q1',
+      email: 'shop.quan1@lecolink.vn',
+      role: 'merchant',
+      locality_id: 'quan-1',
+      merchant_status: 'pending',
+      shop_name: 'Tiệm Cà Phê Di Sản Bến Thành',
+      shop_phone: '0909123456',
+      shop_category: 'Đặc sản & Workshop',
+      shop_desc: 'Cung cấp cà phê rang mộc và trải nghiệm pha phin truyền thống ngay trung tâm Quận 1.'
+    },
+    {
+      full_name: 'Chủ Shop Đặc Sản Cần Giờ',
+      email: 'shop.cangio@lecolink.vn',
+      role: 'merchant',
+      locality_id: 'can-gio',
+      merchant_status: 'unregistered',
+      shop_name: '',
+      shop_phone: '',
+      shop_category: '',
+      shop_desc: ''
+    }
+  ];
+
+  for (const acc of accounts) {
+    const existing = get('SELECT id FROM users WHERE lower(email) = ?', [acc.email]);
+    if (!existing) {
+      run(
+        `INSERT INTO users (id, full_name, email, password, role, is_active, locality_id, merchant_status, shop_name, shop_phone, shop_category, shop_desc)
+         VALUES (?, ?, ?, ?, ?, 1, ?, ?, ?, ?, ?, ?)`,
+        [
+          uuidv4(), acc.full_name, acc.email, defaultPwdHash, acc.role,
+          acc.locality_id, acc.merchant_status,
+          acc.shop_name || '', acc.shop_phone || '', acc.shop_category || '', acc.shop_desc || ''
+        ]
+      );
+    }
+  }
+}
+
+// ─── Locality Admin & Merchant Helpers ────────────────────────────
+function getAdminLocalityStats(localityId) {
+  const spots = get('SELECT COUNT(*) as c FROM locality_spots WHERE locality_id = ?', [localityId])?.c || 0;
+  const shops = get('SELECT COUNT(*) as c FROM locality_shops WHERE locality_id = ?', [localityId])?.c || 0;
+  const events = get('SELECT COUNT(*) as c FROM locality_events WHERE locality_id = ?', [localityId])?.c || 0;
+  const reviews = get('SELECT COUNT(*) as c FROM locality_reviews WHERE locality_id = ?', [localityId])?.c || 0;
+  const bookings = get('SELECT COUNT(*) as c FROM locality_shop_bookings WHERE locality_id = ?', [localityId])?.c || 0;
+  const checkins = get('SELECT COUNT(*) as c FROM locality_checkins WHERE locality_id = ?', [localityId])?.c || 0;
+  const pendingMerchants = get("SELECT COUNT(*) as c FROM users WHERE locality_id = ? AND role = 'merchant' AND merchant_status = 'pending'", [localityId])?.c || 0;
+  const pendingProducts = get("SELECT COUNT(*) as c FROM locality_shops WHERE locality_id = ? AND approval_status = 'pending'", [localityId])?.c || 0;
+  const merchants = get("SELECT COUNT(*) as c FROM users WHERE locality_id = ? AND role = 'merchant'", [localityId])?.c || 0;
+  return { spots, shops, events, reviews, bookings, checkins, pendingMerchants, pendingProducts, merchants };
+}
+
+function getAllLocalityOverviewStats() {
+  const locs = all('SELECT * FROM localities ORDER BY sort_order ASC');
+  return locs.map((l) => {
+    const mainAdmin = get("SELECT id, full_name, email FROM users WHERE locality_id = ? AND role = 'locality_admin' LIMIT 1", [l.id]);
+    const stats = getAdminLocalityStats(l.id);
+    return { ...l, mainAdmin, stats };
+  });
+}
+
+function getLocalityMerchants(localityId) {
+  return all("SELECT id, full_name, email, role, is_active, locality_id, merchant_status, shop_name, shop_phone, shop_category, shop_desc, merchant_note, created_at FROM users WHERE locality_id = ? AND role = 'merchant' ORDER BY created_at DESC", [localityId]);
+}
+
+function getAdminLocalityShops(localityId) {
+  return all(`
+    SELECT s.*, u.full_name as merchant_name, u.shop_name as merchant_shop_name, u.email as merchant_email
+    FROM locality_shops s
+    LEFT JOIN users u ON u.id = s.merchant_id
+    WHERE s.locality_id = ?
+    ORDER BY CASE WHEN s.approval_status = 'pending' THEN 0 ELSE 1 END, s.sort_order ASC, s.created_at DESC
+  `, [localityId]);
+}
+
+function getMerchantById(userId) {
+  return get('SELECT id, full_name, email, role, is_active, locality_id, merchant_status, shop_name, shop_phone, shop_category, shop_desc, merchant_note, created_at FROM users WHERE id = ?', [userId]);
+}
+
+function getMerchantShops(merchantId) {
+  return all('SELECT * FROM locality_shops WHERE merchant_id = ? ORDER BY created_at DESC', [merchantId]);
+}
+
+function getMerchantBookings(localityId, merchantId) {
+  return all(`
+    SELECT b.*, s.title as shop_title, s.price as shop_price
+    FROM locality_shop_bookings b
+    JOIN locality_shops s ON s.id = b.shop_id
+    WHERE b.locality_id = ? AND s.merchant_id = ?
+    ORDER BY b.created_at DESC
+  `, [localityId, merchantId]);
+}
+
+function getLocalityAllBookings(localityId) {
+  return all(`
+    SELECT b.*, s.title as shop_title, s.price as shop_price
+    FROM locality_shop_bookings b
+    JOIN locality_shops s ON s.id = b.shop_id
+    WHERE b.locality_id = ?
+    ORDER BY b.created_at DESC
+  `, [localityId]);
+}
+
+function getLocalityChatThreads(localityId) {
+  const keys = all('SELECT visitor_key, MAX(sender_name) as sender_name, MAX(created_at) as last_at FROM locality_chat_messages WHERE locality_id = ? GROUP BY visitor_key ORDER BY last_at DESC', [localityId]);
+  return keys.map(k => ({
+    ...k,
+    messages: getChatMessages(localityId, k.visitor_key)
+  }));
+}
+
 // ─── Init ─────────────────────────────────────────────────────────
 initMicrositeSchema();
 migrateColumns();
 seedBaseMicrositeData();
 seedShopsAndEvents();
 migrateMicrositeAssets();
+seedRoleAccounts();
 
 module.exports = {
   getLocalityBySlug,
@@ -872,5 +997,14 @@ module.exports = {
   getVisitorById,
   getChatMessages,
   addChatMessage,
-  getLocalityStats
+  getLocalityStats,
+  getAdminLocalityStats,
+  getAllLocalityOverviewStats,
+  getLocalityMerchants,
+  getAdminLocalityShops,
+  getMerchantById,
+  getMerchantShops,
+  getMerchantBookings,
+  getLocalityAllBookings,
+  getLocalityChatThreads
 };

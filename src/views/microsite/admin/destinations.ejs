@@ -1,0 +1,117 @@
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+  <div>
+    <h4 class="fw-bold mb-1">Quản lý Địa điểm — <%= locality.name %></h4>
+    <p class="mb-0 text-muted small">Thêm, sửa, xóa các điểm dừng chân xuất hiện ở Khám phá &amp; Bản đồ địa phương.</p>
+  </div>
+  <button class="btn btn-admin-primary rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#spotModal" onclick="openSpotModal()">
+    <i class="bi bi-plus-lg me-1"></i> Thêm Địa Điểm
+  </button>
+</div>
+
+<div class="admin-table">
+  <table class="table table-borderless mb-0">
+    <thead>
+      <tr><th>Địa điểm</th><th>Loại hình</th><th>Điểm thưởng</th><th>Hiển thị</th><th>Thao tác</th></tr>
+    </thead>
+    <tbody>
+      <% spots.forEach(s => { %>
+        <tr>
+          <td>
+            <div class="d-flex align-items-center gap-2">
+              <img src="<%= s.cover_image || '/images/hero/hcmc-skyline.jpg' %>" class="rounded-3 object-fit-cover" style="width:52px;height:40px;">
+              <div>
+                <div class="fw-bold small"><%= s.name %></div>
+                <div class="text-muted" style="font-size:0.74rem;"><%= s.open_hours %> · <%= s.cost %></div>
+              </div>
+            </div>
+          </td>
+          <td><span class="badge bg-light text-dark border rounded-pill"><%= s.type %></span></td>
+          <td class="fw-bold text-success">+<%= s.points || 50 %> XP</td>
+          <td><span class="badge rounded-pill <%= s.is_active ? 'bg-success' : 'bg-secondary' %>"><%= s.is_active ? 'Hiển thị' : 'Ẩn' %></span></td>
+          <td>
+            <button class="btn btn-sm btn-outline-primary rounded-pill px-3 me-1" data-item="<%= encodeURIComponent(JSON.stringify(s)) %>" onclick="editSpot(this)"><i class="bi bi-pencil"></i></button>
+            <button class="btn btn-sm btn-outline-danger rounded-pill px-3" onclick="deleteSpot('<%= s.id %>')"><i class="bi bi-trash"></i></button>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<div class="modal fade" id="spotModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content border-0 rounded-4">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title fw-bold" id="spotModalTitle">Thêm Địa Điểm</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <form id="spotForm" onsubmit="saveSpot(event)">
+        <div class="modal-body">
+          <input type="hidden" id="s_id" name="id" />
+          <div class="row g-3">
+            <div class="col-md-7"><label class="form-label small fw-bold">Tên địa điểm</label><input type="text" id="s_name" name="name" class="form-control admin-input" required /></div>
+            <div class="col-md-3">
+              <label class="form-label small fw-bold">Loại hình</label>
+              <select id="s_type" name="type" class="form-select admin-input">
+                <option value="culture">Văn hóa & Di sản</option>
+                <option value="nature">Sinh thái</option>
+                <option value="temple">Tâm linh</option>
+                <option value="craft">Làng nghề & Ẩm thực</option>
+              </select>
+            </div>
+            <div class="col-md-2"><label class="form-label small fw-bold">Điểm XP</label><input type="number" id="s_points" name="points" class="form-control admin-input" value="50" /></div>
+            <div class="col-md-12"><label class="form-label small fw-bold">Ảnh bìa (URL)</label><input type="text" id="s_cover" name="cover_image" class="form-control admin-input" placeholder="https://..." /></div>
+            <div class="col-md-6"><label class="form-label small fw-bold">Giờ mở cửa</label><input type="text" id="s_hours" name="open_hours" class="form-control admin-input" value="7:00–17:00" /></div>
+            <div class="col-md-6"><label class="form-label small fw-bold">Chi phí</label><input type="text" id="s_cost" name="cost" class="form-control admin-input" value="Miễn phí" /></div>
+            <div class="col-md-6"><label class="form-label small fw-bold">Latitude</label><input type="text" id="s_lat" name="lat" class="form-control admin-input" value="<%= locality.lat %>" /></div>
+            <div class="col-md-6"><label class="form-label small fw-bold">Longitude</label><input type="text" id="s_lng" name="lng" class="form-control admin-input" value="<%= locality.lng %>" /></div>
+            <div class="col-12"><label class="form-label small fw-bold">Mô tả ngắn</label><input type="text" id="s_desc" name="description" class="form-control admin-input" /></div>
+            <div class="col-12"><label class="form-label small fw-bold">Câu chuyện văn hóa chi tiết</label><textarea id="s_story" name="story" rows="4" class="form-control admin-input"></textarea></div>
+          </div>
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Hủy</button>
+          <button type="submit" class="btn btn-admin-primary rounded-pill px-4">Lưu Địa Điểm</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openSpotModal() {
+    document.getElementById('spotModalTitle').textContent = 'Thêm Địa Điểm Mới';
+    document.getElementById('spotForm').reset();
+    document.getElementById('s_id').value = '';
+  }
+  function editSpot(btn) {
+    const s = JSON.parse(decodeURIComponent(btn.dataset.item));
+    document.getElementById('spotModalTitle').textContent = 'Sửa: ' + s.name;
+    document.getElementById('s_id').value = s.id;
+    document.getElementById('s_name').value = s.name;
+    document.getElementById('s_type').value = s.type || 'culture';
+    document.getElementById('s_points').value = s.points || 50;
+    document.getElementById('s_cover').value = s.cover_image || '';
+    document.getElementById('s_hours').value = s.open_hours || '';
+    document.getElementById('s_cost').value = s.cost || '';
+    document.getElementById('s_lat').value = s.lat || '';
+    document.getElementById('s_lng').value = s.lng || '';
+    document.getElementById('s_desc').value = s.description || '';
+    document.getElementById('s_story').value = s.story || '';
+    bootstrap.Modal.getOrCreateInstance(document.getElementById('spotModal')).show();
+  }
+  async function saveSpot(e) {
+    e.preventDefault();
+    try {
+      const payload = Object.fromEntries(new FormData(e.target).entries());
+      const res = await window.postLocJson('<%= base %>/api/admin/destinations/save', payload);
+      window.locToast(res.message);
+      setTimeout(() => location.reload(), 500);
+    } catch (err) { alert(err.message); }
+  }
+  async function deleteSpot(id) {
+    if (!confirm('Xóa địa điểm này?')) return;
+    await window.postLocJson('<%= base %>/api/admin/destinations/delete', { id });
+    location.reload();
+  }
+</script>

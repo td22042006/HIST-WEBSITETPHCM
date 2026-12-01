@@ -1,0 +1,135 @@
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+  <div>
+    <h4 class="fw-bold mb-1">Quản lý Shop &amp; Đơn Đặt — <%= locality.name %></h4>
+    <p class="mb-0 text-muted small">Quản lý các sản phẩm/workshop địa phương và các mặt hàng từ Chủ bán hàng.</p>
+  </div>
+  <button class="btn btn-admin-primary rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#shopModal" onclick="openShopModal()">
+    <i class="bi bi-plus-lg me-1"></i> Thêm Sản Phẩm Shop
+  </button>
+</div>
+
+<div class="admin-table mb-4">
+  <table class="table table-borderless mb-0">
+    <thead>
+      <tr><th>Sản phẩm / Workshop</th><th>Giá bán</th><th>Chủ bán hàng</th><th>Trạng thái</th><th>Thao tác</th></tr>
+    </thead>
+    <tbody>
+      <% shops.forEach(s => { %>
+        <tr>
+          <td>
+            <div class="d-flex align-items-center gap-2">
+              <img src="<%= s.image || '/images/hero/hcmc-skyline.jpg' %>" class="rounded-3 object-fit-cover" style="width:48px;height:48px;">
+              <div>
+                <div class="fw-bold small"><%= s.title %></div>
+                <div class="text-muted" style="font-size:0.74rem;"><%= s.destination_name %> · <%= s.duration %></div>
+              </div>
+            </div>
+          </td>
+          <td class="fw-bold"><%= new Intl.NumberFormat('vi-VN').format(s.price || 0) %>đ</td>
+          <td class="small"><%= s.merchant_shop_name || s.merchant_name || 'Admin Địa phương' %></td>
+          <td>
+            <span class="badge rounded-pill <%= s.approval_status === 'rejected' ? 'bg-danger' : (s.approval_status === 'pending' ? 'bg-warning text-dark' : 'bg-success') %>">
+              <%= s.approval_status === 'rejected' ? 'Từ chối' : (s.approval_status === 'pending' ? 'Chờ duyệt' : 'Đang bán') %>
+            </span>
+          </td>
+          <td>
+            <% if (s.approval_status === 'pending') { %>
+              <button class="btn btn-sm btn-success rounded-pill px-2 me-1" onclick="approveShop('<%= s.id %>', 'approved')">Duyệt</button>
+            <% } %>
+            <button class="btn btn-sm btn-outline-primary rounded-pill px-3 me-1" data-item="<%= encodeURIComponent(JSON.stringify(s)) %>" onclick="editShop(this)"><i class="bi bi-pencil"></i></button>
+            <button class="btn btn-sm btn-outline-danger rounded-pill px-3" onclick="deleteShop('<%= s.id %>')"><i class="bi bi-trash"></i></button>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<h5 class="fw-bold mb-3">Đơn đặt của Du khách (<%= bookings.length %>)</h5>
+<div class="admin-table">
+  <table class="table table-borderless mb-0">
+    <thead><tr><th>Khách hàng</th><th>Sản phẩm</th><th>Số lượng</th><th>Ngày nhận</th><th>Trạng thái</th></tr></thead>
+    <tbody>
+      <% if (bookings.length === 0) { %>
+        <tr><td colspan="5" class="text-center text-muted py-4 small">Chưa có đơn đặt nào.</td></tr>
+      <% } else { %>
+        <% bookings.forEach(b => { %>
+          <tr>
+            <td><div class="fw-bold small"><%= b.full_name %></div><div class="text-muted" style="font-size:0.74rem;"><%= b.phone %></div></td>
+            <td class="small"><%= b.shop_title %></td>
+            <td><%= b.quantity %></td>
+            <td class="small"><%= b.booking_date %></td>
+            <td><span class="badge rounded-pill <%= b.status === 'cancelled' ? 'bg-secondary' : 'bg-success' %>"><%= b.status %></span></td>
+          </tr>
+        <% }) %>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+
+<div class="modal fade" id="shopModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 rounded-4">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title fw-bold" id="shopModalTitle">Thêm Sản Phẩm Shop</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <form id="shopForm" onsubmit="saveShop(event)">
+        <div class="modal-body">
+          <input type="hidden" id="sh_id" name="id" />
+          <div class="mb-3"><label class="form-label small fw-bold">Tên sản phẩm / Workshop</label><input type="text" id="sh_title" name="title" class="form-control admin-input" required /></div>
+          <div class="row g-2 mb-3">
+            <div class="col-6"><label class="form-label small fw-bold">Giá bán (VNĐ)</label><input type="number" id="sh_price" name="price" class="form-control admin-input" value="150000" /></div>
+            <div class="col-6"><label class="form-label small fw-bold">Quy cách / Thời lượng</label><input type="text" id="sh_dur" name="duration" class="form-control admin-input" value="Quy cách chuẩn" /></div>
+          </div>
+          <div class="mb-3"><label class="form-label small fw-bold">Địa điểm gắn thẻ</label><input type="text" id="sh_dest" name="destination_name" class="form-control admin-input" value="<%= locality.name %>" /></div>
+          <div class="mb-3"><label class="form-label small fw-bold">Ảnh sản phẩm (URL)</label><input type="text" id="sh_img" name="image" class="form-control admin-input" placeholder="https://..." /></div>
+          <div class="mb-0"><label class="form-label small fw-bold">Mô tả chi tiết</label><textarea id="sh_desc" name="description" rows="3" class="form-control admin-input"></textarea></div>
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Hủy</button>
+          <button type="submit" class="btn btn-admin-primary rounded-pill px-4">Lưu Sản Phẩm</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openShopModal() {
+    document.getElementById('shopModalTitle').textContent = 'Thêm Sản Phẩm Shop';
+    document.getElementById('shopForm').reset();
+    document.getElementById('sh_id').value = '';
+  }
+  function editShop(btn) {
+    const s = JSON.parse(decodeURIComponent(btn.dataset.item));
+    document.getElementById('shopModalTitle').textContent = 'Sửa: ' + s.title;
+    document.getElementById('sh_id').value = s.id;
+    document.getElementById('sh_title').value = s.title;
+    document.getElementById('sh_price').value = s.price || 0;
+    document.getElementById('sh_dur').value = s.duration || '';
+    document.getElementById('sh_dest').value = s.destination_name || '';
+    document.getElementById('sh_img').value = s.image || '';
+    document.getElementById('sh_desc').value = s.description || '';
+    bootstrap.Modal.getOrCreateInstance(document.getElementById('shopModal')).show();
+  }
+  async function saveShop(e) {
+    e.preventDefault();
+    try {
+      const payload = Object.fromEntries(new FormData(e.target).entries());
+      const res = await window.postLocJson('<%= base %>/api/admin/shops/save', payload);
+      window.locToast(res.message);
+      setTimeout(() => location.reload(), 500);
+    } catch (err) { alert(err.message); }
+  }
+  async function approveShop(id, status) {
+    const res = await window.postLocJson('<%= base %>/api/admin/shops/approve', { id, status });
+    window.locToast(res.message);
+    setTimeout(() => location.reload(), 400);
+  }
+  async function deleteShop(id) {
+    if (!confirm('Xóa sản phẩm này?')) return;
+    await window.postLocJson('<%= base %>/api/admin/shops/delete', { id });
+    location.reload();
+  }
+</script>

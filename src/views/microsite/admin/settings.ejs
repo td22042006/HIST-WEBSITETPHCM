@@ -1,0 +1,32 @@
+<div class="mb-4">
+  <h4 class="fw-bold mb-1">Cài Đặt Web — <%= locality.name %></h4>
+  <p class="mb-0 text-muted small">Tùy chỉnh tên gọi, slogan, giờ mở cửa, chi phí và nội dung giới thiệu trang địa phương.</p>
+</div>
+
+<div class="card border-0 rounded-4 p-4 bg-white shadow-sm">
+  <form onsubmit="saveSettings(event)">
+    <div class="row g-3">
+      <div class="col-md-6"><label class="form-label small fw-bold">Tên địa phương</label><input type="text" name="name" class="form-control admin-input" value="<%= locality.name %>" required /></div>
+      <div class="col-md-6"><label class="form-label small fw-bold">Khu vực</label><input type="text" name="area" class="form-control admin-input" value="<%= locality.area %>" /></div>
+      <div class="col-md-4"><label class="form-label small fw-bold">Khẩu hiệu / Phân loại</label><input type="text" name="category" class="form-control admin-input" value="<%= locality.category %>" /></div>
+      <div class="col-md-4"><label class="form-label small fw-bold">Giờ mở cửa</label><input type="text" name="open_hours" class="form-control admin-input" value="<%= locality.open_hours %>" /></div>
+      <div class="col-md-4"><label class="form-label small fw-bold">Chi phí tham khảo</label><input type="text" name="cost" class="form-control admin-input" value="<%= locality.cost %>" /></div>
+      <div class="col-md-6"><label class="form-label small fw-bold">Thời điểm đẹp nhất</label><input type="text" name="best_time" class="form-control admin-input" value="<%= locality.best_time %>" /></div>
+      <div class="col-md-6"><label class="form-label small fw-bold">Ảnh bìa chính (URL)</label><input type="text" name="image" class="form-control admin-input" value="<%= locality.image %>" /></div>
+      <div class="col-12"><label class="form-label small fw-bold">Mô tả ngắn</label><input type="text" name="description" class="form-control admin-input" value="<%= locality.description %>" /></div>
+      <div class="col-12"><label class="form-label small fw-bold">Câu chuyện địa phương</label><textarea name="story" rows="5" class="form-control admin-input"><%= locality.story %></textarea></div>
+      <div class="col-12 pt-2">
+        <button type="submit" class="btn btn-admin-primary rounded-pill px-5 py-2.5"><i class="bi bi-check2-circle me-1"></i> Lưu Cài Đặt</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<script>
+  async function saveSettings(e) {
+    e.preventDefault();
+    const payload = Object.fromEntries(new FormData(e.target).entries());
+    const res = await window.postLocJson('<%= base %>/api/admin/settings', payload);
+    window.locToast(res.message);
+  }
+</script>

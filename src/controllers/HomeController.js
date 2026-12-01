@@ -1,5 +1,6 @@
 const { v4: uuidv4 } = require('uuid');
 const db = require('../core/database');
+const microsite = require('../core/microsite');
 
 const HomeController = {
   index: (_req, res) => {
@@ -182,6 +183,46 @@ const HomeController = {
       success: true,
       data: db.getPublicSiteData()
     });
+  },
+
+  // ── City-Gate Visitor Login (Single Sign-On for all localities) ──
+  visitorLoginPage: (req, res) => {
+    const nextUrl = req.query.next || '';
+    if (req.session?.visitor) {
+      return res.redirect(nextUrl && nextUrl.startsWith('/') ? nextUrl : '/dia-phuong');
+    }
+    const siteData = db.getPublicSiteData();
+    res.render('pages/visitor_login', {
+      layout: 'layouts/main',
+      activePage: 'login',
+      title: 'Đăng nhập Du khách — LECO-LINK TP.HCM',
+      siteData,
+      nextUrl,
+      error: req.query.error || ''
+    });
+  },
+
+  handleVisitorLogin: (req, res) => {
+    const nextUrl = req.body.next || '';
+    const safeNext = nextUrl && nextUrl.startsWith('/') && !nextUrl.startsWith('//') ? nextUrl : '/dia-phuong';
+
+    if (req.body.demo === '1') {
+      const user = microsite.getOrCreateDemoVisitor();
+      req.session.visitor = { id: user.id, full_name: user.full_name, email: user.email, avatar: user.avatar };
+      return res.redirect(safeNext);
+    }
+
+    const { user, error } = microsite.registerOrLoginVisitor(req.body);
+    if (error || !user) {
+      return res.redirect(`/dang-nhap?error=${encodeURIComponent(error || 'Đăng nhập thất bại')}&next=${encodeURIComponent(nextUrl)}`);
+    }
+    req.session.visitor = { id: user.id, full_name: user.full_name, email: user.email, avatar: user.avatar };
+    return res.redirect(safeNext);
+  },
+
+  visitorLogout: (req, res) => {
+    if (req.session) delete req.session.visitor;
+    return res.redirect('/');
   }
 };
 

@@ -71,8 +71,19 @@
       </ul>
     </div>
 
-    <!-- Right: Back Portal + VN/EN + Auth -->
+    <!-- Right: Back Portal + Admin/Merchant Shortcut + VN/EN + Visitor -->
     <div class="d-flex align-items-center gap-2 ms-auto flex-shrink-0">
+      <% if (typeof adminUser !== 'undefined' && adminUser) { %>
+        <% if (adminUser.role === 'admin' || (adminUser.role === 'locality_admin' && adminUser.locality_id === locality.id)) { %>
+          <a href="<%= base %>/admin" class="btn btn-sm btn-warning rounded-pill px-2.5 py-1 fw-bold text-dark d-none d-lg-inline-flex align-items-center gap-1" style="font-size: 0.72rem;">
+            <i class="bi bi-sliders"></i> Quản trị
+          </a>
+        <% } else if (adminUser.role === 'merchant' && adminUser.locality_id === locality.id) { %>
+          <a href="<%= base %>/merchant" class="btn btn-sm btn-success rounded-pill px-2.5 py-1 fw-bold text-white d-none d-lg-inline-flex align-items-center gap-1" style="font-size: 0.72rem;">
+            <i class="bi bi-shop"></i> Kênh Bán Hàng
+          </a>
+        <% } %>
+      <% } %>
       <a href="/" class="btn btn-sm btn-light border rounded-pill px-2.5 py-1 d-none d-lg-inline-flex align-items-center gap-1 fw-semibold text-muted" style="font-size: 0.72rem;" title="Quay về cổng LECO-LINK TP.HCM">
         <i class="bi bi-grid-fill text-danger"></i> LECO-LINK
       </a>
@@ -107,11 +118,11 @@
             <li><a class="dropdown-item py-2 rounded-2" href="<%= base %>/my-shops"><i class="bi bi-bag-check me-2 text-primary"></i>Đơn đặt Shop</a></li>
             <li><a class="dropdown-item py-2 rounded-2" href="<%= base %>/ho-tro"><i class="bi bi-chat-heart me-2 text-danger"></i>Hộp thư hỗ trợ</a></li>
             <li><hr class="dropdown-divider my-1"></li>
-            <li><a class="dropdown-item py-2 rounded-2 text-danger" href="<%= base %>/dang-xuat"><i class="bi bi-box-arrow-right me-2"></i>Đăng xuất</a></li>
+            <li><a class="dropdown-item py-2 rounded-2 text-danger" href="/dang-xuat"><i class="bi bi-box-arrow-right me-2"></i>Đăng xuất</a></li>
           </ul>
         </div>
       <% } else { %>
-        <a href="<%= base %>/dang-nhap" class="btn btn-premium rounded-pill px-3 px-md-4 py-2 fw-bold" style="font-size: 0.82rem;">Đăng nhập</a>
+        <a href="/dang-nhap?next=<%= encodeURIComponent(base + '/') %>" class="btn btn-premium rounded-pill px-3 px-md-4 py-2 fw-bold" style="font-size: 0.82rem;">Đăng nhập TP</a>
       <% } %>
     </div>
   </div>

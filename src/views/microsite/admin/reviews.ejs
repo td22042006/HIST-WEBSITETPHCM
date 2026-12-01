@@ -1,0 +1,35 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h4 class="fw-bold mb-1">Quản lý Cộng đồng — <%= locality.name %></h4>
+    <p class="mb-0 text-muted small">Kiểm duyệt các bài viết và cảm nhận check-in của du khách.</p>
+  </div>
+</div>
+
+<div class="admin-table">
+  <table class="table table-borderless mb-0">
+    <thead><tr><th>Tác giả</th><th>Nội dung</th><th>Đánh giá</th><th>Ngày đăng</th><th>Thao tác</th></tr></thead>
+    <tbody>
+      <% if (reviews.length === 0) { %>
+        <tr><td colspan="5" class="text-center text-muted py-4 small">Chưa có bài viết nào.</td></tr>
+      <% } else { %>
+        <% reviews.forEach(r => { %>
+          <tr>
+            <td class="fw-bold small"><%= r.full_name %></td>
+            <td class="small" style="max-width:360px;"><%= r.content %></td>
+            <td class="text-warning small"><%= '★'.repeat(r.rating || 5) %></td>
+            <td class="small text-muted"><%= new Date(r.created_at).toLocaleDateString('vi-VN') %></td>
+            <td><button class="btn btn-sm btn-outline-danger rounded-pill px-3" onclick="delRev('<%= r.id %>')"><i class="bi bi-trash"></i></button></td>
+          </tr>
+        <% }) %>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+
+<script>
+  async function delRev(id) {
+    if (!confirm('Xóa bài viết cộng đồng này?')) return;
+    await window.postLocJson('<%= base %>/api/admin/reviews/delete', { id });
+    location.reload();
+  }
+</script>

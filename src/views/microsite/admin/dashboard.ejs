@@ -1,0 +1,110 @@
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+  <div>
+    <h4 class="fw-bold mb-1">Dashboard Quản Trị — <%= locality.name %></h4>
+    <p class="mb-0 text-muted small">Quản lý toàn bộ địa điểm, chủ bán hàng, shop, sự kiện, cộng đồng và giao diện của địa phương.</p>
+  </div>
+  <a href="<%= base %>/admin/merchants" class="btn btn-admin-primary rounded-pill px-4 py-2">
+    <i class="bi bi-person-check-fill me-1"></i> Duyệt Chủ Bán Hàng (<%= stats.pendingMerchants %>)
+  </a>
+</div>
+
+<% if (stats.pendingMerchants > 0) { %>
+  <div class="alert alert-warning border-0 rounded-4 shadow-sm d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+    <div>
+      <i class="bi bi-bell-fill text-warning me-2"></i>
+      Có <strong><%= stats.pendingMerchants %> tài khoản Chủ bán hàng</strong> vừa gửi đơn đăng ký bán hàng đang chờ bạn phê duyệt!
+    </div>
+    <a href="<%= base %>/admin/merchants" class="btn btn-sm btn-dark rounded-pill px-3 fw-bold">Xem &amp; Duyệt ngay →</a>
+  </div>
+<% } %>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-3 col-6">
+    <div class="stat-card">
+      <div class="d-flex align-items-center gap-3">
+        <div class="stat-icon" style="background:rgba(146,39,36,0.12);color:#922724;"><i class="bi bi-geo-alt-fill"></i></div>
+        <div><h3><%= stats.spots %></h3><small>Địa điểm tham quan</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-6">
+    <div class="stat-card">
+      <div class="d-flex align-items-center gap-3">
+        <div class="stat-icon" style="background:rgba(30,90,62,0.12);color:#1e5a3e;"><i class="bi bi-shop"></i></div>
+        <div><h3><%= stats.shops %></h3><small>Sản phẩm Shop</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-6">
+    <div class="stat-card">
+      <div class="d-flex align-items-center gap-3">
+        <div class="stat-icon" style="background:rgba(217,119,6,0.15);color:#d97706;"><i class="bi bi-people-fill"></i></div>
+        <div><h3><%= stats.merchants %></h3><small>Chủ bán hàng</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 col-6">
+    <div class="stat-card">
+      <div class="d-flex align-items-center gap-3">
+        <div class="stat-icon" style="background:rgba(59,130,246,0.12);color:#3b82f6;"><i class="bi bi-bag-check-fill"></i></div>
+        <div><h3><%= stats.bookings %></h3><small>Đơn đặt Shop</small></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="admin-table admin-table--compact h-100">
+      <div class="p-3 d-flex justify-content-between align-items-center border-bottom">
+        <h6 class="fw-bold mb-0"><i class="bi bi-shop-window me-2 text-warning"></i>Hồ sơ Chủ bán hàng chờ duyệt</h6>
+        <a href="<%= base %>/admin/merchants" class="small fw-semibold text-decoration-none" style="color:var(--admin-primary);">Quản lý →</a>
+      </div>
+      <table class="table table-borderless mb-0">
+        <tbody>
+          <% if (pendingMerchants.length === 0) { %>
+            <tr><td class="text-muted small py-4 text-center">Không có hồ sơ nào đang chờ duyệt.</td></tr>
+          <% } else { %>
+            <% pendingMerchants.forEach(m => { %>
+              <tr>
+                <td>
+                  <div class="fw-bold small"><%= m.shop_name || m.full_name %></div>
+                  <div class="text-muted" style="font-size:0.75rem;"><%= m.email %> · <%= m.shop_phone %></div>
+                </td>
+                <td class="text-end">
+                  <a href="<%= base %>/admin/merchants" class="btn btn-sm btn-admin-primary rounded-pill px-3">Duyệt</a>
+                </td>
+              </tr>
+            <% }) %>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="admin-table admin-table--compact h-100">
+      <div class="p-3 d-flex justify-content-between align-items-center border-bottom">
+        <h6 class="fw-bold mb-0"><i class="bi bi-bag-fill me-2 text-success"></i>Đơn đặt Shop mới nhất</h6>
+        <a href="<%= base %>/admin/shops" class="small fw-semibold text-decoration-none" style="color:var(--admin-primary);">Xem tất cả →</a>
+      </div>
+      <table class="table table-borderless mb-0">
+        <tbody>
+          <% if (recentBookings.length === 0) { %>
+            <tr><td class="text-muted small py-4 text-center">Chưa có đơn đặt nào.</td></tr>
+          <% } else { %>
+            <% recentBookings.forEach(b => { %>
+              <tr>
+                <td>
+                  <div class="fw-bold small"><%= b.shop_title %></div>
+                  <div class="text-muted" style="font-size:0.75rem;"><%= b.full_name %> · SL: <%= b.quantity %> · <%= b.booking_date %></div>
+                </td>
+                <td class="text-end"><span class="badge rounded-pill <%= b.status === 'cancelled' ? 'bg-secondary' : 'bg-success' %>"><%= b.status %></span></td>
+              </tr>
+            <% }) %>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

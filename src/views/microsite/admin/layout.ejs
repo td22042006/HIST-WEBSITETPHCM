@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= typeof title !== 'undefined' ? title : (locality.name + ' Admin') %></title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <style>
+    :root {
+      --sb-width: 260px;
+      --admin-bg: #fcf7f7;
+      --admin-surface: #ffffff;
+      --admin-border: rgba(146,39,36,0.15);
+      --admin-text: #1c0b0a;
+      --admin-muted: #634948;
+      --admin-primary: #922724;
+    }
+    * { box-sizing: border-box; font-family: 'Inter', sans-serif !important; }
+    body { background: var(--admin-bg); color: var(--admin-text); margin: 0; }
+    .admin-wrap { display: flex; min-height: 100vh; }
+    .admin-sb { width: var(--sb-width); background: var(--admin-surface); border-right: 1px solid var(--admin-border); display: flex; flex-direction: column; position: fixed; top: 0; left: 0; height: 100vh; z-index: 100; }
+    .sb-brand { padding: 20px; border-bottom: 1px solid var(--admin-border); }
+    .sb-brand-title { display: flex; align-items: center; gap: 10px; }
+    .sb-brand-mark { width: 34px; height: 34px; border: 1px solid var(--admin-border); border-radius: 9px; background: var(--admin-bg); color: var(--admin-primary); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .sb-brand h5 { font-weight: 800; font-size: 1rem; color: var(--admin-primary); margin: 0; letter-spacing: 0.4px; }
+    .sb-brand small { color: var(--admin-muted); font-size: 0.72rem; display: block; margin-top: 4px; }
+    .sb-nav { padding: 14px 12px; flex-grow: 1; overflow-y: auto; }
+    .sb-label { font-size: 0.65rem; font-weight: 700; color: var(--admin-muted); text-transform: uppercase; letter-spacing: 1.8px; padding: 8px 12px; margin-top: 10px; }
+    .sb-link { display: flex; align-items: center; gap: 10px; padding: 9px 14px; border-radius: 10px; color: var(--admin-muted); text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: all 0.2s; margin-bottom: 2px; }
+    .sb-link:hover { background: rgba(146,39,36,0.06); color: var(--admin-text); }
+    .sb-link.active { background: var(--admin-primary); color: #fff; font-weight: 600; }
+    .sb-link i { font-size: 1.05rem; width: 20px; text-align: center; }
+    .sb-footer { padding: 16px; border-top: 1px solid var(--admin-border); }
+    .admin-main { margin-left: var(--sb-width); flex-grow: 1; min-width: 0; padding: 30px; min-height: 100vh; }
+    .stat-card { background: var(--admin-surface); border: 1px solid var(--admin-border); border-radius: 16px; padding: 20px; }
+    .stat-card .stat-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+    .stat-card h3 { font-weight: 800; font-size: 1.7rem; margin: 0; }
+    .stat-card small { color: var(--admin-muted); font-size: 0.78rem; }
+    .admin-table { background: var(--admin-surface); border: 1px solid var(--admin-border); border-radius: 16px; overflow-x: auto; }
+    .admin-table table { min-width: 650px; margin-bottom: 0; }
+    .admin-table.admin-table--compact table { min-width: 0 !important; width: 100%; }
+    .admin-table th { background: rgba(0,0,0,0.02); color: var(--admin-muted); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 14px 16px; border-bottom: 1px solid var(--admin-border); white-space: nowrap; }
+    .admin-table td { padding: 12px 16px; border-bottom: 1px solid var(--admin-border); font-size: 0.86rem; vertical-align: middle; }
+    .admin-input { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 9px 13px; }
+    .admin-input:focus { border-color: var(--admin-primary); box-shadow: 0 0 0 3px rgba(146,39,36,0.12); outline: none; }
+    .btn-admin-primary { background: var(--admin-primary); color: #fff; border: none; font-weight: 600; }
+    .btn-admin-primary:hover { background: #7f1d1d; color: #fff; }
+    .admin-mobile-topbar { background: var(--admin-surface); border-bottom: 1px solid var(--admin-border); padding: 10px 16px; margin: -16px -16px 20px -16px; position: sticky; top: 0; z-index: 990; }
+    @media (max-width: 991px) {
+      .admin-sb { display: none !important; }
+      .admin-main { margin-left: 0 !important; padding: 16px !important; width: 100% !important; }
+    }
+  </style>
+</head>
+<body>
+  <% const shortTitle = (locality.name || '').split('—')[0].trim().toUpperCase(); %>
+  <div class="admin-wrap">
+    <!-- Sidebar (Bình Lợi Admin Exact Match) -->
+    <aside class="admin-sb">
+      <div class="sb-brand">
+        <div class="sb-brand-title">
+          <span class="sb-brand-mark"><i class="bi bi-buildings"></i></span>
+          <h5><%= shortTitle %> ADMIN</h5>
+        </div>
+        <small>Hệ thống Quản trị Địa phương</small>
+      </div>
+
+      <nav class="sb-nav">
+        <div class="sb-label mt-0">Tổng quan</div>
+        <a href="<%= base %>/admin" class="sb-link <%= adminPage === 'dashboard' ? 'active' : '' %>">
+          <i class="bi bi-grid-1x2-fill"></i> Dashboard
+        </a>
+
+        <div class="sb-label">Quản lý</div>
+        <a href="<%= base %>/admin/merchants" class="sb-link <%= adminPage === 'merchants' ? 'active' : '' %>">
+          <i class="bi bi-people-fill"></i> Người dùng &amp; Chủ Shop
+        </a>
+        <a href="<%= base %>/admin/destinations" class="sb-link <%= adminPage === 'destinations' ? 'active' : '' %>">
+          <i class="bi bi-geo-alt-fill"></i> Địa điểm
+        </a>
+        <a href="<%= base %>/admin/shops" class="sb-link <%= adminPage === 'shops' ? 'active' : '' %>">
+          <i class="bi bi-shop"></i> Shop &amp; Đơn hàng
+        </a>
+        <a href="<%= base %>/admin/reviews" class="sb-link <%= adminPage === 'reviews' ? 'active' : '' %>">
+          <i class="bi bi-chat-heart-fill"></i> Cộng đồng
+        </a>
+        <a href="<%= base %>/admin/chat" class="sb-link <%= adminPage === 'chat' ? 'active' : '' %>">
+          <i class="bi bi-chat-dots-fill"></i> Hộp thư Hỗ trợ
+        </a>
+        <a href="<%= base %>/admin/events" class="sb-link <%= adminPage === 'events' ? 'active' : '' %>">
+          <i class="bi bi-calendar-event-fill"></i> Sự kiện
+        </a>
+
+        <div class="sb-label">Cài đặt</div>
+        <a href="<%= base %>/admin/settings" class="sb-link <%= adminPage === 'settings' ? 'active' : '' %>">
+          <i class="bi bi-gear-fill"></i> Cài đặt Web
+        </a>
+        <a href="<%= base %>/admin/posters" class="sb-link <%= adminPage === 'posters' ? 'active' : '' %>">
+          <i class="bi bi-images"></i> Poster Hero Trang Chủ
+        </a>
+      </nav>
+
+      <div class="sb-footer">
+        <% if (user && user.role === 'admin') { %>
+          <a href="/admin" class="btn btn-warning w-100 rounded-pill btn-sm fw-bold mb-2 text-dark">
+            <i class="bi bi-arrow-left me-1"></i>Quản trị Thành Phố
+          </a>
+        <% } %>
+        <a href="<%= base %>/" target="_blank" class="btn btn-light w-100 rounded-pill btn-sm fw-bold mb-2 border text-dark">
+          <i class="bi bi-box-arrow-up-right me-1"></i>Xem Trang Địa Phương
+        </a>
+        <div class="d-flex align-items-center gap-2 mb-2 mt-1">
+          <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold text-white flex-shrink-0" style="width:34px;height:34px;background:var(--admin-primary);">
+            <%= (user?.full_name || 'A').charAt(0).toUpperCase() %>
+          </div>
+          <div class="min-w-0">
+            <div class="fw-bold text-truncate" style="font-size:0.8rem;"><%= user?.full_name %></div>
+            <div class="text-truncate" style="font-size:0.7rem;color:var(--admin-muted);"><%= user?.email %></div>
+          </div>
+        </div>
+        <a href="/admin/logout" class="btn btn-outline-danger w-100 rounded-pill btn-sm fw-bold">
+          <i class="bi bi-box-arrow-right me-1"></i>Đăng xuất
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="admin-main">
+      <div class="d-lg-none d-flex justify-content-between align-items-center admin-mobile-topbar">
+        <span class="fw-bold" style="color:var(--admin-primary);"><%= shortTitle %> ADMIN</span>
+        <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="offcanvas" data-bs-target="#locAdminOffcanvas"><i class="bi bi-list fs-4"></i></button>
+      </div>
+      <%- body %>
+    </main>
+  </div>
+
+  <!-- Mobile Offcanvas -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="locAdminOffcanvas">
+    <div class="offcanvas-header border-bottom">
+      <h6 class="mb-0 fw-bold" style="color:var(--admin-primary);"><%= shortTitle %> ADMIN</h6>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <nav class="flex-grow-1">
+        <a href="<%= base %>/admin" class="sb-link <%= adminPage === 'dashboard' ? 'active' : '' %>"><i class="bi bi-grid-1x2-fill"></i> Dashboard</a>
+        <a href="<%= base %>/admin/merchants" class="sb-link <%= adminPage === 'merchants' ? 'active' : '' %>"><i class="bi bi-people-fill"></i> Người dùng &amp; Chủ Shop</a>
+        <a href="<%= base %>/admin/destinations" class="sb-link <%= adminPage === 'destinations' ? 'active' : '' %>"><i class="bi bi-geo-alt-fill"></i> Địa điểm</a>
+        <a href="<%= base %>/admin/shops" class="sb-link <%= adminPage === 'shops' ? 'active' : '' %>"><i class="bi bi-shop"></i> Shop &amp; Đơn hàng</a>
+        <a href="<%= base %>/admin/reviews" class="sb-link <%= adminPage === 'reviews' ? 'active' : '' %>"><i class="bi bi-chat-heart-fill"></i> Cộng đồng</a>
+        <a href="<%= base %>/admin/chat" class="sb-link <%= adminPage === 'chat' ? 'active' : '' %>"><i class="bi bi-chat-dots-fill"></i> Hộp thư Hỗ trợ</a>
+        <a href="<%= base %>/admin/events" class="sb-link <%= adminPage === 'events' ? 'active' : '' %>"><i class="bi bi-calendar-event-fill"></i> Sự kiện</a>
+        <a href="<%= base %>/admin/settings" class="sb-link <%= adminPage === 'settings' ? 'active' : '' %>"><i class="bi bi-gear-fill"></i> Cài đặt Web</a>
+        <a href="<%= base %>/admin/posters" class="sb-link <%= adminPage === 'posters' ? 'active' : '' %>"><i class="bi bi-images"></i> Poster Hero</a>
+      </nav>
+      <div class="pt-3 border-top">
+        <% if (user && user.role === 'admin') { %><a href="/admin" class="btn btn-warning w-100 rounded-pill btn-sm fw-bold mb-2">Quản trị Thành Phố</a><% } %>
+        <a href="/admin/logout" class="btn btn-outline-danger w-100 rounded-pill btn-sm fw-bold">Đăng xuất</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 100080;">
+    <div id="locToast" class="toast align-items-center text-white border-0 rounded-4" role="alert" style="background:#0f172a;">
+      <div class="d-flex">
+        <div class="toast-body small fw-semibold" id="locToastBody">Thành công!</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    window.locToast = function(msg) {
+      document.getElementById('locToastBody').textContent = msg;
+      bootstrap.Toast.getOrCreateInstance(document.getElementById('locToast'), { delay: 2500 }).show();
+    };
+    window.postLocJson = async function(url, payload) {
+      const resp = await fetch(url, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await resp.json();
+      if (!data.success) throw new Error(data.message || 'Thao tác thất bại');
+      return data;
+    };
+  </script>
+</body>
+</html>

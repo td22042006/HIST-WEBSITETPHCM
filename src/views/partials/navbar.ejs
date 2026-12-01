@@ -29,10 +29,19 @@
         <button type="button" class="lang-pill active" data-lang="vi">VN</button>
         <button type="button" class="lang-pill" data-lang="en">EN</button>
       </div>
-      <a href="/dia-phuong" class="btn btn-primary btn-nav-cta">
-        Khám Phá Ngay
-      </a>
-      <a href="/admin" class="admin-nav-link" title="Trang Quản trị (Admin)" aria-label="Trang Quản trị">
+      <% if (typeof currentVisitor !== 'undefined' && currentVisitor) { %>
+        <a href="/dia-phuong" class="btn btn-primary btn-nav-cta" title="Đã đăng nhập: <%= currentVisitor.full_name %>">
+          <i class="fa-solid fa-user-check"></i> <%= (currentVisitor.full_name || 'Du khách').split(' ').pop() %>
+        </a>
+        <a href="/dang-xuat" class="admin-nav-link" title="Đăng xuất du khách (<%= currentVisitor.full_name %>)" aria-label="Đăng xuất">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </a>
+      <% } else { %>
+        <a href="/dang-nhap" class="btn btn-primary btn-nav-cta">
+          <i class="fa-solid fa-user"></i> Đăng Nhập
+        </a>
+      <% } %>
+      <a href="/admin" class="admin-nav-link" title="Trang Quản trị & Kênh Bán Hàng" aria-label="Trang Quản trị">
         <i class="fa-solid fa-sliders"></i>
       </a>
       <button type="button" class="hamburger" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="mobile-drawer">
@@ -51,6 +60,10 @@
   <a href="/ban-do" class="mobile-nav-link <%= page === 'map' ? 'active' : '' %>">Bản Đồ TP.HCM</a>
   <a href="/tin-tuc" class="mobile-nav-link <%= page === 'news' ? 'active' : '' %>">Tin Tức</a>
   <a href="/danh-gia" class="mobile-nav-link <%= page === 'reviews' ? 'active' : '' %>">Cảm Nhận Du Khách</a>
-  <a href="/admin" class="mobile-nav-link"><i class="fa-solid fa-sliders"></i> Quản trị CMS</a>
-  <a href="/dia-phuong" class="btn btn-primary" style="margin-top:16px;">Khám Phá Ngay</a>
+  <a href="/admin" class="mobile-nav-link"><i class="fa-solid fa-sliders"></i> Quản trị CMS &amp; Bán hàng</a>
+  <% if (typeof currentVisitor !== 'undefined' && currentVisitor) { %>
+    <a href="/dang-xuat" class="btn btn-outline" style="margin-top:16px;">Đăng xuất (<%= currentVisitor.full_name %>)</a>
+  <% } else { %>
+    <a href="/dang-nhap" class="btn btn-primary" style="margin-top:16px;">Đăng Nhập Du Khách</a>
+  <% } %>
 </nav>

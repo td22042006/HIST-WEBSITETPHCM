@@ -36,6 +36,7 @@ function buildCommonLocals(req, locality, activePage, title) {
     visitor,
     visitorKey,
     user: visitor,
+    adminUser: req.session?.user || null,
     base,
     baseUrl: reqOrigin + base,
     currentPath: req.path,
@@ -401,33 +402,18 @@ const MicrositeController = {
     res.render('microsite/passport', { ...ctx, history, xp, level, nextLevelXp: level * 200, progress, allBadges });
   },
 
-  // ── 10. Visitor Auth, Profile, Support Chat ─────────────────────
+  // ── 10. Visitor Auth (Redirects to City-Gate SSO), Profile, Chat ─
   loginPage: (req, res) => {
-    const locality = resolveLocalityOrRedirect(req, res);
-    if (!locality) return;
-    const ctx = buildCommonLocals(req, locality, 'auth', `Đăng nhập — ${locality.name}`);
-    res.render('microsite/login', { ...ctx, error: req.query.error || '' });
+    return res.redirect(`/dang-nhap?next=${encodeURIComponent(`/dia-phuong/${req.params.slug}/`)}`);
   },
 
   handleLogin: (req, res) => {
-    const locality = microsite.getLocalityBySlug(req.params.slug);
-    if (!locality) return res.redirect('/dia-phuong');
-    if (req.body.demo === '1') {
-      const user = microsite.getOrCreateDemoVisitor();
-      req.session.visitor = { id: user.id, full_name: user.full_name, email: user.email, avatar: user.avatar };
-      return res.redirect(`/dia-phuong/${locality.id}/`);
-    }
-    const { user, error } = microsite.registerOrLoginVisitor(req.body);
-    if (error || !user) {
-      return res.redirect(`/dia-phuong/${locality.id}/dang-nhap?error=${encodeURIComponent(error || 'Lỗi đăng nhập')}`);
-    }
-    req.session.visitor = { id: user.id, full_name: user.full_name, email: user.email, avatar: user.avatar };
-    res.redirect(`/dia-phuong/${locality.id}/`);
+    return res.redirect(`/dang-nhap?next=${encodeURIComponent(`/dia-phuong/${req.params.slug}/`)}`);
   },
 
   logout: (req, res) => {
     if (req.session) delete req.session.visitor;
-    res.redirect(`/dia-phuong/${req.params.slug}/`);
+    res.redirect('/');
   },
 
   profilePage: (req, res) => {

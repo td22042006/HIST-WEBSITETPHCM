@@ -59,7 +59,7 @@
 <!-- Quick Shortcuts + Recent Lists -->
 <div class="row g-4">
   <div class="col-lg-6">
-    <div class="admin-table h-100">
+    <div class="admin-table admin-table--compact h-100">
       <div class="p-3 d-flex justify-content-between align-items-center border-bottom">
         <h6 class="fw-bold mb-0"><i class="bi bi-newspaper me-2 text-primary"></i>Tin tức mới nhất</h6>
         <a href="/admin/news" class="small fw-semibold text-decoration-none" style="color:var(--admin-primary);">Quản lý →</a>
@@ -70,9 +70,9 @@
             <tr>
               <td>
                 <div class="d-flex align-items-center gap-2">
-                  <img src="<%= n.image || '/images/hero/hcmc-skyline.jpg' %>" class="rounded-3" style="width:44px;height:44px;object-fit:cover;">
-                  <div>
-                    <div class="fw-bold small text-truncate" style="max-width:300px;"><%= n.title %></div>
+                  <img src="<%= n.image || '/images/hero/hcmc-skyline.jpg' %>" onerror="this.onerror=null;this.src='/images/hero/hcmc-skyline.jpg';" class="rounded-3 flex-shrink-0" style="width:44px;height:44px;object-fit:cover;">
+                  <div style="min-width:0;">
+                    <div class="fw-bold small text-truncate" style="max-width:260px;"><%= n.title %></div>
                     <div style="font-size:0.72rem;color:var(--admin-muted);"><%= n.day_badge %>/<%= n.month_badge %> (<%= n.published_date %>)</div>
                   </div>
                 </div>
@@ -85,25 +85,34 @@
   </div>
 
   <div class="col-lg-6">
-    <div class="admin-table h-100">
+    <div class="admin-table admin-table--compact h-100">
       <div class="p-3 d-flex justify-content-between align-items-center border-bottom">
-        <h6 class="fw-bold mb-0"><i class="bi bi-geo-alt-fill me-2 text-success"></i>Địa phương trên Bản đồ</h6>
-        <a href="/admin/localities" class="small fw-semibold text-decoration-none" style="color:var(--admin-primary);">Quản lý →</a>
+        <h6 class="fw-bold mb-0"><i class="bi bi-geo-alt-fill me-2 text-success"></i>Quản trị Tất Cả Page Nhỏ Địa Phương</h6>
+        <a href="/admin/localities" class="small fw-semibold text-decoration-none" style="color:var(--admin-primary);">Tạo / Sửa Địa phương →</a>
       </div>
       <table class="table table-borderless mb-0">
         <tbody>
-          <% recentLocalities.forEach(l => { %>
+          <% (typeof localityOverview !== 'undefined' ? localityOverview : recentLocalities).forEach(l => { %>
             <tr>
               <td>
                 <div class="d-flex align-items-center gap-2">
                   <img src="<%= l.image || '/images/hero/hcmc-skyline.jpg' %>" class="rounded-3" style="width:44px;height:44px;object-fit:cover;">
                   <div>
                     <div class="fw-bold small"><%= l.name %></div>
-                    <div style="font-size:0.72rem;color:var(--admin-muted);"><%= l.area %> • GPS: <%= l.lat %>, <%= l.lng %></div>
+                    <div style="font-size:0.72rem;color:var(--admin-muted);">
+                      <%= l.area %>
+                      <% if (l.stats) { %> · <%= l.stats.spots %> điểm · <%= l.stats.shops %> shop <% } %>
+                    </div>
                   </div>
                 </div>
               </td>
-              <td><span class="role-badge role-editor"><%= l.category %></span></td>
+              <td class="text-end">
+                <% if (l.external_url) { %>
+                  <a href="<%= l.external_url %>" target="_blank" class="btn btn-sm btn-outline-secondary rounded-pill px-3">Web ngoài <i class="bi bi-box-arrow-up-right"></i></a>
+                <% } else { %>
+                  <a href="/dia-phuong/<%= l.id %>/admin" class="btn btn-sm btn-admin-primary rounded-pill px-3">Quản trị →</a>
+                <% } %>
+              </td>
             </tr>
           <% }) %>
         </tbody>

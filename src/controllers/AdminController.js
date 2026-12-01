@@ -1,6 +1,7 @@
 const bcrypt = require('bcryptjs');
 const { v4: uuidv4 } = require('uuid');
 const db = require('../core/database');
+const microsite = require('../core/microsite');
 
 function slugify(str) {
   if (!str) return `item-${Date.now()}`;
@@ -37,7 +38,8 @@ const AdminController = {
     const reviewCount = db.get('SELECT COUNT(*) as c FROM reviews WHERE is_active = 1')?.c || 0;
     const userCount = db.get('SELECT COUNT(*) as c FROM users')?.c || 0;
     const recentNews = db.all('SELECT id, title, published_date, day_badge, month_badge, image FROM news_articles ORDER BY published_date DESC LIMIT 4');
-    const recentLocalities = db.all('SELECT id, name, area, category, image, lat, lng FROM localities ORDER BY sort_order ASC LIMIT 4');
+    const recentLocalities = db.all('SELECT id, name, area, category, image, lat, lng, external_url FROM localities ORDER BY sort_order ASC LIMIT 4');
+    const localityOverview = microsite.getAllLocalityOverviewStats();
 
     res.render('admin/dashboard', {
       layout: 'layouts/admin',
@@ -46,7 +48,8 @@ const AdminController = {
       user: req.user,
       stats: { ocopCount, ocopTotal, locCount, locTotal, newsCount, reviewCount, userCount },
       recentNews,
-      recentLocalities
+      recentLocalities,
+      localityOverview
     });
   },
 
@@ -144,10 +147,10 @@ const AdminController = {
 
   // ==================== LOCALITIES & MAP ====================
   localitiesPage: (req, res) => {
-    const localities = db.all('SELECT * FROM localities ORDER BY sort_order ASC, created_at DESC');
+    const localities = microsite.getAllLocalityOverviewStats();
     res.render('admin/localities', {
       layout: 'layouts/admin',
-      title: 'Quản lý Địa phương & Bản đồ',
+      title: 'Quản lý Địa phương & Page con',
       adminPage: 'localities',
       user: req.user,
       localities
@@ -156,7 +159,7 @@ const AdminController = {
 
   saveLocality: (req, res) => {
     try {
-      const { id, name, area, category, duration, highlight_label, image, fallback_image, description, spots, lat, lng, pin_title, pin_tag, pin_desc, external_url, sort_order, is_active } = req.body;
+      const { id, name, area, category, duration, highlight_label, image, fallback_image, description, spots, lat, lng, pin_title, pin_tag, pin_desc, external_url, sort_order, is_active, loc_admin_email, loc_admin_password } = req.body;
       if (!name || !area) {
         return res.status(400).json({ success: false, message: 'Vui lòng nhập tên địa phương và khu vực.' });
       }
@@ -169,6 +172,9 @@ const AdminController = {
       const activeInt = is_active === '0' || is_active === 0 || is_active === false ? 0 : 1;
       const extUrl = (external_url || '').trim();
 
+      let targetLocId = id;
+      let msg = '';
+
       if (id && db.get('SELECT id FROM localities WHERE id = ?', [id])) {
         db.run(
           `UPDATE localities
@@ -176,19 +182,35 @@ const AdminController = {
            WHERE id = ?`,
           [name.trim(), area.trim(), category || 'Du lịch', duration || '1 ngày', highlight_label || '', image || '', fallback_image || image || '', description || '', JSON.stringify(spotsList), parsedLat, parsedLng, pin_title || name.trim(), pin_tag || category || 'Điểm đến', pin_desc || description || '', extUrl, sortInt, activeInt, id]
         );
-        return res.json({ success: true, message: 'Đã cập nhật địa phương & ghim bản đồ!' });
+        msg = 'Đã cập nhật địa phương & ghim bản đồ!';
+      } else {
+        let newId = slugify(name);
+        if (db.get('SELECT id FROM localities WHERE id = ?', [newId])) {
+          newId = `${newId}-${Date.now().toString().slice(-4)}`;
+        }
+        targetLocId = newId;
+        db.run(
+          `INSERT INTO localities (id, name, area, category, duration, highlight_label, image, fallback_image, description, spots_json, lat, lng, pin_title, pin_tag, pin_desc, external_url, sort_order, is_active)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          [newId, name.trim(), area.trim(), category || 'Du lịch', duration || '1 ngày', highlight_label || '', image || '/images/destinations/ben-nha-rong.jpg', fallback_image || image || '/images/hero/hcmc-skyline.jpg', description || '', JSON.stringify(spotsList), parsedLat, parsedLng, pin_title || name.trim(), pin_tag || category || 'Điểm đến', pin_desc || description || '', extUrl, sortInt, activeInt]
+        );
+        msg = 'Đã tạo Page Địa phương mới lên trang chủ & bản đồ!';
       }
 
-      let newId = slugify(name);
-      if (db.get('SELECT id FROM localities WHERE id = ?', [newId])) {
-        newId = `${newId}-${Date.now().toString().slice(-4)}`;
+      // Optionally create/update primary locality_admin account for this locality
+      const cleanAdminEmail = (loc_admin_email || '').trim().toLowerCase();
+      if (cleanAdminEmail && targetLocId) {
+        const existingEmail = db.get('SELECT id FROM users WHERE lower(email) = ?', [cleanAdminEmail]);
+        if (!existingEmail) {
+          const hash = bcrypt.hashSync((loc_admin_password || '123456').trim(), 10);
+          db.run(
+            `INSERT INTO users (id, full_name, email, password, role, is_active, locality_id, merchant_status) VALUES (?, ?, ?, ?, 'locality_admin', 1, ?, 'none')`,
+            [uuidv4(), `Admin ${name.trim()}`, cleanAdminEmail, hash, targetLocId]
+          );
+          msg += ` Đã cấp tài khoản Admin chính: ${cleanAdminEmail}`;
+        }
       }
-      db.run(
-        `INSERT INTO localities (id, name, area, category, duration, highlight_label, image, fallback_image, description, spots_json, lat, lng, pin_title, pin_tag, pin_desc, external_url, sort_order, is_active)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-        [newId, name.trim(), area.trim(), category || 'Du lịch', duration || '1 ngày', highlight_label || '', image || '/images/destinations/ben-nha-rong.jpg', fallback_image || image || '/images/hero/hcmc-skyline.jpg', description || '', JSON.stringify(spotsList), parsedLat, parsedLng, pin_title || name.trim(), pin_tag || category || 'Điểm đến', pin_desc || description || '', extUrl, sortInt, activeInt]
-      );
-      return res.json({ success: true, message: 'Đã thêm địa phương mới lên bản đồ & trang chủ!' });
+      return res.json({ success: true, message: msg });
     } catch (err) {
       return res.status(500).json({ success: false, message: 'Lỗi lưu địa phương: ' + err.message });
     }
@@ -310,21 +332,29 @@ const AdminController = {
     res.json({ success: true, message: 'Đã xóa đánh giá' });
   },
 
-  // ==================== USERS (Tạo tài khoản cho Designer / Content) ====================
+  // ==================== USERS (Thành phố, Admin Địa phương & Chủ Bán Hàng) ====================
   usersPage: (req, res) => {
-    const users = db.all('SELECT id, full_name, email, role, is_active, created_at FROM users ORDER BY created_at DESC');
+    const users = db.all(`
+      SELECT u.id, u.full_name, u.email, u.role, u.is_active, u.locality_id, u.merchant_status, u.shop_name, u.created_at,
+             l.name as locality_name
+      FROM users u
+      LEFT JOIN localities l ON l.id = u.locality_id
+      ORDER BY u.created_at DESC
+    `);
+    const localities = db.all('SELECT id, name FROM localities ORDER BY sort_order ASC');
     res.render('admin/users', {
       layout: 'layouts/admin',
-      title: 'Quản lý Tài khoản Quản trị',
+      title: 'Quản lý Tài khoản (TP / Địa phương / Chủ Shop)',
       adminPage: 'users',
       user: req.user,
-      users
+      users,
+      localities
     });
   },
 
   createUser: (req, res) => {
     try {
-      const { full_name, email, password, role } = req.body;
+      const { full_name, email, password, role, locality_id } = req.body;
       const cleanEmail = (email || '').trim().toLowerCase();
       if (!full_name || !cleanEmail || !password) {
         return res.status(400).json({ success: false, message: 'Vui lòng điền họ tên, email và mật khẩu.' });
@@ -332,12 +362,19 @@ const AdminController = {
       if (db.get('SELECT id FROM users WHERE lower(email) = ?', [cleanEmail])) {
         return res.status(400).json({ success: false, message: 'Email này đã tồn tại trong hệ thống.' });
       }
+      const allowedRoles = ['admin', 'editor', 'locality_admin', 'merchant'];
+      const validRole = allowedRoles.includes(role) ? role : 'editor';
+      const locId = (validRole === 'locality_admin' || validRole === 'merchant') ? (locality_id || '') : '';
+      if ((validRole === 'locality_admin' || validRole === 'merchant') && !locId) {
+        return res.status(400).json({ success: false, message: 'Vui lòng chọn Địa phương phụ trách cho tài khoản này.' });
+      }
+      const mStatus = validRole === 'merchant' ? 'unregistered' : 'none';
       const hashed = bcrypt.hashSync(password, 10);
       db.run(
-        `INSERT INTO users (id, full_name, email, password, role, is_active) VALUES (?, ?, ?, ?, ?, 1)`,
-        [uuidv4(), full_name.trim(), cleanEmail, hashed, role === 'editor' ? 'editor' : 'admin']
+        `INSERT INTO users (id, full_name, email, password, role, is_active, locality_id, merchant_status) VALUES (?, ?, ?, ?, ?, 1, ?, ?)`,
+        [uuidv4(), full_name.trim(), cleanEmail, hashed, validRole, locId, mStatus]
       );
-      return res.json({ success: true, message: 'Đã tạo tài khoản thành công! Bạn có thể gửi email & mật khẩu này cho thành viên.' });
+      return res.json({ success: true, message: 'Đã tạo tài khoản thành công!' });
     } catch (err) {
       return res.status(500).json({ success: false, message: 'Lỗi tạo tài khoản: ' + err.message });
     }
@@ -345,20 +382,23 @@ const AdminController = {
 
   updateUser: (req, res) => {
     try {
-      const { id, full_name, email, password, role, is_active } = req.body;
+      const { id, full_name, email, password, role, locality_id, is_active } = req.body;
       if (!id) return res.status(400).json({ success: false, message: 'Thiếu ID người dùng' });
       const activeInt = is_active === '0' || is_active === 0 || is_active === false ? 0 : 1;
+      const allowedRoles = ['admin', 'editor', 'locality_admin', 'merchant'];
+      const validRole = allowedRoles.includes(role) ? role : 'editor';
+      const locId = (validRole === 'locality_admin' || validRole === 'merchant') ? (locality_id || '') : '';
 
       if (password && password.trim()) {
         const hashed = bcrypt.hashSync(password.trim(), 10);
         db.run(
-          `UPDATE users SET full_name = ?, email = ?, password = ?, role = ?, is_active = ? WHERE id = ?`,
-          [full_name.trim(), email.trim().toLowerCase(), hashed, role === 'editor' ? 'editor' : 'admin', activeInt, id]
+          `UPDATE users SET full_name = ?, email = ?, password = ?, role = ?, locality_id = ?, is_active = ? WHERE id = ?`,
+          [full_name.trim(), email.trim().toLowerCase(), hashed, validRole, locId, activeInt, id]
         );
       } else {
         db.run(
-          `UPDATE users SET full_name = ?, email = ?, role = ?, is_active = ? WHERE id = ?`,
-          [full_name.trim(), email.trim().toLowerCase(), role === 'editor' ? 'editor' : 'admin', activeInt, id]
+          `UPDATE users SET full_name = ?, email = ?, role = ?, locality_id = ?, is_active = ? WHERE id = ?`,
+          [full_name.trim(), email.trim().toLowerCase(), validRole, locId, activeInt, id]
         );
       }
       return res.json({ success: true, message: 'Đã cập nhật tài khoản!' });

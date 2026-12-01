@@ -12,11 +12,10 @@
   <table class="table table-borderless mb-0">
     <thead>
       <tr>
-        <th>Địa phương</th>
-        <th>Phân loại</th>
-        <th>Tọa độ GPS</th>
-        <th>Thứ tự</th>
+        <th>Page Địa phương</th>
+        <th>Admin Chính &amp; Số liệu</th>
         <th>Hiển thị</th>
+        <th>Quản trị Page Con</th>
         <th>Thao tác</th>
       </tr>
     </thead>
@@ -28,20 +27,41 @@
               <img src="<%= l.image || '/images/hero/hcmc-skyline.jpg' %>" class="rounded-3 border" style="width:52px;height:42px;object-fit:cover;">
               <div>
                 <div class="fw-bold small"><%= l.name %></div>
-                <div style="font-size:0.72rem;color:var(--admin-muted);"><%= l.area %> • <%= l.duration %></div>
+                <div style="font-size:0.72rem;color:var(--admin-muted);"><%= l.area %> • <%= l.category %></div>
                 <% if (l.external_url) { %>
                   <div style="font-size:0.7rem;"><a href="<%= l.external_url %>" target="_blank" class="text-decoration-none"><i class="bi bi-box-arrow-up-right"></i> <%= l.external_url %></a></div>
                 <% } %>
               </div>
             </div>
           </td>
-          <td><span class="role-badge role-editor"><%= l.category %></span></td>
-          <td class="small text-muted"><%= l.lat %>, <%= l.lng %></td>
-          <td><%= l.sort_order %></td>
+          <td>
+            <% if (l.mainAdmin) { %>
+              <div class="small fw-semibold text-dark"><i class="bi bi-person-badge text-danger"></i> <%= l.mainAdmin.email %></div>
+            <% } else { %>
+              <div class="small text-muted">Chưa gán Admin riêng</div>
+            <% } %>
+            <% if (l.stats && !l.external_url) { %>
+              <div style="font-size:0.72rem;color:var(--admin-muted);">
+                <%= l.stats.spots %> điểm · <%= l.stats.shops %> shop · <%= l.stats.merchants %> chủ shop
+                <% if (l.stats.pendingMerchants > 0) { %>
+                  <span class="badge bg-warning text-dark ms-1"><%= l.stats.pendingMerchants %> chờ duyệt</span>
+                <% } %>
+              </div>
+            <% } %>
+          </td>
           <td>
             <div class="form-check form-switch">
               <input class="form-check-input" type="checkbox" <%= l.is_active ? 'checked' : '' %> onchange="toggleLoc('<%= l.id %>', this.checked)">
             </div>
+          </td>
+          <td>
+            <% if (l.external_url) { %>
+              <a href="<%= l.external_url %>" target="_blank" class="btn btn-sm btn-outline-secondary rounded-pill px-3">Mở web ngoài <i class="bi bi-box-arrow-up-right"></i></a>
+            <% } else { %>
+              <a href="/dia-phuong/<%= l.id %>/admin" class="btn btn-sm btn-admin-primary rounded-pill px-3">
+                <i class="bi bi-sliders me-1"></i>Vào Quản trị
+              </a>
+            <% } %>
           </td>
           <td>
             <button class="btn btn-sm btn-outline-primary rounded-pill px-3 me-1" data-item="<%= encodeURIComponent(JSON.stringify(l)) %>" onclick="editLoc(this)">
@@ -129,6 +149,17 @@
             <div class="col-12">
               <label class="form-label small fw-bold">Mô tả chi tiết</label>
               <textarea id="l_desc" name="description" class="form-control admin-input" rows="3"></textarea>
+            </div>
+            <div class="col-12 pt-2 border-top">
+              <div class="small fw-bold text-danger mb-2"><i class="bi bi-person-badge-fill me-1"></i>Cấp Tài khoản Admin chính cho Page địa phương này (tùy chọn)</div>
+              <div class="row g-2">
+                <div class="col-md-6">
+                  <input type="email" id="l_admin_email" name="loc_admin_email" class="form-control admin-input" placeholder="VD: admin.binhthanh@lecolink.vn" />
+                </div>
+                <div class="col-md-6">
+                  <input type="text" id="l_admin_password" name="loc_admin_password" class="form-control admin-input" placeholder="Mật khẩu (mặc định: 123456)" />
+                </div>
+              </div>
             </div>
           </div>
         </div>

@@ -1,10 +1,10 @@
 <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
   <div>
-    <h4 class="fw-bold mb-1">Quản lý Tài khoản Team</h4>
-    <p class="mb-0" style="color:var(--admin-muted);font-size:0.85rem;">Tạo tài khoản cho Designer / Content Editor để tự đăng nhập chỉnh nền, ảnh và bài viết.</p>
+    <h4 class="fw-bold mb-1">Quản lý Tài khoản (Thành phố / Địa phương / Chủ bán hàng)</h4>
+    <p class="mb-0" style="color:var(--admin-muted);font-size:0.85rem;">Cấp tài khoản Admin cấp Thành phố, Admin chính cho từng địa phương, và tài khoản Chủ bán hàng.</p>
   </div>
   <button class="btn btn-admin-primary rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#userModal" onclick="openUserForm()">
-    <i class="bi bi-person-plus-fill me-1"></i> Tạo Tài Khoản Mới
+    <i class="bi bi-person-plus-fill me-1"></i> Cấp Tài Khoản Mới
   </button>
 </div>
 
@@ -15,6 +15,7 @@
         <th>Thành viên</th>
         <th>Email đăng nhập</th>
         <th>Vai trò</th>
+        <th>Địa phương phụ trách</th>
         <th>Trạng thái</th>
         <th>Thao tác</th>
       </tr>
@@ -22,9 +23,34 @@
     <tbody>
       <% users.forEach(u => { %>
         <tr>
-          <td class="fw-bold"><%= u.full_name %></td>
+          <td>
+            <div class="fw-bold"><%= u.full_name %></div>
+            <% if (u.role === 'merchant' && u.shop_name) { %>
+              <div style="font-size:0.72rem;color:var(--admin-muted);">Gian hàng: <%= u.shop_name %></div>
+            <% } %>
+          </td>
           <td><%= u.email %></td>
-          <td><span class="role-badge role-<%= u.role %>"><%= u.role === 'admin' ? 'Super Admin' : 'Designer / Editor' %></span></td>
+          <td>
+            <% if (u.role === 'admin') { %>
+              <span class="role-badge role-admin">Admin Thành phố</span>
+            <% } else if (u.role === 'locality_admin') { %>
+              <span class="role-badge" style="background:rgba(30,90,62,0.14);color:#1e5a3e;">Admin Địa phương</span>
+            <% } else if (u.role === 'merchant') { %>
+              <span class="role-badge" style="background:rgba(217,119,6,0.16);color:#b45309;">Chủ bán hàng</span>
+            <% } else { %>
+              <span class="role-badge role-editor">Editor Thành phố</span>
+            <% } %>
+          </td>
+          <td class="small">
+            <%= u.locality_name || (u.locality_id || 'Toàn Thành phố') %>
+            <% if (u.role === 'merchant') { %>
+              <div>
+                <span class="badge rounded-pill <%= u.merchant_status === 'approved' ? 'bg-success' : (u.merchant_status === 'pending' ? 'bg-warning text-dark' : 'bg-secondary') %>">
+                  <%= u.merchant_status === 'approved' ? 'Đã duyệt bán' : (u.merchant_status === 'pending' ? 'Chờ duyệt bán' : (u.merchant_status === 'rejected' ? 'Từ chối' : 'Chưa đăng ký bán')) %>
+                </span>
+              </div>
+            <% } %>
+          </td>
           <td>
             <span class="badge <%= u.is_active ? 'bg-success' : 'bg-secondary' %> rounded-pill">
               <%= u.is_active ? 'Hoạt động' : 'Đã khóa' %>
@@ -49,7 +75,7 @@
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content border-0 rounded-4">
       <div class="modal-header border-0 pb-0">
-        <h5 class="modal-title fw-bold" id="userModalTitle">Tạo Tài khoản Mới</h5>
+        <h5 class="modal-title fw-bold" id="userModalTitle">Cấp Tài khoản Mới</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
       <form id="userForm" onsubmit="saveUser(event)">
@@ -57,11 +83,11 @@
           <input type="hidden" id="u_id" name="id" />
           <div class="mb-3">
             <label class="form-label small fw-bold">Họ và tên</label>
-            <input type="text" id="u_name" name="full_name" class="form-control admin-input" required placeholder="VD: Designer Team" />
+            <input type="text" id="u_name" name="full_name" class="form-control admin-input" required placeholder="VD: Admin Quận 1 / Chủ Shop X" />
           </div>
           <div class="mb-3">
             <label class="form-label small fw-bold">Email đăng nhập</label>
-            <input type="email" id="u_email" name="email" class="form-control admin-input" required placeholder="designer@lecolink.vn" />
+            <input type="email" id="u_email" name="email" class="form-control admin-input" required placeholder="email@lecolink.vn" />
           </div>
           <div class="mb-3">
             <label class="form-label small fw-bold">Mật khẩu <span id="u_pwd_hint" class="text-muted fw-normal">(bắt buộc khi tạo mới)</span></label>
@@ -70,9 +96,11 @@
           <div class="row g-3">
             <div class="col-6">
               <label class="form-label small fw-bold">Vai trò</label>
-              <select id="u_role" name="role" class="form-select admin-input">
-                <option value="editor">Designer / Editor</option>
-                <option value="admin">Super Admin</option>
+              <select id="u_role" name="role" class="form-select admin-input" onchange="toggleLocalitySelect()">
+                <option value="locality_admin">Admin Chính Địa Phương</option>
+                <option value="merchant">Chủ Bán Hàng (Shop)</option>
+                <option value="editor">Editor Thành Phố</option>
+                <option value="admin">Super Admin Thành Phố</option>
               </select>
             </div>
             <div class="col-6">
@@ -80,6 +108,15 @@
               <select id="u_active" name="is_active" class="form-select admin-input">
                 <option value="1">Hoạt động</option>
                 <option value="0">Tạm khóa</option>
+              </select>
+            </div>
+            <div class="col-12" id="u_locality_wrap">
+              <label class="form-label small fw-bold">Địa phương phụ trách</label>
+              <select id="u_locality" name="locality_id" class="form-select admin-input">
+                <option value="">-- Chọn địa phương --</option>
+                <% (localities || []).forEach(l => { %>
+                  <option value="<%= l.id %>"><%= l.name %></option>
+                <% }) %>
               </select>
             </div>
           </div>
@@ -94,12 +131,19 @@
 </div>
 
 <script>
+  function toggleLocalitySelect() {
+    const role = document.getElementById('u_role').value;
+    const wrap = document.getElementById('u_locality_wrap');
+    wrap.style.display = (role === 'locality_admin' || role === 'merchant') ? 'block' : 'none';
+  }
+
   function openUserForm() {
-    document.getElementById('userModalTitle').textContent = 'Tạo Tài Khoản Mới';
+    document.getElementById('userModalTitle').textContent = 'Cấp Tài Khoản Mới';
     document.getElementById('userForm').reset();
     document.getElementById('u_id').value = '';
     document.getElementById('u_password').required = true;
     document.getElementById('u_pwd_hint').textContent = '(bắt buộc khi tạo mới)';
+    toggleLocalitySelect();
   }
 
   function editUser(btn) {
@@ -112,7 +156,9 @@
     document.getElementById('u_password').required = false;
     document.getElementById('u_pwd_hint').textContent = '(để trống nếu giữ nguyên)';
     document.getElementById('u_role').value = u.role || 'editor';
+    document.getElementById('u_locality').value = u.locality_id || '';
     document.getElementById('u_active').value = String(u.is_active ?? 1);
+    toggleLocalitySelect();
     bootstrap.Modal.getOrCreateInstance(document.getElementById('userModal')).show();
   }
 

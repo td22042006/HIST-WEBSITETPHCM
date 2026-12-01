@@ -1,0 +1,91 @@
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+  <div>
+    <h4 class="fw-bold mb-1">Quản lý Sự kiện — <%= locality.name %></h4>
+    <p class="mb-0 text-muted small">Đăng sự kiện nổi bật và lịch lễ hội sắp diễn ra của địa phương.</p>
+  </div>
+  <button class="btn btn-admin-primary rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#eventModal" onclick="openEvt()">
+    <i class="bi bi-plus-lg me-1"></i> Thêm Sự Kiện
+  </button>
+</div>
+
+<div class="admin-table">
+  <table class="table table-borderless mb-0">
+    <thead><tr><th>Sự kiện</th><th>Địa điểm</th><th>Thời gian</th><th>Nổi bật</th><th>Thao tác</th></tr></thead>
+    <tbody>
+      <% events.forEach(ev => { %>
+        <tr>
+          <td>
+            <div class="d-flex align-items-center gap-2">
+              <img src="<%= ev.image || '/images/hero/hcmc-skyline.jpg' %>" class="rounded-3 object-fit-cover" style="width:52px;height:40px;">
+              <div class="fw-bold small"><%= ev.title %></div>
+            </div>
+          </td>
+          <td class="small"><%= ev.location %></td>
+          <td class="small text-muted"><%= new Date(ev.event_date).toLocaleDateString('vi-VN') %></td>
+          <td><span class="badge rounded-pill <%= ev.is_featured ? 'bg-warning text-dark' : 'bg-light text-muted' %>"><%= ev.is_featured ? 'Nổi bật ★' : 'Bình thường' %></span></td>
+          <td>
+            <button class="btn btn-sm btn-outline-primary rounded-pill px-3 me-1" data-item="<%= encodeURIComponent(JSON.stringify(ev)) %>" onclick="editEvt(this)"><i class="bi bi-pencil"></i></button>
+            <button class="btn btn-sm btn-outline-danger rounded-pill px-3" onclick="delEvt('<%= ev.id %>')"><i class="bi bi-trash"></i></button>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<div class="modal fade" id="eventModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 rounded-4">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title fw-bold" id="evtTitle">Thêm Sự Kiện</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <form id="evtForm" onsubmit="saveEvt(event)">
+        <div class="modal-body">
+          <input type="hidden" id="e_id" name="id" />
+          <div class="mb-3"><label class="form-label small fw-bold">Tên sự kiện</label><input type="text" id="e_title" name="title" class="form-control admin-input" required /></div>
+          <div class="row g-2 mb-3">
+            <div class="col-6"><label class="form-label small fw-bold">Địa điểm</label><input type="text" id="e_loc" name="location" class="form-control admin-input" value="<%= locality.name %>" /></div>
+            <div class="col-6"><label class="form-label small fw-bold">Ngày giờ (ISO)</label><input type="text" id="e_date" name="event_date" class="form-control admin-input" value="2026-12-25T19:00:00" /></div>
+          </div>
+          <div class="mb-3"><label class="form-label small fw-bold">Ảnh poster (URL)</label><input type="text" id="e_img" name="image" class="form-control admin-input" /></div>
+          <div class="mb-3"><label class="form-label small fw-bold">Mô tả chi tiết</label><textarea id="e_desc" name="description" rows="3" class="form-control admin-input"></textarea></div>
+          <div class="form-check"><input class="form-check-input" type="checkbox" id="e_feat" name="is_featured" value="1"><label class="form-check-label small fw-bold" for="e_feat">Đặt làm Sự kiện Nổi bật trên Trang chủ</label></div>
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Hủy</button>
+          <button type="submit" class="btn btn-admin-primary rounded-pill px-4">Lưu Sự Kiện</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openEvt() { document.getElementById('evtTitle').textContent = 'Thêm Sự Kiện'; document.getElementById('evtForm').reset(); document.getElementById('e_id').value = ''; }
+  function editEvt(btn) {
+    const e = JSON.parse(decodeURIComponent(btn.dataset.item));
+    document.getElementById('evtTitle').textContent = 'Sửa Sự Kiện';
+    document.getElementById('e_id').value = e.id;
+    document.getElementById('e_title').value = e.title;
+    document.getElementById('e_loc').value = e.location || '';
+    document.getElementById('e_date').value = e.event_date || '';
+    document.getElementById('e_img').value = e.image || '';
+    document.getElementById('e_desc').value = e.description || '';
+    document.getElementById('e_feat').checked = Boolean(e.is_featured);
+    bootstrap.Modal.getOrCreateInstance(document.getElementById('eventModal')).show();
+  }
+  async function saveEvt(ev) {
+    ev.preventDefault();
+    const payload = Object.fromEntries(new FormData(ev.target).entries());
+    payload.is_featured = document.getElementById('e_feat').checked ? 1 : 0;
+    const res = await window.postLocJson('<%= base %>/api/admin/events/save', payload);
+    window.locToast(res.message);
+    setTimeout(() => location.reload(), 400);
+  }
+  async function delEvt(id) {
+    if (!confirm('Xóa sự kiện này?')) return;
+    await window.postLocJson('<%= base %>/api/admin/events/delete', { id });
+    location.reload();
+  }
+</script>

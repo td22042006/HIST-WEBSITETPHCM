@@ -1,0 +1,52 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h4 class="fw-bold mb-1">Hộp thư Hỗ trợ — <%= locality.name %></h4>
+    <p class="mb-0 text-muted small">Trao đổi trực tiếp với du khách đang nhắn tin tại địa phương.</p>
+  </div>
+</div>
+
+<% if (!threads || threads.length === 0) { %>
+  <div class="card border-0 rounded-4 p-5 text-center bg-white shadow-sm">
+    <i class="bi bi-chat-dots fs-1 text-muted opacity-50 mb-2"></i>
+    <p class="text-muted mb-0">Chưa có tin nhắn hỗ trợ nào từ du khách.</p>
+  </div>
+<% } else { %>
+  <div class="row g-4">
+    <% threads.forEach(t => { %>
+      <div class="col-md-6">
+        <div class="card border-0 rounded-4 shadow-sm bg-white h-100">
+          <div class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center">
+            <span class="fw-bold small"><i class="bi bi-person-circle text-danger me-1"></i><%= t.sender_name || 'Du khách' %></span>
+            <small class="text-muted"><%= new Date(t.last_at).toLocaleString('vi-VN') %></small>
+          </div>
+          <div class="card-body bg-light" style="max-height:240px;overflow-y:auto;">
+            <% t.messages.forEach(m => { %>
+              <div class="mb-2 d-flex <%= m.sender_role === 'admin' ? 'justify-content-end' : 'justify-content-start' %>">
+                <div class="p-2.5 px-3 rounded-3 small <%= m.sender_role === 'admin' ? 'text-white' : 'bg-white border' %>"
+                  style="max-width:85%; <%= m.sender_role === 'admin' ? 'background:#922724;' : '' %>">
+                  <%= m.message %>
+                </div>
+              </div>
+            <% }) %>
+          </div>
+          <div class="card-footer bg-white border-top p-2">
+            <form class="d-flex gap-2" onsubmit="replyThread(event, '<%= t.visitor_key %>')">
+              <input type="text" class="form-control form-control-sm rounded-pill px-3" placeholder="Nhập phản hồi..." required>
+              <button type="submit" class="btn btn-sm btn-admin-primary rounded-pill px-3">Gửi</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+<% } %>
+
+<script>
+  async function replyThread(e, visitorKey) {
+    e.preventDefault();
+    const input = e.target.querySelector('input');
+    const res = await window.postLocJson('<%= base %>/api/admin/chat/reply', { visitor_key: visitorKey, message: input.value });
+    window.locToast(res.message);
+    setTimeout(() => location.reload(), 400);
+  }
+</script>

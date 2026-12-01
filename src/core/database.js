@@ -122,7 +122,7 @@ function initSchema() {
 }
 
 function migrateSchema() {
-  // Safe migration: add new columns to localities if they don't exist
+  // Safe migration: add new columns to localities & users if they don't exist
   const cols = [
     "ALTER TABLE localities ADD COLUMN story TEXT DEFAULT ''",
     "ALTER TABLE localities ADD COLUMN gallery_json TEXT DEFAULT '[]'",
@@ -131,7 +131,14 @@ function migrateSchema() {
     "ALTER TABLE localities ADD COLUMN best_time TEXT DEFAULT 'Sáng sớm / Hoàng hôn'",
     "ALTER TABLE localities ADD COLUMN checkin_tip TEXT DEFAULT 'Mang trang phục thoải mái, đừng quên mũ và kem chống nắng.'",
     "ALTER TABLE localities ADD COLUMN google_maps_url TEXT DEFAULT ''",
-    "ALTER TABLE localities ADD COLUMN external_url TEXT DEFAULT ''"
+    "ALTER TABLE localities ADD COLUMN external_url TEXT DEFAULT ''",
+    "ALTER TABLE users ADD COLUMN locality_id TEXT DEFAULT ''",
+    "ALTER TABLE users ADD COLUMN merchant_status TEXT DEFAULT 'none'",
+    "ALTER TABLE users ADD COLUMN shop_name TEXT DEFAULT ''",
+    "ALTER TABLE users ADD COLUMN shop_phone TEXT DEFAULT ''",
+    "ALTER TABLE users ADD COLUMN shop_category TEXT DEFAULT ''",
+    "ALTER TABLE users ADD COLUMN shop_desc TEXT DEFAULT ''",
+    "ALTER TABLE users ADD COLUMN merchant_note TEXT DEFAULT ''"
   ];
   for (const sql of cols) {
     try { db.exec(sql); } catch (e) { /* column already exists — safe to ignore */ }
