@@ -9,5 +9,10 @@ module.exports = {
     email: process.env.ADMIN_EMAIL || 'admin@lecolink.vn',
     password: process.env.ADMIN_PASSWORD || 'Admin@2026',
     fullName: process.env.ADMIN_NAME || 'Quản trị viên LECO-LINK'
-  }
+  },
+  google: {
+    clientId: (process.env.GOOGLE_CLIENT_ID || '').trim(),
+    clientSecret: (process.env.GOOGLE_CLIENT_SECRET || '').trim()
+  },
+  baseUrl: (process.env.BASE_URL || '').trim()
 };

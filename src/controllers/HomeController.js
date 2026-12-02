@@ -1,6 +1,17 @@
+const crypto = require('crypto');
 const { v4: uuidv4 } = require('uuid');
+const config = require('../config/env');
 const db = require('../core/database');
 const microsite = require('../core/microsite');
+
+function getGoogleCallbackUrl(req) {
+  const host = req.get('host') || 'localhost:3000';
+  if (host.includes('localhost') || host.includes('127.0.0.1')) {
+    return `http://${host}/auth/google/callback`;
+  }
+  const base = config.baseUrl ? config.baseUrl.replace(/\/$/, '') : `https://${host}`;
+  return `${base}/auth/google/callback`;
+}
 
 const HomeController = {
   index: (_req, res) => {
@@ -198,8 +209,80 @@ const HomeController = {
       title: 'Đăng nhập Du khách — LECO-LINK TP.HCM',
       siteData,
       nextUrl,
+      googleConfigured: Boolean(config.google.clientId && config.google.clientSecret),
       error: req.query.error || ''
     });
+  },
+
+  googleAuthStart: (req, res) => {
+    const nextUrl = req.query.next || '/dia-phuong';
+    if (!config.google.clientId || !config.google.clientSecret) {
+      return res.redirect(`/dang-nhap?error=${encodeURIComponent('Google OAuth chưa cấu hình GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET trên server. Bạn có thể dùng Đăng nhập Email hoặc Trải nghiệm nhanh bên dưới!')}&next=${encodeURIComponent(nextUrl)}`);
+    }
+    const state = crypto.randomBytes(16).toString('hex');
+    req.session.oauthState = state;
+    req.session.oauthNext = nextUrl.startsWith('/') && !nextUrl.startsWith('//') ? nextUrl : '/dia-phuong';
+    const params = new URLSearchParams({
+      client_id: config.google.clientId,
+      redirect_uri: getGoogleCallbackUrl(req),
+      response_type: 'code',
+      scope: 'openid profile email',
+      state,
+      prompt: 'select_account'
+    });
+    req.session.save(() => {
+      res.redirect(`https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}`);
+    });
+  },
+
+  googleAuthCallback: async (req, res) => {
+    const nextUrl = (req.session && req.session.oauthNext) || '/dia-phuong';
+    try {
+      const { code, state, error } = req.query;
+      if (error || !code) {
+        return res.redirect(`/dang-nhap?error=${encodeURIComponent('Đăng nhập Google đã bị hủy hoặc từ chối.')}&next=${encodeURIComponent(nextUrl)}`);
+      }
+      if (!state || !req.session?.oauthState || state !== req.session.oauthState) {
+        return res.redirect(`/dang-nhap?error=${encodeURIComponent('Phiên xác thực Google không hợp lệ, vui lòng thử lại.')}&next=${encodeURIComponent(nextUrl)}`);
+      }
+      delete req.session.oauthState;
+      delete req.session.oauthNext;
+
+      const tokenResp = await fetch('https://oauth2.googleapis.com/token', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({
+          code: String(code),
+          client_id: config.google.clientId,
+          client_secret: config.google.clientSecret,
+          redirect_uri: getGoogleCallbackUrl(req),
+          grant_type: 'authorization_code'
+        })
+      });
+      const tokenData = await tokenResp.json();
+      if (!tokenData.access_token) {
+        return res.redirect(`/dang-nhap?error=${encodeURIComponent('Không lấy được token từ Google.')}&next=${encodeURIComponent(nextUrl)}`);
+      }
+
+      const profileResp = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+        headers: { Authorization: `Bearer ${tokenData.access_token}` }
+      });
+      const profile = await profileResp.json();
+      const user = microsite.upsertGoogleVisitor({
+        googleId: profile.sub,
+        fullName: profile.name,
+        email: profile.email,
+        avatar: profile.picture
+      });
+
+      req.session.visitor = { id: user.id, full_name: user.full_name, email: user.email, avatar: user.avatar };
+      req.session.save(() => {
+        res.redirect(nextUrl);
+      });
+    } catch (err) {
+      console.error('Google OAuth callback error:', err);
+      res.redirect(`/dang-nhap?error=${encodeURIComponent('Lỗi kết nối Google OAuth: ' + err.message)}&next=${encodeURIComponent(nextUrl)}`);
+    }
   },
 
   handleVisitorLogin: (req, res) => {

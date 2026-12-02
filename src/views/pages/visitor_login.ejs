@@ -1,90 +1,313 @@
+<%
+  const s = (siteData && siteData.settings) || {};
+  const nextVal = typeof nextUrl !== 'undefined' ? nextUrl : '';
+%>
 <style>
-  .city-login-section {
-    min-height: 78vh;
-    padding: 52px 16px;
-    background: linear-gradient(135deg, #fdf6f5 0%, #f5f7f4 100%);
+  .bl-auth-section {
+    min-height: calc(100vh - 72px);
     display: flex;
     align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 48px 16px;
+    background: #0f172a;
   }
-  .city-login-card {
-    max-width: 480px;
-    margin: 0 auto;
-    background: #fff;
-    border: 1px solid rgba(146, 39, 36, 0.14);
-    border-radius: 24px;
-    padding: 36px 32px;
-    box-shadow: 0 20px 50px rgba(28, 11, 10, 0.08);
+  .bl-auth-bg {
+    position: absolute;
+    inset: 0;
+    background: url('<%= s.hero_bg_image || "/images/hero/hcmc-skyline.jpg" %>') center/cover no-repeat;
+    filter: brightness(0.35);
+    transform: scale(1.03);
+    z-index: 0;
+  }
+  .bl-auth-wrap {
+    position: relative;
+    z-index: 5;
     width: 100%;
+    max-width: 470px;
+    margin: 0 auto;
   }
-  .city-login-icon {
-    width: 60px; height: 60px; border-radius: 18px;
-    background: var(--grad-primary); color: #fff;
-    display: inline-flex; align-items: center; justify-content: center;
-    font-size: 1.5rem; margin-bottom: 14px;
+  .bl-auth-brand {
+    text-align: center;
+    margin-bottom: 22px;
   }
-  .city-login-input {
-    width: 100%; padding: 11px 14px; border-radius: 12px;
-    border: 1px solid #cbd5e1; font-size: 0.92rem; margin-top: 6px;
+  .bl-auth-brand h2 {
+    color: #ffffff;
+    font-weight: 900;
+    letter-spacing: 2px;
+    font-size: 1.65rem;
+    margin: 10px 0 2px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.45);
   }
-  .city-login-input:focus { outline: none; border-color: var(--color-primary); }
+  .bl-auth-brand p {
+    color: #4ade80;
+    font-size: 0.92rem;
+    font-weight: 700;
+    margin: 0;
+  }
+  .bl-auth-card {
+    background: rgba(15, 15, 15, 0.78);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 26px;
+    padding: 36px 32px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    color: #ffffff;
+  }
+  @media (max-width: 520px) {
+    .bl-auth-card { padding: 28px 20px; }
+  }
+  .bl-auth-head { text-align: center; margin-bottom: 24px; }
+  .bl-auth-head h1 { color: #ffffff; font-size: 1.32rem; font-weight: 800; margin-bottom: 6px; }
+  .bl-auth-head p { color: rgba(255, 255, 255, 0.65); font-size: 0.85rem; line-height: 1.5; }
+
+  .bl-google-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 13px 18px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #1e293b;
+    font-weight: 700;
+    font-size: 0.96rem;
+    text-decoration: none;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .bl-google-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    color: #0f172a;
+  }
+
+  .bl-divider {
+    display: flex;
+    align-items: center;
+    margin: 22px 0;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 0.8rem;
+  }
+  .bl-divider::before,
+  .bl-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.2);
+  }
+  .bl-divider span { padding: 0 12px; }
+
+  .bl-field { margin-bottom: 14px; }
+  .bl-field label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.72);
+    margin-bottom: 6px;
+  }
+  .bl-input-wrap {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .bl-input-wrap:focus-within {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.55);
+  }
+  .bl-input-icon {
+    padding: 0 12px 0 14px;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.9rem;
+  }
+  .bl-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    padding: 12px 12px 12px 0;
+    font-size: 0.92rem;
+    outline: none;
+    min-width: 0;
+  }
+  .bl-input::placeholder { color: rgba(255, 255, 255, 0.42); }
+  .bl-pwd-toggle {
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.7);
+    padding: 0 14px;
+    cursor: pointer;
+    font-size: 0.95rem;
+  }
+
+  .bl-submit-btn {
+    width: 100%;
+    padding: 13px 20px;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(135deg, #922724 0%, #b8322e 100%);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.92rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(146, 39, 36, 0.45);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    margin-top: 6px;
+  }
+  .bl-submit-btn:hover {
+    background: linear-gradient(135deg, #a62c29 0%, #d13935 100%);
+    transform: translateY(-2px);
+  }
+
+  .bl-demo-btn {
+    width: 100%;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(74, 222, 128, 0.45);
+    background: rgba(21, 128, 61, 0.22);
+    color: #86efac;
+    font-weight: 700;
+    font-size: 0.84rem;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: all 0.2s ease;
+  }
+  .bl-demo-btn:hover { background: rgba(21, 128, 61, 0.42); color: #fff; }
+
+  .bl-alert {
+    border-radius: 14px;
+    padding: 10px 14px;
+    font-size: 0.82rem;
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+  .bl-alert--warn { background: rgba(245, 158, 11, 0.2); border: 1px solid rgba(245, 158, 11, 0.4); color: #fde68a; }
+  .bl-alert--err { background: rgba(239, 68, 68, 0.24); border: 1px solid rgba(239, 68, 68, 0.45); color: #fecaca; }
+
+  .bl-auth-footer {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.78rem;
+  }
+  .bl-auth-footer a { color: rgba(255, 255, 255, 0.72); text-decoration: none; }
+  .bl-auth-footer a:hover { color: #ffffff; text-decoration: underline; }
 </style>
 
-<main id="main-content" class="city-login-section">
-  <div class="city-login-card">
-    <div style="text-align:center;margin-bottom:22px;">
-      <div class="city-login-icon"><i class="fa-solid fa-passport"></i></div>
-      <h1 style="font-size:1.55rem;margin-bottom:8px;">Đăng Nhập Cổng Thành Phố</h1>
-      <p style="font-size:0.86rem;color:var(--color-text-secondary);line-height:1.55;">
-        Chỉ cần đăng nhập <strong>1 lần duy nhất</strong> tại LECO-LINK TP.HCM để tự do tham quan, check-in, tạo hành trình và mua sắm ở <strong>mọi địa phương</strong> (Quận 1, Cần Giờ, Củ Chi, Quận 4, Thủ Đức) mà không cần đăng nhập lại.
-      </p>
+<main id="main-content" class="bl-auth-section">
+  <div class="bl-auth-bg" aria-hidden="true"></div>
+
+  <div class="bl-auth-wrap">
+    <div class="bl-auth-brand">
+      <div style="display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,#922724,#b8322e);color:#fff;font-size:1.5rem;box-shadow:0 8px 25px rgba(146,39,36,0.5);">
+        <i class="fa-solid fa-landmark"></i>
+      </div>
+      <h2><%= s.brand_name || 'LECO-LINK' %></h2>
+      <p><%= s.brand_subtext || 'Local Ecosystem Link — TP. Hồ Chí Minh' %></p>
     </div>
 
-    <% if (nextUrl && nextUrl.startsWith('/dia-phuong/')) { %>
-      <div style="background:#fef3c7;border:1px solid #fcd34d;color:#92400e;border-radius:12px;padding:10px 14px;font-size:0.82rem;margin-bottom:16px;">
-        <i class="fa-solid fa-circle-info"></i> Vui lòng đăng nhập từ trang Thành phố trước khi vào xem địa phương!
+    <div class="bl-auth-card">
+      <div class="bl-auth-head">
+        <h1>Tiếp Tục Với Du Lịch TP.HCM</h1>
+        <p>Đăng nhập 1 lần tại cổng Thành phố để tự do khám phá, check-in &amp; lưu hành trình ở mọi địa phương</p>
       </div>
-    <% } %>
 
-    <% if (error) { %>
-      <div style="background:#fee2e2;border:1px solid #fca5a5;color:#991b1b;border-radius:12px;padding:10px 14px;font-size:0.82rem;margin-bottom:16px;">
-        <i class="fa-solid fa-triangle-exclamation"></i> <%= error %>
+      <% if (nextVal && nextVal.startsWith('/dia-phuong/')) { %>
+        <div class="bl-alert bl-alert--warn">
+          <i class="fa-solid fa-circle-info"></i> Vui lòng đăng nhập từ trang Thành phố trước khi vào xem địa phương!
+        </div>
+      <% } %>
+
+      <% if (error) { %>
+        <div class="bl-alert bl-alert--err">
+          <i class="fa-solid fa-triangle-exclamation"></i> <%= error %>
+        </div>
+      <% } %>
+
+      <!-- 1. Social Login: Google (Bình Lợi Style) -->
+      <a href="/auth/google?next=<%= encodeURIComponent(nextVal || '/dia-phuong') %>" class="bl-google-btn">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google" width="22" height="22" style="width:22px;height:22px;">
+        <span>Tiếp tục với Google</span>
+      </a>
+
+      <!-- Divider -->
+      <div class="bl-divider"><span>Hoặc bằng Email</span></div>
+
+      <!-- 2. Email & Password Login / Register Form -->
+      <form action="/dang-nhap" method="POST">
+        <input type="hidden" name="next" value="<%= nextVal %>" />
+
+        <div class="bl-field">
+          <label>Họ tên (khi tạo tài khoản mới)</label>
+          <div class="bl-input-wrap">
+            <span class="bl-input-icon"><i class="fa-solid fa-user"></i></span>
+            <input type="text" name="full_name" class="bl-input" placeholder="VD: Nguyễn Minh Anh" />
+          </div>
+        </div>
+
+        <div class="bl-field">
+          <label>Email</label>
+          <div class="bl-input-wrap">
+            <span class="bl-input-icon"><i class="fa-solid fa-envelope"></i></span>
+            <input type="email" name="email" class="bl-input" placeholder="nhapemail@gmail.com" required autocomplete="username" />
+          </div>
+        </div>
+
+        <div class="bl-field">
+          <label>Mật khẩu</label>
+          <div class="bl-input-wrap">
+            <span class="bl-input-icon"><i class="fa-solid fa-key"></i></span>
+            <input type="password" name="password" id="cityPwdInput" class="bl-input" placeholder="••••••••" required autocomplete="current-password" />
+            <button type="button" class="bl-pwd-toggle" onclick="toggleCityPwd()" aria-label="Hiện/ẩn mật khẩu">
+              <i class="fa-solid fa-eye" id="cityPwdIcon"></i>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="bl-submit-btn">
+          <i class="fa-solid fa-right-to-bracket"></i> Đăng Nhập / Đăng Ký
+        </button>
+      </form>
+
+      <!-- Quick Experience Button -->
+      <form action="/dang-nhap" method="POST">
+        <input type="hidden" name="next" value="<%= nextVal %>" />
+        <input type="hidden" name="demo" value="1" />
+        <button type="submit" class="bl-demo-btn">
+          <i class="fa-solid fa-bolt"></i> Đăng nhập nhanh Du Khách Trải Nghiệm
+        </button>
+      </form>
+
+      <div class="bl-auth-footer">
+        <a href="/"><i class="fa-solid fa-arrow-left"></i> Về Trang chủ</a>
+        <a href="/admin/login" style="color:#fbbf24;font-weight:700;"><i class="fa-solid fa-shield-halved"></i> Admin / Chủ bán hàng</a>
       </div>
-    <% } %>
-
-    <form action="/dang-nhap" method="POST" style="display:flex;flex-direction:column;gap:14px;">
-      <input type="hidden" name="next" value="<%= nextUrl || '' %>" />
-      <div>
-        <label style="font-size:0.82rem;font-weight:700;">Họ tên (khi tạo tài khoản mới)</label>
-        <input type="text" name="full_name" class="city-login-input" placeholder="VD: Nguyễn Minh Anh" />
-      </div>
-      <div>
-        <label style="font-size:0.82rem;font-weight:700;">Email</label>
-        <input type="email" name="email" class="city-login-input" placeholder="email@example.com" required />
-      </div>
-      <div>
-        <label style="font-size:0.82rem;font-weight:700;">Mật khẩu</label>
-        <input type="password" name="password" class="city-login-input" placeholder="••••••••" required />
-      </div>
-      <button type="submit" class="btn btn-primary" style="width:100%;padding:12px;margin-top:4px;">
-        <i class="fa-solid fa-right-to-bracket"></i> Đăng nhập / Đăng ký Du khách
-      </button>
-    </form>
-
-    <div style="text-align:center;margin:16px 0;font-size:0.8rem;color:var(--color-text-muted);">
-      — hoặc trải nghiệm ngay —
-    </div>
-
-    <form action="/dang-nhap" method="POST">
-      <input type="hidden" name="next" value="<%= nextUrl || '' %>" />
-      <input type="hidden" name="demo" value="1" />
-      <button type="submit" class="btn btn-outline" style="width:100%;padding:11px;border-color:#15803d;color:#15803d;">
-        <i class="fa-solid fa-bolt"></i> Đăng nhập nhanh Du Khách Trải Nghiệm
-      </button>
-    </form>
-
-    <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--color-border);display:flex;justify-content:space-between;font-size:0.78rem;flex-wrap:wrap;gap:8px;">
-      <a href="/" style="color:var(--color-text-secondary);"><i class="fa-solid fa-arrow-left"></i> Về trang chủ</a>
-      <a href="/admin/login" style="color:var(--color-primary);font-weight:700;"><i class="fa-solid fa-shield-halved"></i> Đăng nhập Admin / Chủ bán hàng</a>
     </div>
   </div>
 </main>
+
+<script>
+  function toggleCityPwd() {
+    const inp = document.getElementById('cityPwdInput');
+    const icon = document.getElementById('cityPwdIcon');
+    if (inp.type === 'password') {
+      inp.type = 'text';
+      icon.className = 'fa-solid fa-eye-slash';
+    } else {
+      inp.type = 'password';
+      icon.className = 'fa-solid fa-eye';
+    }
+  }
+</script>

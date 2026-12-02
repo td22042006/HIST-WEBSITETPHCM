@@ -198,7 +198,8 @@ function migrateColumns() {
     "ALTER TABLE locality_spots ADD COLUMN likes_base INTEGER DEFAULT 18",
     "ALTER TABLE locality_reviews ADD COLUMN visitor_key TEXT DEFAULT ''",
     "ALTER TABLE locality_shops ADD COLUMN merchant_id TEXT DEFAULT ''",
-    "ALTER TABLE locality_shops ADD COLUMN approval_status TEXT DEFAULT 'approved'"
+    "ALTER TABLE locality_shops ADD COLUMN approval_status TEXT DEFAULT 'approved'",
+    "ALTER TABLE locality_visitors ADD COLUMN google_id TEXT DEFAULT ''"
   ];
   for (const sql of cols) {
     try { db.exec(sql); } catch (e) { /* exists */ }
@@ -804,6 +805,28 @@ function getVisitorById(id) {
   return get('SELECT id, full_name, email, phone, avatar, xp, created_at FROM locality_visitors WHERE id = ?', [id]);
 }
 
+function upsertGoogleVisitor({ googleId, fullName, email, avatar }) {
+  const cleanEmail = (email || '').trim().toLowerCase();
+  let user = googleId ? get('SELECT * FROM locality_visitors WHERE google_id = ?', [googleId]) : null;
+  if (!user && cleanEmail) {
+    user = get('SELECT * FROM locality_visitors WHERE lower(email) = ?', [cleanEmail]);
+  }
+  if (user) {
+    run(
+      `UPDATE locality_visitors SET google_id = ?, full_name = ?, avatar = ? WHERE id = ?`,
+      [googleId || user.google_id || '', fullName || user.full_name, avatar || user.avatar || '', user.id]
+    );
+    return get('SELECT * FROM locality_visitors WHERE id = ?', [user.id]);
+  }
+  const id = uuidv4();
+  const hash = bcrypt.hashSync(uuidv4(), 6);
+  run(
+    `INSERT INTO locality_visitors (id, full_name, email, google_id, password, avatar, xp) VALUES (?, ?, ?, ?, ?, ?, 150)`,
+    [id, fullName || (cleanEmail ? cleanEmail.split('@')[0] : 'Du khách Google'), cleanEmail || `${googleId}@google.local`, googleId || '', hash, avatar || 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&q=80']
+  );
+  return get('SELECT * FROM locality_visitors WHERE id = ?', [id]);
+}
+
 function getChatMessages(localityId, visitorKey) {
   return all('SELECT * FROM locality_chat_messages WHERE locality_id = ? AND visitor_key = ? ORDER BY created_at ASC', [localityId, visitorKey]);
 }
@@ -995,6 +1018,7 @@ module.exports = {
   registerOrLoginVisitor,
   getOrCreateDemoVisitor,
   getVisitorById,
+  upsertGoogleVisitor,
   getChatMessages,
   addChatMessage,
   getLocalityStats,

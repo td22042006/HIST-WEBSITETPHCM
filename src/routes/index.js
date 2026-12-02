@@ -24,6 +24,8 @@ router.get('/api/public-data', HomeController.publicData);
 router.get('/dang-nhap', HomeController.visitorLoginPage);
 router.post('/dang-nhap', HomeController.handleVisitorLogin);
 router.get('/dang-xuat', HomeController.visitorLogout);
+router.get('/auth/google', HomeController.googleAuthStart);
+router.get('/auth/google/callback', HomeController.googleAuthCallback);
 
 // ─── Locality Admin Panel (/dia-phuong/:slug/admin/...) ──────────
 router.get('/dia-phuong/:slug/admin', ensureLocalityAdmin, LocalityAdminController.dashboard);
