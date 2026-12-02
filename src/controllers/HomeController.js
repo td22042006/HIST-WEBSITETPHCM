@@ -1,16 +1,17 @@
 const crypto = require('crypto');
+const bcrypt = require('bcryptjs');
 const { v4: uuidv4 } = require('uuid');
 const config = require('../config/env');
 const db = require('../core/database');
 const microsite = require('../core/microsite');
 
-function getGoogleCallbackUrl(req) {
+function getOAuthCallbackUrl(req, provider) {
   const host = req.get('host') || 'localhost:3000';
   if (host.includes('localhost') || host.includes('127.0.0.1')) {
-    return `http://${host}/auth/google/callback`;
+    return `http://${host}/auth/${provider}/callback`;
   }
   const base = config.baseUrl ? config.baseUrl.replace(/\/$/, '') : `https://${host}`;
-  return `${base}/auth/google/callback`;
+  return `${base}/auth/${provider}/callback`;
 }
 
 const HomeController = {
@@ -224,7 +225,7 @@ const HomeController = {
     req.session.oauthNext = nextUrl.startsWith('/') && !nextUrl.startsWith('//') ? nextUrl : '/dia-phuong';
     const params = new URLSearchParams({
       client_id: config.google.clientId,
-      redirect_uri: getGoogleCallbackUrl(req),
+      redirect_uri: getOAuthCallbackUrl(req, 'google'),
       response_type: 'code',
       scope: 'openid profile email',
       state,
@@ -255,7 +256,7 @@ const HomeController = {
           code: String(code),
           client_id: config.google.clientId,
           client_secret: config.google.clientSecret,
-          redirect_uri: getGoogleCallbackUrl(req),
+          redirect_uri: getOAuthCallbackUrl(req, 'google'),
           grant_type: 'authorization_code'
         })
       });
@@ -285,6 +286,68 @@ const HomeController = {
     }
   },
 
+  facebookAuthStart: (req, res) => {
+    const nextUrl = req.query.next || '/dia-phuong';
+    if (!config.facebook.appId || !config.facebook.appSecret) {
+      return res.redirect(`/dang-nhap?error=${encodeURIComponent('Facebook OAuth chưa cấu hình FACEBOOK_APP_ID / FACEBOOK_APP_SECRET trên server. Vui lòng dùng Google hoặc Email!')}&next=${encodeURIComponent(nextUrl)}`);
+    }
+    const state = crypto.randomBytes(16).toString('hex');
+    req.session.oauthState = state;
+    req.session.oauthNext = nextUrl.startsWith('/') && !nextUrl.startsWith('//') ? nextUrl : '/dia-phuong';
+    const params = new URLSearchParams({
+      client_id: config.facebook.appId,
+      redirect_uri: getOAuthCallbackUrl(req, 'facebook'),
+      scope: 'public_profile,email',
+      state
+    });
+    req.session.save(() => {
+      res.redirect(`https://www.facebook.com/v19.0/dialog/oauth?${params.toString()}`);
+    });
+  },
+
+  facebookAuthCallback: async (req, res) => {
+    const nextUrl = (req.session && req.session.oauthNext) || '/dia-phuong';
+    try {
+      const { code, state, error } = req.query;
+      if (error || !code) {
+        return res.redirect(`/dang-nhap?error=${encodeURIComponent('Đăng nhập Facebook đã bị hủy.')}&next=${encodeURIComponent(nextUrl)}`);
+      }
+      if (!state || !req.session?.oauthState || state !== req.session.oauthState) {
+        return res.redirect(`/dang-nhap?error=${encodeURIComponent('Phiên xác thực Facebook không hợp lệ.')}&next=${encodeURIComponent(nextUrl)}`);
+      }
+      delete req.session.oauthState;
+      delete req.session.oauthNext;
+
+      const tokenParams = new URLSearchParams({
+        client_id: config.facebook.appId,
+        client_secret: config.facebook.appSecret,
+        redirect_uri: getOAuthCallbackUrl(req, 'facebook'),
+        code: String(code)
+      });
+      const tokenResp = await fetch(`https://graph.facebook.com/v19.0/oauth/access_token?${tokenParams.toString()}`);
+      const tokenData = await tokenResp.json();
+      if (!tokenData.access_token) {
+        return res.redirect(`/dang-nhap?error=${encodeURIComponent('Không lấy được token từ Facebook.')}&next=${encodeURIComponent(nextUrl)}`);
+      }
+
+      const profileResp = await fetch(`https://graph.facebook.com/me?fields=id,name,email,picture.type(large)&access_token=${encodeURIComponent(tokenData.access_token)}`);
+      const profile = await profileResp.json();
+      const user = microsite.upsertGoogleVisitor({
+        googleId: `fb_${profile.id}`,
+        fullName: profile.name,
+        email: profile.email || `fb_${profile.id}@facebook.local`,
+        avatar: profile.picture?.data?.url || ''
+      });
+
+      req.session.visitor = { id: user.id, full_name: user.full_name, email: user.email, avatar: user.avatar };
+      req.session.save(() => {
+        res.redirect(nextUrl);
+      });
+    } catch (err) {
+      res.redirect(`/dang-nhap?error=${encodeURIComponent('Lỗi Facebook OAuth: ' + err.message)}&next=${encodeURIComponent(nextUrl)}`);
+    }
+  },
+
   handleVisitorLogin: (req, res) => {
     const nextUrl = req.body.next || '';
     const safeNext = nextUrl && nextUrl.startsWith('/') && !nextUrl.startsWith('//') ? nextUrl : '/dia-phuong';
@@ -293,6 +356,29 @@ const HomeController = {
       const user = microsite.getOrCreateDemoVisitor();
       req.session.visitor = { id: user.id, full_name: user.full_name, email: user.email, avatar: user.avatar };
       return res.redirect(safeNext);
+    }
+
+    const email = (req.body.email || '').trim().toLowerCase();
+    const password = req.body.password || '';
+
+    // Unified Login: check admin/locality_admin/merchant accounts first (like Bình Lợi's unifiedLoginForm)
+    const teamUser = db.get('SELECT * FROM users WHERE lower(email) = ?', [email]);
+    if (teamUser) {
+      if (!bcrypt.compareSync(password, teamUser.password)) {
+        return res.redirect(`/dang-nhap?error=${encodeURIComponent('Email hoặc mật khẩu không chính xác.')}&next=${encodeURIComponent(nextUrl)}`);
+      }
+      if (!teamUser.is_active) {
+        return res.redirect(`/dang-nhap?error=${encodeURIComponent('Tài khoản này đã bị tạm khóa.')}&next=${encodeURIComponent(nextUrl)}`);
+      }
+      req.session.user = {
+        id: teamUser.id, full_name: teamUser.full_name, email: teamUser.email,
+        role: teamUser.role, locality_id: teamUser.locality_id || '',
+        merchant_status: teamUser.merchant_status || 'none', shop_name: teamUser.shop_name || '', avatar: teamUser.avatar
+      };
+      req.session.visitor = { id: teamUser.id, full_name: teamUser.full_name, email: teamUser.email, avatar: teamUser.avatar || '' };
+      if (teamUser.role === 'locality_admin' && teamUser.locality_id) return res.redirect(`/dia-phuong/${teamUser.locality_id}/admin`);
+      if (teamUser.role === 'merchant' && teamUser.locality_id) return res.redirect(`/dia-phuong/${teamUser.locality_id}/merchant`);
+      return res.redirect('/admin');
     }
 
     const { user, error } = microsite.registerOrLoginVisitor(req.body);

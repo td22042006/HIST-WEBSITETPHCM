@@ -14,5 +14,9 @@ module.exports = {
     clientId: (process.env.GOOGLE_CLIENT_ID || '').trim(),
     clientSecret: (process.env.GOOGLE_CLIENT_SECRET || '').trim()
   },
+  facebook: {
+    appId: (process.env.FACEBOOK_APP_ID || '').trim(),
+    appSecret: (process.env.FACEBOOK_APP_SECRET || '').trim()
+  },
   baseUrl: (process.env.BASE_URL || '').trim()
 };
