@@ -98,16 +98,16 @@
         <div class="row g-4 align-items-center">
           <div class="col-md-3 text-center">
             <div class="p-3 rounded-4 border" style="border-style:dashed !important;">
-              <img id="brand_logo_preview" src="<%= settings.brand_logo || '/images/leco-link-logo.svg' %>" alt="Logo" class="rounded-3 mb-2 bg-white border p-1" style="height:82px;width:82px;object-fit:contain;" />
-              <div class="mb-2"><span class="img-size-badge">512×512px (PNG/SVG)</span></div>
+              <img id="brand_logo_preview" src="<%= settings.brand_logo || '/images/leco-link-logo.png' %>" alt="Logo" class="rounded-3 mb-2 bg-white border px-3 py-2" style="height:58px;width:auto;max-width:190px;object-fit:contain;" />
+              <div class="mb-2"><span class="img-size-badge">600×200px (PNG nền trong)</span></div>
               <div>
                 <button type="button" class="btn btn-sm btn-admin-outline rounded-pill" onclick="document.getElementById('logoFile').click()">
                   <i class="bi bi-upload me-1"></i>Đổi Logo
                 </button>
                 <input type="file" id="logoFile" class="d-none" accept="image/*" onchange="uploadAdminImage(this, 'brand_logo', 'brand_logo_preview')" />
-                <button type="button" class="btn btn-sm btn-link text-muted text-decoration-none d-block mx-auto mt-1" onclick="document.getElementById('brand_logo').value='/images/leco-link-logo.svg';document.getElementById('brand_logo_preview').src='/images/leco-link-logo.svg'">Về Logo mặc định</button>
+                <button type="button" class="btn btn-sm btn-link text-muted text-decoration-none d-block mx-auto mt-1" onclick="document.getElementById('brand_logo').value='/images/leco-link-logo.png';document.getElementById('brand_logo_preview').src='/images/leco-link-logo.png'">Về Logo mặc định</button>
               </div>
-              <input type="hidden" id="brand_logo" name="brand_logo" value="<%= settings.brand_logo || '/images/leco-link-logo.svg' %>" />
+              <input type="hidden" id="brand_logo" name="brand_logo" value="<%= settings.brand_logo || '/images/leco-link-logo.png' %>" />
             </div>
           </div>
           <div class="col-md-9">
@@ -261,6 +261,29 @@
           <div class="col-md-3">
             <label class="form-label small fw-bold text-muted"><i class="bi bi-chat-dots-fill text-info"></i> Link Zalo OA</label>
             <input type="url" name="social_zalo" class="form-control admin-input" value="<%= settings.social_zalo || '' %>" placeholder="https://zalo.me/..." />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. GOOGLE SEARCH & SEO (Đưa Website lên Google) -->
+    <div class="col-12">
+      <div class="chart-card">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+          <h6 class="fw-bold mb-0"><i class="bi bi-google me-2" style="color:var(--admin-primary);"></i>Google Search &amp; SEO (Đưa Website lên Google)</h6>
+          <div class="d-flex gap-2 flex-wrap">
+            <a href="/sitemap.xml" target="_blank" class="btn btn-sm btn-light border rounded-pill px-3 fw-semibold"><i class="bi bi-diagram-3 me-1"></i>Xem Sitemap XML</a>
+            <a href="/robots.txt" target="_blank" class="btn btn-sm btn-light border rounded-pill px-3 fw-semibold"><i class="bi bi-robot me-1"></i>Xem Robots.txt</a>
+            <a href="https://search.google.com/search-console" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-admin-outline rounded-pill px-3 fw-semibold"><i class="bi bi-box-arrow-up-right me-1"></i>Mở Google Search Console</a>
+          </div>
+        </div>
+        <div class="row g-3">
+          <div class="col-12">
+            <label class="form-label small fw-bold text-muted">Mã xác minh Google Search Console (<code>google-site-verification</code>)</label>
+            <input type="text" name="google_site_verification" class="form-control admin-input" value="<%= settings.google_site_verification || '' %>" placeholder="Dán chuỗi content từ thẻ meta Google Search Console (VD: abc123XYZ...)" />
+            <div class="form-text mt-1">
+              Website đã tích hợp sẵn <strong>Logo chuẩn Google</strong> (<code>favicon.ico</code> + PNG 192×192 + JSON-LD Organization), <code>/robots.txt</code> và <code>/sitemap.xml</code> tự động cập nhật. Chỉ cần dán mã xác minh từ Google Search Console vào đây, bấm <strong>Lưu Tất Cả</strong> rồi xác minh &amp; gửi <code>sitemap.xml</code>.
+            </div>
           </div>
         </div>
       </div>

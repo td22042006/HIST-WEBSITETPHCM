@@ -24,17 +24,16 @@ const AuthController = {
     }
     const ERROR_MAP = {
       auth_required: 'Vui lòng đăng nhập để truy cập trang Quản trị / Kênh bán hàng.',
-      invalid_credentials: 'Email hoặc mật khẩu không chính xác.',
+      invalid_credentials: 'Email/SĐT hoặc mật khẩu không chính xác.',
       inactive: 'Tài khoản này đã bị tạm khóa.',
-      fill_fields: 'Vui lòng nhập đầy đủ email và mật khẩu.'
+      fill_fields: 'Vui lòng nhập đầy đủ thông tin đăng nhập.'
     };
     const rawError = req.query.error || '';
-    res.render('admin/login', {
-      layout: false,
-      title: 'Đăng nhập Quản trị & Đối tác — LECO-LINK',
-      nextUrl,
-      error: rawError ? (ERROR_MAP[rawError] || rawError) : null
-    });
+    const params = new URLSearchParams();
+    if (nextUrl) params.set('next', nextUrl);
+    if (rawError) params.set('error', ERROR_MAP[rawError] || rawError);
+    const qs = params.toString();
+    return res.redirect(`/dang-nhap${qs ? '?' + qs : ''}`);
   },
 
   handleLogin: (req, res) => {
@@ -79,7 +78,8 @@ const AuthController = {
 
   logout: (req, res) => {
     req.session.destroy(() => {
-      res.redirect('/admin/login');
+      res.clearCookie('lecolink_sid');
+      res.redirect('/');
     });
   }
 };

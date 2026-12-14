@@ -1,12 +1,88 @@
+<%
+  const pageTitle = typeof title !== 'undefined' && title ? title : 'LECO-LINK — Hệ sinh thái Du lịch & OCOP TP.HCM';
+  const pageDesc = (typeof metaDescription !== 'undefined' && metaDescription)
+    ? metaDescription
+    : (settings.hero_desc || 'LECO-LINK: Local Ecosystem Link — Cổng thông tin Du lịch bản địa, Sản phẩm OCOP 4–5 sao, Bản đồ & Tin tức TP. Hồ Chí Minh.');
+  const origin = typeof siteOrigin !== 'undefined' && siteOrigin ? siteOrigin : 'https://hist-websitetphcm.onrender.com';
+  const pageUrl = typeof canonicalUrl !== 'undefined' && canonicalUrl ? canonicalUrl : origin + '/';
+  const rawOgImg = (typeof ogImage !== 'undefined' && ogImage)
+    ? ogImage
+    : (settings.hero_bg_image || '/images/hero/hcmc-skyline.jpg');
+  const fullOgImg = rawOgImg.startsWith('http') ? rawOgImg : (origin + (rawOgImg.startsWith('/') ? '' : '/') + rawOgImg);
+  const rawLogo = settings.brand_logo || '/images/leco-link-logo.png';
+  const fullLogoUrl = rawLogo.startsWith('http') ? rawLogo : (origin + (rawLogo.startsWith('/') ? '' : '/') + rawLogo);
+  const orgSameAs = [settings.social_facebook, settings.social_instagram, settings.social_youtube].filter(Boolean);
+  const orgSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: settings.brand_name || 'LECO-LINK',
+    alternateName: 'Local Ecosystem Link TP.HCM',
+    url: origin + '/',
+    logo: fullLogoUrl,
+    description: pageDesc,
+    email: settings.contact_email || 'hotro@lecolink.vn',
+    telephone: settings.contact_hotline || '1900 6868',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: settings.contact_address || '140 Nguyễn Đình Chiểu, Quận 3',
+      addressLocality: 'TP. Hồ Chí Minh',
+      addressCountry: 'VN'
+    },
+    sameAs: orgSameAs
+  };
+  const webSiteSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: settings.brand_name || 'LECO-LINK',
+    alternateName: 'LECO-LINK TP.HCM',
+    url: origin + '/',
+    inLanguage: 'vi-VN',
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: origin + '/ocop?q={search_term_string}',
+      'query-input': 'required name=search_term_string'
+    }
+  };
+%>
 <!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="<%= settings.hero_desc || 'LECO-LINK: Local Ecosystem Link — Cổng thông tin Du lịch, OCOP & Tin tức TP.HCM' %>" />
+  <title><%= pageTitle %></title>
+  <meta name="description" content="<%= pageDesc %>" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="theme-color" content="#922724" />
-  <link rel="icon" type="image/svg+xml" href="<%= settings.brand_logo || '/images/leco-link-logo.svg' %>" />
-  <title><%= title %></title>
+  <link rel="canonical" href="<%= pageUrl %>" />
+  <% if (typeof googleSiteVerification !== 'undefined' && googleSiteVerification) { %>
+    <meta name="google-site-verification" content="<%= googleSiteVerification %>" />
+  <% } %>
+
+  <!-- Google Search & Browser Favicons -->
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/leco-link-favicon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="/images/leco-link-icon.svg" />
+  <link rel="apple-touch-icon" sizes="192x192" href="/images/leco-link-favicon-192.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:site_name" content="<%= settings.brand_name || 'LECO-LINK' %> TP.HCM" />
+  <meta property="og:title" content="<%= pageTitle %>" />
+  <meta property="og:description" content="<%= pageDesc %>" />
+  <meta property="og:url" content="<%= pageUrl %>" />
+  <meta property="og:image" content="<%= fullOgImg %>" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="<%= pageTitle %>" />
+  <meta name="twitter:description" content="<%= pageDesc %>" />
+  <meta name="twitter:image" content="<%= fullOgImg %>" />
+
+  <!-- Structured Data (Google Knowledge Graph & Sitelinks Searchbox) -->
+  <script type="application/ld+json"><%- JSON.stringify(orgSchema) %></script>
+  <script type="application/ld+json"><%- JSON.stringify(webSiteSchema) %></script>
 
   <!-- Google Fonts: Lexend Deca (tham chiếu discoverhcmc.com) + Be Vietnam Pro fallback -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -21,7 +97,7 @@
 
   <!-- Project Styles -->
   <link rel="stylesheet" href="/css/tokens.css" />
-  <link rel="stylesheet" href="/css/main.css?v=6" />
+  <link rel="stylesheet" href="/css/main.css?v=7" />
 </head>
 <body>
   <% if (settings.page_bg_image) { %>

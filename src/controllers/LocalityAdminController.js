@@ -262,7 +262,7 @@ const LocalityAdminController = {
       review_id,
       `admin-${locality.id}`,
       adminName,
-      '/images/leco-link-logo.svg',
+      '/images/leco-link-icon.svg',
       content.trim(),
       true
     );

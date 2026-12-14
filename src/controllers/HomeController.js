@@ -68,6 +68,8 @@ const HomeController = {
       layout: 'layouts/main',
       activePage: 'ocop',
       title: `${product.name} — OCOP TP.HCM`,
+      metaDescription: product.description || `${product.name} — Đặc sản OCOP ${product.stars} sao từ ${product.origin} trên hệ sinh thái LECO-LINK TP.HCM.`,
+      ogImage: product.image || '/images/hero/hcmc-skyline.jpg',
       siteData,
       product,
       related
@@ -209,6 +211,8 @@ const HomeController = {
       layout: 'layouts/main',
       activePage: 'news',
       title: `${article.title} — LECO-LINK`,
+      metaDescription: article.excerpt || `${article.title} — Tin tức & Cẩm nang du lịch TP.HCM trên hệ sinh thái LECO-LINK.`,
+      ogImage: article.image || '/images/hero/hcmc-skyline.jpg',
       siteData,
       article,
       related,
@@ -300,6 +304,51 @@ const HomeController = {
     } catch (err) {
       return res.status(500).json({ success: false, message: 'Lỗi gửi đánh giá: ' + err.message });
     }
+  },
+
+  robotsTxt: (req, res) => {
+    const origin = res.locals.siteOrigin || 'https://hist-websitetphcm.onrender.com';
+    res.type('text/plain').send(
+`User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+Sitemap: ${origin}/sitemap.xml
+`
+    );
+  },
+
+  sitemapXml: (req, res) => {
+    const origin = res.locals.siteOrigin || 'https://hist-websitetphcm.onrender.com';
+    const siteData = db.getPublicSiteData();
+    const today = new Date().toISOString().slice(0, 10);
+    const urls = [
+      { loc: `${origin}/`, priority: '1.0', changefreq: 'daily' },
+      { loc: `${origin}/ocop`, priority: '0.9', changefreq: 'weekly' },
+      { loc: `${origin}/dia-phuong`, priority: '0.9', changefreq: 'weekly' },
+      { loc: `${origin}/ban-do`, priority: '0.8', changefreq: 'weekly' },
+      { loc: `${origin}/tin-tuc`, priority: '0.9', changefreq: 'daily' },
+      { loc: `${origin}/danh-gia`, priority: '0.7', changefreq: 'weekly' },
+      { loc: `${origin}/gioi-thieu`, priority: '0.7', changefreq: 'monthly' }
+    ];
+    for (const p of siteData.ocopProducts || []) {
+      urls.push({ loc: `${origin}/ocop/${encodeURIComponent(p.id)}`, priority: '0.8', changefreq: 'weekly' });
+    }
+    for (const l of siteData.localities || []) {
+      if (!l.external_url) {
+        urls.push({ loc: `${origin}/dia-phuong/${encodeURIComponent(l.id)}/`, priority: '0.85', changefreq: 'weekly' });
+        urls.push({ loc: `${origin}/dia-phuong/${encodeURIComponent(l.id)}/kham-pha`, priority: '0.8', changefreq: 'weekly' });
+        urls.push({ loc: `${origin}/dia-phuong/${encodeURIComponent(l.id)}/shop`, priority: '0.8', changefreq: 'weekly' });
+      }
+    }
+    for (const n of siteData.newsArticles || []) {
+      urls.push({ loc: `${origin}/tin-tuc/${encodeURIComponent(n.id)}`, priority: '0.8', changefreq: 'weekly' });
+    }
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+      urls.map((u) => `  <url><loc>${u.loc}</loc><lastmod>${today}</lastmod><changefreq>${u.changefreq}</changefreq><priority>${u.priority}</priority></url>`).join('\n') +
+      `\n</urlset>`;
+    res.type('application/xml').send(xml);
   },
 
   publicData: (_req, res) => {
@@ -600,9 +649,12 @@ const HomeController = {
 
   visitorLogout: (req, res) => {
     if (req.session) {
-      delete req.session.visitor;
-      delete req.session.user;
+      return req.session.destroy(() => {
+        res.clearCookie('lecolink_sid');
+        res.redirect('/');
+      });
     }
+    res.clearCookie('lecolink_sid');
     return res.redirect('/');
   }
 };

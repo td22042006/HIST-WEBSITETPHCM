@@ -2,11 +2,8 @@
 <header class="navbar-main" id="navbar">
   <div class="container navbar-inner">
     <a href="/" class="navbar-logo" aria-label="<%= settings.brand_name || 'LECO-LINK' %> — Trang chủ">
-      <span class="logo-emblem" aria-hidden="true">
-        <img src="<%= settings.brand_logo || '/images/leco-link-logo.svg' %>" alt="<%= settings.brand_name || 'LECO-LINK' %>" />
-      </span>
-      <span class="navbar-brand">
-        <span class="brand-name"><%= settings.brand_name || 'LECO-LINK' %></span>
+      <span class="navbar-logo-stack">
+        <img src="<%= settings.brand_logo || '/images/leco-link-logo.png' %>" alt="<%= settings.brand_name || 'LECO-LINK' %>" class="navbar-logo-wordmark" />
         <span class="brand-sub"><%= settings.brand_subtext || 'Local Ecosystem Link' %></span>
       </span>
     </a>

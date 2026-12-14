@@ -1,9 +1,18 @@
 const db = require('../core/database');
+const config = require('../config/env');
 
 exports.attachLocals = (req, res, next) => {
   res.locals.currentUser = req.session?.user || null;
   res.locals.currentVisitor = req.session?.visitor || null;
   res.locals.settings = db.getSettingsMap();
+  const host = req.get('host') || 'hist-websitetphcm.onrender.com';
+  const proto = host.includes('localhost') || host.includes('127.0.0.1')
+    ? 'http'
+    : (req.headers['x-forwarded-proto'] ? String(req.headers['x-forwarded-proto']).split(',')[0].trim() : 'https');
+  const origin = config.baseUrl ? config.baseUrl.replace(/\/$/, '') : `${proto}://${host}`;
+  res.locals.siteOrigin = origin;
+  res.locals.canonicalUrl = `${origin}${req.path === '/' ? '/' : req.path}`;
+  res.locals.googleSiteVerification = (res.locals.settings.google_site_verification || process.env.GOOGLE_SITE_VERIFICATION || '').trim();
   next();
 };
 
@@ -23,7 +32,7 @@ exports.ensureAdmin = (req, res, next) => {
   if (req.originalUrl.startsWith('/api')) {
     return res.status(401).json({ success: false, message: 'Vui lòng đăng nhập quản trị Thành phố.' });
   }
-  return res.redirect('/admin/login?error=auth_required');
+  return res.redirect(`/dang-nhap?next=${encodeURIComponent(req.originalUrl)}`);
 };
 
 exports.ensureSuperAdmin = (req, res, next) => {
@@ -52,7 +61,7 @@ exports.ensureLocalityAdmin = (req, res, next) => {
   if (req.originalUrl.includes('/api/')) {
     return res.status(401).json({ success: false, message: 'Vui lòng đăng nhập quyền Quản trị Địa phương.' });
   }
-  return res.redirect(`/admin/login?next=${encodeURIComponent(req.originalUrl)}`);
+  return res.redirect(`/dang-nhap?next=${encodeURIComponent(req.originalUrl)}`);
 };
 
 // Kênh Chủ bán hàng: Merchant đúng địa phương (hoặc City/Locality Admin)
@@ -66,7 +75,7 @@ exports.ensureMerchant = (req, res, next) => {
   if (req.originalUrl.includes('/api/')) {
     return res.status(401).json({ success: false, message: 'Vui lòng đăng nhập tài khoản Chủ bán hàng được cấp.' });
   }
-  return res.redirect(`/admin/login?next=${encodeURIComponent(req.originalUrl)}`);
+  return res.redirect(`/dang-nhap?next=${encodeURIComponent(req.originalUrl)}`);
 };
 
 // Cổng Khách hàng Thành phố: Khách bắt buộc đăng nhập tại trang Thành phố trước khi vào xem các page nhỏ

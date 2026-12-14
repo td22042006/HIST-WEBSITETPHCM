@@ -8,6 +8,10 @@ const AdminController = require('../controllers/AdminController');
 const { ensureAdmin, ensureSuperAdmin, ensureLocalityAdmin, ensureMerchant, ensureCityVisitor } = require('../middleware/auth');
 const upload = require('../middleware/upload');
 
+// SEO Routes for Google Search Indexing
+router.get('/robots.txt', HomeController.robotsTxt);
+router.get('/sitemap.xml', HomeController.sitemapXml);
+
 // Public City Portal Routes
 router.get('/', HomeController.index);
 router.get('/gioi-thieu', HomeController.aboutPage);

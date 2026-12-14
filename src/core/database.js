@@ -330,9 +330,9 @@ Khu du lịch Suối Tiên — thiên đường giải trí lớn nhất Nam B�
     } catch (e) { /* ignore */ }
   }
 
-  // Upgrade empty brand_logo to default LECO-LINK SVG logo (Feedback 8)
+  // Upgrade empty or old default SVG brand_logo to official LECO-LINK PNG wordmark (Feedback 8)
   try {
-    db.prepare(`UPDATE settings SET key_value = '/images/leco-link-logo.svg' WHERE key_name = 'brand_logo' AND (key_value IS NULL OR key_value = '')`).run();
+    db.prepare(`UPDATE settings SET key_value = '/images/leco-link-logo.png' WHERE key_name = 'brand_logo' AND (key_value IS NULL OR key_value = '' OR key_value = '/images/leco-link-logo.svg')`).run();
     db.prepare(`UPDATE settings SET key_value = 'https://facebook.com/lecolink.hcmc' WHERE key_name = 'social_facebook' AND (key_value IS NULL OR key_value = '')`).run();
     db.prepare(`UPDATE settings SET key_value = 'https://instagram.com/lecolink.hcmc' WHERE key_name = 'social_instagram' AND (key_value IS NULL OR key_value = '')`).run();
     db.prepare(`UPDATE settings SET key_value = 'https://youtube.com/@lecolinkhcmc' WHERE key_name = 'social_youtube' AND (key_value IS NULL OR key_value = '')`).run();
@@ -344,7 +344,8 @@ function seedDefaults() {
   const defaultSettings = {
     brand_name: 'LECO-LINK',
     brand_subtext: 'Local Ecosystem Link',
-    brand_logo: '/images/leco-link-logo.svg',
+    brand_logo: '/images/leco-link-logo.png',
+    google_site_verification: '',
     hero_title_line1: 'LECO-LINK:',
     hero_title_highlight: 'LOCAL ECOSYSTEM LINK',
     hero_title_line1_en: 'LECO-LINK:',

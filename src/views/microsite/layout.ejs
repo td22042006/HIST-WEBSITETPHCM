@@ -1,9 +1,30 @@
+<%
+  const msTitle = typeof title !== 'undefined' && title ? title : (locality.name + ' — LECO-LINK TP.HCM');
+  const msDesc = locality.description || ('Khám phá du lịch, đặc sản OCOP và gian hàng địa phương tại ' + locality.name + ' trên hệ sinh thái LECO-LINK TP.HCM.');
+  const msOrigin = typeof siteOrigin !== 'undefined' && siteOrigin ? siteOrigin : 'https://hist-websitetphcm.onrender.com';
+  const msCanonical = typeof canonicalUrl !== 'undefined' && canonicalUrl ? canonicalUrl : (msOrigin + base + '/');
+  const msRawImg = locality.image || '/images/hero/hcmc-skyline.jpg';
+  const msOgImg = msRawImg.startsWith('http') ? msRawImg : (msOrigin + (msRawImg.startsWith('/') ? '' : '/') + msRawImg);
+%>
 <!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><%= typeof title !== 'undefined' ? title : (locality.name + ' — LECO-LINK') %></title>
+  <title><%= msTitle %></title>
+  <meta name="description" content="<%= msDesc %>">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="<%= msCanonical %>">
+  <% if (typeof googleSiteVerification !== 'undefined' && googleSiteVerification) { %>
+    <meta name="google-site-verification" content="<%= googleSiteVerification %>">
+  <% } %>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:site_name" content="LECO-LINK TP.HCM">
+  <meta property="og:title" content="<%= msTitle %>">
+  <meta property="og:description" content="<%= msDesc %>">
+  <meta property="og:url" content="<%= msCanonical %>">
+  <meta property="og:image" content="<%= msOgImg %>">
 
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com">
@@ -26,7 +47,11 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
   <meta name="theme-color" content="#922724">
-  <link rel="icon" type="image/svg+xml" href="/images/leco-link-logo.svg">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/leco-link-favicon-192.png">
+  <link rel="icon" type="image/svg+xml" href="/images/leco-link-icon.svg">
+  <link rel="apple-touch-icon" sizes="192x192" href="/images/leco-link-favicon-192.png">
+  <link rel="manifest" href="/site.webmanifest">
   <script>
     window.MICROSITE_BASE = '<%= base %>';
   </script>

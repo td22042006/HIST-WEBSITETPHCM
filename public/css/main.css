@@ -281,6 +281,27 @@ h1, h2, h3, h4 {
   flex-shrink: 0;
 }
 
+.navbar-logo-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+}
+
+.navbar-logo-wordmark {
+  height: 30px;
+  width: auto;
+  max-width: 148px;
+  object-fit: contain;
+  display: block;
+  transition: transform var(--transition-fast);
+}
+
+.navbar-logo:hover .navbar-logo-wordmark {
+  transform: translateY(-1px) scale(1.02);
+}
+
 .logo-emblem {
   width: 42px;
   height: 42px;
@@ -1787,9 +1808,35 @@ h1, h2, h3, h4 {
 
 .footer-brand-row {
   display: flex;
-  align-items: center;
-  gap: 12px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
   margin-bottom: 14px;
+}
+
+.footer-logo-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 8px 16px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+
+.footer-logo-pill img {
+  height: 28px;
+  width: auto;
+  max-width: 155px;
+  object-fit: contain;
+  display: block;
+}
+
+.footer-brand-sub {
+  font-size: 0.76rem;
+  color: #ffd166;
+  font-weight: 600;
+  letter-spacing: 0.03em;
 }
 
 .footer-logo-wrap {

@@ -53,19 +53,19 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 68px;
-    height: 68px;
-    border-radius: 20px;
+    border-radius: 18px;
     background: #ffffff;
-    padding: 6px;
-    margin-bottom: 12px;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+    padding: 12px 24px;
+    margin-bottom: 10px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
     border: 2px solid rgba(255, 200, 71, 0.55);
   }
   .bl-auth-brand-logo img {
-    width: 100%;
-    height: 100%;
+    height: 40px;
+    width: auto;
+    max-width: 210px;
     object-fit: contain;
+    display: block;
   }
   .bl-auth-brand h2 {
     color: #ffffff;
@@ -363,9 +363,8 @@
     <div class="bl-auth-brand">
       <a href="/">
         <div class="bl-auth-brand-logo">
-          <img src="<%= s.brand_logo || '/images/leco-link-logo.svg' %>" alt="<%= s.brand_name || 'LECO-LINK' %>" />
+          <img src="<%= s.brand_logo || '/images/leco-link-logo.png' %>" alt="<%= s.brand_name || 'LECO-LINK' %>" />
         </div>
-        <h2><%= s.brand_name || 'LECO-LINK' %></h2>
         <p><%= s.brand_subtext || 'Local Ecosystem Link — TP. Hồ Chí Minh' %></p>
       </a>
     </div>

@@ -35,13 +35,10 @@
       <!-- Col 1: About Us -->
       <div>
         <div class="footer-brand-row">
-          <div class="footer-logo-wrap">
-            <img src="<%= settings.brand_logo || '/images/leco-link-logo.svg' %>" alt="<%= settings.brand_name || 'LECO-LINK' %>" />
+          <div class="footer-logo-pill">
+            <img src="<%= settings.brand_logo || '/images/leco-link-logo.png' %>" alt="<%= settings.brand_name || 'LECO-LINK' %>" />
           </div>
-          <div>
-            <strong style="display:block;font-size:1rem;letter-spacing:0.04em;"><%= settings.brand_name || 'LECO-LINK' %></strong>
-            <span style="font-size:0.74rem;color:#ffd166;font-weight:600;"><%= settings.brand_subtext || 'Local Ecosystem Link' %></span>
-          </div>
+          <span class="footer-brand-sub"><%= settings.brand_subtext || 'Local Ecosystem Link' %></span>
         </div>
         <p class="footer-about-text">
           <%= settings.about_short || 'LECO-LINK (Local Ecosystem Link) là hệ sinh thái số kết nối du lịch bản địa, sản phẩm OCOP 4–5 sao, hợp tác xã và hộ kinh doanh tại TP. Hồ Chí Minh.' %>

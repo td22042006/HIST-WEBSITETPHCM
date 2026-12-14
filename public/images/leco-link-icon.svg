@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="512" height="512" role="img" aria-label="leco-link icon">
+  <rect width="192" height="192" rx="40" fill="#FFFFFF"/>
+  <rect x="4" y="4" width="184" height="184" rx="36" fill="none" stroke="#A62C26" stroke-opacity="0.14" stroke-width="4"/>
+  <!-- Iconic 8-ray starburst mark from official leco-link logo -->
+  <g transform="translate(96,96)" fill="#A62C26">
+    <rect x="-12" y="-66" width="24" height="132" rx="2" transform="rotate(0)"/>
+    <rect x="-12" y="-66" width="24" height="132" rx="2" transform="rotate(45)"/>
+    <rect x="-12" y="-66" width="24" height="132" rx="2" transform="rotate(90)"/>
+    <rect x="-12" y="-66" width="24" height="132" rx="2" transform="rotate(135)"/>
+  </g>
+</svg>
