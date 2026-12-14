@@ -77,13 +77,38 @@
 
           <div class="col-lg-6">
             <label class="form-label small fw-bold text-muted">Xem trước nền mờ Hero</label>
-            <div id="heroBgPreviewBox" class="position-relative rounded-4 overflow-hidden border p-4 d-flex flex-column justify-content-center" style="height:240px;background:#fff;">
+            <div id="heroBgPreviewBox" class="position-relative rounded-4 overflow-hidden border p-4 d-flex flex-column justify-content-center mb-3" style="height:190px;background:#fff;">
               <div id="heroBgPreviewImg" style="position:absolute;inset:0;background-size:cover;background-position:center;pointer-events:none;"></div>
               <div style="position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,0.86),rgba(255,255,255,0.55));pointer-events:none;"></div>
               <div class="position-relative" style="z-index:2;">
                 <h4 class="fw-bold mb-1" id="previewTitle1"><%= settings.hero_title_line1 || 'LECO-LINK:' %></h4>
                 <h4 class="fw-bold mb-2" style="color:#922724;" id="previewTitle2"><%= settings.hero_title_highlight || 'LOCAL ECOSYSTEM LINK' %></h4>
-                <p class="small text-muted mb-0" style="max-width:380px;">Bố cục chữ giữ nguyên sắc nét trên nền thiết kế mờ nhẹ.</p>
+                <p class="small text-muted mb-0" style="max-width:380px;">Khung Hero 2/3 thông tin + 1/3 Video nổi bật trên nền toàn cảnh TP.HCM.</p>
+              </div>
+            </div>
+
+            <!-- VIDEO HERO KHUNG 1/3 BÊN PHẢI -->
+            <div class="p-3 rounded-4 border bg-light">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-1 mb-2">
+                <label class="form-label small fw-bold mb-0"><i class="bi bi-camera-reels-fill text-danger me-1"></i>Video Hero (Khung 1/3 bên phải)</label>
+                <span class="img-size-badge">MP4 / WebM (≤60MB) hoặc Link YouTube</span>
+              </div>
+              <div class="d-flex gap-2 mb-2">
+                <input type="text" id="hero_video_url" name="hero_video_url" class="form-control admin-input form-control-sm" value="<%= settings.hero_video_url || '' %>" placeholder="Dán link MP4, link YouTube hoặc bấm Upload video..." />
+                <button type="button" class="btn btn-sm btn-admin-outline rounded-pill px-3 text-nowrap" onclick="document.getElementById('heroVideoFile').click()">
+                  <i class="bi bi-upload me-1"></i>Upload Video
+                </button>
+                <input type="file" id="heroVideoFile" class="d-none" accept="video/mp4,video/webm,video/quicktime" onchange="uploadAdminVideo(this, 'hero_video_url')" />
+                <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-2" title="Xóa video" onclick="document.getElementById('hero_video_url').value=''">
+                  <i class="bi bi-x-lg"></i>
+                </button>
+              </div>
+              <div class="d-flex gap-2 align-items-center">
+                <input type="text" id="hero_video_poster" name="hero_video_poster" class="form-control admin-input form-control-sm" value="<%= settings.hero_video_poster || '/images/destinations/can-gio.jpg' %>" placeholder="Ảnh bìa Video (hiển thị khi chưa có video hoặc lúc đang tải)..." />
+                <button type="button" class="btn btn-sm btn-light border rounded-pill px-3 text-nowrap" onclick="document.getElementById('heroVideoPosterFile').click()">
+                  <i class="bi bi-image me-1"></i>Ảnh bìa
+                </button>
+                <input type="file" id="heroVideoPosterFile" class="d-none" accept="image/*" onchange="uploadAdminImage(this, 'hero_video_poster')" />
               </div>
             </div>
           </div>

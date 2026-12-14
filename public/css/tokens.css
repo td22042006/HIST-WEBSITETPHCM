@@ -43,9 +43,9 @@
   --grad-nature:  linear-gradient(135deg, #1E5A3E 0%, #2D7A54 100%);
   --grad-gold:    linear-gradient(135deg, #C48800 0%, #F0A500 50%, #FFC847 100%);
 
-  /* === TYPOGRAPHY (Lexend Deca theo discoverhcmc.com) === */
-  --font-primary:  'Lexend Deca', 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
-  --font-heading:  'Lexend Deca', 'Be Vietnam Pro', system-ui, sans-serif;
+  /* === TYPOGRAPHY (Modern Google Sans-inspired Plus Jakarta Sans) === */
+  --font-primary:  'Plus Jakarta Sans', 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  --font-heading:  'Plus Jakarta Sans', 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
 
   /* === FONT SIZES === */
   --text-xs:   0.75rem;

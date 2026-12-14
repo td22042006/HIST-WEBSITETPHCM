@@ -84,10 +84,10 @@
   <script type="application/ld+json"><%- JSON.stringify(orgSchema) %></script>
   <script type="application/ld+json"><%- JSON.stringify(webSiteSchema) %></script>
 
-  <!-- Google Fonts: Lexend Deca + Playfair Display (Editorial Italic Serif) + Be Vietnam Pro -->
+  <!-- Google Fonts: Plus Jakarta Sans (Modern Google Sans style, full Vietnamese) + Be Vietnam Pro -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lexend+Deca:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600;1,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet" />
 
   <!-- Font Awesome 6 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -96,9 +96,9 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
 
   <!-- Project Styles -->
-  <link rel="stylesheet" href="/css/tokens.css" />
-  <link rel="stylesheet" href="/css/main.css?v=8" />
-  <link rel="stylesheet" href="/css/editorial-home.css?v=1" />
+  <link rel="stylesheet" href="/css/tokens.css?v=2" />
+  <link rel="stylesheet" href="/css/main.css?v=9" />
+  <link rel="stylesheet" href="/css/editorial-home.css?v=2" />
 </head>
 <body class="<%= (typeof activePage !== 'undefined' && activePage === 'home') ? 'page-home-editorial' : '' %>">
   <div class="scroll-progress-bar" id="scroll-progress-bar" aria-hidden="true"></div>
@@ -118,6 +118,6 @@
   <%- include('../partials/support_widget') %>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="/js/main.js?v=5"></script>
+  <script src="/js/main.js?v=6"></script>
 </body>
 </html>

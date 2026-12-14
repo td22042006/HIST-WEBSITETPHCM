@@ -147,6 +147,7 @@ router.get('/admin/support', ensureAdmin, AdminController.supportPage);
 router.get('/admin/users', ensureAdmin, ensureSuperAdmin, AdminController.usersPage);
 
 router.post('/api/admin/upload', ensureAdmin, upload.single('image'), AdminController.uploadImage);
+router.post('/api/admin/upload-video', ensureAdmin, upload.uploadMedia.single('video'), AdminController.uploadVideo);
 router.post('/api/admin/settings', ensureAdmin, AdminController.updateSettings);
 
 router.post('/api/admin/ocop/save', ensureAdmin, AdminController.saveOcop);

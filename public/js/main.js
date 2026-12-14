@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollProgress();
   initHamburgerMenu();
   initHeroParallax();
+  initHeroVideoControls();
   initEditorialCoverflow();
   initDestinationsCarousel();
   initDotMatrix();
@@ -657,6 +658,30 @@ function initHeroParallax() {
   }
 }
 
+function initHeroVideoControls() {
+  const video = document.getElementById('ed-hero-video');
+  const playBtn = document.getElementById('ed-video-play-btn');
+  const muteBtn = document.getElementById('ed-video-mute-btn');
+  if (!video) return;
+
+  playBtn?.addEventListener('click', () => {
+    if (video.paused) {
+      video.play().catch(() => {});
+      playBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+    } else {
+      video.pause();
+      playBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
+    }
+  });
+
+  muteBtn?.addEventListener('click', () => {
+    video.muted = !video.muted;
+    muteBtn.innerHTML = video.muted
+      ? '<i class="fa-solid fa-volume-xmark"></i>'
+      : '<i class="fa-solid fa-volume-high"></i>';
+  });
+}
+
 function initEditorialCoverflow() {
   const stage = document.getElementById('ed-coverflow-stage');
   const track = document.getElementById('ed-coverflow-track');
@@ -673,9 +698,9 @@ function initEditorialCoverflow() {
   let timer = null;
 
   const getStepPx = () => {
-    if (window.innerWidth <= 680) return 155;
-    if (window.innerWidth <= 1024) return 205;
-    return 250;
+    if (window.innerWidth <= 680) return 134;
+    if (window.innerWidth <= 1024) return 175;
+    return 205;
   };
 
   const buildDots = () => {

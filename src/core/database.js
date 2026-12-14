@@ -355,6 +355,8 @@ function seedDefaults() {
     hero_bg_image: '',
     hero_bg_opacity: '0.18',
     hero_bg_blur: '3',
+    hero_video_url: '',
+    hero_video_poster: '/images/destinations/can-gio.jpg',
     page_bg_image: '',
     page_bg_opacity: '0.10',
     page_bg_blur: '4',

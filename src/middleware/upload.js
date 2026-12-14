@@ -35,4 +35,18 @@ const upload = multer({
   limits: { fileSize: 15 * 1024 * 1024 }
 });
 
+const videoFileFilter = (_req, file, cb) => {
+  if (file.mimetype && (file.mimetype.startsWith('video/') || file.mimetype.startsWith('image/'))) {
+    cb(null, true);
+  } else {
+    cb(new Error('Chỉ hỗ trợ tải lên video (MP4, WebM, MOV) hoặc hình ảnh.'), false);
+  }
+};
+
+upload.uploadMedia = multer({
+  storage,
+  fileFilter: videoFileFilter,
+  limits: { fileSize: 60 * 1024 * 1024 }
+});
+
 module.exports = upload;

@@ -150,6 +150,40 @@ window.uploadAdminImage = async function (input, targetInputId, previewImgId, on
   }
 };
 
+window.uploadAdminVideo = async function (input, targetInputId, onDone) {
+  if (!input.files || !input.files[0]) return;
+  const formData = new FormData();
+  formData.append('video', input.files[0]);
+
+  const btn = input.previousElementSibling;
+  const oldHtml = btn ? btn.innerHTML : '';
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Đang tải video...';
+  }
+
+  try {
+    const res = await fetch('/api/admin/upload-video', { method: 'POST', body: formData });
+    const data = await res.json();
+    if (!data.success) throw new Error(data.message || 'Lỗi tải video');
+
+    if (targetInputId) {
+      const inputEl = document.getElementById(targetInputId);
+      if (inputEl) inputEl.value = data.url;
+    }
+    if (typeof onDone === 'function') onDone(data.url);
+    window.showAdminToast('Tải video Hero thành công! Bấm Lưu Tất Cả để hiển thị trên Trang chủ.', 'success');
+  } catch (err) {
+    window.showAdminToast(err.message || 'Không thể tải video lên', 'error');
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = oldHtml;
+    }
+    input.value = '';
+  }
+};
+
 window.postAdminJson = async function (url, payload) {
   const res = await fetch(url, {
     method: 'POST',

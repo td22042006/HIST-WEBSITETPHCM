@@ -512,6 +512,18 @@ const AdminController = {
       message: 'Tải ảnh lên thành công!',
       url: publicUrl
     });
+  },
+
+  uploadVideo: (req, res) => {
+    if (!req.file) {
+      return res.status(400).json({ success: false, message: 'Chưa chọn tệp video để tải lên.' });
+    }
+    const publicUrl = `/uploads/media/${req.file.filename}`;
+    return res.json({
+      success: true,
+      message: 'Tải video Hero lên thành công!',
+      url: publicUrl
+    });
   }
 };
 
