@@ -38,20 +38,9 @@
         <!-- LEFT 2/3 PANEL: THÔNG TIN, TÌM KIẾM & 3 THẺ SỐ LIỆU -->
         <div class="ed-hero-left-panel">
           <div class="ed-hero-left-top">
-            <div class="ed-hero-badge-light">
-              <span class="ed-live-dot ed-live-dot--red" aria-hidden="true"></span>
-              <span>LECO-LINK • HỆ SINH THÁI DU LỊCH &amp; OCOP TP.HCM</span>
-            </div>
-
-            <h1 class="ed-split-title">
-              <span data-i18n="heroTitleStart">TP. Hồ Chí Minh</span>
-              <span class="ed-accent-text" data-i18n="heroTitleHighlight">Không Giới Hạn.</span><br />
-              <span class="ed-split-title-sub" data-i18n="heroTitleSub">Khám phá hơn cả điều kỳ diệu.</span>
+            <h1 class="ed-split-title ed-split-title--clean" data-i18n="heroHeadlineClean">
+              Hệ sinh thái kết nối <span class="ed-accent-text">du lịch và thương mại OCOP</span> địa phương tại Thành phố Hồ Chí Minh
             </h1>
-
-            <p class="ed-split-desc" data-i18n="heroDesc">
-              <%= s.hero_desc || 'Điểm đến năng động bậc nhất Việt Nam — nơi giao thoa di sản 300 năm, văn hóa sông nước, sinh thái rừng biển và tinh hoa sản phẩm OCOP địa phương.' %>
-            </p>
 
             <div class="ed-split-cta-row">
               <a href="#dia-phuong" class="ed-btn-dark btn-shimmer">
@@ -120,8 +109,8 @@
             <a href="/gioi-thieu" class="ed-v-pill">
               <i class="fa-solid fa-sparkles" aria-hidden="true"></i> Khám phá TP.HCM
             </a>
-            <a href="tel:<%= (s.contact_hotline || '19006868').replace(/\s+/g, '') %>" class="ed-v-pill ed-v-pill--solid">
-              <i class="fa-solid fa-phone" aria-hidden="true"></i> <%= s.contact_hotline || '1900 6868' %>
+            <a href="/ocop" class="ed-v-pill ed-v-pill--solid">
+              <i class="fa-solid fa-award" aria-hidden="true"></i> Du lịch &amp; OCOP
             </a>
           </div>
 
@@ -164,7 +153,6 @@
               <%= heroVideoUrl ? 'VIDEO GIỚI THIỆU' : 'THƯỚC PHIM TP.HCM' %>
             </span>
             <strong>Sài Gòn — Nơi Di Sản Gặp Tương Lai</strong>
-            <small>22 Quận/Huyện • Du lịch xanh &amp; OCOP bản địa</small>
           </div>
         </div>
 
@@ -215,12 +203,25 @@
   </div>
 
   <!-- ============================================================
-       SECTION 2: 3D INTERACTIVE COVERFLOW (GỌN TRỌN 1 MÀN HÌNH)
+       SECTION 2: 3D INTERACTIVE COVERFLOW + MOTION BACKGROUND
        ============================================================ -->
   <section class="ed-section ed-coverflow-section" id="dia-phuong" aria-labelledby="dest-heading">
-    <div class="container">
+    <!-- Animated Motion Background -->
+    <div class="ed-cf-motion-bg" aria-hidden="true">
+      <span class="ed-cf-blob ed-cf-blob--1"></span>
+      <span class="ed-cf-blob ed-cf-blob--2"></span>
+      <span class="ed-cf-blob ed-cf-blob--3"></span>
+      <svg class="ed-cf-waves" viewBox="0 0 1440 480" preserveAspectRatio="none">
+        <path class="ed-wave-line ed-wave-line--1" d="M-80,140 C240,60 460,240 760,150 C1060,60 1240,210 1520,130" />
+        <path class="ed-wave-line ed-wave-line--2" d="M-80,270 C280,180 540,360 860,260 C1140,170 1300,320 1520,250" />
+        <path class="ed-wave-line ed-wave-line--3" d="M-80,380 C300,310 600,440 940,350 C1200,280 1360,390 1520,340" />
+      </svg>
+      <div class="ed-cf-grid-dots"></div>
+    </div>
+
+    <div class="container" style="position:relative;z-index:2;">
       <div class="ed-center-head ed-center-head--compact" data-reveal>
-        <span class="ed-eyebrow-pill">HÀNH TRÌNH CỦA BẠN</span>
+        <span class="ed-eyebrow-pill ed-eyebrow-pill--white">HÀNH TRÌNH CỦA BẠN</span>
         <h2 class="ed-display-title ed-display-title--compact" id="dest-heading">
           <span data-i18n="destTitleLead">Khám Phá</span>
           <span class="ed-accent-text" data-i18n="destTitleItalic">Những Địa Phương</span>
@@ -642,25 +643,25 @@
   </section>
 
   <!-- ============================================================
-       SECTION 8: MẠNG LƯỚI HỢP TÁC & ĐỒNG HÀNH (NÂNG CẤP HIỆN ĐẠI)
+       SECTION 8: MẠNG LƯỚI HỢP TÁC & ĐỒNG HÀNH (SÁNG NỔI BẬT)
        ============================================================ -->
   <% const partnersList = Array.isArray(siteData.partners) ? siteData.partners : []; %>
   <% if (partnersList.length > 0) { %>
-  <section class="partners-section ed-partners-pro" id="doi-tac" aria-labelledby="partners-heading">
+  <section class="partners-section ed-partners-light" id="doi-tac" aria-labelledby="partners-heading">
     <div class="container">
       <div class="ed-partners-top" data-reveal>
         <div>
-          <span class="ed-eyebrow-pill ed-eyebrow-pill--dark">
+          <span class="ed-eyebrow-pill ed-eyebrow-pill--white">
             <i class="fa-solid fa-handshake" aria-hidden="true"></i> Mạng Lưới Hợp Tác &amp; Đồng Hành
           </span>
-          <h2 class="ed-partners-title" id="partners-heading">
-            Đơn Vị Tài Trợ, <span class="ed-partners-gold">HTX &amp; Hộ Kinh Doanh</span>
+          <h2 class="ed-partners-title-light" id="partners-heading">
+            Đơn Vị Tài Trợ, <span class="ed-accent-text">HTX &amp; Hộ Kinh Doanh</span>
           </h2>
-          <p class="ed-partners-sub">
+          <p class="ed-partners-sub-light">
             Đồng hành cùng các cơ quan xúc tiến du lịch, nhà tài trợ, hợp tác xã và doanh nghiệp OCOP tiêu biểu kiến tạo hệ sinh thái số LECO-LINK TP.HCM.
           </p>
         </div>
-        <a href="/dang-nhap?tab=register" class="ed-partners-join-btn btn-shimmer">
+        <a href="/dang-nhap?tab=register" class="ed-btn-dark btn-shimmer">
           <i class="fa-solid fa-store" aria-hidden="true"></i>
           <span>Đăng ký Đối tác / HTX</span>
           <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
@@ -677,8 +678,8 @@
                const pType = pt.partner_type || 'Đối tác';
                const badgeClass = pType.includes('tài trợ') ? 'is-sponsor' : (pType.includes('HTX') ? 'is-htx' : (pType.includes('HKD') ? 'is-hkd' : 'is-org'));
           %>
-            <a href="<%= ptHref %>" <%- isExt ? 'target="_blank" rel="noopener noreferrer"' : '' %> class="ed-partner-tile" <%- dup === 1 ? 'aria-hidden="true" tabindex="-1"' : '' %>>
-              <div class="ed-partner-logo">
+            <a href="<%= ptHref %>" <%- isExt ? 'target="_blank" rel="noopener noreferrer"' : '' %> class="ed-partner-card-bright" <%- dup === 1 ? 'aria-hidden="true" tabindex="-1"' : '' %>>
+              <div class="ed-partner-logo-bright">
                 <% if (pt.logo) { %>
                   <img src="<%= pt.logo %>" alt="<%= pt.name %>" loading="lazy" />
                 <% } else { %>
@@ -686,11 +687,11 @@
                 <% } %>
               </div>
               <div class="ed-partner-body">
-                <span class="ed-partner-badge <%= badgeClass %>"><%= pType %></span>
-                <strong class="ed-partner-name"><%= pt.name %></strong>
-                <span class="ed-partner-desc"><%= pt.description || 'Đối tác hệ sinh thái LECO-LINK TP.HCM' %></span>
+                <span class="ed-partner-pill-bright <%= badgeClass %>"><%= pType %></span>
+                <strong class="ed-partner-name-bright"><%= pt.name %></strong>
+                <span class="ed-partner-desc-bright"><%= pt.description || 'Đối tác hệ sinh thái LECO-LINK TP.HCM' %></span>
               </div>
-              <span class="ed-partner-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+              <span class="ed-partner-arrow-bright" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
             </a>
           <% }) %>
         <% } %>

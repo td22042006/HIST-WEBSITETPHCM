@@ -495,12 +495,9 @@ function initLangSwitcher(settings) {
 
   const dict = {
     vi: {
-      heroTitleStart: 'TP. Hồ Chí Minh',
-      heroTitleHighlight: 'Không Giới Hạn.',
-      heroTitleSub: 'Khám phá hơn cả điều kỳ diệu.',
+      heroHeadlineClean: 'Hệ sinh thái kết nối du lịch và thương mại OCOP địa phương tại Thành phố Hồ Chí Minh',
       heroCtaPrimary: 'Khám phá hành trình ngay',
-      heroDesc: settings.hero_desc || 'Hành trình khám phá Thành phố Hồ Chí Minh được thiết kế dành riêng cho bạn — kết nối di sản văn hóa, vùng sinh thái xanh, đặc sản OCOP 4–5 sao và bản đồ trải nghiệm sống động.',
-      searchBtn: 'Tìm Kiếm',
+      searchBtn: 'Tìm',
       destTitleLead: 'Khám Phá',
       destTitleItalic: 'Những Địa Phương',
       destTitleTail: 'Nổi Bật Nhất TP.HCM',
@@ -516,11 +513,8 @@ function initLangSwitcher(settings) {
       reviewsSub: 'Chia sẻ thực tế từ những du khách đã trải nghiệm Thành phố Hồ Chí Minh.'
     },
     en: {
-      heroTitleStart: 'Ho Chi Minh City',
-      heroTitleHighlight: 'Without Limits.',
-      heroTitleSub: 'Discover beyond the ordinary.',
+      heroHeadlineClean: 'Local Tourism & OCOP Commerce Ecosystem in Ho Chi Minh City',
       heroCtaPrimary: 'Start your journey now',
-      heroDesc: settings.hero_desc_en || 'Journeys through Ho Chi Minh City shaped around you — connecting living heritage, eco-sanctuaries, 4–5 star OCOP specialties, and interactive local experiences.',
       searchBtn: 'Search',
       destTitleLead: 'Discover',
       destTitleItalic: 'Our Most Popular',
