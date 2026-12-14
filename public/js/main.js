@@ -7,8 +7,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const data = window.LECO_SITE_DATA || {};
 
   initNavbar();
+  initScrollProgress();
   initHamburgerMenu();
+  initHeroParallax();
+  initEditorialCoverflow();
   initDestinationsCarousel();
+  initDotMatrix();
+  initCountUpStats();
+  initCardTilt();
   initCityVisualTabs(data.localities || []);
   initReviewsCarousel(data.reviews || []);
   initSearch();
@@ -488,28 +494,38 @@ function initLangSwitcher(settings) {
 
   const dict = {
     vi: {
-      heroTitleStart: settings.hero_title_line1 || 'LECO-LINK:',
-      heroTitleHighlight: settings.hero_title_highlight || 'LOCAL ECOSYSTEM LINK',
-      heroDesc: settings.hero_desc || '',
+      heroTitleStart: 'TP. Hồ Chí Minh',
+      heroTitleHighlight: 'Không Giới Hạn.',
+      heroTitleSub: 'Khám phá hơn cả điều kỳ diệu.',
+      heroCtaPrimary: 'Khám phá hành trình ngay',
+      heroDesc: settings.hero_desc || 'Hành trình khám phá Thành phố Hồ Chí Minh được thiết kế dành riêng cho bạn — kết nối di sản văn hóa, vùng sinh thái xanh, đặc sản OCOP 4–5 sao và bản đồ trải nghiệm sống động.',
       searchBtn: 'Tìm Kiếm',
-      ocopTitle: 'Sản Phẩm OCOP Tiêu Biểu',
-      ocopSub: 'Tinh hoa đặc sản địa phương đạt chuẩn 4–5 sao của Thành phố Hồ Chí Minh.',
+      destTitleLead: 'Khám Phá',
+      destTitleItalic: 'Những Địa Phương',
+      destTitleTail: 'Nổi Bật Nhất TP.HCM',
+      ocopTitle: 'Sản Phẩm',
+      ocopSub: 'Đặc sản địa phương đạt chuẩn 4–5 sao của Thành phố Hồ Chí Minh, minh bạch nguồn gốc từ HTX & làng nghề.',
       destTitle: 'Các Địa Phương Du Lịch',
       destSub: 'Khám phá bản sắc riêng của từng quận, huyện và thành phố Thủ Đức.',
       infoItem1Title: 'Giới Thiệu Hệ Sinh Thái LECO-LINK',
       infoItem2Title: 'Kết Nối Sản Phẩm OCOP 4–5 Sao',
       infoItem3Title: 'Bản Đồ & Hành Trình 22 Quận/Huyện',
-      newsTitle: settings.news_title || 'Nhịp sống & Trải nghiệm',
-      reviewsTitle: 'Cảm Nhận Du Khách',
+      newsTitle: settings.news_title || 'Nhịp Sống & Trải Nghiệm',
+      reviewsTitle: 'Cảm Nhận',
       reviewsSub: 'Chia sẻ thực tế từ những du khách đã trải nghiệm Thành phố Hồ Chí Minh.'
     },
     en: {
-      heroTitleStart: settings.hero_title_line1_en || 'LECO-LINK:',
-      heroTitleHighlight: settings.hero_title_highlight_en || 'LOCAL ECOSYSTEM LINK',
-      heroDesc: settings.hero_desc_en || '',
+      heroTitleStart: 'Ho Chi Minh City',
+      heroTitleHighlight: 'Without Limits.',
+      heroTitleSub: 'Discover beyond the ordinary.',
+      heroCtaPrimary: 'Start your journey now',
+      heroDesc: settings.hero_desc_en || 'Journeys through Ho Chi Minh City shaped around you — connecting living heritage, eco-sanctuaries, 4–5 star OCOP specialties, and interactive local experiences.',
       searchBtn: 'Search',
-      ocopTitle: 'Featured OCOP Products',
-      ocopSub: 'Signature 4–5 star certified local specialties from Ho Chi Minh City.',
+      destTitleLead: 'Discover',
+      destTitleItalic: 'Our Most Popular',
+      destTitleTail: 'Local Destinations',
+      ocopTitle: 'Signature',
+      ocopSub: 'Certified 4–5 star local specialties from Ho Chi Minh City cooperatives and heritage villages.',
       destTitle: 'Tourism Localities',
       destSub: 'Explore the distinct charm of districts across Ho Chi Minh City & Thu Duc.',
       infoItem1Title: 'About LECO-LINK Ecosystem',
@@ -581,4 +597,273 @@ function initScrollSpy() {
   };
 
   window.addEventListener('scroll', onScroll, { passive: true });
+}
+
+
+/* ============================================================
+   11. EDITORIAL MOTION SUITE (Agency Design + Whimsy Injector)
+   ============================================================ */
+const prefersReducedMotion = () =>
+  window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function initScrollProgress() {
+  const bar = document.getElementById('scroll-progress-bar');
+  if (!bar) return;
+  const update = () => {
+    const doc = document.documentElement;
+    const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+    const pct = Math.min(100, Math.max(0, (window.scrollY / max) * 100));
+    bar.style.width = `${pct.toFixed(2)}%`;
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+}
+
+function initHeroParallax() {
+  const hero = document.getElementById('hero');
+  const bg = document.getElementById('ed-hero-bg');
+  if (!hero || !bg || prefersReducedMotion()) return;
+
+  let mouseX = 0;
+  let mouseY = 0;
+  let scrollY = 0;
+  let rafId = null;
+
+  const render = () => {
+    rafId = null;
+    const clampedScroll = Math.min(scrollY, hero.offsetHeight || 900);
+    const py = clampedScroll * 0.18 + mouseY * 10;
+    const px = mouseX * 14;
+    bg.style.animation = 'none';
+    bg.style.transform = `scale(1.08) translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0)`;
+  };
+
+  const queue = () => {
+    if (!rafId) rafId = requestAnimationFrame(render);
+  };
+
+  window.addEventListener('scroll', () => {
+    scrollY = window.scrollY;
+    queue();
+  }, { passive: true });
+
+  if (window.matchMedia('(pointer: fine)').matches) {
+    hero.addEventListener('mousemove', (e) => {
+      const rect = hero.getBoundingClientRect();
+      mouseX = ((e.clientX - rect.left) / rect.width - 0.5) * -1;
+      mouseY = ((e.clientY - rect.top) / rect.height - 0.5) * -1;
+      queue();
+    }, { passive: true });
+  }
+}
+
+function initEditorialCoverflow() {
+  const stage = document.getElementById('ed-coverflow-stage');
+  const track = document.getElementById('ed-coverflow-track');
+  const prevBtn = document.getElementById('cf-prev');
+  const nextBtn = document.getElementById('cf-next');
+  const dotsWrap = document.getElementById('cf-dots');
+  if (!stage || !track) return;
+
+  const cards = Array.from(track.querySelectorAll('.ed-cf-card'));
+  if (cards.length === 0) return;
+
+  const count = cards.length;
+  let active = Math.min(2, Math.floor(count / 2));
+  let timer = null;
+
+  const getStepPx = () => {
+    if (window.innerWidth <= 680) return 155;
+    if (window.innerWidth <= 1024) return 205;
+    return 250;
+  };
+
+  const buildDots = () => {
+    if (!dotsWrap) return;
+    dotsWrap.innerHTML = cards.map((_, i) => `
+      <button type="button" class="ed-cf-dot ${i === active ? 'active' : ''}" aria-label="Địa phương ${i + 1}"></button>
+    `).join('');
+    dotsWrap.querySelectorAll('.ed-cf-dot').forEach((btn, idx) => {
+      btn.addEventListener('click', () => goTo(idx));
+    });
+  };
+
+  const layout = () => {
+    const step = getStepPx();
+    const half = Math.floor(count / 2);
+
+    cards.forEach((card, idx) => {
+      let diff = idx - active;
+      if (diff > half) diff -= count;
+      if (diff < -half) diff += count;
+
+      const abs = Math.abs(diff);
+      const visible = abs <= 2;
+      const scale = abs === 0 ? 1 : abs === 1 ? 0.88 : abs === 2 ? 0.77 : 0.65;
+      const opacity = abs === 0 ? 1 : abs === 1 ? 0.94 : abs === 2 ? 0.78 : 0;
+      const bright = abs === 0 ? 1 : abs === 1 ? 0.84 : 0.7;
+      const z = 10 - abs;
+
+      card.style.setProperty('--cf-offset', String(diff));
+      card.style.setProperty('--cf-abs', String(abs));
+      card.style.setProperty('--cf-step', `${step}px`);
+      card.style.setProperty('--cf-scale', String(scale));
+      card.style.setProperty('--cf-opacity', String(opacity));
+      card.style.setProperty('--cf-bright', String(bright));
+      card.style.setProperty('--cf-z', String(z));
+      card.style.pointerEvents = visible ? 'auto' : 'none';
+      card.classList.toggle('is-center', abs === 0);
+      card.setAttribute('aria-current', abs === 0 ? 'true' : 'false');
+    });
+
+    if (dotsWrap) {
+      dotsWrap.querySelectorAll('.ed-cf-dot').forEach((d, idx) => {
+        d.classList.toggle('active', idx === active);
+      });
+    }
+  };
+
+  const goTo = (index) => {
+    active = ((index % count) + count) % count;
+    layout();
+  };
+
+  cards.forEach((card, idx) => {
+    card.addEventListener('click', (e) => {
+      if (idx !== active) {
+        e.preventDefault();
+        goTo(idx);
+      }
+    });
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(active - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); goTo(active + 1); }
+      if ((e.key === 'Enter' || e.key === ' ') && idx !== active) {
+        e.preventDefault();
+        goTo(idx);
+      }
+    });
+  });
+
+  prevBtn?.addEventListener('click', () => goTo(active - 1));
+  nextBtn?.addEventListener('click', () => goTo(active + 1));
+
+  let startX = 0;
+  stage.addEventListener('touchstart', (e) => { startX = e.changedTouches[0].clientX; }, { passive: true });
+  stage.addEventListener('touchend', (e) => {
+    const dx = startX - e.changedTouches[0].clientX;
+    if (Math.abs(dx) > 40) goTo(dx > 0 ? active + 1 : active - 1);
+  }, { passive: true });
+
+  const startAuto = () => {
+    if (prefersReducedMotion()) return;
+    clearInterval(timer);
+    timer = setInterval(() => goTo(active + 1), 5500);
+  };
+
+  stage.addEventListener('mouseenter', () => clearInterval(timer));
+  stage.addEventListener('mouseleave', startAuto);
+  window.addEventListener('resize', layout);
+
+  buildDots();
+  layout();
+  startAuto();
+}
+
+function initDotMatrix() {
+  const matrices = document.querySelectorAll('[data-dot-matrix]');
+  if (matrices.length === 0) return;
+
+  matrices.forEach((matrix) => {
+    const tracks = matrix.querySelectorAll('.ed-dots-track');
+    tracks.forEach((track, rowIdx) => {
+      const total = parseInt(track.dataset.total || '10', 10);
+      const filled = parseInt(track.dataset.filled || '7', 10);
+      track.innerHTML = '';
+      for (let i = 0; i < total; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'ed-dot' + (i < filled ? ' is-filled' : '');
+        dot.style.setProperty('--dot-delay', `${rowIdx * 130 + i * 48}ms`);
+        track.appendChild(dot);
+      }
+    });
+  });
+
+  if (prefersReducedMotion()) {
+    matrices.forEach((m) => m.classList.add('is-animated'));
+    return;
+  }
+
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-animated');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.25 });
+
+  matrices.forEach((m) => obs.observe(m));
+}
+
+function initCountUpStats() {
+  const items = document.querySelectorAll('[data-count-raw], [data-count-target]');
+  if (items.length === 0 || prefersReducedMotion()) return;
+
+  const animateEl = (el) => {
+    const raw = el.dataset.countRaw || `${el.dataset.countTarget || ''}${el.dataset.countSuffix || ''}`;
+    const match = String(raw).trim().match(/^(\d+)(.*)$/);
+    if (!match) return;
+    const target = parseInt(match[1], 10);
+    const suffix = match[2] || '';
+    const duration = 1200;
+    const start = performance.now();
+
+    const tick = (now) => {
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(2, -10 * progress);
+      const current = Math.round(target * eased);
+      el.textContent = `${current}${suffix}`;
+      if (progress < 1) {
+        requestAnimationFrame(tick);
+      } else {
+        el.textContent = `${target}${suffix}`;
+      }
+    };
+    requestAnimationFrame(tick);
+  };
+
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        animateEl(entry.target);
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.35 });
+
+  items.forEach((el) => obs.observe(el));
+}
+
+function initCardTilt() {
+  if (prefersReducedMotion() || !window.matchMedia('(pointer: fine)').matches) return;
+
+  document.querySelectorAll('.ed-tilt-card').forEach((card) => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const px = (x / rect.width) * 100;
+      const py = (y / rect.height) * 100;
+      const rotY = ((x / rect.width) - 0.5) * 5;
+      const rotX = ((y / rect.height) - 0.5) * -5;
+      card.style.setProperty('--mx', `${px.toFixed(1)}%`);
+      card.style.setProperty('--my', `${py.toFixed(1)}%`);
+      card.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-6px)`;
+    });
+
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
 }

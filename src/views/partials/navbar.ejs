@@ -1,5 +1,5 @@
 <% const page = typeof activePage !== 'undefined' ? activePage : 'home'; %>
-<header class="navbar-main" id="navbar">
+<header class="navbar-main <%= page === 'home' ? 'navbar-main--hero' : '' %>" id="navbar">
   <div class="container navbar-inner">
     <a href="/" class="navbar-logo" aria-label="<%= settings.brand_name || 'LECO-LINK' %> — Trang chủ">
       <span class="navbar-logo-stack">
@@ -11,7 +11,7 @@
     <nav class="navbar-nav" aria-label="Điều hướng chính">
       <a href="/" class="nav-link <%= page === 'home' ? 'active' : '' %>">Trang Chủ</a>
       <a href="/ocop" class="nav-link <%= page === 'ocop' ? 'active' : '' %>">Sản Phẩm OCOP</a>
-      <a href="/dia-phuong" class="nav-link <%= page === 'localities' ? 'active' : '' %>">Địa Phương</a>
+      <a href="/dia-phuong" class="nav-link <%= page === 'localities' ? 'active' : '' %>">Địa Phương <span class="nav-pill-tag">HOT</span></a>
       <a href="/ban-do" class="nav-link <%= page === 'map' ? 'active' : '' %>">Bản Đồ</a>
       <a href="/tin-tuc" class="nav-link <%= page === 'news' ? 'active' : '' %>">Tin Tức</a>
       <a href="/danh-gia" class="nav-link <%= page === 'reviews' ? 'active' : '' %>">Đánh Giá</a>
