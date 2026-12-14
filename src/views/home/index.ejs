@@ -470,6 +470,52 @@
     </div>
   </section>
 
+  <!-- ============================================================
+       SECTION 6 — ĐƠN VỊ TÀI TRỢ, ĐỒNG HÀNH, DOANH NGHIỆP, HTX & HKD (Feedback 7a)
+       ============================================================ -->
+  <% const partnersList = Array.isArray(siteData.partners) ? siteData.partners : []; %>
+  <% if (partnersList.length > 0) { %>
+  <section class="partners-section" id="doi-tac" aria-labelledby="partners-heading">
+    <div class="container">
+      <div class="partners-header" data-reveal>
+        <span class="partners-eyebrow">
+          <i class="fa-solid fa-handshake"></i> Mạng Lưới Hợp Tác &amp; Đồng Hành
+        </span>
+        <h2 class="section-title" id="partners-heading">Đơn Vị Tài Trợ, Doanh Nghiệp, HTX &amp; HKD</h2>
+        <p class="section-subtitle" style="margin-inline:auto;">
+          Kết nối các cơ quan xúc tiến du lịch, nhà tài trợ, hợp tác xã, hộ kinh doanh và doanh nghiệp OCOP tiêu biểu cùng kiến tạo hệ sinh thái LECO-LINK TP.HCM.
+        </p>
+      </div>
+    </div>
+
+    <div class="partners-marquee-wrap" aria-label="Danh sách đơn vị tài trợ và đối tác đồng hành">
+      <div class="partners-marquee-track">
+        <% for (let dup = 0; dup < 2; dup++) { %>
+          <% partnersList.forEach((pt) => {
+               const ptHref = pt.website || '/dia-phuong';
+               const isExt = /^https?:\/\//i.test(ptHref);
+          %>
+            <a href="<%= ptHref %>" <%- isExt ? 'target="_blank" rel="noopener noreferrer"' : '' %> class="partner-card" <%- dup === 1 ? 'aria-hidden="true" tabindex="-1"' : '' %>>
+              <div class="partner-logo-box">
+                <% if (pt.logo) { %>
+                  <img src="<%= pt.logo %>" alt="<%= pt.name %>" loading="lazy" />
+                <% } else { %>
+                  <i class="fa-solid <%= (pt.partner_type || '').includes('HTX') ? 'fa-seedling' : ((pt.partner_type || '').includes('tài trợ') ? 'fa-award' : ((pt.partner_type || '').includes('HKD') ? 'fa-store' : 'fa-building-columns')) %>"></i>
+                <% } %>
+              </div>
+              <div class="partner-card-info">
+                <span class="partner-type-pill"><%= pt.partner_type || 'Đối tác' %></span>
+                <strong class="partner-card-name"><%= pt.name %></strong>
+                <span class="partner-card-desc"><%= pt.description || 'Đối tác hệ sinh thái LECO-LINK TP.HCM' %></span>
+              </div>
+            </a>
+          <% }) %>
+        <% } %>
+      </div>
+    </div>
+  </section>
+  <% } %>
+
 </main>
 
 <!-- DETAIL MODAL -->

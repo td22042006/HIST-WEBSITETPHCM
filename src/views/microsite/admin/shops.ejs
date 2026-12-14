@@ -68,9 +68,9 @@
 </div>
 
 <div class="modal fade" id="shopModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
     <div class="modal-content border-0 rounded-4">
-      <div class="modal-header border-0 pb-0">
+      <div class="modal-header border-bottom">
         <h5 class="modal-title fw-bold" id="shopModalTitle">Thêm Sản Phẩm Shop</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
@@ -83,12 +83,23 @@
             <div class="col-6"><label class="form-label small fw-bold">Quy cách / Thời lượng</label><input type="text" id="sh_dur" name="duration" class="form-control admin-input" value="Quy cách chuẩn" /></div>
           </div>
           <div class="mb-3"><label class="form-label small fw-bold">Địa điểm gắn thẻ</label><input type="text" id="sh_dest" name="destination_name" class="form-control admin-input" value="<%= locality.name %>" /></div>
-          <div class="mb-3"><label class="form-label small fw-bold">Ảnh sản phẩm (URL)</label><input type="text" id="sh_img" name="image" class="form-control admin-input" placeholder="https://..." /></div>
+          <div class="mb-3">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-1 mb-1">
+              <label class="form-label small fw-bold mb-0">Ảnh sản phẩm</label>
+              <span class="img-size-badge"><i class="bi bi-aspect-ratio"></i> 800×800px (1:1)</span>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <img id="sh_img_prev" src="/images/hero/hcmc-skyline.jpg" class="rounded-3 border" style="width:52px;height:52px;object-fit:cover;">
+              <input type="text" id="sh_img" name="image" class="form-control admin-input" placeholder="Upload hoặc dán URL..." />
+              <button type="button" class="btn btn-admin-outline rounded-pill px-3 text-nowrap" onclick="document.getElementById('sh_file').click()"><i class="bi bi-upload"></i></button>
+              <input type="file" id="sh_file" class="d-none" accept="image/*" onchange="uploadLocImage(this, 'sh_img', 'sh_img_prev')" />
+            </div>
+          </div>
           <div class="mb-0"><label class="form-label small fw-bold">Mô tả chi tiết</label><textarea id="sh_desc" name="description" rows="3" class="form-control admin-input"></textarea></div>
         </div>
-        <div class="modal-footer border-0">
-          <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Hủy</button>
-          <button type="submit" class="btn btn-admin-primary rounded-pill px-4">Lưu Sản Phẩm</button>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light border rounded-pill px-4" data-bs-dismiss="modal">Hủy</button>
+          <button type="submit" class="btn btn-admin-primary rounded-pill px-4"><i class="bi bi-check2-circle me-1"></i>Lưu Sản Phẩm</button>
         </div>
       </form>
     </div>
@@ -100,6 +111,7 @@
     document.getElementById('shopModalTitle').textContent = 'Thêm Sản Phẩm Shop';
     document.getElementById('shopForm').reset();
     document.getElementById('sh_id').value = '';
+    document.getElementById('sh_img_prev').src = '/images/hero/hcmc-skyline.jpg';
   }
   function editShop(btn) {
     const s = JSON.parse(decodeURIComponent(btn.dataset.item));
@@ -110,6 +122,7 @@
     document.getElementById('sh_dur').value = s.duration || '';
     document.getElementById('sh_dest').value = s.destination_name || '';
     document.getElementById('sh_img').value = s.image || '';
+    document.getElementById('sh_img_prev').src = s.image || '/images/hero/hcmc-skyline.jpg';
     document.getElementById('sh_desc').value = s.description || '';
     bootstrap.Modal.getOrCreateInstance(document.getElementById('shopModal')).show();
   }
@@ -120,16 +133,17 @@
       const res = await window.postLocJson('<%= base %>/api/admin/shops/save', payload);
       window.locToast(res.message);
       setTimeout(() => location.reload(), 500);
-    } catch (err) { alert(err.message); }
+    } catch (err) { window.locToast(err.message, 'error'); }
   }
   async function approveShop(id, status) {
     const res = await window.postLocJson('<%= base %>/api/admin/shops/approve', { id, status });
     window.locToast(res.message);
     setTimeout(() => location.reload(), 400);
   }
-  async function deleteShop(id) {
-    if (!confirm('Xóa sản phẩm này?')) return;
-    await window.postLocJson('<%= base %>/api/admin/shops/delete', { id });
-    location.reload();
+  function deleteShop(id) {
+    window.locConfirm('Xóa sản phẩm này?', async () => {
+      await window.postLocJson('<%= base %>/api/admin/shops/delete', { id });
+      location.reload();
+    });
   }
 </script>

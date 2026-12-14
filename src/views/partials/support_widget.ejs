@@ -1,0 +1,144 @@
+<%
+  const supHotline = settings.contact_hotline || '1900 6868';
+  const supZalo = settings.social_zalo || ('https://zalo.me/' + supHotline.replace(/\s+/g, ''));
+  const supUser = (typeof currentVisitor !== 'undefined' && currentVisitor) ? currentVisitor : null;
+%>
+<!-- 24/7 Floating Support Widget (Feedback 6) -->
+<button type="button" class="leco-support-fab" id="lecoSupportFab" aria-label="Mở hộp hỗ trợ du khách 24/7" aria-expanded="false">
+  <span class="leco-support-pulse" aria-hidden="true"></span>
+  <i class="fa-solid fa-headset" style="font-size:1.1rem;" aria-hidden="true"></i>
+  <span class="leco-fab-label">Hỗ trợ 24/7</span>
+</button>
+
+<aside class="leco-support-drawer" id="lecoSupportDrawer" aria-label="Hộp thư hỗ trợ du khách 24/7">
+  <div class="leco-support-head">
+    <div class="leco-support-head-title">
+      <div class="leco-support-avatar"><i class="fa-solid fa-headset"></i></div>
+      <div>
+        <div style="font-weight:700;font-size:0.9rem;">Hỗ Trợ Du Khách 24/7</div>
+        <div style="font-size:0.71rem;color:#bbf7d0;display:flex;align-items:center;gap:5px;">
+          <span style="width:7px;height:7px;border-radius:50%;background:#4ade80;display:inline-block;"></span>
+          LECO-LINK TP.HCM đang trực tuyến
+        </div>
+      </div>
+    </div>
+    <button type="button" class="leco-support-close" id="lecoSupportClose" aria-label="Đóng hỗ trợ">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>
+
+  <div class="leco-support-quickbar">
+    <a href="tel:<%= supHotline.replace(/\s+/g, '') %>" class="leco-support-quicklink">
+      <i class="fa-solid fa-phone"></i> Gọi <%= supHotline %>
+    </a>
+    <a href="<%= supZalo %>" target="_blank" rel="noopener noreferrer" class="leco-support-quicklink">
+      <i class="fa-solid fa-comment-dots"></i> Zalo / Fanpage
+    </a>
+  </div>
+
+  <div class="leco-support-messages" id="lecoSupportMsgs">
+    <div class="leco-msg leco-msg--admin">
+      Xin chào! Bạn cần tư vấn lịch trình du lịch TP.HCM, đặc sản OCOP hay hỗ trợ đăng ký gian hàng HTX/HKD? Nhắn cho LECO-LINK ngay nhé!
+    </div>
+  </div>
+
+  <div class="leco-support-chips">
+    <button type="button" class="leco-support-chip" onclick="sendQuickSupport('Tôi muốn gợi ý lịch trình 1 ngày tại TP.HCM')">Gợi ý lịch trình</button>
+    <button type="button" class="leco-support-chip" onclick="sendQuickSupport('Hướng dẫn mua đặc sản OCOP 4–5 sao')">Mua OCOP</button>
+    <button type="button" class="leco-support-chip" onclick="sendQuickSupport('Tôi muốn đăng ký gian hàng bán hàng (HTX/HKD)')">Đăng ký bán hàng</button>
+  </div>
+
+  <form class="leco-support-form" id="lecoSupportForm">
+    <div class="leco-support-meta-inputs">
+      <input type="text" id="supName" placeholder="Tên của bạn" value="<%= supUser ? (supUser.full_name || '') : '' %>" />
+      <input type="text" id="supContact" placeholder="SĐT hoặc Email" value="<%= supUser ? (supUser.phone || supUser.email || '') : '' %>" />
+    </div>
+    <div class="leco-support-input-row">
+      <input type="text" id="supInput" placeholder="Nhập câu hỏi cần hỗ trợ..." autocomplete="off" required />
+      <button type="submit" class="leco-support-send" aria-label="Gửi tin nhắn hỗ trợ">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </form>
+</aside>
+
+<script>
+  (function () {
+    const fab = document.getElementById('lecoSupportFab');
+    const drawer = document.getElementById('lecoSupportDrawer');
+    const closeBtn = document.getElementById('lecoSupportClose');
+    const msgsEl = document.getElementById('lecoSupportMsgs');
+    const form = document.getElementById('lecoSupportForm');
+    const inputEl = document.getElementById('supInput');
+    let loaded = false;
+
+    function renderSupportMsgs(list) {
+      if (!msgsEl || !Array.isArray(list) || list.length === 0) return;
+      const welcome = `<div class="leco-msg leco-msg--admin">Xin chào! Bạn cần tư vấn lịch trình du lịch TP.HCM, đặc sản OCOP hay hỗ trợ đăng ký gian hàng HTX/HKD? Nhắn cho LECO-LINK ngay nhé!</div>`;
+      msgsEl.innerHTML = welcome + list.map((m) => {
+        const cls = m.sender_role === 'admin' ? 'leco-msg--admin' : 'leco-msg--visitor';
+        const safe = String(m.message || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        return `<div class="leco-msg ${cls}">${safe}</div>`;
+      }).join('');
+      msgsEl.scrollTop = msgsEl.scrollHeight;
+    }
+
+    async function loadHistory() {
+      if (loaded) return;
+      loaded = true;
+      try {
+        const res = await fetch('/api/support/chat').then((r) => r.json());
+        if (res.success && res.messages) renderSupportMsgs(res.messages);
+      } catch (e) { /* ignore */ }
+    }
+
+    window.openLecoSupport = function () {
+      if (!drawer) return;
+      drawer.classList.add('open');
+      fab?.setAttribute('aria-expanded', 'true');
+      loadHistory();
+      setTimeout(() => inputEl?.focus(), 120);
+    };
+
+    fab?.addEventListener('click', () => {
+      const isOpen = drawer.classList.toggle('open');
+      fab.setAttribute('aria-expanded', String(isOpen));
+      if (isOpen) loadHistory();
+    });
+
+    closeBtn?.addEventListener('click', () => {
+      drawer.classList.remove('open');
+      fab?.setAttribute('aria-expanded', 'false');
+    });
+
+    async function sendMsg(text) {
+      const clean = (text || '').trim();
+      if (!clean) return;
+      const name = document.getElementById('supName')?.value || '';
+      const contact = document.getElementById('supContact')?.value || '';
+      try {
+        const res = await fetch('/api/support/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: clean, name, contact })
+        }).then((r) => r.json());
+        if (res.success) {
+          loaded = false;
+          await loadHistory();
+        }
+      } catch (e) { /* ignore */ }
+    }
+
+    window.sendQuickSupport = function (text) {
+      window.openLecoSupport();
+      sendMsg(text);
+    };
+
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const val = inputEl.value;
+      inputEl.value = '';
+      await sendMsg(val);
+    });
+  })();
+</script>

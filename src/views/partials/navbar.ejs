@@ -3,11 +3,7 @@
   <div class="container navbar-inner">
     <a href="/" class="navbar-logo" aria-label="<%= settings.brand_name || 'LECO-LINK' %> — Trang chủ">
       <span class="logo-emblem" aria-hidden="true">
-        <% if (settings.brand_logo) { %>
-          <img src="<%= settings.brand_logo %>" alt="<%= settings.brand_name || 'LECO-LINK' %>" />
-        <% } else { %>
-          <i class="fa-solid fa-landmark"></i>
-        <% } %>
+        <img src="<%= settings.brand_logo || '/images/leco-link-logo.svg' %>" alt="<%= settings.brand_name || 'LECO-LINK' %>" />
       </span>
       <span class="navbar-brand">
         <span class="brand-name"><%= settings.brand_name || 'LECO-LINK' %></span>
@@ -29,11 +25,18 @@
         <button type="button" class="lang-pill active" data-lang="vi">VN</button>
         <button type="button" class="lang-pill" data-lang="en">EN</button>
       </div>
-      <% if (typeof currentVisitor !== 'undefined' && currentVisitor) { %>
+      <% if (typeof currentUser !== 'undefined' && currentUser && currentUser.role === 'merchant' && currentUser.locality_id) { %>
+        <a href="/dia-phuong/<%= currentUser.locality_id %>/merchant" class="btn btn-primary btn-nav-cta" title="Kênh Chủ Bán Hàng: <%= currentUser.full_name %>">
+          <i class="fa-solid fa-store"></i> Kênh Bán Hàng
+        </a>
+        <a href="/dang-xuat" class="admin-nav-link" title="Đăng xuất (<%= currentUser.full_name %>)" aria-label="Đăng xuất">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </a>
+      <% } else if (typeof currentVisitor !== 'undefined' && currentVisitor) { %>
         <a href="/dia-phuong" class="btn btn-primary btn-nav-cta" title="Đã đăng nhập: <%= currentVisitor.full_name %>">
           <i class="fa-solid fa-user-check"></i> <%= (currentVisitor.full_name || 'Du khách').split(' ').pop() %>
         </a>
-        <a href="/dang-xuat" class="admin-nav-link" title="Đăng xuất du khách (<%= currentVisitor.full_name %>)" aria-label="Đăng xuất">
+        <a href="/dang-xuat" class="admin-nav-link" title="Đăng xuất (<%= currentVisitor.full_name %>)" aria-label="Đăng xuất">
           <i class="fa-solid fa-right-from-bracket"></i>
         </a>
       <% } else { %>

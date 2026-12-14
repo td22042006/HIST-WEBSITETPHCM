@@ -6,11 +6,22 @@
 </div>
 
 <div class="card border-0 rounded-4 p-4 bg-white shadow-sm mb-4">
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+    <span class="fw-bold small">Thêm Poster Banner Mới</span>
+    <span class="img-size-badge"><i class="bi bi-aspect-ratio"></i> Chuẩn thiết kế Banner Hero: 1920×720px (Tỷ lệ 8:3, JPG/WebP)</span>
+  </div>
   <form class="row g-3 align-items-end" onsubmit="addPoster(event)">
     <div class="col-md-4"><label class="form-label small fw-bold">Tiêu đề hiển thị trên banner</label><input type="text" name="title" class="form-control admin-input" placeholder="VD: Khám phá vẻ đẹp..." required /></div>
-    <div class="col-md-5"><label class="form-label small fw-bold">Link ảnh Poster (URL)</label><input type="url" name="image_url" class="form-control admin-input" placeholder="https://..." required /></div>
+    <div class="col-md-5">
+      <label class="form-label small fw-bold">Ảnh Poster (Upload hoặc dán URL)</label>
+      <div class="d-flex gap-2">
+        <input type="text" id="poster_img_url" name="image_url" class="form-control admin-input" placeholder="Upload hoặc dán URL..." required />
+        <button type="button" class="btn btn-admin-outline rounded-pill px-3 text-nowrap" onclick="document.getElementById('posterFile').click()"><i class="bi bi-upload me-1"></i>Upload</button>
+        <input type="file" id="posterFile" class="d-none" accept="image/*" onchange="uploadLocImage(this, 'poster_img_url')" />
+      </div>
+    </div>
     <div class="col-md-1"><label class="form-label small fw-bold">Thứ tự</label><input type="number" name="sort_order" class="form-control admin-input" value="1" /></div>
-    <div class="col-md-2"><button type="submit" class="btn btn-admin-primary rounded-pill w-100 py-2">Thêm Poster</button></div>
+    <div class="col-md-2"><button type="submit" class="btn btn-admin-primary rounded-pill w-100 py-2"><i class="bi bi-check2-circle me-1"></i>Lưu Poster</button></div>
   </form>
 </div>
 

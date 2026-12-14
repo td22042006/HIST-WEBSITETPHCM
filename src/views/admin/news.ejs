@@ -83,7 +83,10 @@
               <input type="number" id="n_sort" name="sort_order" class="form-control admin-input" value="1" />
             </div>
             <div class="col-12">
-              <label class="form-label small fw-bold">Ảnh đại diện bài viết</label>
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-1 mb-1">
+                <label class="form-label small fw-bold mb-0">Ảnh đại diện bài viết</label>
+                <span class="img-size-badge"><i class="bi bi-aspect-ratio"></i> Chuẩn thiết kế: 1200×750px (Tỷ lệ 16:10, JPG/WebP)</span>
+              </div>
               <div class="d-flex align-items-center gap-3">
                 <img id="n_img_prev" src="/images/hero/hcmc-skyline.jpg" class="rounded-3 border" style="width:96px;height:62px;object-fit:cover;">
                 <div class="flex-grow-1 d-flex gap-2">
@@ -94,6 +97,19 @@
                   <input type="file" id="n_file" class="d-none" accept="image/*" onchange="uploadAdminImage(this, 'n_image', 'n_img_prev')" />
                 </div>
               </div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">Liên kết trực tiếp tới Địa phương (Feedback 5)</label>
+              <select id="n_locality_id" name="locality_id" class="form-select admin-input">
+                <option value="">-- Tự động nhận diện / Trang tổng hợp --</option>
+                <% (typeof localities !== 'undefined' ? localities : []).forEach(l => { %>
+                  <option value="<%= l.id %>"><%= l.name %></option>
+                <% }) %>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-bold">Slug địa điểm cụ thể (tùy chọn)</label>
+              <input type="text" id="n_spot_slug" name="spot_slug" class="form-control admin-input" placeholder="VD: dinh-doc-lap, rung-ngap-man..." />
             </div>
             <div class="col-12">
               <label class="form-label small fw-bold">Tóm tắt ngắn</label>
@@ -133,6 +149,8 @@
     document.getElementById('n_sort').value = a.sort_order || 0;
     document.getElementById('n_image').value = a.image || '';
     document.getElementById('n_img_prev').src = a.image || '/images/hero/hcmc-skyline.jpg';
+    document.getElementById('n_locality_id').value = a.locality_id || '';
+    document.getElementById('n_spot_slug').value = a.spot_slug || '';
     document.getElementById('n_excerpt').value = a.excerpt || '';
     document.getElementById('n_content').value = a.content || '';
     bootstrap.Modal.getOrCreateInstance(document.getElementById('newsModal')).show();

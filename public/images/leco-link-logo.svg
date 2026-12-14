@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="512" height="512" role="img" aria-label="LECO-LINK Logo">
+  <defs>
+    <linearGradient id="lecoRed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#922724"/>
+      <stop offset="100%" stop-color="#C0392B"/>
+    </linearGradient>
+    <linearGradient id="lecoGreen" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1E5A3E"/>
+      <stop offset="100%" stop-color="#2E8B57"/>
+    </linearGradient>
+    <linearGradient id="lecoGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F0A500"/>
+      <stop offset="100%" stop-color="#FFD166"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded Emblem Base -->
+  <rect x="4" y="4" width="112" height="112" rx="28" fill="#FFFFFF"/>
+  <rect x="6" y="6" width="108" height="108" rx="26" fill="none" stroke="url(#lecoRed)" stroke-width="3.5" opacity="0.22"/>
+  <!-- Heritage Location Pin Ring -->
+  <path d="M60 18C39.6 18 24 33.4 24 53.2C24 76.5 52.5 99.2 57.9 103.3C59.1 104.2 60.9 104.2 62.1 103.3C67.5 99.2 96 76.5 96 53.2C96 33.4 80.4 18 60 18Z" fill="url(#lecoRed)"/>
+  <!-- Inner White Medallion -->
+  <circle cx="60" cy="52" r="24" fill="#FFFFFF"/>
+  <!-- Eco Leaf (Local Ecosystem) -->
+  <path d="M47 62C47 47 58 37 73 36C72 52 63 63 47 62Z" fill="url(#lecoGreen)"/>
+  <path d="M47 62C53 55 61 48 69 42" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Interlocking Link Ring (OCOP Gold) -->
+  <circle cx="48" cy="46" r="6.5" fill="none" stroke="url(#lecoGold)" stroke-width="3.5"/>
+  <circle cx="60" cy="65" r="4" fill="url(#lecoGold)"/>
+</svg>

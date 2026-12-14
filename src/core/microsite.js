@@ -199,11 +199,17 @@ function migrateColumns() {
     "ALTER TABLE locality_reviews ADD COLUMN visitor_key TEXT DEFAULT ''",
     "ALTER TABLE locality_shops ADD COLUMN merchant_id TEXT DEFAULT ''",
     "ALTER TABLE locality_shops ADD COLUMN approval_status TEXT DEFAULT 'approved'",
-    "ALTER TABLE locality_visitors ADD COLUMN google_id TEXT DEFAULT ''"
+    "ALTER TABLE locality_visitors ADD COLUMN google_id TEXT DEFAULT ''",
+    "ALTER TABLE locality_review_comments ADD COLUMN is_admin_reply INTEGER DEFAULT 0",
+    "ALTER TABLE locality_chat_messages ADD COLUMN msg_type TEXT DEFAULT 'chat'",
+    "ALTER TABLE locality_chat_messages ADD COLUMN review_id TEXT DEFAULT ''"
   ];
   for (const sql of cols) {
     try { db.exec(sql); } catch (e) { /* exists */ }
   }
+  try {
+    db.exec(`UPDATE locality_reviews SET visitor_key = 'visitor-' || substr(id, 1, 8) WHERE visitor_key IS NULL OR visitor_key = ''`);
+  } catch (e) { /* ignore */ }
 }
 
 // ─── Seed Spots, Posters, Reviews ─────────────────────────────────
@@ -597,11 +603,11 @@ function toggleReviewLike(reviewId, visitorKey) {
   return { liked: true, likes_count: row ? row.likes_count : 1 };
 }
 
-function addReviewComment(reviewId, visitorKey, fullName, avatar, content) {
+function addReviewComment(reviewId, visitorKey, fullName, avatar, content, isAdminReply = false) {
   const id = uuidv4();
   run(
-    `INSERT INTO locality_review_comments (id, review_id, visitor_key, full_name, avatar, content) VALUES (?, ?, ?, ?, ?, ?)`,
-    [id, reviewId, visitorKey || '', fullName, avatar || 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&q=80', content]
+    `INSERT INTO locality_review_comments (id, review_id, visitor_key, full_name, avatar, content, is_admin_reply) VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    [id, reviewId, visitorKey || '', fullName, avatar || 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&q=80', content, isAdminReply ? 1 : 0]
   );
   run('UPDATE locality_reviews SET comments_count = comments_count + 1 WHERE id = ?', [reviewId]);
   return get('SELECT * FROM locality_review_comments WHERE id = ?', [id]);
@@ -773,22 +779,80 @@ function getVisitorCheckins(localityId, visitorKey) {
   `, [localityId, visitorKey]);
 }
 
+function normalizePhone(str) {
+  return String(str || '').replace(/[\s\-().+]/g, '').replace(/^84/, '0');
+}
+
+function isPhoneIdentifier(str) {
+  const digits = normalizePhone(str);
+  return /^0\d{8,10}$/.test(digits);
+}
+
+function registerVisitorAccount({ full_name, identifier, email, phone, password }) {
+  const rawId = (identifier || email || phone || '').trim();
+  if (!rawId) return { error: 'Vui lòng nhập Email hoặc Số điện thoại.' };
+  if (!password || password.length < 4) return { error: 'Mật khẩu cần tối thiểu 4 ký tự.' };
+
+  let cleanEmail = (email || '').trim().toLowerCase();
+  let cleanPhone = normalizePhone(phone || '');
+
+  if (isPhoneIdentifier(rawId)) {
+    cleanPhone = normalizePhone(rawId);
+    if (!cleanEmail) cleanEmail = `${cleanPhone}@phone.lecolink.vn`;
+  } else {
+    cleanEmail = rawId.toLowerCase();
+    if (!cleanEmail.includes('@')) {
+      return { error: 'Vui lòng nhập Email hợp lệ hoặc Số điện thoại Việt Nam (VD: 0901234567).' };
+    }
+  }
+
+  const dupEmail = get('SELECT id FROM locality_visitors WHERE lower(email) = ?', [cleanEmail]);
+  const dupPhone = cleanPhone ? get("SELECT id FROM locality_visitors WHERE phone = ? AND phone != ''", [cleanPhone]) : null;
+  if (dupEmail || dupPhone) {
+    return { error: 'Email hoặc Số điện thoại này đã được đăng ký tài khoản Du khách. Vui lòng chuyển sang Đăng nhập!' };
+  }
+
+  const id = uuidv4();
+  const hash = bcrypt.hashSync(password, 8);
+  const displayName = (full_name || '').trim() || (cleanPhone ? `Du khách ${cleanPhone.slice(-4)}` : cleanEmail.split('@')[0]);
+  run(
+    `INSERT INTO locality_visitors (id, full_name, email, phone, password, avatar, xp) VALUES (?, ?, ?, ?, ?, ?, 150)`,
+    [id, displayName, cleanEmail, cleanPhone, hash, 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&q=80']
+  );
+  const user = get('SELECT * FROM locality_visitors WHERE id = ?', [id]);
+  return { user };
+}
+
+function loginVisitorByIdentifier(identifier, password) {
+  const raw = (identifier || '').trim();
+  if (!raw) return { error: 'Vui lòng nhập Email hoặc Số điện thoại.' };
+  const cleanEmail = raw.toLowerCase();
+  const cleanPhone = normalizePhone(raw);
+
+  const user = get(
+    `SELECT * FROM locality_visitors WHERE lower(email) = ? OR (phone != '' AND phone = ?)`,
+    [cleanEmail, cleanPhone]
+  );
+  if (!user) return { error: 'Tài khoản chưa tồn tại. Vui lòng chuyển sang tab Đăng ký!' };
+  const valid = bcrypt.compareSync(password || '', user.password);
+  if (!valid) return { error: 'Mật khẩu không chính xác.' };
+  return { user };
+}
+
 function registerOrLoginVisitor({ full_name, email, password, phone }) {
-  const cleanEmail = (email || '').trim().toLowerCase();
-  let user = get('SELECT * FROM locality_visitors WHERE email = ?', [cleanEmail]);
+  const raw = (email || phone || '').trim();
+  const cleanEmail = raw.toLowerCase();
+  const cleanPhone = normalizePhone(raw);
+  let user = get(
+    `SELECT * FROM locality_visitors WHERE lower(email) = ? OR (phone != '' AND phone = ?)`,
+    [cleanEmail, cleanPhone]
+  );
   if (user) {
     const valid = bcrypt.compareSync(password || '123456', user.password);
     if (!valid) return { error: 'Mật khẩu không đúng.' };
     return { user };
   }
-  const id = uuidv4();
-  const hash = bcrypt.hashSync(password || '123456', 8);
-  run(
-    `INSERT INTO locality_visitors (id, full_name, email, phone, password, avatar, xp) VALUES (?, ?, ?, ?, ?, ?, 150)`,
-    [id, full_name || cleanEmail.split('@')[0], cleanEmail, phone || '', hash, 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&q=80']
-  );
-  user = get('SELECT * FROM locality_visitors WHERE id = ?', [id]);
-  return { user };
+  return registerVisitorAccount({ full_name, identifier: raw, email: isPhoneIdentifier(raw) ? '' : raw, phone: isPhoneIdentifier(raw) ? raw : (phone || ''), password: password || '123456' });
 }
 
 function getOrCreateDemoVisitor() {
@@ -831,13 +895,54 @@ function getChatMessages(localityId, visitorKey) {
   return all('SELECT * FROM locality_chat_messages WHERE locality_id = ? AND visitor_key = ? ORDER BY created_at ASC', [localityId, visitorKey]);
 }
 
-function addChatMessage({ localityId, visitorKey, senderName, senderRole, message }) {
+function addChatMessage({ localityId, visitorKey, senderName, senderRole, message, msgType = 'chat', reviewId = '' }) {
   const id = uuidv4();
   run(
-    `INSERT INTO locality_chat_messages (id, locality_id, visitor_key, sender_name, sender_role, message) VALUES (?, ?, ?, ?, ?, ?)`,
-    [id, localityId, visitorKey, senderName, senderRole || 'visitor', message]
+    `INSERT INTO locality_chat_messages (id, locality_id, visitor_key, sender_name, sender_role, message, msg_type, review_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+    [id, localityId, visitorKey, senderName, senderRole || 'visitor', message, msgType || 'chat', reviewId || '']
   );
   return get('SELECT * FROM locality_chat_messages WHERE id = ?', [id]);
+}
+
+function getLocalityAudienceKeys(localityId) {
+  const map = new Map();
+  const chatRows = all(`SELECT visitor_key, MAX(CASE WHEN sender_role = 'visitor' THEN sender_name END) as full_name FROM locality_chat_messages WHERE locality_id = ? GROUP BY visitor_key`, [localityId]);
+  for (const r of chatRows) {
+    if (r.visitor_key) map.set(r.visitor_key, r.full_name || 'Du khách');
+  }
+  const revRows = all(`SELECT visitor_key, full_name FROM locality_reviews WHERE locality_id = ? AND visitor_key != ''`, [localityId]);
+  for (const r of revRows) {
+    if (r.visitor_key && !map.has(r.visitor_key)) map.set(r.visitor_key, r.full_name || 'Du khách');
+  }
+  const chkRows = all(`SELECT visitor_key, full_name FROM locality_checkins WHERE locality_id = ?`, [localityId]);
+  for (const r of chkRows) {
+    if (r.visitor_key && !map.has(r.visitor_key)) map.set(r.visitor_key, r.full_name || 'Du khách');
+  }
+  const bookRows = all(`SELECT visitor_key, full_name FROM locality_shop_bookings WHERE locality_id = ?`, [localityId]);
+  for (const r of bookRows) {
+    if (r.visitor_key && !map.has(r.visitor_key)) map.set(r.visitor_key, r.full_name || 'Du khách');
+  }
+  return Array.from(map.entries()).map(([visitor_key, full_name]) => ({ visitor_key, full_name }));
+}
+
+function broadcastToLocalityVisitors({ localityId, senderName, msgType = 'promo', message, targetKeys }) {
+  const audience = getLocalityAudienceKeys(localityId);
+  const targets = Array.isArray(targetKeys) && targetKeys.length > 0
+    ? audience.filter((a) => targetKeys.includes(a.visitor_key))
+    : audience;
+  let count = 0;
+  for (const t of targets) {
+    addChatMessage({
+      localityId,
+      visitorKey: t.visitor_key,
+      senderName,
+      senderRole: 'admin',
+      message,
+      msgType
+    });
+    count++;
+  }
+  return count;
 }
 
 function getLocalityStats(localityId) {
@@ -929,7 +1034,14 @@ function getAllLocalityOverviewStats() {
 }
 
 function getLocalityMerchants(localityId) {
-  return all("SELECT id, full_name, email, role, is_active, locality_id, merchant_status, shop_name, shop_phone, shop_category, shop_desc, merchant_note, created_at FROM users WHERE locality_id = ? AND role = 'merchant' ORDER BY created_at DESC", [localityId]);
+  return all(`
+    SELECT id, full_name, email, phone, dob, id_card, role, is_active, locality_id,
+           merchant_status, shop_name, shop_phone, shop_address, shop_category, shop_desc,
+           business_license_image, shop_photos_json, merchant_note, merchant_feedback, created_at
+    FROM users
+    WHERE locality_id = ? AND role = 'merchant'
+    ORDER BY CASE WHEN merchant_status = 'pending' THEN 0 WHEN merchant_status = 'needs_revision' THEN 1 ELSE 2 END, created_at DESC
+  `, [localityId]);
 }
 
 function getAdminLocalityShops(localityId) {
@@ -943,7 +1055,13 @@ function getAdminLocalityShops(localityId) {
 }
 
 function getMerchantById(userId) {
-  return get('SELECT id, full_name, email, role, is_active, locality_id, merchant_status, shop_name, shop_phone, shop_category, shop_desc, merchant_note, created_at FROM users WHERE id = ?', [userId]);
+  return get(`
+    SELECT id, full_name, email, phone, dob, id_card, role, is_active, locality_id,
+           merchant_status, shop_name, shop_phone, shop_address, shop_category, shop_desc,
+           business_license_image, shop_photos_json, merchant_note, merchant_feedback, created_at
+    FROM users
+    WHERE id = ?
+  `, [userId]);
 }
 
 function getMerchantShops(merchantId) {
@@ -971,11 +1089,48 @@ function getLocalityAllBookings(localityId) {
 }
 
 function getLocalityChatThreads(localityId) {
-  const keys = all('SELECT visitor_key, MAX(sender_name) as sender_name, MAX(created_at) as last_at FROM locality_chat_messages WHERE locality_id = ? GROUP BY visitor_key ORDER BY last_at DESC', [localityId]);
-  return keys.map(k => ({
-    ...k,
-    messages: getChatMessages(localityId, k.visitor_key)
-  }));
+  const keys = all(`
+    SELECT visitor_key,
+           MAX(CASE WHEN sender_role = 'visitor' THEN sender_name END) as visitor_sender_name,
+           MAX(sender_name) as fallback_name,
+           MAX(created_at) as last_at
+    FROM locality_chat_messages
+    WHERE locality_id = ?
+    GROUP BY visitor_key
+    ORDER BY last_at DESC
+  `, [localityId]);
+
+  return keys.map((k) => {
+    const visitor = get('SELECT full_name, email, phone, avatar FROM locality_visitors WHERE id = ?', [k.visitor_key]);
+    const linkedReviews = all('SELECT id, rating, content, created_at FROM locality_reviews WHERE locality_id = ? AND visitor_key = ? ORDER BY created_at DESC', [localityId, k.visitor_key]);
+    const checkins = get('SELECT COUNT(*) as total FROM locality_checkins WHERE locality_id = ? AND visitor_key = ?', [localityId, k.visitor_key]);
+    const lowestRating = linkedReviews.length > 0 ? Math.min(...linkedReviews.map((r) => r.rating || 5)) : null;
+    const revName = linkedReviews.length > 0 ? get('SELECT full_name FROM locality_reviews WHERE id = ?', [linkedReviews[0].id])?.full_name : null;
+
+    return {
+      visitor_key: k.visitor_key,
+      sender_name: (visitor && visitor.full_name) || k.visitor_sender_name || revName || k.fallback_name || 'Du khách',
+      visitor_email: visitor ? visitor.email : '',
+      visitor_phone: visitor ? visitor.phone : '',
+      visitor_avatar: visitor ? visitor.avatar : '',
+      last_at: k.last_at,
+      linkedReviews,
+      lowestRating,
+      hasLowRating: lowestRating !== null && lowestRating <= 3,
+      checkinCount: checkins ? checkins.total : 0,
+      messages: getChatMessages(localityId, k.visitor_key)
+    };
+  });
+}
+
+function getLocalityRecommendedShopsAndSpots(localityId) {
+  const shops = localityId
+    ? all("SELECT * FROM locality_shops WHERE locality_id = ? AND is_active = 1 AND (approval_status IS NULL OR approval_status = 'approved') ORDER BY sort_order ASC LIMIT 4", [localityId])
+    : all("SELECT * FROM locality_shops WHERE is_active = 1 AND (approval_status IS NULL OR approval_status = 'approved') ORDER BY sort_order ASC LIMIT 4");
+  const spots = localityId
+    ? all('SELECT * FROM locality_spots WHERE locality_id = ? AND is_active = 1 ORDER BY sort_order ASC LIMIT 4', [localityId])
+    : all('SELECT * FROM locality_spots WHERE is_active = 1 ORDER BY sort_order ASC LIMIT 4');
+  return { shops, spots };
 }
 
 // ─── Init ─────────────────────────────────────────────────────────
@@ -1015,12 +1170,18 @@ module.exports = {
   deleteJourney,
   performCheckin,
   getVisitorCheckins,
+  normalizePhone,
+  isPhoneIdentifier,
+  registerVisitorAccount,
+  loginVisitorByIdentifier,
   registerOrLoginVisitor,
   getOrCreateDemoVisitor,
   getVisitorById,
   upsertGoogleVisitor,
   getChatMessages,
   addChatMessage,
+  getLocalityAudienceKeys,
+  broadcastToLocalityVisitors,
   getLocalityStats,
   getAdminLocalityStats,
   getAllLocalityOverviewStats,
@@ -1030,5 +1191,6 @@ module.exports = {
   getMerchantShops,
   getMerchantBookings,
   getLocalityAllBookings,
-  getLocalityChatThreads
+  getLocalityChatThreads,
+  getLocalityRecommendedShopsAndSpots
 };

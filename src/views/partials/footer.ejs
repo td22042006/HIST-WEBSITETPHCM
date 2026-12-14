@@ -1,5 +1,16 @@
+<%
+  const fbUrl = settings.social_facebook || 'https://facebook.com/lecolink.hcmc';
+  const igUrl = settings.social_instagram || 'https://instagram.com/lecolink.hcmc';
+  const ytUrl = settings.social_youtube || 'https://youtube.com/@lecolinkhcmc';
+  const zaloUrl = settings.social_zalo || ('https://zalo.me/' + (settings.contact_hotline || '19006868').replace(/\s+/g, ''));
+  const hotline = settings.contact_hotline || '1900 6868';
+  const email = settings.contact_email || 'hotro@lecolink.vn';
+  const address = settings.contact_address || '140 Nguyễn Đình Chiểu, Quận 3, TP. Hồ Chí Minh';
+  const hours = settings.contact_hours || 'Hỗ trợ trực tuyến 24/7';
+%>
 <footer class="footer-main">
   <div class="container">
+    <!-- Trust Highlights Bar -->
     <div class="footer-features-row">
       <div class="footer-feature-item">
         <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
@@ -19,26 +30,101 @@
       </div>
     </div>
 
+    <!-- Main 4-Column Footer (About Us, Navigation, Partners/Policy, Contact & Socials) -->
+    <div class="footer-grid-main">
+      <!-- Col 1: About Us -->
+      <div>
+        <div class="footer-brand-row">
+          <div class="footer-logo-wrap">
+            <img src="<%= settings.brand_logo || '/images/leco-link-logo.svg' %>" alt="<%= settings.brand_name || 'LECO-LINK' %>" />
+          </div>
+          <div>
+            <strong style="display:block;font-size:1rem;letter-spacing:0.04em;"><%= settings.brand_name || 'LECO-LINK' %></strong>
+            <span style="font-size:0.74rem;color:#ffd166;font-weight:600;"><%= settings.brand_subtext || 'Local Ecosystem Link' %></span>
+          </div>
+        </div>
+        <p class="footer-about-text">
+          <%= settings.about_short || 'LECO-LINK (Local Ecosystem Link) là hệ sinh thái số kết nối du lịch bản địa, sản phẩm OCOP 4–5 sao, hợp tác xã và hộ kinh doanh tại TP. Hồ Chí Minh.' %>
+        </p>
+        <div class="social-icons" aria-label="Mạng xã hội LECO-LINK">
+          <a href="<%= fbUrl %>" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Facebook LECO-LINK" title="Facebook">
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+          <a href="<%= igUrl %>" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram LECO-LINK" title="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+          <a href="<%= ytUrl %>" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="YouTube LECO-LINK" title="YouTube">
+            <i class="fa-brands fa-youtube"></i>
+          </a>
+          <a href="<%= zaloUrl %>" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Zalo Hỗ trợ" title="Zalo Hỗ trợ">
+            <i class="fa-solid fa-comment-dots"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Col 2: Explore -->
+      <div>
+        <h4 class="footer-col-title">Khám Phá</h4>
+        <nav class="footer-col-links" aria-label="Liên kết khám phá">
+          <a href="/"><i class="fa-solid fa-angle-right"></i> Trang chủ</a>
+          <a href="/ocop"><i class="fa-solid fa-angle-right"></i> Sản phẩm OCOP</a>
+          <a href="/dia-phuong"><i class="fa-solid fa-angle-right"></i> Địa phương du lịch</a>
+          <a href="/ban-do"><i class="fa-solid fa-angle-right"></i> Bản đồ TP.HCM</a>
+          <a href="/tin-tuc"><i class="fa-solid fa-angle-right"></i> Tin tức &amp; Cẩm nang</a>
+          <a href="/danh-gia"><i class="fa-solid fa-angle-right"></i> Cảm nhận du khách</a>
+        </nav>
+      </div>
+
+      <!-- Col 3: About & Partner Portal -->
+      <div>
+        <h4 class="footer-col-title">Về Chúng Tôi</h4>
+        <nav class="footer-col-links" aria-label="Thông tin và chính sách">
+          <a href="/gioi-thieu"><i class="fa-solid fa-angle-right"></i> Giới thiệu LECO-LINK</a>
+          <a href="/dang-nhap?tab=register"><i class="fa-solid fa-angle-right"></i> Đăng ký Chủ bán hàng (HTX/HKD)</a>
+          <a href="/gioi-thieu#dieu-khoan"><i class="fa-solid fa-angle-right"></i> Điều khoản dịch vụ</a>
+          <a href="/gioi-thieu#bao-mat"><i class="fa-solid fa-angle-right"></i> Chính sách bảo mật</a>
+          <a href="/admin"><i class="fa-solid fa-angle-right"></i> Cổng Quản trị CMS</a>
+        </nav>
+      </div>
+
+      <!-- Col 4: Contact Info -->
+      <div>
+        <h4 class="footer-col-title">Liên Hệ &amp; Hỗ Trợ 24/7</h4>
+        <ul class="footer-contact-list">
+          <li>
+            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+            <span><%= address %></span>
+          </li>
+          <li>
+            <i class="fa-solid fa-phone-volume" aria-hidden="true"></i>
+            <a href="tel:<%= hotline.replace(/\s+/g, '') %>" style="color:#ffd166;font-weight:700;"><%= hotline %> (Miễn phí tư vấn)</a>
+          </li>
+          <li>
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+            <a href="mailto:<%= email %>"><%= email %></a>
+          </li>
+          <li>
+            <i class="fa-regular fa-clock" aria-hidden="true"></i>
+            <span><%= hours %></span>
+          </li>
+        </ul>
+        <button type="button" onclick="window.openLecoSupport && window.openLecoSupport()" style="margin-top:14px;display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:var(--color-accent);color:#14120C;font-size:0.78rem;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,0.2);">
+          <i class="fa-solid fa-headset"></i> Chat Hỗ Trợ Ngay 24/7
+        </button>
+      </div>
+    </div>
+
     <div class="footer-bottom-bar">
       <div class="footer-brand-mini">
         <strong><%= settings.footer_brand || 'LECO-LINK: LOCAL ECOSYSTEM LINK' %></strong>
         <span><%= settings.footer_copyright || '© 2026 LECO-LINK TP.HCM — Hệ sinh thái Du lịch & OCOP Địa phương' %></span>
       </div>
 
-      <nav class="footer-links" aria-label="Liên kết chân trang">
-        <a href="/">Trang chủ</a>
-        <a href="/ocop">Sản phẩm OCOP</a>
-        <a href="/dia-phuong">Địa phương</a>
-        <a href="/ban-do">Bản đồ</a>
-        <a href="/tin-tuc">Tin tức</a>
-        <a href="/danh-gia">Đánh giá</a>
-        <a href="/admin">Admin</a>
-      </nav>
-
-      <div class="social-icons" aria-label="Mạng xã hội">
-        <a href="<%= settings.social_facebook || '#' %>" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-        <a href="<%= settings.social_instagram || '#' %>" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-        <a href="<%= settings.social_youtube || '#' %>" class="social-icon" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+      <div class="footer-links">
+        <a href="/gioi-thieu">About Us</a>
+        <a href="/gioi-thieu#lien-he">Liên hệ</a>
+        <a href="/gioi-thieu#dieu-khoan">Điều khoản</a>
+        <a href="/gioi-thieu#bao-mat">Bảo mật</a>
       </div>
     </div>
   </div>

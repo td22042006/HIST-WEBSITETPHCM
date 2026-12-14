@@ -415,12 +415,17 @@ function initSearch() {
     e.preventDefault();
     const query = (document.getElementById('search-destination')?.value || '').trim();
     const type = document.getElementById('search-type')?.value || 'all';
+    const duration = (document.getElementById('search-duration')?.value || '').trim();
 
     if (type === 'ocop') {
       window.location.href = `/ocop${query ? '?q=' + encodeURIComponent(query) : ''}`;
       return;
     }
-    window.location.href = `/dia-phuong${query ? '?q=' + encodeURIComponent(query) : ''}`;
+    const params = new URLSearchParams();
+    if (query) params.set('q', query);
+    if (duration) params.set('duration', duration);
+    const qs = params.toString();
+    window.location.href = `/dia-phuong${qs ? '?' + qs : ''}`;
   });
 }
 

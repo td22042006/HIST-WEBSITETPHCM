@@ -118,11 +118,34 @@ function initSchema() {
       is_active INTEGER DEFAULT 1,
       created_at TEXT DEFAULT CURRENT_TIMESTAMP
     );
+
+    CREATE TABLE IF NOT EXISTS partners (
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      partner_type TEXT DEFAULT 'Đơn vị đồng hành',
+      logo TEXT DEFAULT '',
+      website TEXT DEFAULT '',
+      description TEXT DEFAULT '',
+      sort_order INTEGER DEFAULT 0,
+      is_active INTEGER DEFAULT 1,
+      created_at TEXT DEFAULT CURRENT_TIMESTAMP
+    );
+
+    CREATE TABLE IF NOT EXISTS city_support_messages (
+      id TEXT PRIMARY KEY,
+      session_key TEXT NOT NULL,
+      visitor_name TEXT DEFAULT 'Du khách',
+      visitor_contact TEXT DEFAULT '',
+      sender_role TEXT DEFAULT 'visitor',
+      message TEXT NOT NULL,
+      is_read INTEGER DEFAULT 0,
+      created_at TEXT DEFAULT CURRENT_TIMESTAMP
+    );
   `);
 }
 
 function migrateSchema() {
-  // Safe migration: add new columns to localities & users if they don't exist
+  // Safe migration: add new columns to localities, users & news_articles if they don't exist
   const cols = [
     "ALTER TABLE localities ADD COLUMN story TEXT DEFAULT ''",
     "ALTER TABLE localities ADD COLUMN gallery_json TEXT DEFAULT '[]'",
@@ -138,7 +161,16 @@ function migrateSchema() {
     "ALTER TABLE users ADD COLUMN shop_phone TEXT DEFAULT ''",
     "ALTER TABLE users ADD COLUMN shop_category TEXT DEFAULT ''",
     "ALTER TABLE users ADD COLUMN shop_desc TEXT DEFAULT ''",
-    "ALTER TABLE users ADD COLUMN merchant_note TEXT DEFAULT ''"
+    "ALTER TABLE users ADD COLUMN merchant_note TEXT DEFAULT ''",
+    "ALTER TABLE users ADD COLUMN phone TEXT DEFAULT ''",
+    "ALTER TABLE users ADD COLUMN dob TEXT DEFAULT ''",
+    "ALTER TABLE users ADD COLUMN id_card TEXT DEFAULT ''",
+    "ALTER TABLE users ADD COLUMN shop_address TEXT DEFAULT ''",
+    "ALTER TABLE users ADD COLUMN business_license_image TEXT DEFAULT ''",
+    "ALTER TABLE users ADD COLUMN shop_photos_json TEXT DEFAULT '[]'",
+    "ALTER TABLE users ADD COLUMN merchant_feedback TEXT DEFAULT ''",
+    "ALTER TABLE news_articles ADD COLUMN locality_id TEXT DEFAULT ''",
+    "ALTER TABLE news_articles ADD COLUMN spot_slug TEXT DEFAULT ''"
   ];
   for (const sql of cols) {
     try { db.exec(sql); } catch (e) { /* column already exists — safe to ignore */ }
@@ -284,6 +316,27 @@ Khu du lịch Suối Tiên — thiên đường giải trí lớn nhất Nam B�
   try {
     db.prepare(`UPDATE localities SET external_url = 'https://dulichbinhloi.com' WHERE id = 'binh-chanh' AND (external_url IS NULL OR external_url = '')`).run();
   } catch (e) { /* ignore */ }
+
+  // Backfill news article locality links for direct navigation (Feedback 5)
+  const newsLocLinks = [
+    { id: 'he-sinh-thai-du-lich-leco-link', locality_id: 'quan-1', spot_slug: '' },
+    { id: 'nha-tho-tan-dinh-sac-hong', locality_id: 'quan-1', spot_slug: 'nha-tho-duc-ba' },
+    { id: 'bao-tang-my-thuat-tphcm', locality_id: 'quan-1', spot_slug: 'dinh-doc-lap' },
+    { id: 'ocop-binh-loi-can-gio', locality_id: 'can-gio', spot_slug: 'rung-ngap-man' }
+  ];
+  for (const nl of newsLocLinks) {
+    try {
+      db.prepare(`UPDATE news_articles SET locality_id = ?, spot_slug = ? WHERE id = ? AND (locality_id IS NULL OR locality_id = '')`).run(nl.locality_id, nl.spot_slug, nl.id);
+    } catch (e) { /* ignore */ }
+  }
+
+  // Upgrade empty brand_logo to default LECO-LINK SVG logo (Feedback 8)
+  try {
+    db.prepare(`UPDATE settings SET key_value = '/images/leco-link-logo.svg' WHERE key_name = 'brand_logo' AND (key_value IS NULL OR key_value = '')`).run();
+    db.prepare(`UPDATE settings SET key_value = 'https://facebook.com/lecolink.hcmc' WHERE key_name = 'social_facebook' AND (key_value IS NULL OR key_value = '')`).run();
+    db.prepare(`UPDATE settings SET key_value = 'https://instagram.com/lecolink.hcmc' WHERE key_name = 'social_instagram' AND (key_value IS NULL OR key_value = '')`).run();
+    db.prepare(`UPDATE settings SET key_value = 'https://youtube.com/@lecolinkhcmc' WHERE key_name = 'social_youtube' AND (key_value IS NULL OR key_value = '')`).run();
+  } catch (e) { /* ignore */ }
 }
 
 function seedDefaults() {
@@ -291,7 +344,7 @@ function seedDefaults() {
   const defaultSettings = {
     brand_name: 'LECO-LINK',
     brand_subtext: 'Local Ecosystem Link',
-    brand_logo: '',
+    brand_logo: '/images/leco-link-logo.svg',
     hero_title_line1: 'LECO-LINK:',
     hero_title_highlight: 'LOCAL ECOSYSTEM LINK',
     hero_title_line1_en: 'LECO-LINK:',
@@ -329,9 +382,17 @@ function seedDefaults() {
     reviews_rating_count: '1,250+ đánh giá',
     footer_brand: 'LECO-LINK: LOCAL ECOSYSTEM LINK',
     footer_copyright: '© 2026 LECO-LINK TP.HCM — Hệ sinh thái Du lịch & OCOP Địa phương',
-    social_facebook: '',
-    social_instagram: '',
-    social_youtube: ''
+    about_title: 'Về Hệ Sinh Thái LECO-LINK TP.HCM',
+    about_short: 'LECO-LINK (Local Ecosystem Link) là nền tảng số kết nối du lịch bản địa, sản phẩm OCOP 4–5 sao, hợp tác xã và hộ kinh doanh tại 22 quận/huyện & TP. Thủ Đức.',
+    about_content: 'LECO-LINK được xây dựng với sứ mệnh số hóa và lan tỏa giá trị văn hóa, di sản, sinh thái cùng các sản phẩm OCOP đặc trưng của Thành phố Hồ Chí Minh.\n\nThông qua mô hình liên kết đa tầng giữa Cổng Thành phố, các trang địa phương chuyên biệt và mạng lưới Hợp tác xã (HTX), Doanh nghiệp vừa & nhỏ (SMEs), Hộ kinh doanh (HKD), LECO-LINK giúp du khách dễ dàng khám phá hành trình chuẩn bản địa, đặt mua đặc sản chính gốc và kết nối trực tiếp với cộng đồng địa phương.',
+    contact_hotline: '1900 6868',
+    contact_email: 'hotro@lecolink.vn',
+    contact_address: '140 Nguyễn Đình Chiểu, Phường Võ Thị Sáu, Quận 3, TP. Hồ Chí Minh',
+    contact_hours: 'Hỗ trợ trực tuyến 24/7 • Văn phòng: 08:00 – 17:30 (T2–T7)',
+    social_facebook: 'https://facebook.com/lecolink.hcmc',
+    social_instagram: 'https://instagram.com/lecolink.hcmc',
+    social_youtube: 'https://youtube.com/@lecolinkhcmc',
+    social_zalo: 'https://zalo.me/19006868'
   };
 
   const insertSetting = db.prepare('INSERT OR IGNORE INTO settings (key_name, key_value) VALUES (?, ?)');
@@ -667,6 +728,28 @@ function seedDefaults() {
       stmt.run(r.id, r.name, r.city, r.stars, r.text, r.avatar, r.sort_order);
     }
   }
+
+  // 7. Default Partners / Sponsors / HTX / HKD / Enterprises (Feedback 7a)
+  const partnerCount = get('SELECT COUNT(*) as total FROM partners');
+  if (!partnerCount || partnerCount.total === 0) {
+    const partnerSeed = [
+      { id: 'pt-so-du-lich', name: 'Sở Du lịch TP.HCM', partner_type: 'Đơn vị đồng hành', logo: '', website: 'https://visithcmc.vn', description: 'Cơ quan đồng hành xúc tiến du lịch địa phương', sort_order: 1 },
+      { id: 'pt-ocop-hcmc', name: 'Hội đồng OCOP TP.HCM', partner_type: 'Đơn vị bảo trợ', logo: '', website: '/ocop', description: 'Chứng nhận & kết nối đặc sản OCOP 4–5 sao', sort_order: 2 },
+      { id: 'pt-htx-can-gio', name: 'HTX Nông nghiệp & Thủy sản Cần Giờ', partner_type: 'Hợp tác xã (HTX)', logo: '', website: '/dia-phuong/can-gio', description: 'Mật ong rừng ngập mặn, khô cá dứa & tổ yến OCOP', sort_order: 3 },
+      { id: 'pt-htx-binh-loi', name: 'HTX Hoa Mai Vàng Bình Lợi', partner_type: 'Hợp tác xã (HTX)', logo: '', website: 'https://dulichbinhloi.com', description: 'Làng nghề mai vàng & du lịch cộng đồng Bình Chánh', sort_order: 4 },
+      { id: 'pt-lang-banh-trang', name: 'Làng Nghề Bánh Tráng Phú Hòa Đông', partner_type: 'Hộ kinh doanh (HKD)', logo: '', website: '/dia-phuong/cu-chi', description: 'Di sản làng nghề truyền thống hơn 100 năm Củ Chi', sort_order: 5 },
+      { id: 'pt-saigon-coffee', name: 'Saigon Heritage Roastery', partner_type: 'Doanh nghiệp SME', logo: '', website: '/dia-phuong/quan-1/shop', description: 'Cà phê đặc sản & workshop văn hóa cà phê Sài Gòn', sort_order: 6 },
+      { id: 'pt-eco-vamsat', name: 'KDL Sinh thái Vàm Sát', partner_type: 'Nhà tài trợ', logo: '', website: '/dia-phuong/can-gio', description: 'Khu dự trữ sinh quyển thế giới UNESCO Cần Giờ', sort_order: 7 },
+      { id: 'pt-thu-duc-craft', name: 'Lụa & Thủ công Mỹ nghệ Thủ Đức', partner_type: 'Doanh nghiệp SME', logo: '', website: '/dia-phuong/thu-duc/shop', description: 'Tinh hoa áo dài, lụa vẽ tay & quà tặng ngoại giao', sort_order: 8 }
+    ];
+    const pStmt = db.prepare(`
+      INSERT INTO partners (id, name, partner_type, logo, website, description, sort_order, is_active)
+      VALUES (?, ?, ?, ?, ?, ?, ?, 1)
+    `);
+    for (const p of partnerSeed) {
+      pStmt.run(p.id, p.name, p.partner_type, p.logo, p.website, p.description, p.sort_order);
+    }
+  }
 }
 
 initSchema();
@@ -689,6 +772,7 @@ function getPublicSiteData() {
   const locRows = all('SELECT * FROM localities WHERE is_active = 1 ORDER BY sort_order ASC, created_at ASC');
   const newsRows = all('SELECT * FROM news_articles WHERE is_active = 1 ORDER BY sort_order ASC, published_date DESC');
   const reviewRows = all('SELECT * FROM reviews WHERE is_active = 1 ORDER BY sort_order ASC, created_at DESC');
+  const partnerRows = all('SELECT * FROM partners WHERE is_active = 1 ORDER BY sort_order ASC, created_at ASC');
 
   const safeJsonParse = (str, fallback = []) => {
     try {
@@ -718,8 +802,41 @@ function getPublicSiteData() {
     ocopProducts,
     localities,
     newsArticles: newsRows,
-    reviews: reviewRows
+    reviews: reviewRows,
+    partners: partnerRows
   };
+}
+
+function getCitySupportMessages(sessionKey) {
+  return all('SELECT * FROM city_support_messages WHERE session_key = ? ORDER BY created_at ASC', [sessionKey]);
+}
+
+function addCitySupportMessage({ sessionKey, visitorName, visitorContact, senderRole, message }) {
+  const id = uuidv4();
+  run(
+    `INSERT INTO city_support_messages (id, session_key, visitor_name, visitor_contact, sender_role, message, is_read)
+     VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    [id, sessionKey, visitorName || 'Du khách', visitorContact || '', senderRole || 'visitor', message, senderRole === 'admin' ? 1 : 0]
+  );
+  return get('SELECT * FROM city_support_messages WHERE id = ?', [id]);
+}
+
+function getAllCitySupportThreads() {
+  const keys = all(`
+    SELECT session_key,
+           MAX(CASE WHEN sender_role = 'visitor' THEN visitor_name END) as visitor_name,
+           MAX(CASE WHEN sender_role = 'visitor' THEN visitor_contact END) as visitor_contact,
+           MAX(created_at) as last_at,
+           SUM(CASE WHEN sender_role = 'visitor' AND is_read = 0 THEN 1 ELSE 0 END) as unread_count
+    FROM city_support_messages
+    GROUP BY session_key
+    ORDER BY last_at DESC
+  `);
+  return keys.map((k) => ({
+    ...k,
+    visitor_name: k.visitor_name || 'Du khách',
+    messages: getCitySupportMessages(k.session_key)
+  }));
 }
 
 module.exports = {
@@ -728,5 +845,8 @@ module.exports = {
   all,
   get,
   getSettingsMap,
-  getPublicSiteData
+  getPublicSiteData,
+  getCitySupportMessages,
+  addCitySupportMessage,
+  getAllCitySupportThreads
 };

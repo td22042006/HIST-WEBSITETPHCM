@@ -1,24 +1,71 @@
-<div class="d-flex justify-content-between align-items-center mb-4">
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
   <div>
-    <h4 class="fw-bold mb-1">Quản lý Cộng đồng — <%= locality.name %></h4>
-    <p class="mb-0 text-muted small">Kiểm duyệt các bài viết và cảm nhận check-in của du khách.</p>
+    <h4 class="fw-bold mb-1">Quản lý Cộng đồng &amp; Phản hồi Khách hàng — <%= locality.name %></h4>
+    <p class="mb-0 text-muted small">Phản hồi công khai như Fanpage hoặc nhắn tin riêng đồng bộ sang <strong>Hộp thư Hỗ trợ</strong> để chăm sóc khách hàng.</p>
+  </div>
+  <div class="d-flex gap-2 flex-wrap">
+    <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3 fw-bold rev-filter active" onclick="filterReviews('all', this)">Tất cả (<%= reviews.length %>)</button>
+    <button type="button" class="btn btn-sm btn-outline-danger rounded-pill px-3 fw-bold rev-filter" onclick="filterReviews('low', this)">Cần CSKH (≤ 3★)</button>
+    <a href="<%= base %>/admin/chat" class="btn btn-sm btn-admin-primary rounded-pill px-3">
+      <i class="bi bi-chat-dots-fill me-1"></i> Mở Hộp thư Hỗ trợ
+    </a>
   </div>
 </div>
 
 <div class="admin-table">
   <table class="table table-borderless mb-0">
-    <thead><tr><th>Tác giả</th><th>Nội dung</th><th>Đánh giá</th><th>Ngày đăng</th><th>Thao tác</th></tr></thead>
+    <thead>
+      <tr>
+        <th>Du khách</th>
+        <th>Nội dung &amp; Phản hồi công khai</th>
+        <th>Đánh giá</th>
+        <th>Ngày đăng</th>
+        <th>Tương tác &amp; CSKH</th>
+      </tr>
+    </thead>
     <tbody>
       <% if (reviews.length === 0) { %>
         <tr><td colspan="5" class="text-center text-muted py-4 small">Chưa có bài viết nào.</td></tr>
       <% } else { %>
-        <% reviews.forEach(r => { %>
-          <tr>
-            <td class="fw-bold small"><%= r.full_name %></td>
-            <td class="small" style="max-width:360px;"><%= r.content %></td>
-            <td class="text-warning small"><%= '★'.repeat(r.rating || 5) %></td>
+        <% reviews.forEach(r => {
+             const isLow = (r.rating || 5) <= 3;
+             const adminReplies = (r.comments || []).filter(c => c.is_admin_reply);
+        %>
+          <tr class="review-row" data-rating="<%= r.rating || 5 %>">
+            <td>
+              <div class="fw-bold small"><%= r.full_name %></div>
+              <% if (isLow) { %>
+                <span class="badge bg-danger bg-opacity-10 text-danger rounded-pill" style="font-size:0.66rem;">Cần chăm sóc</span>
+              <% } %>
+            </td>
+            <td class="small" style="max-width:420px;">
+              <div><%= r.content %></div>
+              <% if (adminReplies.length > 0) { %>
+                <div class="mt-2 p-2 rounded-3 bg-light border-start border-3 border-danger" style="font-size:0.76rem;">
+                  <strong class="text-danger"><i class="bi bi-patch-check-fill me-1"></i><%= adminReplies[adminReplies.length - 1].full_name %>:</strong>
+                  <%= adminReplies[adminReplies.length - 1].content %>
+                </div>
+              <% } %>
+            </td>
+            <td>
+              <span class="badge rounded-pill <%= isLow ? 'bg-danger' : 'bg-warning text-dark' %>">
+                <%= r.rating || 5 %> ★
+              </span>
+            </td>
             <td class="small text-muted"><%= new Date(r.created_at).toLocaleDateString('vi-VN') %></td>
-            <td><button class="btn btn-sm btn-outline-danger rounded-pill px-3" onclick="delRev('<%= r.id %>')"><i class="bi bi-trash"></i></button></td>
+            <td>
+              <div class="d-flex flex-wrap gap-1">
+                <button class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold"
+                        onclick="openPublicReply('<%= r.id %>', '<%= r.full_name.replace(/'/g, '') %>')" title="Trả lời công khai dưới bài viết">
+                  <i class="bi bi-reply-fill"></i> Rep công khai
+                </button>
+                <button class="btn btn-sm btn-success rounded-pill px-3 fw-semibold"
+                        onclick="openDirectCare('<%= r.id %>', '<%= r.full_name.replace(/'/g, '') %>', <%= r.rating || 5 %>)" title="Nhắn tin riêng đồng bộ Hộp thư Hỗ trợ">
+                  <i class="bi bi-chat-heart-fill"></i> Nhắn CSKH
+                </button>
+                <button class="btn btn-sm btn-outline-danger rounded-pill px-2" onclick="delRev('<%= r.id %>')"><i class="bi bi-trash"></i></button>
+              </div>
+            </td>
           </tr>
         <% }) %>
       <% } %>
@@ -26,10 +73,121 @@
   </table>
 </div>
 
+<!-- Modal Phản hồi công khai (Kiểu Rep Fanpage) -->
+<div class="modal fade" id="publicReplyModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 rounded-4">
+      <div class="modal-header border-bottom">
+        <h5 class="modal-title fw-bold">Phản hồi công khai (Ban Quản Trị)</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <form onsubmit="submitPublicReply(event)">
+        <div class="modal-body">
+          <input type="hidden" id="pr_review_id" />
+          <div class="small text-muted mb-2">Phản hồi bài viết của <strong id="pr_author"></strong> — sẽ hiển thị công khai kèm huy hiệu Ban Quản Trị.</div>
+          <textarea id="pr_content" rows="3" class="form-control admin-input" required placeholder="Cảm ơn bạn đã ghé thăm và chia sẻ cảm nhận..."></textarea>
+        </div>
+        <div class="modal-footer border-top bg-light">
+          <button type="button" class="btn btn-light border rounded-pill px-4" data-bs-dismiss="modal">Hủy</button>
+          <button type="submit" class="btn btn-admin-primary rounded-pill px-4"><i class="bi bi-send-fill me-1"></i>Đăng phản hồi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Nhắn tin riêng CSKH (Đồng bộ sang Hộp thư Hỗ trợ) -->
+<div class="modal fade" id="directCareModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 rounded-4">
+      <div class="modal-header border-bottom">
+        <h5 class="modal-title fw-bold">Nhắn tin CSKH → Hộp thư Hỗ trợ</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <form onsubmit="submitDirectCare(event)">
+        <div class="modal-body">
+          <input type="hidden" id="dc_review_id" />
+          <div class="alert alert-success border-0 rounded-3 small py-2 mb-3">
+            <i class="bi bi-link-45deg me-1"></i> Tin nhắn gửi tới <strong id="dc_author"></strong> sẽ tự động đồng bộ vào <strong>Hộp thư Hỗ trợ</strong> để bạn theo dõi xuyên suốt.
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-bold">Loại tin nhắn</label>
+            <select id="dc_type" class="form-select admin-input">
+              <option value="cskh">Chăm sóc khách hàng / Hỗ trợ xử lý góp ý</option>
+              <option value="promo">Gửi mã ưu đãi / Khuyến mãi tri ân</option>
+              <option value="event">Mời tham gia Sự kiện / Lễ hội địa phương</option>
+            </select>
+          </div>
+          <div class="mb-0">
+            <label class="form-label small fw-bold">Nội dung nhắn riêng cho du khách</label>
+            <textarea id="dc_message" rows="4" class="form-control admin-input" required></textarea>
+          </div>
+        </div>
+        <div class="modal-footer border-top bg-light">
+          <button type="button" class="btn btn-light border rounded-pill px-4" data-bs-dismiss="modal">Hủy</button>
+          <button type="submit" class="btn btn-success rounded-pill px-4 fw-bold"><i class="bi bi-send-check me-1"></i>Gửi &amp; Mở Hộp thư</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
 <script>
-  async function delRev(id) {
-    if (!confirm('Xóa bài viết cộng đồng này?')) return;
-    await window.postLocJson('<%= base %>/api/admin/reviews/delete', { id });
-    location.reload();
+  function filterReviews(mode, btn) {
+    document.querySelectorAll('.rev-filter').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.review-row').forEach(row => {
+      const rating = parseInt(row.dataset.rating || '5', 10);
+      row.style.display = (mode === 'low' && rating > 3) ? 'none' : '';
+    });
+  }
+
+  function openPublicReply(reviewId, author) {
+    document.getElementById('pr_review_id').value = reviewId;
+    document.getElementById('pr_author').textContent = author;
+    document.getElementById('pr_content').value = `Cảm ơn ${author} đã chia sẻ trải nghiệm tại <%= locality.name %>! Ban Quản Trị luôn sẵn sàng lắng nghe và đồng hành cùng bạn.`;
+    bootstrap.Modal.getOrCreateInstance(document.getElementById('publicReplyModal')).show();
+  }
+
+  async function submitPublicReply(e) {
+    e.preventDefault();
+    try {
+      const res = await window.postLocJson('<%= base %>/api/admin/reviews/reply', {
+        review_id: document.getElementById('pr_review_id').value,
+        content: document.getElementById('pr_content').value
+      });
+      window.locToast(res.message);
+      setTimeout(() => location.reload(), 500);
+    } catch (err) { window.locToast(err.message, 'error'); }
+  }
+
+  function openDirectCare(reviewId, author, rating) {
+    document.getElementById('dc_review_id').value = reviewId;
+    document.getElementById('dc_author').textContent = author;
+    document.getElementById('dc_message').value = rating <= 3
+      ? `Chào ${author}, Ban Quản Trị <%= locality.name %> rất tiếc khi trải nghiệm vừa qua chưa trọn vẹn. Bạn có thể chia sẻ thêm để chúng tôi hỗ trợ khắc phục và gửi tặng voucher ưu đãi lần ghé thăm tới nhé!`
+      : `Chào ${author}, cảm ơn bạn đã dành đánh giá tuyệt vời cho <%= locality.name %>! Chúng tôi xin gửi thông tin các sự kiện & ưu đãi đặc sản sắp tới dành riêng cho bạn.`;
+    bootstrap.Modal.getOrCreateInstance(document.getElementById('directCareModal')).show();
+  }
+
+  async function submitDirectCare(e) {
+    e.preventDefault();
+    try {
+      const res = await window.postLocJson('<%= base %>/api/admin/reviews/message', {
+        review_id: document.getElementById('dc_review_id').value,
+        msg_type: document.getElementById('dc_type').value,
+        message: document.getElementById('dc_message').value
+      });
+      window.locToast(res.message);
+      setTimeout(() => { window.location.href = res.chatUrl; }, 650);
+    } catch (err) { window.locToast(err.message, 'error'); }
+  }
+
+  function delRev(id) {
+    window.locConfirm('Xóa bài viết cộng đồng này?', async () => {
+      await window.postLocJson('<%= base %>/api/admin/reviews/delete', { id });
+      window.locToast('Đã xóa bài viết.');
+      setTimeout(() => location.reload(), 400);
+    });
   }
 </script>

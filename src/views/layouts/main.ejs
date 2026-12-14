@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="<%= settings.hero_desc || 'LECO-LINK: Local Ecosystem Link — Cổng thông tin Du lịch, OCOP & Tin tức TP.HCM' %>" />
   <meta name="theme-color" content="#922724" />
+  <link rel="icon" type="image/svg+xml" href="<%= settings.brand_logo || '/images/leco-link-logo.svg' %>" />
   <title><%= title %></title>
 
   <!-- Google Fonts: Lexend Deca (tham chiếu discoverhcmc.com) + Be Vietnam Pro fallback -->
@@ -20,7 +21,7 @@
 
   <!-- Project Styles -->
   <link rel="stylesheet" href="/css/tokens.css" />
-  <link rel="stylesheet" href="/css/main.css?v=5" />
+  <link rel="stylesheet" href="/css/main.css?v=6" />
 </head>
 <body>
   <% if (settings.page_bg_image) { %>
@@ -36,8 +37,9 @@
   <%- body %>
 
   <%- include('../partials/footer') %>
+  <%- include('../partials/support_widget') %>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="/js/main.js?v=3"></script>
+  <script src="/js/main.js?v=4"></script>
 </body>
 </html>

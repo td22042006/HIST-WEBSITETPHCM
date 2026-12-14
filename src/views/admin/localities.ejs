@@ -126,7 +126,10 @@
               <input type="text" id="l_pin_tag" name="pin_tag" class="form-control admin-input" placeholder="Trung tâm Di sản" />
             </div>
             <div class="col-12">
-              <label class="form-label small fw-bold">Ảnh bìa địa phương</label>
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-1 mb-1">
+                <label class="form-label small fw-bold mb-0">Ảnh bìa địa phương</label>
+                <span class="img-size-badge"><i class="bi bi-aspect-ratio"></i> Chuẩn thiết kế: 1200×750px (Tỷ lệ 16:10, JPG/WebP ≤ 2MB)</span>
+              </div>
               <div class="d-flex align-items-center gap-3">
                 <img id="l_img_prev" src="/images/destinations/ben-nha-rong.jpg" class="rounded-3 border" style="width:96px;height:62px;object-fit:cover;">
                 <div class="flex-grow-1 d-flex gap-2">
@@ -137,6 +140,7 @@
                   <input type="file" id="l_file" class="d-none" accept="image/*" onchange="uploadAdminImage(this, 'l_image', 'l_img_prev')" />
                 </div>
               </div>
+              <div class="form-text small text-muted">Sau khi upload ảnh thành công, bấm nút <strong>Lưu Địa Phương</strong> ở thanh dưới cùng để cập nhật lên web.</div>
             </div>
             <div class="col-12">
               <label class="form-label small fw-bold">Link website riêng của địa phương (nếu có — bấm Khám phá sẽ nhảy sang trang này)</label>

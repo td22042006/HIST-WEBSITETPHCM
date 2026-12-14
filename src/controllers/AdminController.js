@@ -37,6 +37,8 @@ const AdminController = {
     const newsCount = db.get('SELECT COUNT(*) as c FROM news_articles WHERE is_active = 1')?.c || 0;
     const reviewCount = db.get('SELECT COUNT(*) as c FROM reviews WHERE is_active = 1')?.c || 0;
     const userCount = db.get('SELECT COUNT(*) as c FROM users')?.c || 0;
+    const partnerCount = db.get('SELECT COUNT(*) as c FROM partners WHERE is_active = 1')?.c || 0;
+    const unreadSupport = db.get("SELECT COUNT(*) as c FROM city_support_messages WHERE sender_role = 'visitor' AND is_read = 0")?.c || 0;
     const recentNews = db.all('SELECT id, title, published_date, day_badge, month_badge, image FROM news_articles ORDER BY published_date DESC LIMIT 4');
     const recentLocalities = db.all('SELECT id, name, area, category, image, lat, lng, external_url FROM localities ORDER BY sort_order ASC LIMIT 4');
     const localityOverview = microsite.getAllLocalityOverviewStats();
@@ -46,7 +48,7 @@ const AdminController = {
       title: 'Tổng quan Admin',
       adminPage: 'dashboard',
       user: req.user,
-      stats: { ocopCount, ocopTotal, locCount, locTotal, newsCount, reviewCount, userCount },
+      stats: { ocopCount, ocopTotal, locCount, locTotal, newsCount, reviewCount, userCount, partnerCount, unreadSupport },
       recentNews,
       recentLocalities,
       localityOverview
@@ -230,18 +232,20 @@ const AdminController = {
   // ==================== NEWS ====================
   newsPage: (req, res) => {
     const articles = db.all('SELECT * FROM news_articles ORDER BY sort_order ASC, published_date DESC');
+    const localities = db.all('SELECT id, name FROM localities ORDER BY sort_order ASC');
     res.render('admin/news', {
       layout: 'layouts/admin',
       title: 'Quản lý Tin tức',
       adminPage: 'news',
       user: req.user,
-      articles
+      articles,
+      localities
     });
   },
 
   saveNews: (req, res) => {
     try {
-      const { id, title, category, published_date, image, excerpt, content, is_featured, sort_order, is_active } = req.body;
+      const { id, title, category, published_date, image, excerpt, content, locality_id, spot_slug, is_featured, sort_order, is_active } = req.body;
       if (!title) {
         return res.status(400).json({ success: false, message: 'Vui lòng nhập tiêu đề bài viết.' });
       }
@@ -250,13 +254,15 @@ const AdminController = {
       const featuredInt = is_featured === '0' || is_featured === 0 || is_featured === false ? 0 : 1;
       const activeInt = is_active === '0' || is_active === 0 || is_active === false ? 0 : 1;
       const sortInt = parseInt(sort_order, 10) || 0;
+      const locId = (locality_id || '').trim();
+      const sSlug = (spot_slug || '').trim();
 
       if (id && db.get('SELECT id FROM news_articles WHERE id = ?', [id])) {
         db.run(
           `UPDATE news_articles
-           SET title = ?, category = ?, published_date = ?, day_badge = ?, month_badge = ?, image = ?, excerpt = ?, content = ?, is_featured = ?, sort_order = ?, is_active = ?, updated_at = CURRENT_TIMESTAMP
+           SET title = ?, category = ?, published_date = ?, day_badge = ?, month_badge = ?, image = ?, excerpt = ?, content = ?, locality_id = ?, spot_slug = ?, is_featured = ?, sort_order = ?, is_active = ?, updated_at = CURRENT_TIMESTAMP
            WHERE id = ?`,
-          [title.trim(), (category || 'TIN TỨC').trim(), dateVal, day, month, image || '/images/hero/hcmc-skyline.jpg', excerpt || '', content || excerpt || '', featuredInt, sortInt, activeInt, id]
+          [title.trim(), (category || 'TIN TỨC').trim(), dateVal, day, month, image || '/images/hero/hcmc-skyline.jpg', excerpt || '', content || excerpt || '', locId, sSlug, featuredInt, sortInt, activeInt, id]
         );
         return res.json({ success: true, message: 'Đã cập nhật bài viết tin tức!' });
       }
@@ -266,9 +272,9 @@ const AdminController = {
         newId = `${newId}-${Date.now().toString().slice(-4)}`;
       }
       db.run(
-        `INSERT INTO news_articles (id, title, category, published_date, day_badge, month_badge, image, excerpt, content, is_featured, sort_order, is_active)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-        [newId, title.trim(), (category || 'TIN TỨC').trim(), dateVal, day, month, image || '/images/hero/hcmc-skyline.jpg', excerpt || '', content || excerpt || '', featuredInt, sortInt, activeInt]
+        `INSERT INTO news_articles (id, title, category, published_date, day_badge, month_badge, image, excerpt, content, locality_id, spot_slug, is_featured, sort_order, is_active)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [newId, title.trim(), (category || 'TIN TỨC').trim(), dateVal, day, month, image || '/images/hero/hcmc-skyline.jpg', excerpt || '', content || excerpt || '', locId, sSlug, featuredInt, sortInt, activeInt]
       );
       return res.json({ success: true, message: 'Đã đăng bài viết tin tức mới!' });
     } catch (err) {
@@ -414,6 +420,85 @@ const AdminController = {
     }
     db.run('DELETE FROM users WHERE id = ?', [id]);
     res.json({ success: true, message: 'Đã xóa tài khoản' });
+  },
+
+  // ==================== PARTNERS / SPONSORS (Feedback 7a) ====================
+  partnersPage: (req, res) => {
+    const partners = db.all('SELECT * FROM partners ORDER BY sort_order ASC, created_at DESC');
+    res.render('admin/partners', {
+      layout: 'layouts/admin',
+      title: 'Quản lý Đối tác & Nhà tài trợ',
+      adminPage: 'partners',
+      user: req.user,
+      partners
+    });
+  },
+
+  savePartner: (req, res) => {
+    try {
+      const { id, name, partner_type, logo, website, description, sort_order, is_active } = req.body;
+      if (!name) {
+        return res.status(400).json({ success: false, message: 'Vui lòng nhập tên đối tác / đơn vị.' });
+      }
+      const sortInt = parseInt(sort_order, 10) || 0;
+      const activeInt = is_active === '0' || is_active === 0 || is_active === false ? 0 : 1;
+
+      if (id && db.get('SELECT id FROM partners WHERE id = ?', [id])) {
+        db.run(
+          `UPDATE partners SET name = ?, partner_type = ?, logo = ?, website = ?, description = ?, sort_order = ?, is_active = ? WHERE id = ?`,
+          [name.trim(), (partner_type || 'Đơn vị đồng hành').trim(), (logo || '').trim(), (website || '').trim(), (description || '').trim(), sortInt, activeInt, id]
+        );
+        return res.json({ success: true, message: 'Đã cập nhật thông tin đối tác!' });
+      }
+
+      db.run(
+        `INSERT INTO partners (id, name, partner_type, logo, website, description, sort_order, is_active)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+        [uuidv4(), name.trim(), (partner_type || 'Đơn vị đồng hành').trim(), (logo || '').trim(), (website || '').trim(), (description || '').trim(), sortInt, activeInt]
+      );
+      return res.json({ success: true, message: 'Đã thêm đối tác / nhà tài trợ mới!' });
+    } catch (err) {
+      return res.status(500).json({ success: false, message: 'Lỗi lưu đối tác: ' + err.message });
+    }
+  },
+
+  togglePartner: (req, res) => {
+    const { id, is_active } = req.body;
+    db.run('UPDATE partners SET is_active = ? WHERE id = ?', [is_active ? 1 : 0, id]);
+    res.json({ success: true, message: is_active ? 'Đã bật hiển thị đối tác' : 'Đã ẩn đối tác' });
+  },
+
+  deletePartner: (req, res) => {
+    db.run('DELETE FROM partners WHERE id = ?', [req.body.id]);
+    res.json({ success: true, message: 'Đã xóa đối tác' });
+  },
+
+  // ==================== CITY SUPPORT INBOX (Feedback 6) ====================
+  supportPage: (req, res) => {
+    const threads = db.getAllCitySupportThreads();
+    res.render('admin/support', {
+      layout: 'layouts/admin',
+      title: 'Hộp thư Hỗ trợ 24/7 TP.HCM',
+      adminPage: 'support',
+      user: req.user,
+      threads
+    });
+  },
+
+  replySupport: (req, res) => {
+    const { session_key, message } = req.body;
+    if (!session_key || !message || !message.trim()) {
+      return res.status(400).json({ success: false, message: 'Vui lòng nhập nội dung phản hồi.' });
+    }
+    db.addCitySupportMessage({
+      sessionKey: session_key,
+      visitorName: req.user?.full_name || 'Hỗ trợ LECO-LINK 24/7',
+      visitorContact: '',
+      senderRole: 'admin',
+      message: message.trim()
+    });
+    db.run(`UPDATE city_support_messages SET is_read = 1 WHERE session_key = ? AND sender_role = 'visitor'`, [session_key]);
+    return res.json({ success: true, message: 'Đã gửi phản hồi cho du khách!' });
   },
 
   // ==================== MEDIA UPLOAD ====================

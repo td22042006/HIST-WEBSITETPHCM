@@ -1,0 +1,177 @@
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+  <div>
+    <h4 class="fw-bold mb-1">Quản lý Đối tác, Nhà tài trợ, HTX &amp; HKD</h4>
+    <p class="mb-0" style="color:var(--admin-muted);font-size:0.85rem;">Các đơn vị sẽ chạy trên thanh trượt Đối tác tại Trang chủ để tăng uy tín hệ sinh thái LECO-LINK.</p>
+  </div>
+  <button class="btn btn-admin-primary rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#partnerModal" onclick="openPartnerForm()">
+    <i class="bi bi-plus-lg me-1"></i> Thêm Đối tác / Tài trợ
+  </button>
+</div>
+
+<div class="admin-table">
+  <table class="table table-borderless mb-0">
+    <thead>
+      <tr>
+        <th>Đơn vị / Đối tác</th>
+        <th>Phân loại</th>
+        <th>Liên kết</th>
+        <th>Thứ tự</th>
+        <th>Hiển thị</th>
+        <th>Thao tác</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (!partners || partners.length === 0) { %>
+        <tr><td colspan="6" class="text-center text-muted py-4 small">Chưa có đối tác nào.</td></tr>
+      <% } else { %>
+        <% partners.forEach(p => { %>
+          <tr>
+            <td>
+              <div class="d-flex align-items-center gap-2">
+                <div class="rounded-3 border bg-light d-flex align-items-center justify-content-center flex-shrink-0 overflow-hidden" style="width:46px;height:46px;">
+                  <% if (p.logo) { %>
+                    <img src="<%= p.logo %>" style="width:100%;height:100%;object-fit:contain;padding:3px;" />
+                  <% } else { %>
+                    <i class="bi bi-building text-danger"></i>
+                  <% } %>
+                </div>
+                <div>
+                  <div class="fw-bold small"><%= p.name %></div>
+                  <div style="font-size:0.72rem;color:var(--admin-muted);"><%= p.description || '' %></div>
+                </div>
+              </div>
+            </td>
+            <td><span class="role-badge role-editor"><%= p.partner_type %></span></td>
+            <td class="small text-muted"><%= p.website || '—' %></td>
+            <td><%= p.sort_order %></td>
+            <td>
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" <%= p.is_active ? 'checked' : '' %> onchange="togglePartner('<%= p.id %>', this.checked)">
+              </div>
+            </td>
+            <td>
+              <button class="btn btn-sm btn-outline-primary rounded-pill px-3 me-1" data-item="<%= encodeURIComponent(JSON.stringify(p)) %>" onclick="editPartner(this)">
+                <i class="bi bi-pencil"></i>
+              </button>
+              <button class="btn btn-sm btn-outline-danger rounded-pill px-3" onclick="deletePartner('<%= p.id %>', '<%= p.name.replace(/'/g, '') %>')">
+                <i class="bi bi-trash"></i>
+              </button>
+            </td>
+          </tr>
+        <% }) %>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+
+<!-- Modal Partner -->
+<div class="modal fade" id="partnerModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content border-0 rounded-4">
+      <div class="modal-header border-bottom">
+        <h5 class="modal-title fw-bold" id="partnerModalTitle">Thêm Đối tác / Tài trợ</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <form id="partnerForm" onsubmit="savePartner(event)">
+        <div class="modal-body">
+          <input type="hidden" id="p_id" name="id" />
+          <div class="mb-3">
+            <label class="form-label small fw-bold">Tên đơn vị / Doanh nghiệp / HTX *</label>
+            <input type="text" id="p_name" name="name" class="form-control admin-input" required placeholder="VD: HTX Nông nghiệp Cần Giờ" />
+          </div>
+          <div class="row g-3 mb-3">
+            <div class="col-md-8">
+              <label class="form-label small fw-bold">Phân loại</label>
+              <select id="p_type" name="partner_type" class="form-select admin-input">
+                <option value="Nhà tài trợ">Nhà tài trợ</option>
+                <option value="Đơn vị đồng hành">Đơn vị đồng hành</option>
+                <option value="Đơn vị bảo trợ">Đơn vị bảo trợ</option>
+                <option value="Hợp tác xã (HTX)">Hợp tác xã (HTX)</option>
+                <option value="Hộ kinh doanh (HKD)">Hộ kinh doanh (HKD)</option>
+                <option value="Doanh nghiệp SME">Doanh nghiệp SME</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-bold">Thứ tự</label>
+              <input type="number" id="p_sort" name="sort_order" class="form-control admin-input" value="1" />
+            </div>
+          </div>
+          <div class="mb-3">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-1 mb-1">
+              <label class="form-label small fw-bold mb-0">Logo đối tác</label>
+              <span class="img-size-badge"><i class="bi bi-aspect-ratio"></i> 300×300px (PNG nền trong)</span>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+              <img id="p_logo_prev" src="/images/leco-link-logo.svg" class="rounded-3 border bg-white p-1" style="width:58px;height:58px;object-fit:contain;">
+              <div class="flex-grow-1 d-flex gap-2">
+                <input type="text" id="p_logo" name="logo" class="form-control admin-input" placeholder="Upload hoặc dán URL logo..." />
+                <button type="button" class="btn btn-admin-outline rounded-pill px-3 text-nowrap" onclick="document.getElementById('p_file').click()">
+                  <i class="bi bi-upload me-1"></i>Upload
+                </button>
+                <input type="file" id="p_file" class="d-none" accept="image/*" onchange="uploadAdminImage(this, 'p_logo', 'p_logo_prev')" />
+              </div>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-bold">Link website hoặc trang địa phương</label>
+            <input type="text" id="p_web" name="website" class="form-control admin-input" placeholder="https://... hoặc /dia-phuong/can-gio" />
+          </div>
+          <div class="mb-0">
+            <label class="form-label small fw-bold">Mô tả ngắn</label>
+            <input type="text" id="p_desc" name="description" class="form-control admin-input" placeholder="VD: Cung cấp mật ong rừng OCOP 5 sao..." />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light border rounded-pill px-4" data-bs-dismiss="modal">Hủy</button>
+          <button type="submit" class="btn btn-admin-primary rounded-pill px-4"><i class="bi bi-check2-circle me-1"></i>Lưu Đối Tác</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openPartnerForm() {
+    document.getElementById('partnerModalTitle').textContent = 'Thêm Đối tác / Tài trợ';
+    document.getElementById('partnerForm').reset();
+    document.getElementById('p_id').value = '';
+    document.getElementById('p_logo_prev').src = '/images/leco-link-logo.svg';
+  }
+  function editPartner(btn) {
+    const p = JSON.parse(decodeURIComponent(btn.dataset.item));
+    document.getElementById('partnerModalTitle').textContent = 'Sửa: ' + p.name;
+    document.getElementById('p_id').value = p.id;
+    document.getElementById('p_name').value = p.name;
+    document.getElementById('p_type').value = p.partner_type || 'Đơn vị đồng hành';
+    document.getElementById('p_sort').value = p.sort_order || 1;
+    document.getElementById('p_logo').value = p.logo || '';
+    document.getElementById('p_logo_prev').src = p.logo || '/images/leco-link-logo.svg';
+    document.getElementById('p_web').value = p.website || '';
+    document.getElementById('p_desc').value = p.description || '';
+    bootstrap.Modal.getOrCreateInstance(document.getElementById('partnerModal')).show();
+  }
+  async function savePartner(e) {
+    e.preventDefault();
+    try {
+      const payload = Object.fromEntries(new FormData(e.target).entries());
+      const res = await window.postAdminJson('/api/admin/partners/save', payload);
+      window.showAdminToast(res.message, 'success');
+      setTimeout(() => location.reload(), 500);
+    } catch (err) { window.showAdminToast(err.message, 'error'); }
+  }
+  async function togglePartner(id, is_active) {
+    try {
+      const res = await window.postAdminJson('/api/admin/partners/toggle', { id, is_active });
+      window.showAdminToast(res.message, 'success');
+    } catch (err) { window.showAdminToast(err.message, 'error'); }
+  }
+  function deletePartner(id, name) {
+    window.showAdminConfirm(`Xóa đối tác "${name}"?`, async () => {
+      try {
+        const res = await window.postAdminJson('/api/admin/partners/delete', { id });
+        window.showAdminToast(res.message, 'success');
+        setTimeout(() => location.reload(), 400);
+      } catch (err) { window.showAdminToast(err.message, 'error'); }
+    });
+  }
+</script>

@@ -4,9 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title><%= typeof title !== 'undefined' ? title : (locality.name + ' Admin') %></title>
+  <link rel="icon" type="image/svg+xml" href="/images/leco-link-logo.svg" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
   <style>
     :root {
@@ -18,14 +19,14 @@
       --admin-muted: #634948;
       --admin-primary: #922724;
     }
-    * { box-sizing: border-box; font-family: 'Inter', sans-serif !important; }
+    * { box-sizing: border-box; font-family: 'Lexend Deca', sans-serif !important; }
     body { background: var(--admin-bg); color: var(--admin-text); margin: 0; }
     .admin-wrap { display: flex; min-height: 100vh; }
     .admin-sb { width: var(--sb-width); background: var(--admin-surface); border-right: 1px solid var(--admin-border); display: flex; flex-direction: column; position: fixed; top: 0; left: 0; height: 100vh; z-index: 100; }
     .sb-brand { padding: 20px; border-bottom: 1px solid var(--admin-border); }
     .sb-brand-title { display: flex; align-items: center; gap: 10px; }
-    .sb-brand-mark { width: 34px; height: 34px; border: 1px solid var(--admin-border); border-radius: 9px; background: var(--admin-bg); color: var(--admin-primary); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .sb-brand h5 { font-weight: 800; font-size: 1rem; color: var(--admin-primary); margin: 0; letter-spacing: 0.4px; }
+    .sb-brand-mark { width: 36px; height: 36px; border: 1px solid var(--admin-border); border-radius: 10px; background: #fff; color: var(--admin-primary); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 3px; }
+    .sb-brand h5 { font-weight: 800; font-size: 0.96rem; color: var(--admin-primary); margin: 0; letter-spacing: 0.4px; }
     .sb-brand small { color: var(--admin-muted); font-size: 0.72rem; display: block; margin-top: 4px; }
     .sb-nav { padding: 14px 12px; flex-grow: 1; overflow-y: auto; }
     .sb-label { font-size: 0.65rem; font-weight: 700; color: var(--admin-muted); text-transform: uppercase; letter-spacing: 1.8px; padding: 8px 12px; margin-top: 10px; }
@@ -48,7 +49,40 @@
     .admin-input:focus { border-color: var(--admin-primary); box-shadow: 0 0 0 3px rgba(146,39,36,0.12); outline: none; }
     .btn-admin-primary { background: var(--admin-primary); color: #fff; border: none; font-weight: 600; }
     .btn-admin-primary:hover { background: #7f1d1d; color: #fff; }
+    .btn-admin-outline { border: 1.5px solid var(--admin-primary) !important; color: var(--admin-primary) !important; background: transparent !important; font-weight: 600; }
+    .btn-admin-outline:hover { background: var(--admin-primary) !important; color: #fff !important; }
     .admin-mobile-topbar { background: var(--admin-surface); border-bottom: 1px solid var(--admin-border); padding: 10px 16px; margin: -16px -16px 20px -16px; position: sticky; top: 0; z-index: 990; }
+
+    /* Feedback 3: Scrollable Modal Form Footer Fix + Designer Size Badges */
+    .modal-dialog-scrollable .modal-content > form {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: 0;
+      max-height: 100%;
+    }
+    .modal-dialog-scrollable .modal-content > form .modal-body {
+      overflow-y: auto;
+      flex: 1 1 auto;
+    }
+    .modal-dialog-scrollable .modal-content > form .modal-footer {
+      flex-shrink: 0;
+      border-top: 1px solid var(--admin-border) !important;
+      background: #fdf9f9;
+    }
+    .img-size-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #1e5a3e;
+      background: #ecfdf5;
+      border: 1px solid #bbf7d0;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
     @media (max-width: 991px) {
       .admin-sb { display: none !important; }
       .admin-main { margin-left: 0 !important; padding: 16px !important; width: 100% !important; }
@@ -58,11 +92,11 @@
 <body>
   <% const shortTitle = (locality.name || '').split('—')[0].trim().toUpperCase(); %>
   <div class="admin-wrap">
-    <!-- Sidebar (Bình Lợi Admin Exact Match) -->
+    <!-- Sidebar -->
     <aside class="admin-sb">
       <div class="sb-brand">
         <div class="sb-brand-title">
-          <span class="sb-brand-mark"><i class="bi bi-buildings"></i></span>
+          <span class="sb-brand-mark"><img src="/images/leco-link-logo.svg" alt="LECO-LINK" style="width:100%;height:100%;object-fit:contain;" /></span>
           <h5><%= shortTitle %> ADMIN</h5>
         </div>
         <small>Hệ thống Quản trị Địa phương</small>
@@ -74,7 +108,7 @@
           <i class="bi bi-grid-1x2-fill"></i> Dashboard
         </a>
 
-        <div class="sb-label">Quản lý</div>
+        <div class="sb-label">Quản lý &amp; CSKH</div>
         <a href="<%= base %>/admin/merchants" class="sb-link <%= adminPage === 'merchants' ? 'active' : '' %>">
           <i class="bi bi-people-fill"></i> Người dùng &amp; Chủ Shop
         </a>
@@ -85,10 +119,10 @@
           <i class="bi bi-shop"></i> Shop &amp; Đơn hàng
         </a>
         <a href="<%= base %>/admin/reviews" class="sb-link <%= adminPage === 'reviews' ? 'active' : '' %>">
-          <i class="bi bi-chat-heart-fill"></i> Cộng đồng
+          <i class="bi bi-chat-heart-fill"></i> Cộng đồng &amp; Phản hồi
         </a>
         <a href="<%= base %>/admin/chat" class="sb-link <%= adminPage === 'chat' ? 'active' : '' %>">
-          <i class="bi bi-chat-dots-fill"></i> Hộp thư Hỗ trợ
+          <i class="bi bi-chat-dots-fill"></i> Hộp thư Hỗ trợ &amp; CSKH
         </a>
         <a href="<%= base %>/admin/events" class="sb-link <%= adminPage === 'events' ? 'active' : '' %>">
           <i class="bi bi-calendar-event-fill"></i> Sự kiện
@@ -149,8 +183,8 @@
         <a href="<%= base %>/admin/merchants" class="sb-link <%= adminPage === 'merchants' ? 'active' : '' %>"><i class="bi bi-people-fill"></i> Người dùng &amp; Chủ Shop</a>
         <a href="<%= base %>/admin/destinations" class="sb-link <%= adminPage === 'destinations' ? 'active' : '' %>"><i class="bi bi-geo-alt-fill"></i> Địa điểm</a>
         <a href="<%= base %>/admin/shops" class="sb-link <%= adminPage === 'shops' ? 'active' : '' %>"><i class="bi bi-shop"></i> Shop &amp; Đơn hàng</a>
-        <a href="<%= base %>/admin/reviews" class="sb-link <%= adminPage === 'reviews' ? 'active' : '' %>"><i class="bi bi-chat-heart-fill"></i> Cộng đồng</a>
-        <a href="<%= base %>/admin/chat" class="sb-link <%= adminPage === 'chat' ? 'active' : '' %>"><i class="bi bi-chat-dots-fill"></i> Hộp thư Hỗ trợ</a>
+        <a href="<%= base %>/admin/reviews" class="sb-link <%= adminPage === 'reviews' ? 'active' : '' %>"><i class="bi bi-chat-heart-fill"></i> Cộng đồng &amp; Phản hồi</a>
+        <a href="<%= base %>/admin/chat" class="sb-link <%= adminPage === 'chat' ? 'active' : '' %>"><i class="bi bi-chat-dots-fill"></i> Hộp thư Hỗ trợ &amp; CSKH</a>
         <a href="<%= base %>/admin/events" class="sb-link <%= adminPage === 'events' ? 'active' : '' %>"><i class="bi bi-calendar-event-fill"></i> Sự kiện</a>
         <a href="<%= base %>/admin/settings" class="sb-link <%= adminPage === 'settings' ? 'active' : '' %>"><i class="bi bi-gear-fill"></i> Cài đặt Web</a>
         <a href="<%= base %>/admin/posters" class="sb-link <%= adminPage === 'posters' ? 'active' : '' %>"><i class="bi bi-images"></i> Poster Hero</a>
@@ -162,9 +196,37 @@
     </div>
   </div>
 
+  <!-- Confirm Modal (Replaces browser confirm()) -->
+  <div class="modal fade" id="locConfirmModal" tabindex="-1" aria-hidden="true" style="z-index: 100060;">
+    <div class="modal-dialog modal-dialog-centered modal-sm" style="max-width:400px;">
+      <div class="modal-content border-0 rounded-4 shadow-lg overflow-hidden">
+        <div class="modal-body p-4 text-center">
+          <div class="mb-3 d-inline-flex align-items-center justify-content-center rounded-circle bg-danger bg-opacity-10 text-danger" style="width:52px;height:52px;">
+            <i class="bi bi-exclamation-triangle-fill fs-4"></i>
+          </div>
+          <h6 class="fw-bold mb-2">Xác nhận thao tác</h6>
+          <p id="locConfirmMsg" class="text-muted small mb-4">Bạn có chắc chắn?</p>
+          <div class="d-flex gap-2">
+            <button type="button" class="btn btn-light border rounded-pill px-4 fw-bold flex-grow-1" data-bs-dismiss="modal">Hủy</button>
+            <button type="button" id="locConfirmOkBtn" class="btn btn-danger rounded-pill px-4 fw-bold flex-grow-1">Xác nhận</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Lightbox -->
+  <div class="modal fade" id="locImgZoomModal" tabindex="-1" aria-hidden="true" style="z-index: 100070;">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content bg-transparent border-0 text-center">
+        <img id="locImgZoomSrc" src="" class="img-fluid rounded-4 shadow-lg mx-auto" style="max-height:84vh;" />
+      </div>
+    </div>
+  </div>
+
   <!-- Toast -->
-  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 100080;">
-    <div id="locToast" class="toast align-items-center text-white border-0 rounded-4" role="alert" style="background:#0f172a;">
+  <div class="position-fixed top-0 end-0 p-3" style="z-index: 100080;">
+    <div id="locToast" class="toast align-items-center text-white border-0 rounded-4 shadow-lg" role="alert" style="background:#15803d;">
       <div class="d-flex">
         <div class="toast-body small fw-semibold" id="locToastBody">Thành công!</div>
         <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
@@ -174,18 +236,57 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script>
-    window.locToast = function(msg) {
+    window.locToast = function(msg, type = 'success') {
+      const el = document.getElementById('locToast');
+      el.style.background = type === 'error' ? '#dc2626' : '#15803d';
       document.getElementById('locToastBody').textContent = msg;
-      bootstrap.Toast.getOrCreateInstance(document.getElementById('locToast'), { delay: 2500 }).show();
+      bootstrap.Toast.getOrCreateInstance(el, { delay: 3000 }).show();
     };
+    window.locZoomImg = function(src) {
+      if (!src) return;
+      document.getElementById('locImgZoomSrc').src = src;
+      bootstrap.Modal.getOrCreateInstance(document.getElementById('locImgZoomModal')).show();
+    };
+    let _locConfirmCb = null;
+    window.locConfirm = function(msg, cb) {
+      document.getElementById('locConfirmMsg').textContent = msg;
+      _locConfirmCb = cb;
+      bootstrap.Modal.getOrCreateInstance(document.getElementById('locConfirmModal')).show();
+    };
+    document.getElementById('locConfirmOkBtn')?.addEventListener('click', () => {
+      bootstrap.Modal.getInstance(document.getElementById('locConfirmModal'))?.hide();
+      if (typeof _locConfirmCb === 'function') { const fn = _locConfirmCb; _locConfirmCb = null; fn(); }
+    });
     window.postLocJson = async function(url, payload) {
       const resp = await fetch(url, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
       const data = await resp.json();
-      if (!data.success) throw new Error(data.message || 'Thao tác thất bại');
+      if (!resp.ok || !data.success) throw new Error(data.message || 'Thao tác thất bại');
       return data;
+    };
+    window.uploadLocImage = async function(input, targetInputId, previewImgId) {
+      if (!input.files || !input.files[0]) return;
+      const fd = new FormData();
+      fd.append('image', input.files[0]);
+      try {
+        const res = await fetch('<%= base %>/api/admin/upload', { method: 'POST', body: fd }).then(r => r.json());
+        if (!res.success) throw new Error(res.message || 'Lỗi tải ảnh');
+        if (targetInputId) {
+          const inp = document.getElementById(targetInputId);
+          if (inp) inp.value = res.url;
+        }
+        if (previewImgId) {
+          const prev = document.getElementById(previewImgId);
+          if (prev) prev.src = res.url;
+        }
+        window.locToast('Tải ảnh lên thành công! Nhớ bấm nút Lưu bên dưới để cập nhật.');
+      } catch (err) {
+        window.locToast(err.message, 'error');
+      } finally {
+        input.value = '';
+      }
     };
   </script>
 </body>

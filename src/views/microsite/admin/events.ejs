@@ -34,9 +34,9 @@
 </div>
 
 <div class="modal fade" id="eventModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
     <div class="modal-content border-0 rounded-4">
-      <div class="modal-header border-0 pb-0">
+      <div class="modal-header border-bottom">
         <h5 class="modal-title fw-bold" id="evtTitle">Thêm Sự Kiện</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
@@ -48,13 +48,24 @@
             <div class="col-6"><label class="form-label small fw-bold">Địa điểm</label><input type="text" id="e_loc" name="location" class="form-control admin-input" value="<%= locality.name %>" /></div>
             <div class="col-6"><label class="form-label small fw-bold">Ngày giờ (ISO)</label><input type="text" id="e_date" name="event_date" class="form-control admin-input" value="2026-12-25T19:00:00" /></div>
           </div>
-          <div class="mb-3"><label class="form-label small fw-bold">Ảnh poster (URL)</label><input type="text" id="e_img" name="image" class="form-control admin-input" /></div>
+          <div class="mb-3">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-1 mb-1">
+              <label class="form-label small fw-bold mb-0">Ảnh poster sự kiện</label>
+              <span class="img-size-badge"><i class="bi bi-aspect-ratio"></i> 1280×720px (16:9)</span>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <img id="e_img_prev" src="/images/hero/hcmc-skyline.jpg" class="rounded-3 border" style="width:68px;height:44px;object-fit:cover;">
+              <input type="text" id="e_img" name="image" class="form-control admin-input" placeholder="Upload hoặc dán URL..." />
+              <button type="button" class="btn btn-admin-outline rounded-pill px-3 text-nowrap" onclick="document.getElementById('e_file').click()"><i class="bi bi-upload"></i></button>
+              <input type="file" id="e_file" class="d-none" accept="image/*" onchange="uploadLocImage(this, 'e_img', 'e_img_prev')" />
+            </div>
+          </div>
           <div class="mb-3"><label class="form-label small fw-bold">Mô tả chi tiết</label><textarea id="e_desc" name="description" rows="3" class="form-control admin-input"></textarea></div>
           <div class="form-check"><input class="form-check-input" type="checkbox" id="e_feat" name="is_featured" value="1"><label class="form-check-label small fw-bold" for="e_feat">Đặt làm Sự kiện Nổi bật trên Trang chủ</label></div>
         </div>
-        <div class="modal-footer border-0">
-          <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Hủy</button>
-          <button type="submit" class="btn btn-admin-primary rounded-pill px-4">Lưu Sự Kiện</button>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light border rounded-pill px-4" data-bs-dismiss="modal">Hủy</button>
+          <button type="submit" class="btn btn-admin-primary rounded-pill px-4"><i class="bi bi-check2-circle me-1"></i>Lưu Sự Kiện</button>
         </div>
       </form>
     </div>
@@ -62,7 +73,7 @@
 </div>
 
 <script>
-  function openEvt() { document.getElementById('evtTitle').textContent = 'Thêm Sự Kiện'; document.getElementById('evtForm').reset(); document.getElementById('e_id').value = ''; }
+  function openEvt() { document.getElementById('evtTitle').textContent = 'Thêm Sự Kiện'; document.getElementById('evtForm').reset(); document.getElementById('e_id').value = ''; document.getElementById('e_img_prev').src = '/images/hero/hcmc-skyline.jpg'; }
   function editEvt(btn) {
     const e = JSON.parse(decodeURIComponent(btn.dataset.item));
     document.getElementById('evtTitle').textContent = 'Sửa Sự Kiện';
@@ -71,21 +82,25 @@
     document.getElementById('e_loc').value = e.location || '';
     document.getElementById('e_date').value = e.event_date || '';
     document.getElementById('e_img').value = e.image || '';
+    document.getElementById('e_img_prev').src = e.image || '/images/hero/hcmc-skyline.jpg';
     document.getElementById('e_desc').value = e.description || '';
     document.getElementById('e_feat').checked = Boolean(e.is_featured);
     bootstrap.Modal.getOrCreateInstance(document.getElementById('eventModal')).show();
   }
   async function saveEvt(ev) {
     ev.preventDefault();
-    const payload = Object.fromEntries(new FormData(ev.target).entries());
-    payload.is_featured = document.getElementById('e_feat').checked ? 1 : 0;
-    const res = await window.postLocJson('<%= base %>/api/admin/events/save', payload);
-    window.locToast(res.message);
-    setTimeout(() => location.reload(), 400);
+    try {
+      const payload = Object.fromEntries(new FormData(ev.target).entries());
+      payload.is_featured = document.getElementById('e_feat').checked ? 1 : 0;
+      const res = await window.postLocJson('<%= base %>/api/admin/events/save', payload);
+      window.locToast(res.message);
+      setTimeout(() => location.reload(), 400);
+    } catch (err) { window.locToast(err.message, 'error'); }
   }
-  async function delEvt(id) {
-    if (!confirm('Xóa sự kiện này?')) return;
-    await window.postLocJson('<%= base %>/api/admin/events/delete', { id });
-    location.reload();
+  function delEvt(id) {
+    window.locConfirm('Xóa sự kiện này?', async () => {
+      await window.postLocJson('<%= base %>/api/admin/events/delete', { id });
+      location.reload();
+    });
   }
 </script>

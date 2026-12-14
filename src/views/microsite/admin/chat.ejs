@@ -1,37 +1,100 @@
-<div class="d-flex justify-content-between align-items-center mb-4">
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
   <div>
-    <h4 class="fw-bold mb-1">Hộp thư Hỗ trợ — <%= locality.name %></h4>
-    <p class="mb-0 text-muted small">Trao đổi trực tiếp với du khách đang nhắn tin tại địa phương.</p>
+    <h4 class="fw-bold mb-1">Hộp thư Hỗ trợ &amp; Chăm sóc Khách hàng — <%= locality.name %></h4>
+    <p class="mb-0 text-muted small">Đồng bộ trực tiếp với đánh giá Cộng đồng — nhắn tin hỗ trợ khách hàng và gửi thông báo Khuyến mãi / Sự kiện.</p>
   </div>
+  <div class="d-flex gap-2 flex-wrap">
+    <a href="<%= base %>/admin/reviews" class="btn btn-sm btn-outline-secondary rounded-pill px-3 fw-bold">
+      <i class="bi bi-chat-heart me-1"></i> Xem Cộng đồng
+    </a>
+    <button class="btn btn-sm btn-admin-primary rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#broadcastModal">
+      <i class="bi bi-megaphone-fill me-1"></i> Gửi Thông Báo Khuyến Mãi / Sự Kiện (<%= (audience || []).length %> khách)
+    </button>
+  </div>
+</div>
+
+<!-- Filter Bar -->
+<div class="d-flex gap-2 flex-wrap mb-4">
+  <button type="button" class="btn btn-sm btn-outline-dark rounded-pill px-3 fw-bold chat-filter active" onclick="filterThreads('all', this)">
+    Tất cả hội thoại (<%= (threads || []).length %>)
+  </button>
+  <button type="button" class="btn btn-sm btn-outline-danger rounded-pill px-3 fw-bold chat-filter" onclick="filterThreads('low', this)">
+    <i class="bi bi-exclamation-circle me-1"></i> Khách có đánh giá thấp (≤ 3★)
+  </button>
 </div>
 
 <% if (!threads || threads.length === 0) { %>
   <div class="card border-0 rounded-4 p-5 text-center bg-white shadow-sm">
     <i class="bi bi-chat-dots fs-1 text-muted opacity-50 mb-2"></i>
-    <p class="text-muted mb-0">Chưa có tin nhắn hỗ trợ nào từ du khách.</p>
+    <h6 class="fw-bold">Chưa có hội thoại nào trong Hộp thư Hỗ trợ</h6>
+    <p class="text-muted small mb-3">Bạn có thể nhắn tin chăm sóc khách hàng trực tiếp từ tab <strong>Cộng đồng</strong> hoặc bấm nút <strong>Gửi Thông Báo Khuyến Mãi / Sự Kiện</strong> ở trên!</p>
+    <div>
+      <a href="<%= base %>/admin/reviews" class="btn btn-admin-primary rounded-pill px-4">Sang Cộng đồng để CSKH</a>
+    </div>
   </div>
 <% } else { %>
   <div class="row g-4">
-    <% threads.forEach(t => { %>
-      <div class="col-md-6">
-        <div class="card border-0 rounded-4 shadow-sm bg-white h-100">
-          <div class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center">
-            <span class="fw-bold small"><i class="bi bi-person-circle text-danger me-1"></i><%= t.sender_name || 'Du khách' %></span>
-            <small class="text-muted"><%= new Date(t.last_at).toLocaleString('vi-VN') %></small>
+    <% threads.forEach(t => {
+         const isSelected = activeVisitor && activeVisitor === t.visitor_key;
+    %>
+      <div class="col-lg-6 chat-thread-col" data-low="<%= t.hasLowRating ? '1' : '0' %>">
+        <div class="card rounded-4 shadow-sm bg-white h-100 <%= isSelected ? 'border-2 border-danger' : 'border-0' %>">
+          <div class="card-header bg-white border-bottom py-3">
+            <div class="d-flex justify-content-between align-items-start gap-2">
+              <div>
+                <div class="fw-bold small d-flex align-items-center gap-2 flex-wrap">
+                  <i class="bi bi-person-circle text-danger"></i>
+                  <span><%= t.sender_name || 'Du khách' %></span>
+                  <% if (t.lowestRating !== null) { %>
+                    <span class="badge rounded-pill <%= t.hasLowRating ? 'bg-danger' : 'bg-warning text-dark' %>" style="font-size:0.68rem;">
+                      Đánh giá: <%= t.lowestRating %>★
+                    </span>
+                  <% } %>
+                  <% if (t.checkinCount > 0) { %>
+                    <span class="badge rounded-pill bg-success bg-opacity-10 text-success" style="font-size:0.68rem;">
+                      <%= t.checkinCount %> check-in
+                    </span>
+                  <% } %>
+                </div>
+                <% if (t.visitor_email || t.visitor_phone) { %>
+                  <div class="text-muted" style="font-size:0.72rem;"><%= t.visitor_phone || '' %> <%= t.visitor_email ? ('· ' + t.visitor_email) : '' %></div>
+                <% } %>
+              </div>
+              <small class="text-muted text-nowrap"><%= new Date(t.last_at).toLocaleString('vi-VN') %></small>
+            </div>
+
+            <% if (t.linkedReviews && t.linkedReviews.length > 0) { %>
+              <div class="mt-2 p-2 rounded-3 bg-light border-start border-3 <%= t.hasLowRating ? 'border-danger' : 'border-success' %>" style="font-size:0.74rem;">
+                <span class="fw-bold text-dark">Đánh giá Cộng đồng gần nhất:</span>
+                <span class="text-muted">"<%= t.linkedReviews[0].content.slice(0, 110) %><%= t.linkedReviews[0].content.length > 110 ? '...' : '' %>"</span>
+              </div>
+            <% } %>
           </div>
-          <div class="card-body bg-light" style="max-height:240px;overflow-y:auto;">
+
+          <div class="card-body bg-light" style="max-height:260px;overflow-y:auto;">
             <% t.messages.forEach(m => { %>
               <div class="mb-2 d-flex <%= m.sender_role === 'admin' ? 'justify-content-end' : 'justify-content-start' %>">
-                <div class="p-2.5 px-3 rounded-3 small <%= m.sender_role === 'admin' ? 'text-white' : 'bg-white border' %>"
-                  style="max-width:85%; <%= m.sender_role === 'admin' ? 'background:#922724;' : '' %>">
+                <div class="p-2 px-3 rounded-3 small <%= m.sender_role === 'admin' ? 'text-white' : 'bg-white border' %>"
+                  style="max-width:86%;white-space:pre-line;<%= m.sender_role === 'admin' ? 'background:#922724;' : '' %>">
+                  <% if (m.msg_type && m.msg_type !== 'chat') { %>
+                    <div style="font-size:0.66rem;opacity:0.88;font-weight:700;margin-bottom:2px;">
+                      <%= m.msg_type === 'promo' ? '🎁 KHUYẾN MÃI' : (m.msg_type === 'event' ? '🎉 SỰ KIỆN' : '💬 CSKH TỪ CỘNG ĐỒNG') %>
+                    </div>
+                  <% } %>
                   <%= m.message %>
                 </div>
               </div>
             <% }) %>
           </div>
+
           <div class="card-footer bg-white border-top p-2">
             <form class="d-flex gap-2" onsubmit="replyThread(event, '<%= t.visitor_key %>')">
-              <input type="text" class="form-control form-control-sm rounded-pill px-3" placeholder="Nhập phản hồi..." required>
+              <select class="form-select form-select-sm rounded-pill" style="max-width:125px;font-size:0.75rem;">
+                <option value="chat">Phản hồi</option>
+                <option value="promo">🎁 Ưu đãi</option>
+                <option value="event">🎉 Sự kiện</option>
+              </select>
+              <input type="text" class="form-control form-control-sm rounded-pill px-3" placeholder="Nhập tin nhắn CSKH / ưu đãi..." required>
               <button type="submit" class="btn btn-sm btn-admin-primary rounded-pill px-3">Gửi</button>
             </form>
           </div>
@@ -41,12 +104,79 @@
   </div>
 <% } %>
 
+<!-- Modal Gửi thông báo Khuyến mãi / Sự kiện (Broadcast) -->
+<div class="modal fade" id="broadcastModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content border-0 rounded-4">
+      <div class="modal-header border-bottom">
+        <h5 class="modal-title fw-bold"><i class="bi bi-megaphone-fill text-danger me-2"></i>Gửi Thông Báo Khuyến Mãi / Sự Kiện</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <form onsubmit="submitBroadcast(event)">
+        <div class="modal-body">
+          <div class="alert alert-info border-0 rounded-3 small py-2 mb-3">
+            Tin nhắn sẽ được gửi trực tiếp tới hộp thư của <strong><%= (audience || []).length %> du khách</strong> đã tương tác (Check-in, Cộng đồng, Đặt Shop, Nhắn tin) tại <%= locality.name %>.
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-bold">Chủ đề thông báo</label>
+            <select id="bc_type" class="form-select admin-input">
+              <option value="promo">🎁 Khuyến mãi / Voucher đặc sản OCOP</option>
+              <option value="event">🎉 Thông báo Sự kiện / Lễ hội sắp diễn ra</option>
+              <option value="cskh">📢 Thông báo chung &amp; Tri ân du khách</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-bold">Tiêu đề ngắn</label>
+            <input type="text" id="bc_title" class="form-control admin-input" placeholder="VD: Giảm 15% đặc sản OCOP cuối tuần này!" required />
+          </div>
+          <div class="mb-0">
+            <label class="form-label small fw-bold">Nội dung chi tiết *</label>
+            <textarea id="bc_msg" rows="4" class="form-control admin-input" required placeholder="Nhập nội dung chương trình khuyến mãi, thời gian áp dụng, địa điểm sự kiện..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light border rounded-pill px-4" data-bs-dismiss="modal">Hủy</button>
+          <button type="submit" class="btn btn-admin-primary rounded-pill px-4"><i class="bi bi-send-fill me-1"></i>Gửi tới tất cả du khách</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
 <script>
+  function filterThreads(mode, btn) {
+    document.querySelectorAll('.chat-filter').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.chat-thread-col').forEach(col => {
+      col.style.display = (mode === 'low' && col.dataset.low !== '1') ? 'none' : '';
+    });
+  }
+
   async function replyThread(e, visitorKey) {
     e.preventDefault();
+    const select = e.target.querySelector('select');
     const input = e.target.querySelector('input');
-    const res = await window.postLocJson('<%= base %>/api/admin/chat/reply', { visitor_key: visitorKey, message: input.value });
-    window.locToast(res.message);
-    setTimeout(() => location.reload(), 400);
+    try {
+      const res = await window.postLocJson('<%= base %>/api/admin/chat/reply', {
+        visitor_key: visitorKey,
+        msg_type: select ? select.value : 'chat',
+        message: input.value
+      });
+      window.locToast(res.message);
+      setTimeout(() => location.reload(), 400);
+    } catch (err) { window.locToast(err.message, 'error'); }
+  }
+
+  async function submitBroadcast(e) {
+    e.preventDefault();
+    try {
+      const res = await window.postLocJson('<%= base %>/api/admin/chat/broadcast', {
+        msg_type: document.getElementById('bc_type').value,
+        title: document.getElementById('bc_title').value,
+        message: document.getElementById('bc_msg').value
+      });
+      window.locToast(res.message);
+      setTimeout(() => location.reload(), 650);
+    } catch (err) { window.locToast(err.message, 'error'); }
   }
 </script>

@@ -207,7 +207,7 @@ const MicrositeController = {
       }
       const images = [];
       if (image_url && image_url.trim()) images.push(image_url.trim());
-      if (req.file) images.push('/uploads/' + req.file.filename);
+      if (req.file) images.push('/uploads/media/' + req.file.filename);
 
       const created = microsite.createReview({
         locality_id: locality.id,

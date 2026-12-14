@@ -1,0 +1,136 @@
+<%
+  const s = siteData.settings || {};
+  const partners = Array.isArray(siteData.partners) ? siteData.partners : [];
+%>
+<style>
+  .pg-about-hero {
+    background: linear-gradient(135deg, #7F1D1D 0%, #922724 60%, #1E5A3E 100%);
+    color: #ffffff;
+    padding: 58px 0 50px;
+  }
+  .pg-about-hero h1 { color: #ffffff; font-size: clamp(1.8rem, 3.2vw, 2.6rem); margin-bottom: 12px; }
+  .pg-about-hero p { color: rgba(255,255,255,0.88); max-width: 680px; line-height: 1.7; }
+  .pg-about-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 28px;
+    margin: 36px 0 48px;
+    align-items: start;
+  }
+  .pg-about-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 22px;
+    padding: 30px;
+    box-shadow: var(--shadow-sm);
+  }
+  .pg-about-card h2 { font-size: 1.3rem; margin-bottom: 14px; color: var(--color-primary); }
+  .pg-about-card p { font-size: 0.94rem; color: var(--color-text-secondary); line-height: 1.8; white-space: pre-line; }
+  .pg-contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 0.9rem;
+  }
+  .pg-contact-item:last-child { border-bottom: none; }
+  .pg-contact-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--color-primary-100);
+    color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .pg-policy-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 56px;
+  }
+  @media (max-width: 860px) {
+    .pg-about-grid, .pg-policy-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<main id="main-content">
+  <section class="pg-about-hero">
+    <div class="container">
+      <div style="display:flex;align-items:center;gap:8px;font-size:var(--text-xs);color:rgba(255,255,255,0.8);margin-bottom:14px;">
+        <a href="/">Trang chủ</a>
+        <i class="fa-solid fa-chevron-right" style="font-size:0.65rem;"></i>
+        <span>Về Chúng Tôi &amp; Liên Hệ</span>
+      </div>
+      <h1><%= s.about_title || 'Về Hệ Sinh Thái LECO-LINK TP.HCM' %></h1>
+      <p><%= s.about_short || 'Nền tảng số kết nối du lịch bản địa, sản phẩm OCOP 4–5 sao, hợp tác xã và hộ kinh doanh tại Thành phố Hồ Chí Minh.' %></p>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="pg-about-grid">
+      <div class="pg-about-card">
+        <h2><i class="fa-solid fa-seedling"></i> Sứ Mệnh &amp; Giá Trị Cốt Lõi</h2>
+        <p><%= s.about_content || '' %></p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;">
+          <a href="/dia-phuong" class="btn btn-primary"><i class="fa-solid fa-compass"></i> Khám phá địa phương</a>
+          <a href="/dang-nhap?tab=register" class="btn btn-outline"><i class="fa-solid fa-store"></i> Đăng ký đối tác bán hàng</a>
+        </div>
+      </div>
+
+      <div class="pg-about-card" id="lien-he">
+        <h2><i class="fa-solid fa-headset"></i> Thông Tin Liên Hệ 24/7</h2>
+        <div class="pg-contact-item">
+          <div class="pg-contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+          <div>
+            <strong style="display:block;font-size:0.82rem;color:var(--color-text-dark);">Trụ sở điều phối</strong>
+            <span style="color:var(--color-text-secondary);"><%= s.contact_address || '140 Nguyễn Đình Chiểu, Quận 3, TP. Hồ Chí Minh' %></span>
+          </div>
+        </div>
+        <div class="pg-contact-item">
+          <div class="pg-contact-icon"><i class="fa-solid fa-phone-volume"></i></div>
+          <div>
+            <strong style="display:block;font-size:0.82rem;color:var(--color-text-dark);">Hotline hỗ trợ 24/7</strong>
+            <a href="tel:<%= (s.contact_hotline || '19006868').replace(/\s+/g, '') %>" style="color:var(--color-primary);font-weight:700;"><%= s.contact_hotline || '1900 6868' %></a>
+          </div>
+        </div>
+        <div class="pg-contact-item">
+          <div class="pg-contact-icon"><i class="fa-solid fa-envelope"></i></div>
+          <div>
+            <strong style="display:block;font-size:0.82rem;color:var(--color-text-dark);">Email chính thức</strong>
+            <a href="mailto:<%= s.contact_email || 'hotro@lecolink.vn' %>" style="color:var(--color-primary);font-weight:600;"><%= s.contact_email || 'hotro@lecolink.vn' %></a>
+          </div>
+        </div>
+        <div class="pg-contact-item">
+          <div class="pg-contact-icon"><i class="fa-regular fa-clock"></i></div>
+          <div>
+            <strong style="display:block;font-size:0.82rem;color:var(--color-text-dark);">Thời gian phục vụ</strong>
+            <span style="color:var(--color-text-secondary);"><%= s.contact_hours || 'Hỗ trợ trực tuyến 24/7' %></span>
+          </div>
+        </div>
+        <button type="button" onclick="window.openLecoSupport && window.openLecoSupport()" class="btn btn-primary" style="width:100%;margin-top:14px;">
+          <i class="fa-solid fa-comments"></i> Mở Chat Hỗ Trợ Trực Tuyến
+        </button>
+      </div>
+    </div>
+
+    <div class="pg-policy-grid">
+      <div class="pg-about-card" id="dieu-khoan">
+        <h2><i class="fa-solid fa-file-contract"></i> Điều Khoản Dịch Vụ</h2>
+        <p>1. Du khách tự do tra cứu thông tin du lịch, bản đồ, tin tức và đặc sản OCOP trên hệ thống LECO-LINK.
+2. Các Hợp tác xã (HTX), Doanh nghiệp (SMEs), Hộ kinh doanh (HKD) đăng ký bán hàng cần cung cấp thông tin định danh và Giấy phép kinh doanh hợp lệ để Ban Quản Trị địa phương kiểm duyệt.
+3. Mọi bài viết cộng đồng và đánh giá cần trung thực, tôn trọng văn hóa bản địa và không vi phạm pháp luật.</p>
+      </div>
+
+      <div class="pg-about-card" id="bao-mat">
+        <h2><i class="fa-solid fa-user-shield"></i> Chính Sách Bảo Mật</h2>
+        <p>1. Thông tin tài khoản (Họ tên, Email, Số điện thoại) và hồ sơ pháp lý của Chủ bán hàng (CCCD, Giấy phép kinh doanh) chỉ được dùng cho mục đích xác thực quyền bán hàng và hỗ trợ du khách.
+2. Mật khẩu người dùng được mã hóa một chiều (bcrypt) trên máy chủ.
+3. LECO-LINK cam kết không chia sẻ hay mua bán dữ liệu cá nhân của du khách và đối tác cho bên thứ ba.</p>
+      </div>
+    </div>
+  </section>
+</main>

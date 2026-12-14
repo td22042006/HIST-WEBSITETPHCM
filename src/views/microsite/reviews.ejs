@@ -100,9 +100,14 @@
           <div class="px-3 px-sm-4 pb-3 pt-2 bg-light border-top <%= (r.comments && r.comments.length > 0) ? '' : 'd-none' %>" id="cmt-box-<%= r.id %>">
             <div class="d-flex flex-column gap-2 mb-2" id="cmt-list-<%= r.id %>">
               <% (r.comments || []).forEach((c) => { %>
-                <div class="bg-white rounded-3 p-2.5 px-3 shadow-2xs small">
-                  <strong class="text-dark"><%= c.full_name %></strong>
-                  <div class="text-secondary"><%= c.content %></div>
+                <div class="rounded-3 p-2.5 px-3 shadow-2xs small <%= c.is_admin_reply ? 'bg-danger bg-opacity-10 border-start border-3 border-danger' : 'bg-white' %>">
+                  <strong class="<%= c.is_admin_reply ? 'text-danger' : 'text-dark' %>">
+                    <%= c.full_name %>
+                    <% if (c.is_admin_reply) { %>
+                      <span class="badge bg-danger rounded-pill ms-1" style="font-size:0.62rem;"><i class="bi bi-patch-check-fill"></i> Ban Quản Trị</span>
+                    <% } %>
+                  </strong>
+                  <div class="text-secondary mt-0.5"><%= c.content %></div>
                 </div>
               <% }) %>
             </div>
@@ -147,6 +152,8 @@
                 <option value="5" selected>5 sao ⭐⭐⭐⭐⭐</option>
                 <option value="4">4 sao ⭐⭐⭐⭐</option>
                 <option value="3">3 sao ⭐⭐⭐</option>
+                <option value="2">2 sao ⭐⭐</option>
+                <option value="1">1 sao ⭐</option>
               </select>
             </div>
           </div>
@@ -165,10 +172,21 @@
 </div>
 
 <script>
+  function requireLoginIf401(resp) {
+    if (resp.status === 401) {
+      showMsToast('Vui lòng đăng nhập để đăng bài và tương tác cộng đồng!');
+      setTimeout(() => { window.location.href = '/dang-nhap?next=' + encodeURIComponent(window.location.pathname); }, 900);
+      return true;
+    }
+    return false;
+  }
+
   document.getElementById('reviewForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const formData = new FormData(e.target);
-    const res = await fetch('<%= base %>/api/reviews', { method: 'POST', body: formData }).then(r => r.json());
+    const resp = await fetch('<%= base %>/api/reviews', { method: 'POST', body: formData });
+    if (requireLoginIf401(resp)) return;
+    const res = await resp.json();
     if (res.success) {
       showMsToast(res.message);
       setTimeout(() => window.location.reload(), 700);
@@ -178,10 +196,12 @@
   });
 
   async function togglePostLike(id, btn) {
-    const res = await fetch('<%= base %>/api/reviews/like', {
+    const resp = await fetch('<%= base %>/api/reviews/like', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ review_id: id })
-    }).then(r => r.json());
+    });
+    if (requireLoginIf401(resp)) return;
+    const res = await resp.json();
     if (res.success) {
       btn.querySelector('.like-num').textContent = res.likes_count;
       btn.classList.toggle('text-danger', res.liked);
@@ -195,10 +215,12 @@
     const input = e.target.querySelector('input');
     const content = input.value.trim();
     if (!content) return;
-    const res = await fetch('<%= base %>/api/reviews/comment', {
+    const resp = await fetch('<%= base %>/api/reviews/comment', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ review_id: id, content })
-    }).then(r => r.json());
+    });
+    if (requireLoginIf401(resp)) return;
+    const res = await resp.json();
     if (res.success && res.comment) {
       const list = document.getElementById('cmt-list-' + id);
       list.insertAdjacentHTML('beforeend', `<div class="bg-white rounded-3 p-2.5 px-3 shadow-2xs small"><strong class="text-dark">${res.comment.full_name}</strong><div class="text-secondary">${res.comment.content}</div></div>`);

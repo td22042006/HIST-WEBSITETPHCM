@@ -138,7 +138,7 @@ window.uploadAdminImage = async function (input, targetInputId, previewImgId, on
       if (prevEl) prevEl.src = data.url;
     }
     if (typeof onDone === 'function') onDone(data.url);
-    window.showAdminToast('Tải ảnh lên thành công!', 'success');
+    window.showAdminToast('Tải ảnh lên thành công! Hãy bấm nút Lưu để áp dụng lên web.', 'success');
   } catch (err) {
     window.showAdminToast(err.message || 'Không thể tải ảnh lên', 'error');
   } finally {

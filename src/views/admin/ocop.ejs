@@ -56,7 +56,7 @@
 
 <!-- Modal OCOP -->
 <div class="modal fade" id="ocopModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-lg modal-dialog-centered">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
     <div class="modal-content border-0 rounded-4">
       <div class="modal-header border-0 pb-0">
         <h5 class="modal-title fw-bold" id="ocopModalTitle">Thêm Sản phẩm OCOP</h5>
@@ -87,7 +87,10 @@
               <input type="number" id="o_sort" name="sort_order" class="form-control admin-input" value="1" />
             </div>
             <div class="col-12">
-              <label class="form-label small fw-bold">Ảnh sản phẩm</label>
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-1 mb-1">
+                <label class="form-label small fw-bold mb-0">Ảnh sản phẩm</label>
+                <span class="img-size-badge"><i class="bi bi-aspect-ratio"></i> Chuẩn thiết kế: 800×800px (Tỷ lệ 1:1, JPG/PNG)</span>
+              </div>
               <div class="d-flex align-items-center gap-3">
                 <img id="o_img_prev" src="/images/hero/hcmc-skyline.jpg" class="rounded-3 border" style="width:76px;height:76px;object-fit:cover;">
                 <div class="flex-grow-1">

@@ -18,7 +18,10 @@
         <div class="row g-4 align-items-center">
           <div class="col-lg-6">
             <div class="mb-3">
-              <label class="form-label small fw-bold text-muted">Ảnh nền Hero (phía sau chữ LECO-LINK)</label>
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-1 mb-1">
+                <label class="form-label small fw-bold text-muted mb-0">Ảnh nền Hero (phía sau chữ LECO-LINK)</label>
+                <span class="img-size-badge">1920×1080px (16:9)</span>
+              </div>
               <div class="d-flex gap-2">
                 <input type="text" id="hero_bg_image" name="hero_bg_image" class="form-control admin-input" value="<%= settings.hero_bg_image || '' %>" placeholder="Dán URL hoặc bấm Upload ảnh nền..." oninput="updateBgPreview()" />
                 <button type="button" class="btn btn-admin-outline rounded-pill px-3 text-nowrap" onclick="document.getElementById('heroBgFile').click()">
@@ -45,7 +48,10 @@
             <hr class="my-3" />
 
             <div class="mb-3">
-              <label class="form-label small fw-bold text-muted">Ảnh nền mờ toàn trang (tùy chọn)</label>
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-1 mb-1">
+                <label class="form-label small fw-bold text-muted mb-0">Ảnh nền mờ toàn trang (tùy chọn)</label>
+                <span class="img-size-badge">1920×1080px (JPG/WebP)</span>
+              </div>
               <div class="d-flex gap-2">
                 <input type="text" id="page_bg_image" name="page_bg_image" class="form-control admin-input" value="<%= settings.page_bg_image || '' %>" placeholder="Để trống nếu giữ nền trắng tinh..." />
                 <button type="button" class="btn btn-admin-outline rounded-pill px-3 text-nowrap" onclick="document.getElementById('pageBgFile').click()">
@@ -92,15 +98,16 @@
         <div class="row g-4 align-items-center">
           <div class="col-md-3 text-center">
             <div class="p-3 rounded-4 border" style="border-style:dashed !important;">
-              <img id="brand_logo_preview" src="<%= settings.brand_logo || '/images/hero/hcmc-skyline.jpg' %>" alt="Logo" class="rounded-3 mb-2" style="height:82px;width:82px;object-fit:cover;" />
+              <img id="brand_logo_preview" src="<%= settings.brand_logo || '/images/leco-link-logo.svg' %>" alt="Logo" class="rounded-3 mb-2 bg-white border p-1" style="height:82px;width:82px;object-fit:contain;" />
+              <div class="mb-2"><span class="img-size-badge">512×512px (PNG/SVG)</span></div>
               <div>
                 <button type="button" class="btn btn-sm btn-admin-outline rounded-pill" onclick="document.getElementById('logoFile').click()">
                   <i class="bi bi-upload me-1"></i>Đổi Logo
                 </button>
                 <input type="file" id="logoFile" class="d-none" accept="image/*" onchange="uploadAdminImage(this, 'brand_logo', 'brand_logo_preview')" />
-                <button type="button" class="btn btn-sm btn-link text-muted text-decoration-none d-block mx-auto mt-1" onclick="document.getElementById('brand_logo').value=''">Dùng icon mặc định</button>
+                <button type="button" class="btn btn-sm btn-link text-muted text-decoration-none d-block mx-auto mt-1" onclick="document.getElementById('brand_logo').value='/images/leco-link-logo.svg';document.getElementById('brand_logo_preview').src='/images/leco-link-logo.svg'">Về Logo mặc định</button>
               </div>
-              <input type="hidden" id="brand_logo" name="brand_logo" value="<%= settings.brand_logo || '' %>" />
+              <input type="hidden" id="brand_logo" name="brand_logo" value="<%= settings.brand_logo || '/images/leco-link-logo.svg' %>" />
             </div>
           </div>
           <div class="col-md-9">
@@ -138,7 +145,10 @@
     <!-- 3. BỐN ẢNH HERO MOSAIC + ẢNH THÀNH PHỐ -->
     <div class="col-12">
       <div class="chart-card">
-        <h6 class="fw-bold mb-3"><i class="bi bi-images me-2" style="color:var(--admin-primary);"></i>4 Ảnh Hero Mosaic &amp; Ảnh Thành phố</h6>
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+          <h6 class="fw-bold mb-0"><i class="bi bi-images me-2" style="color:var(--admin-primary);"></i>4 Ảnh Hero Mosaic &amp; Ảnh Thành phố</h6>
+          <span class="img-size-badge"><i class="bi bi-aspect-ratio"></i> Mosaic #1/#3/#4: 800×1000px (4:5) • Mosaic #2: 800×600px (4:3) • Ảnh TP: 1400×900px</span>
+        </div>
         <div class="row g-3">
           <% [1, 2, 3, 4].forEach(i => { %>
             <div class="col-md-6 col-lg-3">
@@ -199,6 +209,59 @@
 
           <div class="col-md-5"><label class="form-label small fw-bold text-muted">Tên Footer</label><input type="text" name="footer_brand" class="form-control admin-input" value="<%= settings.footer_brand || '' %>" /></div>
           <div class="col-md-7"><label class="form-label small fw-bold text-muted">Bản quyền Footer</label><input type="text" name="footer_copyright" class="form-control admin-input" value="<%= settings.footer_copyright || '' %>" /></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. ABOUT US, LIÊN HỆ & MẠNG XÃ HỘI (Feedback 6) -->
+    <div class="col-12">
+      <div class="chart-card">
+        <h6 class="fw-bold mb-3"><i class="bi bi-telephone-forward-fill me-2" style="color:var(--admin-primary);"></i>Về Chúng Tôi (About Us), Thông Tin Liên Hệ &amp; Mạng Xã Hội</h6>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label small fw-bold text-muted">Tiêu đề About Us</label>
+            <input type="text" name="about_title" class="form-control admin-input" value="<%= settings.about_title || 'Về Hệ Sinh Thái LECO-LINK TP.HCM' %>" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-bold text-muted">Hotline Hỗ trợ 24/7</label>
+            <input type="text" name="contact_hotline" class="form-control admin-input" value="<%= settings.contact_hotline || '1900 6868' %>" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-bold text-muted">Email Liên hệ</label>
+            <input type="email" name="contact_email" class="form-control admin-input" value="<%= settings.contact_email || 'hotro@lecolink.vn' %>" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-bold text-muted">Giờ hỗ trợ</label>
+            <input type="text" name="contact_hours" class="form-control admin-input" value="<%= settings.contact_hours || 'Hỗ trợ trực tuyến 24/7' %>" />
+          </div>
+          <div class="col-12">
+            <label class="form-label small fw-bold text-muted">Địa chỉ văn phòng</label>
+            <input type="text" name="contact_address" class="form-control admin-input" value="<%= settings.contact_address || '' %>" />
+          </div>
+          <div class="col-12">
+            <label class="form-label small fw-bold text-muted">Giới thiệu ngắn (hiển thị tại Footer)</label>
+            <textarea name="about_short" class="form-control admin-input" rows="2"><%= settings.about_short || '' %></textarea>
+          </div>
+          <div class="col-12">
+            <label class="form-label small fw-bold text-muted">Nội dung trang Giới thiệu (/gioi-thieu)</label>
+            <textarea name="about_content" class="form-control admin-input" rows="4"><%= settings.about_content || '' %></textarea>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label small fw-bold text-muted"><i class="bi bi-facebook text-primary"></i> Link Facebook</label>
+            <input type="url" name="social_facebook" class="form-control admin-input" value="<%= settings.social_facebook || '' %>" placeholder="https://facebook.com/..." />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label small fw-bold text-muted"><i class="bi bi-instagram text-danger"></i> Link Instagram</label>
+            <input type="url" name="social_instagram" class="form-control admin-input" value="<%= settings.social_instagram || '' %>" placeholder="https://instagram.com/..." />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label small fw-bold text-muted"><i class="bi bi-youtube text-danger"></i> Link YouTube</label>
+            <input type="url" name="social_youtube" class="form-control admin-input" value="<%= settings.social_youtube || '' %>" placeholder="https://youtube.com/..." />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label small fw-bold text-muted"><i class="bi bi-chat-dots-fill text-info"></i> Link Zalo OA</label>
+            <input type="url" name="social_zalo" class="form-control admin-input" value="<%= settings.social_zalo || '' %>" placeholder="https://zalo.me/..." />
+          </div>
         </div>
       </div>
     </div>

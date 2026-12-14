@@ -19,9 +19,9 @@
           Hành trình khám phá <%= shortTitle %> bắt đầu từ đây
         </p>
         <div class="d-flex gap-2">
-          <a href="#" class="footer-social-btn" title="Facebook"><i class="bi bi-facebook"></i></a>
-          <a href="#" class="footer-social-btn" title="Instagram"><i class="bi bi-instagram"></i></a>
-          <a href="#" class="footer-social-btn" title="TikTok"><i class="bi bi-tiktok"></i></a>
+          <a href="<%= (siteData && siteData.settings && siteData.settings.social_facebook) || 'https://facebook.com/lecolink.hcmc' %>" target="_blank" rel="noopener noreferrer" class="footer-social-btn" title="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="<%= (siteData && siteData.settings && siteData.settings.social_instagram) || 'https://instagram.com/lecolink.hcmc' %>" target="_blank" rel="noopener noreferrer" class="footer-social-btn" title="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="<%= (siteData && siteData.settings && siteData.settings.social_youtube) || 'https://youtube.com/@lecolinkhcmc' %>" target="_blank" rel="noopener noreferrer" class="footer-social-btn" title="YouTube"><i class="bi bi-youtube"></i></a>
           <a href="<%= base %>/ban-do" class="footer-social-btn" title="Bản đồ"><i class="bi bi-geo-alt-fill"></i></a>
         </div>
       </div>

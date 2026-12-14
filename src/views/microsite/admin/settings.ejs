@@ -12,7 +12,17 @@
       <div class="col-md-4"><label class="form-label small fw-bold">Giờ mở cửa</label><input type="text" name="open_hours" class="form-control admin-input" value="<%= locality.open_hours %>" /></div>
       <div class="col-md-4"><label class="form-label small fw-bold">Chi phí tham khảo</label><input type="text" name="cost" class="form-control admin-input" value="<%= locality.cost %>" /></div>
       <div class="col-md-6"><label class="form-label small fw-bold">Thời điểm đẹp nhất</label><input type="text" name="best_time" class="form-control admin-input" value="<%= locality.best_time %>" /></div>
-      <div class="col-md-6"><label class="form-label small fw-bold">Ảnh bìa chính (URL)</label><input type="text" name="image" class="form-control admin-input" value="<%= locality.image %>" /></div>
+      <div class="col-md-6">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-1 mb-1">
+          <label class="form-label small fw-bold mb-0">Ảnh bìa chính</label>
+          <span class="img-size-badge">1200×750px (16:10)</span>
+        </div>
+        <div class="d-flex gap-2">
+          <input type="text" id="loc_set_img" name="image" class="form-control admin-input" value="<%= locality.image %>" />
+          <button type="button" class="btn btn-admin-outline rounded-pill px-3 text-nowrap" onclick="document.getElementById('locSetFile').click()"><i class="bi bi-upload me-1"></i>Upload</button>
+          <input type="file" id="locSetFile" class="d-none" accept="image/*" onchange="uploadLocImage(this, 'loc_set_img')" />
+        </div>
+      </div>
       <div class="col-12"><label class="form-label small fw-bold">Mô tả ngắn</label><input type="text" name="description" class="form-control admin-input" value="<%= locality.description %>" /></div>
       <div class="col-12"><label class="form-label small fw-bold">Câu chuyện địa phương</label><textarea name="story" rows="5" class="form-control admin-input"><%= locality.story %></textarea></div>
       <div class="col-12 pt-2">

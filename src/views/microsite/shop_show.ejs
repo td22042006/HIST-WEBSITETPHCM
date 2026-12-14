@@ -95,7 +95,7 @@
 <script>
   document.getElementById('shopBookForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const res = await fetch('<%= base %>/api/shop/book', {
+    const resp = await fetch('<%= base %>/api/shop/book', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -106,7 +106,13 @@
         quantity: document.getElementById('bookQty').value,
         note: document.getElementById('bookNote').value
       })
-    }).then(r => r.json());
+    });
+    if (resp.status === 401) {
+      showMsToast('Vui lòng đăng nhập tài khoản Du khách để xác nhận đặt hàng!');
+      setTimeout(() => { window.location.href = '/dang-nhap?next=' + encodeURIComponent(window.location.pathname); }, 900);
+      return;
+    }
+    const res = await resp.json();
     if (res.success) {
       showMsToast(res.message);
       setTimeout(() => window.location.href = '<%= base %>/my-shops', 900);

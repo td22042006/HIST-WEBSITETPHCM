@@ -1,0 +1,69 @@
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+  <div>
+    <h4 class="fw-bold mb-1">Hộp thư Hỗ trợ 24/7 — Cổng Thành Phố</h4>
+    <p class="mb-0" style="color:var(--admin-muted);font-size:0.85rem;">Tiếp nhận và phản hồi trực tiếp tin nhắn từ Widget Hỗ trợ 24/7 trên website LECO-LINK.</p>
+  </div>
+</div>
+
+<% if (!threads || threads.length === 0) { %>
+  <div class="chart-card text-center py-5">
+    <i class="bi bi-headset fs-1 text-muted opacity-50 d-block mb-2"></i>
+    <h6 class="fw-bold">Chưa có yêu cầu hỗ trợ nào</h6>
+    <p class="text-muted small mb-0">Khi du khách gửi tin nhắn qua nút "Hỗ trợ 24/7" ở góc dưới màn hình, hội thoại sẽ hiển thị ngay tại đây.</p>
+  </div>
+<% } else { %>
+  <div class="row g-4">
+    <% threads.forEach(t => { %>
+      <div class="col-lg-6">
+        <div class="chart-card p-0 overflow-hidden h-100 d-flex flex-column">
+          <div class="p-3 px-4 border-bottom d-flex justify-content-between align-items-center bg-white">
+            <div>
+              <div class="fw-bold small d-flex align-items-center gap-2">
+                <i class="bi bi-person-circle text-danger"></i> <%= t.visitor_name %>
+                <% if (t.unread_count > 0) { %>
+                  <span class="badge bg-danger rounded-pill"><%= t.unread_count %> mới</span>
+                <% } %>
+              </div>
+              <% if (t.visitor_contact) { %>
+                <div class="text-muted" style="font-size:0.74rem;"><i class="bi bi-telephone me-1"></i><%= t.visitor_contact %></div>
+              <% } %>
+            </div>
+            <small class="text-muted"><%= new Date(t.last_at).toLocaleString('vi-VN') %></small>
+          </div>
+
+          <div class="p-3 bg-light flex-grow-1" style="max-height:270px;overflow-y:auto;">
+            <% t.messages.forEach(m => { %>
+              <div class="mb-2 d-flex <%= m.sender_role === 'admin' ? 'justify-content-end' : 'justify-content-start' %>">
+                <div class="p-2 px-3 rounded-3 small <%= m.sender_role === 'admin' ? 'text-white' : 'bg-white border' %>"
+                     style="max-width:85%;white-space:pre-line;<%= m.sender_role === 'admin' ? 'background:#922724;' : '' %>">
+                  <%= m.message %>
+                </div>
+              </div>
+            <% }) %>
+          </div>
+
+          <div class="p-3 bg-white border-top">
+            <form class="d-flex gap-2" onsubmit="replyCitySupport(event, '<%= t.session_key %>')">
+              <input type="text" class="form-control form-control-sm admin-input rounded-pill px-3" placeholder="Nhập phản hồi hỗ trợ du khách..." required />
+              <button type="submit" class="btn btn-sm btn-admin-primary rounded-pill px-4 text-nowrap">Gửi</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+<% } %>
+
+<script>
+  async function replyCitySupport(e, sessionKey) {
+    e.preventDefault();
+    const input = e.target.querySelector('input');
+    try {
+      const res = await window.postAdminJson('/api/admin/support/reply', { session_key: sessionKey, message: input.value });
+      window.showAdminToast(res.message, 'success');
+      setTimeout(() => location.reload(), 400);
+    } catch (err) {
+      window.showAdminToast(err.message, 'error');
+    }
+  }
+</script>

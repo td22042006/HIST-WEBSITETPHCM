@@ -1,7 +1,7 @@
 <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
   <div>
     <h4 class="fw-bold mb-1">Chủ Bán Hàng &amp; Người Dùng — <%= locality.name %></h4>
-    <p class="mb-0 text-muted small">Cấp tài khoản Chủ bán hàng và <strong>duyệt hồ sơ đăng ký bán hàng</strong> trước khi họ được phép đăng bán lên Shop.</p>
+    <p class="mb-0 text-muted small">Xem chi tiết hồ sơ đăng ký bán hàng (CCCD, Giấy phép kinh doanh, ảnh cơ sở), gửi nhận xét bổ sung hoặc duyệt quyền bán.</p>
   </div>
   <button class="btn btn-admin-primary rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#merchantModal">
     <i class="bi bi-person-plus-fill me-1"></i> Cấp Tài Khoản Chủ Bán Hàng
@@ -15,8 +15,8 @@
       <tr>
         <th>Chủ tài khoản</th>
         <th>Hồ sơ đăng ký bán hàng</th>
-        <th>Trạng thái duyệt</th>
-        <th>Thao tác duyệt / quản lý</th>
+        <th>Giấy tờ &amp; Trạng thái</th>
+        <th>Thao tác thẩm định</th>
       </tr>
     </thead>
     <tbody>
@@ -28,40 +28,54 @@
             <td>
               <div class="fw-bold small"><%= m.full_name %></div>
               <div class="text-muted" style="font-size:0.75rem;"><%= m.email %></div>
+              <% if (m.shop_phone || m.phone) { %>
+                <div class="text-muted" style="font-size:0.72rem;"><i class="bi bi-telephone"></i> <%= m.shop_phone || m.phone %></div>
+              <% } %>
             </td>
             <td>
               <% if (m.shop_name) { %>
                 <div class="fw-bold text-dark small"><i class="bi bi-shop text-danger me-1"></i><%= m.shop_name %></div>
-                <div class="text-muted" style="font-size:0.75rem;">SĐT: <%= m.shop_phone %> · <%= m.shop_category %></div>
-                <div class="text-secondary" style="font-size:0.75rem;"><%= m.shop_desc %></div>
+                <div class="text-muted" style="font-size:0.74rem;"><%= m.shop_category %> <%= m.id_card ? ('· CCCD: ' + m.id_card) : '' %></div>
+                <div class="text-secondary text-truncate" style="font-size:0.74rem;max-width:300px;"><%= m.shop_desc %></div>
+                <% if (m.merchant_feedback || m.merchant_note) { %>
+                  <div class="mt-1 p-1.5 px-2 rounded-2 bg-warning bg-opacity-15 text-dark" style="font-size:0.72rem;">
+                    <strong>Feedback đã gửi:</strong> <%= m.merchant_feedback || m.merchant_note %>
+                  </div>
+                <% } %>
               <% } else { %>
-                <span class="text-muted small fst-italic">Tài khoản mới được cấp, chưa nộp đơn đăng ký gian hàng.</span>
+                <span class="text-muted small fst-italic">Tài khoản mới đăng ký, chưa nộp đơn hồ sơ gian hàng.</span>
               <% } %>
             </td>
             <td>
-              <% if (m.merchant_status === 'approved') { %>
-                <span class="badge bg-success rounded-pill px-3 py-1.5">Đã duyệt bán ✓</span>
-              <% } else if (m.merchant_status === 'pending') { %>
-                <span class="badge bg-warning text-dark rounded-pill px-3 py-1.5">Chờ duyệt bán</span>
-              <% } else if (m.merchant_status === 'rejected') { %>
-                <span class="badge bg-danger rounded-pill px-3 py-1.5">Từ chối</span>
+              <div class="mb-1">
+                <% if (m.merchant_status === 'approved') { %>
+                  <span class="badge bg-success rounded-pill px-3 py-1.5">Đã duyệt bán ✓</span>
+                <% } else if (m.merchant_status === 'pending') { %>
+                  <span class="badge bg-warning text-dark rounded-pill px-3 py-1.5">Chờ thẩm định</span>
+                <% } else if (m.merchant_status === 'needs_revision') { %>
+                  <span class="badge bg-info text-dark rounded-pill px-3 py-1.5">Yêu cầu bổ sung</span>
+                <% } else if (m.merchant_status === 'rejected') { %>
+                  <span class="badge bg-danger rounded-pill px-3 py-1.5">Từ chối</span>
+                <% } else { %>
+                  <span class="badge bg-secondary rounded-pill px-3 py-1.5">Chưa nộp hồ sơ</span>
+                <% } %>
+              </div>
+              <% if (m.business_license_image) { %>
+                <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 rounded-pill" style="font-size:0.68rem;">
+                  <i class="bi bi-file-earmark-check"></i> Có ảnh GPKD
+                </span>
               <% } else { %>
-                <span class="badge bg-secondary rounded-pill px-3 py-1.5">Chưa đăng ký</span>
+                <span class="badge bg-light text-muted border rounded-pill" style="font-size:0.68rem;">Chưa có GPKD</span>
               <% } %>
             </td>
             <td>
               <div class="d-flex flex-wrap gap-1">
-                <% if (m.merchant_status !== 'approved') { %>
-                  <button class="btn btn-sm btn-success rounded-pill px-3 fw-bold" onclick="reviewMerchant('<%= m.id %>', 'approve')">
-                    <i class="bi bi-check-lg"></i> Duyệt cho bán
-                  </button>
-                <% } %>
-                <% if (m.merchant_status === 'pending' || m.merchant_status === 'approved') { %>
-                  <button class="btn btn-sm btn-outline-warning rounded-pill px-3 fw-bold" onclick="reviewMerchant('<%= m.id %>', 'reject')">
-                    Thu hồi / Từ chối
-                  </button>
-                <% } %>
-                <button class="btn btn-sm btn-outline-danger rounded-pill px-2" onclick="deleteMerchant('<%= m.id %>')"><i class="bi bi-trash"></i></button>
+                <button class="btn btn-sm btn-primary rounded-pill px-3 fw-bold" data-merchant="<%= encodeURIComponent(JSON.stringify(m)) %>" onclick="openMerchantDetail(this)">
+                  <i class="bi bi-file-earmark-text me-1"></i> Xem hồ sơ &amp; Duyệt
+                </button>
+                <button class="btn btn-sm btn-outline-danger rounded-pill px-2" onclick="deleteMerchant('<%= m.id %>', '<%= m.full_name.replace(/'/g, '') %>')" title="Xóa tài khoản">
+                  <i class="bi bi-trash"></i>
+                </button>
               </div>
             </td>
           </tr>
@@ -92,11 +106,90 @@
   </table>
 </div>
 
+<!-- MODAL XEM CHI TIẾT HỒ SƠ ĐĂNG KÝ BÁN HÀNG + NHẬN XÉT BỔ SUNG (Feedback 7b) -->
+<div class="modal fade" id="merchantDetailModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content border-0 rounded-4">
+      <div class="modal-header border-bottom">
+        <div>
+          <h5 class="modal-title fw-bold mb-0" id="md_title">Chi Tiết Hồ Sơ Đăng Ký Bán Hàng</h5>
+          <small class="text-muted" id="md_subtitle"></small>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="md_id" />
+
+        <div class="row g-3 mb-4">
+          <div class="col-md-6">
+            <div class="p-3 rounded-4 bg-light border h-100 small">
+              <div class="fw-bold text-danger text-uppercase mb-2" style="font-size:0.72rem;letter-spacing:0.06em;">1. Thông tin định danh chủ hộ</div>
+              <div class="mb-1"><strong>Họ và tên:</strong> <span id="md_fullname">—</span></div>
+              <div class="mb-1"><strong>Ngày sinh:</strong> <span id="md_dob">—</span></div>
+              <div class="mb-1"><strong>Số CCCD/CMND:</strong> <span id="md_idcard">—</span></div>
+              <div class="mb-1"><strong>Số điện thoại:</strong> <span id="md_phone">—</span></div>
+              <div><strong>Email đăng nhập:</strong> <span id="md_email">—</span></div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="p-3 rounded-4 bg-light border h-100 small">
+              <div class="fw-bold text-danger text-uppercase mb-2" style="font-size:0.72rem;letter-spacing:0.06em;">2. Thông tin Gian hàng / HTX</div>
+              <div class="mb-1"><strong>Tên gian hàng:</strong> <span id="md_shopname">—</span></div>
+              <div class="mb-1"><strong>Nhóm sản phẩm:</strong> <span id="md_cat">—</span></div>
+              <div class="mb-1"><strong>Địa chỉ cơ sở:</strong> <span id="md_addr">—</span></div>
+              <div><strong>Mô tả:</strong> <span id="md_desc">—</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Giấy phép kinh doanh & Ảnh cơ sở -->
+        <div class="p-3 rounded-4 border bg-white mb-4">
+          <div class="fw-bold text-danger text-uppercase mb-2" style="font-size:0.72rem;letter-spacing:0.06em;">3. Giấy phép kinh doanh &amp; Ảnh cơ sở / sản phẩm mẫu</div>
+          <div class="row g-3">
+            <div class="col-md-5">
+              <div class="small fw-bold mb-1">Ảnh Giấy phép kinh doanh (bấm để phóng to):</div>
+              <div id="md_license_wrap" class="rounded-3 border bg-light p-2 text-center"></div>
+            </div>
+            <div class="col-md-7">
+              <div class="small fw-bold mb-1">Ảnh cơ sở &amp; sản phẩm mẫu:</div>
+              <div id="md_photos_wrap" class="d-flex flex-wrap gap-2"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Khung Nhận xét / Feedback hồ sơ -->
+        <div class="p-3 rounded-4 border" style="background:#fffbeb;border-color:#fde68a !important;">
+          <label for="md_feedback" class="form-label small fw-bold text-dark mb-1">
+            <i class="bi bi-chat-square-dots-fill text-warning me-1"></i> Nhận xét / Yêu cầu bổ sung giấy tờ gửi về Chủ bán hàng:
+          </label>
+          <textarea id="md_feedback" rows="3" class="form-control admin-input" placeholder="VD: Ảnh Giấy phép kinh doanh bị mờ góc phải, vui lòng chụp rõ lại và bổ sung ảnh cơ sở sản xuất để Admin duyệt..."></textarea>
+          <div class="form-text small">Nhận xét này sẽ hiển thị nổi bật ngay trên trang Kênh Chủ Bán Hàng để họ biết thiếu/sai giấy tờ gì và bổ sung.</div>
+        </div>
+      </div>
+
+      <div class="modal-footer border-top bg-light d-flex flex-wrap justify-content-between gap-2">
+        <button type="button" class="btn btn-light border rounded-pill px-3" data-bs-dismiss="modal">Đóng</button>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="btn btn-outline-danger rounded-pill px-3 fw-bold" onclick="submitMerchantReview('reject')">
+            <i class="bi bi-x-circle me-1"></i> Từ chối
+          </button>
+          <button type="button" class="btn btn-warning rounded-pill px-3 fw-bold text-dark" onclick="submitMerchantReview('needs_revision')">
+            <i class="bi bi-arrow-repeat me-1"></i> Yêu cầu bổ sung hồ sơ
+          </button>
+          <button type="button" class="btn btn-success rounded-pill px-4 fw-bold" onclick="submitMerchantReview('approve')">
+            <i class="bi bi-patch-check-fill me-1"></i> Duyệt cho bán
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- Modal Cấp tài khoản Chủ bán hàng -->
 <div class="modal fade" id="merchantModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
     <div class="modal-content border-0 rounded-4">
-      <div class="modal-header border-0 pb-0">
+      <div class="modal-header border-bottom">
         <h5 class="modal-title fw-bold">Cấp Tài Khoản Chủ Bán Hàng</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
@@ -107,11 +200,11 @@
           <div class="mb-3"><label class="form-label small fw-bold">Mật khẩu khởi tạo</label><input type="password" name="password" class="form-control admin-input" required value="123456" /></div>
           <div class="form-check">
             <input class="form-check-input" type="checkbox" name="auto_approve" value="1" id="autoApproveCheck">
-            <label class="form-check-label small" for="autoApproveCheck">Duyệt bán ngay (bỏ check để chủ shop tự gửi đơn đăng ký và bạn duyệt sau)</label>
+            <label class="form-check-label small" for="autoApproveCheck">Duyệt bán ngay (bỏ check để chủ shop tự gửi đơn &amp; ảnh GPKD chờ bạn duyệt)</label>
           </div>
         </div>
-        <div class="modal-footer border-0">
-          <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Hủy</button>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light border rounded-pill px-4" data-bs-dismiss="modal">Hủy</button>
           <button type="submit" class="btn btn-admin-primary rounded-pill px-4">Cấp Tài Khoản</button>
         </div>
       </form>
@@ -120,6 +213,58 @@
 </div>
 
 <script>
+  function openMerchantDetail(btn) {
+    const m = JSON.parse(decodeURIComponent(btn.dataset.merchant));
+    document.getElementById('md_id').value = m.id;
+    document.getElementById('md_title').textContent = 'Hồ sơ: ' + (m.shop_name || m.full_name);
+    document.getElementById('md_subtitle').textContent = 'Tài khoản: ' + m.email + ' • Trạng thái: ' + (m.merchant_status || 'unregistered');
+    document.getElementById('md_fullname').textContent = m.full_name || '—';
+    document.getElementById('md_dob').textContent = m.dob || 'Chưa cung cấp';
+    document.getElementById('md_idcard').textContent = m.id_card || 'Chưa cung cấp';
+    document.getElementById('md_phone').textContent = m.shop_phone || m.phone || 'Chưa cung cấp';
+    document.getElementById('md_email').textContent = m.email || '—';
+    document.getElementById('md_shopname').textContent = m.shop_name || 'Chưa đăng ký';
+    document.getElementById('md_cat').textContent = m.shop_category || '—';
+    document.getElementById('md_addr').textContent = m.shop_address || 'Chưa cung cấp';
+    document.getElementById('md_desc').textContent = m.shop_desc || '—';
+    document.getElementById('md_feedback').value = m.merchant_feedback || m.merchant_note || '';
+
+    const licWrap = document.getElementById('md_license_wrap');
+    if (m.business_license_image) {
+      licWrap.innerHTML = `<img src="${m.business_license_image}" class="img-fluid rounded-3" style="max-height:175px;cursor:pointer;" onclick="window.locZoomImg('${m.business_license_image}')" /><div class="small text-muted mt-1">Bấm ảnh để phóng to kiểm tra</div>`;
+    } else {
+      licWrap.innerHTML = '<div class="py-4 text-muted small"><i class="bi bi-file-earmark-x fs-4 d-block mb-1"></i>Chưa tải lên Giấy phép kinh doanh</div>';
+    }
+
+    const photosWrap = document.getElementById('md_photos_wrap');
+    let photos = [];
+    try { photos = JSON.parse(m.shop_photos_json || '[]'); } catch { photos = []; }
+    if (Array.isArray(photos) && photos.length > 0) {
+      photosWrap.innerHTML = photos.map(u => `<img src="${u}" class="rounded-3 border object-fit-cover" style="width:110px;height:82px;cursor:pointer;" onclick="window.locZoomImg('${u}')" />`).join('');
+    } else {
+      photosWrap.innerHTML = '<span class="text-muted small fst-italic">Chưa đính kèm ảnh cơ sở / sản phẩm mẫu.</span>';
+    }
+
+    bootstrap.Modal.getOrCreateInstance(document.getElementById('merchantDetailModal')).show();
+  }
+
+  async function submitMerchantReview(decision) {
+    const id = document.getElementById('md_id').value;
+    const note = document.getElementById('md_feedback').value.trim();
+    if (decision === 'needs_revision' && !note) {
+      window.locToast('Vui lòng nhập nhận xét cụ thể giấy tờ cần bổ sung trước khi gửi!', 'error');
+      document.getElementById('md_feedback').focus();
+      return;
+    }
+    try {
+      const res = await window.postLocJson('<%= base %>/api/admin/merchants/review', { id, decision, note });
+      window.locToast(res.message);
+      setTimeout(() => location.reload(), 650);
+    } catch (err) {
+      window.locToast(err.message, 'error');
+    }
+  }
+
   async function createMerchant(e) {
     e.preventDefault();
     try {
@@ -127,17 +272,16 @@
       const res = await window.postLocJson('<%= base %>/api/admin/merchants/create', payload);
       window.locToast(res.message);
       setTimeout(() => location.reload(), 600);
-    } catch (err) { alert(err.message); }
+    } catch (err) { window.locToast(err.message, 'error'); }
   }
-  async function reviewMerchant(id, decision) {
-    const note = decision === 'reject' ? (prompt('Nhập lý do từ chối (tùy chọn):') || '') : '';
-    const res = await window.postLocJson('<%= base %>/api/admin/merchants/review', { id, decision, note });
-    window.locToast(res.message);
-    setTimeout(() => location.reload(), 500);
-  }
-  async function deleteMerchant(id) {
-    if (!confirm('Xóa tài khoản Chủ bán hàng này?')) return;
-    await window.postLocJson('<%= base %>/api/admin/merchants/delete', { id });
-    location.reload();
+
+  function deleteMerchant(id, name) {
+    window.locConfirm(`Xóa tài khoản Chủ bán hàng "${name}"?`, async () => {
+      try {
+        await window.postLocJson('<%= base %>/api/admin/merchants/delete', { id });
+        window.locToast('Đã xóa tài khoản.');
+        setTimeout(() => location.reload(), 400);
+      } catch (err) { window.locToast(err.message, 'error'); }
+    });
   }
 </script>

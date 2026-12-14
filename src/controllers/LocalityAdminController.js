@@ -29,6 +29,18 @@ function getLocalityOr404(req, res) {
 }
 
 const LocalityAdminController = {
+  // ── 0. Image Upload for Locality Admin & Merchant ───────────────
+  uploadImage: (req, res) => {
+    if (!req.file) {
+      return res.status(400).json({ success: false, message: 'Chưa chọn tệp hình ảnh để tải lên.' });
+    }
+    return res.json({
+      success: true,
+      message: 'Tải ảnh lên thành công!',
+      url: `/uploads/media/${req.file.filename}`
+    });
+  },
+
   // ── 1. Dashboard (Bình Lợi Admin Style) ─────────────────────────
   dashboard: (req, res) => {
     const locality = getLocalityOr404(req, res);
@@ -200,14 +212,22 @@ const LocalityAdminController = {
 
   reviewMerchant: (req, res) => {
     const { id, decision, note } = req.body;
-    const status = decision === 'approve' ? 'approved' : (decision === 'reject' ? 'rejected' : 'pending');
+    const status = decision === 'approve'
+      ? 'approved'
+      : (decision === 'needs_revision' ? 'needs_revision' : (decision === 'reject' ? 'rejected' : 'pending'));
+    const cleanNote = (note || '').trim();
     db.run(
-      `UPDATE users SET merchant_status = ?, merchant_note = ? WHERE id = ? AND locality_id = ? AND role = 'merchant'`,
-      [status, note || '', id, req.params.slug]
+      `UPDATE users SET merchant_status = ?, merchant_note = ?, merchant_feedback = ? WHERE id = ? AND locality_id = ? AND role = 'merchant'`,
+      [status, cleanNote, cleanNote, id, req.params.slug]
     );
+    const msgMap = {
+      approved: 'Đã DUYỆT quyền đăng bán cho Chủ gian hàng!',
+      needs_revision: 'Đã gửi nhận xét yêu cầu bổ sung hồ sơ tới Chủ gian hàng!',
+      rejected: 'Đã từ chối / thu hồi hồ sơ đăng bán.'
+    };
     res.json({
       success: true,
-      message: status === 'approved' ? 'Đã DUYỆT quyền đăng bán cho Chủ gian hàng!' : 'Đã từ chối hồ sơ đăng bán.'
+      message: msgMap[status] || 'Đã cập nhật trạng thái hồ sơ.'
     });
   },
 
@@ -216,7 +236,7 @@ const LocalityAdminController = {
     res.json({ success: true, message: 'Đã xóa tài khoản Chủ bán hàng.' });
   },
 
-  // ── 5. Reviews / Community Moderation ───────────────────────────
+  // ── 5. Reviews / Community Moderation + Fanpage Reply & CSKH Link ─
   reviewsPage: (req, res) => {
     const locality = getLocalityOr404(req, res);
     if (!locality) return;
@@ -230,38 +250,110 @@ const LocalityAdminController = {
     });
   },
 
+  replyReviewPublic: (req, res) => {
+    const locality = microsite.getLocalityBySlug(req.params.slug);
+    if (!locality) return res.status(404).json({ success: false, message: 'Không tìm thấy địa phương.' });
+    const { review_id, content } = req.body;
+    if (!review_id || !content || !content.trim()) {
+      return res.status(400).json({ success: false, message: 'Vui lòng nhập nội dung phản hồi.' });
+    }
+    const adminName = `Ban Quản Trị ${locality.name.split('—')[0].trim()}`;
+    const comment = microsite.addReviewComment(
+      review_id,
+      `admin-${locality.id}`,
+      adminName,
+      '/images/leco-link-logo.svg',
+      content.trim(),
+      true
+    );
+    res.json({ success: true, comment, message: 'Đã đăng phản hồi công khai dưới bài viết!' });
+  },
+
+  messageReviewAuthor: (req, res) => {
+    const locality = microsite.getLocalityBySlug(req.params.slug);
+    if (!locality) return res.status(404).json({ success: false, message: 'Không tìm thấy địa phương.' });
+    const { review_id, message, msg_type } = req.body;
+    if (!review_id || !message || !message.trim()) {
+      return res.status(400).json({ success: false, message: 'Vui lòng nhập nội dung tin nhắn chăm sóc khách hàng.' });
+    }
+    const review = db.get('SELECT * FROM locality_reviews WHERE id = ? AND locality_id = ?', [review_id, locality.id]);
+    if (!review) return res.status(404).json({ success: false, message: 'Không tìm thấy bài viết cộng đồng.' });
+
+    const visitorKey = review.visitor_key || `visitor-${review.id.slice(0, 8)}`;
+    if (!review.visitor_key) {
+      db.run('UPDATE locality_reviews SET visitor_key = ? WHERE id = ?', [visitorKey, review.id]);
+    }
+    microsite.addChatMessage({
+      localityId: locality.id,
+      visitorKey,
+      senderName: req.user.full_name || `Ban Quản Trị ${locality.name}`,
+      senderRole: 'admin',
+      message: message.trim(),
+      msgType: msg_type || 'cskh',
+      reviewId: review.id
+    });
+    res.json({
+      success: true,
+      visitorKey,
+      chatUrl: `/dia-phuong/${locality.id}/admin/chat?visitor=${encodeURIComponent(visitorKey)}`,
+      message: `Đã gửi tin nhắn CSKH tới ${review.full_name} và đồng bộ vào Hộp thư Hỗ trợ!`
+    });
+  },
+
   deleteReview: (req, res) => {
     db.run('DELETE FROM locality_reviews WHERE id = ? AND locality_id = ?', [req.body.id, req.params.slug]);
     res.json({ success: true, message: 'Đã xóa bài viết cộng đồng.' });
   },
 
-  // ── 6. Support Chat Inbox ───────────────────────────────────────
+  // ── 6. Support Chat Inbox + CSKH & Promo/Event Broadcast ────────
   chatPage: (req, res) => {
     const locality = getLocalityOr404(req, res);
     if (!locality) return;
     const base = `/dia-phuong/${locality.id}`;
     const threads = microsite.getLocalityChatThreads(locality.id);
+    const audience = microsite.getLocalityAudienceKeys(locality.id);
+    const activeVisitor = req.query.visitor || (threads[0] ? threads[0].visitor_key : '');
     res.render('microsite/admin/chat', {
       layout: 'microsite/admin/layout',
-      title: `Hộp thư Hỗ trợ — ${locality.name}`,
+      title: `Hộp thư Hỗ trợ & CSKH — ${locality.name}`,
       adminPage: 'chat',
-      locality, base, user: req.user, threads
+      locality, base, user: req.user, threads, audience, activeVisitor
     });
   },
 
   replyChat: (req, res) => {
     const locality = microsite.getLocalityBySlug(req.params.slug);
     if (!locality) return res.status(404).json({ success: false });
-    const { visitor_key, message } = req.body;
-    if (!visitor_key || !message) return res.status(400).json({ success: false, message: 'Thiếu nội dung.' });
+    const { visitor_key, message, msg_type } = req.body;
+    if (!visitor_key || !message || !message.trim()) return res.status(400).json({ success: false, message: 'Thiếu nội dung.' });
     microsite.addChatMessage({
       localityId: locality.id,
       visitorKey: visitor_key,
       senderName: req.user.full_name || `Admin ${locality.name}`,
       senderRole: 'admin',
-      message: message.trim()
+      message: message.trim(),
+      msgType: msg_type || 'chat'
     });
     res.json({ success: true, message: 'Đã gửi phản hồi!' });
+  },
+
+  broadcastChat: (req, res) => {
+    const locality = microsite.getLocalityBySlug(req.params.slug);
+    if (!locality) return res.status(404).json({ success: false, message: 'Không tìm thấy địa phương.' });
+    const { title, message, msg_type, target_keys } = req.body;
+    if (!message || !message.trim()) {
+      return res.status(400).json({ success: false, message: 'Vui lòng nhập nội dung thông báo khuyến mãi / sự kiện.' });
+    }
+    const prefix = msg_type === 'event' ? '🎉 [SỰ KIỆN] ' : (msg_type === 'promo' ? '🎁 [KHUYẾN MÃI] ' : '📢 [THÔNG BÁO] ');
+    const fullMsg = title && title.trim() ? `${prefix}${title.trim()}\n${message.trim()}` : `${prefix}${message.trim()}`;
+    const count = microsite.broadcastToLocalityVisitors({
+      localityId: locality.id,
+      senderName: `Ban Quản Trị ${locality.name.split('—')[0].trim()}`,
+      msgType: msg_type || 'promo',
+      message: fullMsg,
+      targetKeys: Array.isArray(target_keys) ? target_keys : []
+    });
+    res.json({ success: true, count, message: count > 0 ? `Đã gửi thông báo tới ${count} du khách!` : 'Chưa có du khách nào tương tác để gửi thông báo.' });
   },
 
   // ── 7. Events ───────────────────────────────────────────────────
@@ -383,16 +475,54 @@ const LocalityAdminController = {
   merchantRegister: (req, res) => {
     const locality = microsite.getLocalityBySlug(req.params.slug);
     if (!locality) return res.status(404).json({ success: false, message: 'Không tìm thấy địa phương.' });
-    const { shop_name, shop_phone, shop_category, shop_desc } = req.body;
-    if (!shop_name || !shop_phone) {
-      return res.status(400).json({ success: false, message: 'Vui lòng nhập Tên gian hàng và Số điện thoại liên hệ.' });
+    const {
+      full_name, dob, id_card, shop_phone, shop_address,
+      shop_name, shop_category, shop_desc, business_license_image, shop_photos
+    } = req.body;
+
+    if (!full_name || !dob || !id_card || !shop_name || !shop_phone) {
+      return res.status(400).json({
+        success: false,
+        message: 'Vui lòng điền đầy đủ Họ tên, Ngày sinh, Số CCCD, Tên gian hàng và Số điện thoại.'
+      });
     }
+    if (!business_license_image) {
+      return res.status(400).json({
+        success: false,
+        message: 'Vui lòng tải lên ảnh Giấy phép kinh doanh / Chứng nhận HTX/HKD để Admin duyệt hồ sơ.'
+      });
+    }
+
+    let photosArr = [];
+    if (Array.isArray(shop_photos)) {
+      photosArr = shop_photos.filter(Boolean);
+    } else if (typeof shop_photos === 'string' && shop_photos.trim()) {
+      try {
+        const parsed = JSON.parse(shop_photos);
+        photosArr = Array.isArray(parsed) ? parsed.filter(Boolean) : [shop_photos.trim()];
+      } catch {
+        photosArr = shop_photos.split(',').map((s) => s.trim()).filter(Boolean);
+      }
+    }
+
     db.run(
-      `UPDATE users SET shop_name=?, shop_phone=?, shop_category=?, shop_desc=?, merchant_status='pending', merchant_note='' WHERE id=?`,
-      [shop_name.trim(), shop_phone.trim(), shop_category || 'Đặc sản địa phương', shop_desc || '', req.user.id]
+      `UPDATE users
+       SET full_name=?, dob=?, id_card=?, phone=?, shop_phone=?, shop_address=?,
+           shop_name=?, shop_category=?, shop_desc=?, business_license_image=?, shop_photos_json=?,
+           merchant_status='pending', merchant_note='', merchant_feedback=''
+       WHERE id=?`,
+      [
+        full_name.trim(), dob.trim(), id_card.trim(), shop_phone.trim(), shop_phone.trim(), (shop_address || '').trim(),
+        shop_name.trim(), (shop_category || 'Đặc sản OCOP & Workshop').trim(), (shop_desc || '').trim(),
+        business_license_image.trim(), JSON.stringify(photosArr), req.user.id
+      ]
     );
-    if (req.session.user) req.session.user.merchant_status = 'pending';
-    res.json({ success: true, message: 'Đã gửi hồ sơ đăng ký bán hàng! Vui lòng chờ Admin địa phương duyệt.' });
+    if (req.session.user) {
+      req.session.user.full_name = full_name.trim();
+      req.session.user.merchant_status = 'pending';
+      req.session.user.shop_name = shop_name.trim();
+    }
+    res.json({ success: true, message: 'Đã gửi hồ sơ đăng ký bán hàng đầy đủ! Vui lòng chờ Admin địa phương thẩm định và duyệt.' });
   },
 
   merchantSaveShop: (req, res) => {

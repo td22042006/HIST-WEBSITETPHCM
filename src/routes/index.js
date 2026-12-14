@@ -10,6 +10,7 @@ const upload = require('../middleware/upload');
 
 // Public City Portal Routes
 router.get('/', HomeController.index);
+router.get('/gioi-thieu', HomeController.aboutPage);
 router.get('/ocop', HomeController.ocopList);
 router.get('/ocop/:id', HomeController.ocopDetail);
 router.get('/dia-phuong', HomeController.localitiesList);
@@ -19,10 +20,14 @@ router.get('/tin-tuc/:id', HomeController.newsDetail);
 router.get('/danh-gia', HomeController.reviewsPage);
 router.post('/api/reviews/submit', HomeController.submitReview);
 router.get('/api/public-data', HomeController.publicData);
+router.get('/api/support/chat', HomeController.citySupportGet);
+router.post('/api/support/chat', HomeController.citySupportSend);
 
-// City-Gate Customer Login (Single Sign-On required before entering locality microsites)
+// City-Gate Auth (Login & Register for Tourists + Merchants, Google & Facebook OAuth)
 router.get('/dang-nhap', HomeController.visitorLoginPage);
 router.post('/dang-nhap', HomeController.handleVisitorLogin);
+router.get('/dang-ky', (req, res) => res.redirect('/dang-nhap?tab=register' + (req.query.next ? '&next=' + encodeURIComponent(req.query.next) : '')));
+router.post('/dang-ky', HomeController.handleVisitorRegister);
 router.get('/dang-xuat', HomeController.visitorLogout);
 router.get('/auth/google', HomeController.googleAuthStart);
 router.get('/auth/google/callback', HomeController.googleAuthCallback);
@@ -31,6 +36,7 @@ router.get('/auth/facebook/callback', HomeController.facebookAuthCallback);
 
 // ─── Locality Admin Panel (/dia-phuong/:slug/admin/...) ──────────
 router.get('/dia-phuong/:slug/admin', ensureLocalityAdmin, LocalityAdminController.dashboard);
+router.post('/dia-phuong/:slug/api/admin/upload', ensureLocalityAdmin, upload.single('image'), LocalityAdminController.uploadImage);
 router.get('/dia-phuong/:slug/admin/destinations', ensureLocalityAdmin, LocalityAdminController.destinationsPage);
 router.post('/dia-phuong/:slug/api/admin/destinations/save', ensureLocalityAdmin, LocalityAdminController.saveDestination);
 router.post('/dia-phuong/:slug/api/admin/destinations/delete', ensureLocalityAdmin, LocalityAdminController.deleteDestination);
@@ -46,10 +52,13 @@ router.post('/dia-phuong/:slug/api/admin/merchants/review', ensureLocalityAdmin,
 router.post('/dia-phuong/:slug/api/admin/merchants/delete', ensureLocalityAdmin, LocalityAdminController.deleteMerchant);
 
 router.get('/dia-phuong/:slug/admin/reviews', ensureLocalityAdmin, LocalityAdminController.reviewsPage);
+router.post('/dia-phuong/:slug/api/admin/reviews/reply', ensureLocalityAdmin, LocalityAdminController.replyReviewPublic);
+router.post('/dia-phuong/:slug/api/admin/reviews/message', ensureLocalityAdmin, LocalityAdminController.messageReviewAuthor);
 router.post('/dia-phuong/:slug/api/admin/reviews/delete', ensureLocalityAdmin, LocalityAdminController.deleteReview);
 
 router.get('/dia-phuong/:slug/admin/chat', ensureLocalityAdmin, LocalityAdminController.chatPage);
 router.post('/dia-phuong/:slug/api/admin/chat/reply', ensureLocalityAdmin, LocalityAdminController.replyChat);
+router.post('/dia-phuong/:slug/api/admin/chat/broadcast', ensureLocalityAdmin, LocalityAdminController.broadcastChat);
 
 router.get('/dia-phuong/:slug/admin/events', ensureLocalityAdmin, LocalityAdminController.eventsPage);
 router.post('/dia-phuong/:slug/api/admin/events/save', ensureLocalityAdmin, LocalityAdminController.saveEvent);
@@ -64,26 +73,27 @@ router.post('/dia-phuong/:slug/api/admin/settings', ensureLocalityAdmin, Localit
 
 // ─── Merchant / Shop Owner Portal (/dia-phuong/:slug/merchant) ──
 router.get('/dia-phuong/:slug/merchant', ensureMerchant, LocalityAdminController.merchantHome);
+router.post('/dia-phuong/:slug/merchant/upload', ensureMerchant, upload.single('image'), LocalityAdminController.uploadImage);
 router.post('/dia-phuong/:slug/merchant/register', ensureMerchant, LocalityAdminController.merchantRegister);
 router.post('/dia-phuong/:slug/merchant/shops/save', ensureMerchant, LocalityAdminController.merchantSaveShop);
 router.post('/dia-phuong/:slug/merchant/shops/delete', ensureMerchant, LocalityAdminController.merchantDeleteShop);
 
-// ─── Locality Microsite Visitor Routes (Protected by City-Gate SSO) ─
+// ─── Locality Microsite Visitor Routes (Open Browsing; Login for Interactive Actions) ─
 router.get('/dia-phuong/:slug/dang-nhap', MicrositeController.loginPage);
 router.post('/dia-phuong/:slug/dang-nhap', MicrositeController.handleLogin);
 router.get('/dia-phuong/:slug/dang-xuat', MicrositeController.logout);
 
-router.get('/dia-phuong/:slug/kham-pha/audio/:spotSlug', ensureCityVisitor, MicrositeController.exploreAudio);
-router.get('/dia-phuong/:slug/kham-pha/:spotSlug', ensureCityVisitor, MicrositeController.exploreShow);
-router.get('/dia-phuong/:slug/kham-pha', ensureCityVisitor, MicrositeController.exploreList);
+router.get('/dia-phuong/:slug/kham-pha/audio/:spotSlug', MicrositeController.exploreAudio);
+router.get('/dia-phuong/:slug/kham-pha/:spotSlug', MicrositeController.exploreShow);
+router.get('/dia-phuong/:slug/kham-pha', MicrositeController.exploreList);
 
-router.get('/dia-phuong/:slug/shop', ensureCityVisitor, MicrositeController.shopList);
-router.get('/dia-phuong/:slug/shop/:shopId', ensureCityVisitor, MicrositeController.shopShow);
+router.get('/dia-phuong/:slug/shop', MicrositeController.shopList);
+router.get('/dia-phuong/:slug/shop/:shopId', MicrositeController.shopShow);
 router.get('/dia-phuong/:slug/my-shops', ensureCityVisitor, MicrositeController.myShops);
 router.post('/dia-phuong/:slug/api/shop/book', ensureCityVisitor, MicrositeController.bookShop);
 router.post('/dia-phuong/:slug/api/shop/cancel', ensureCityVisitor, MicrositeController.cancelShopBooking);
 
-router.get('/dia-phuong/:slug/cong-dong', ensureCityVisitor, MicrositeController.reviews);
+router.get('/dia-phuong/:slug/cong-dong', MicrositeController.reviews);
 router.post('/dia-phuong/:slug/api/reviews', ensureCityVisitor, upload.single('image'), MicrositeController.createReview);
 router.post('/dia-phuong/:slug/api/reviews/like', ensureCityVisitor, MicrositeController.toggleReviewLike);
 router.post('/dia-phuong/:slug/api/reviews/comment', ensureCityVisitor, MicrositeController.addReviewComment);
@@ -92,8 +102,8 @@ router.post('/dia-phuong/:slug/api/reviews/delete', ensureCityVisitor, Microsite
 router.post('/dia-phuong/:slug/api/spot/like', ensureCityVisitor, MicrositeController.toggleSpotLike);
 router.post('/dia-phuong/:slug/api/spot/save', ensureCityVisitor, MicrositeController.toggleSpotSave);
 
-router.get('/dia-phuong/:slug/hanh-trinh', ensureCityVisitor, MicrositeController.journeyHome);
-router.get('/dia-phuong/:slug/onboarding', ensureCityVisitor, MicrositeController.onboarding);
+router.get('/dia-phuong/:slug/hanh-trinh', MicrositeController.journeyHome);
+router.get('/dia-phuong/:slug/onboarding', MicrositeController.onboarding);
 router.get('/dia-phuong/:slug/hanh-trinh-cua-toi', ensureCityVisitor, MicrositeController.myJourney);
 router.post('/dia-phuong/:slug/api/journey/generate', ensureCityVisitor, MicrositeController.generateJourney);
 router.post('/dia-phuong/:slug/api/journey/add-spot', ensureCityVisitor, MicrositeController.addSpotToJourney);
@@ -101,8 +111,8 @@ router.post('/dia-phuong/:slug/api/journey/lock-toggle', ensureCityVisitor, Micr
 router.post('/dia-phuong/:slug/api/journey/complete-stop', ensureCityVisitor, MicrositeController.toggleJourneyStop);
 router.post('/dia-phuong/:slug/api/journey/delete', ensureCityVisitor, MicrositeController.deleteJourney);
 
-router.get('/dia-phuong/:slug/su-kien/:eventId', ensureCityVisitor, MicrositeController.eventShow);
-router.get('/dia-phuong/:slug/ban-do', ensureCityVisitor, MicrositeController.mapPage);
+router.get('/dia-phuong/:slug/su-kien/:eventId', MicrositeController.eventShow);
+router.get('/dia-phuong/:slug/ban-do', MicrositeController.mapPage);
 router.get('/dia-phuong/:slug/checkin', ensureCityVisitor, MicrositeController.checkinPage);
 router.post('/dia-phuong/:slug/api/checkin', ensureCityVisitor, MicrositeController.checkinApi);
 router.get('/dia-phuong/:slug/passport', ensureCityVisitor, MicrositeController.passportPage);
@@ -113,8 +123,8 @@ router.get('/dia-phuong/:slug/api/chat', ensureCityVisitor, MicrositeController.
 router.post('/dia-phuong/:slug/api/chat', ensureCityVisitor, MicrositeController.chatSendApi);
 router.get('/dia-phuong/:slug/api/stats/realtime', MicrositeController.realtimeStatsApi);
 
-router.get('/dia-phuong/:slug', ensureCityVisitor, MicrositeController.home);
-router.get('/dia-phuong/:id', ensureCityVisitor, HomeController.localityDetail);
+router.get('/dia-phuong/:slug', MicrositeController.home);
+router.get('/dia-phuong/:id', HomeController.localityDetail);
 
 // ─── Admin & Partner Authentication ───────────────────────────────
 router.get('/admin/login', AuthController.loginPage);
@@ -128,6 +138,8 @@ router.get('/admin/ocop', ensureAdmin, AdminController.ocopPage);
 router.get('/admin/localities', ensureAdmin, AdminController.localitiesPage);
 router.get('/admin/news', ensureAdmin, AdminController.newsPage);
 router.get('/admin/reviews', ensureAdmin, AdminController.reviewsPage);
+router.get('/admin/partners', ensureAdmin, AdminController.partnersPage);
+router.get('/admin/support', ensureAdmin, AdminController.supportPage);
 router.get('/admin/users', ensureAdmin, ensureSuperAdmin, AdminController.usersPage);
 
 router.post('/api/admin/upload', ensureAdmin, upload.single('image'), AdminController.uploadImage);
@@ -147,6 +159,12 @@ router.post('/api/admin/news/delete', ensureAdmin, AdminController.deleteNews);
 
 router.post('/api/admin/reviews/save', ensureAdmin, AdminController.saveReview);
 router.post('/api/admin/reviews/delete', ensureAdmin, AdminController.deleteReview);
+
+router.post('/api/admin/partners/save', ensureAdmin, AdminController.savePartner);
+router.post('/api/admin/partners/toggle', ensureAdmin, AdminController.togglePartner);
+router.post('/api/admin/partners/delete', ensureAdmin, AdminController.deletePartner);
+
+router.post('/api/admin/support/reply', ensureAdmin, AdminController.replySupport);
 
 router.post('/api/admin/users/create', ensureAdmin, ensureSuperAdmin, AdminController.createUser);
 router.post('/api/admin/users/update', ensureAdmin, ensureSuperAdmin, AdminController.updateUser);
