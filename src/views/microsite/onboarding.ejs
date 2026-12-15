@@ -1,5 +1,5 @@
 <%
-  const shortTitle = (locality.name || 'ĐỊA PHƯƠNG').split('—')[0].trim();
+  const shortTitle = (locality.name || 'ĐỊA PHƯƠNG').split(/\s[\u2014-]\s|\u2014/)[0].trim();
   const fallbackImg = locality.fallback_image || locality.image || '/images/hero/hcmc-skyline.jpg';
 %>
 <style>
@@ -20,7 +20,7 @@
         <i class="bi bi-signpost-split-fill me-1"></i> THIẾT KẾ LỊCH TRÌNH CÁ NHÂN HÓA
       </span>
       <h1 class="fw-black text-dark mb-1">Tạo Hành Trình <%= shortTitle %></h1>
-      <p class="text-muted small">Chọn phong cách bạn yêu thích — hệ thống sẽ sắp xếp lộ trình chuẩn gu dành riêng cho bạn.</p>
+      <p class="text-muted small">Chọn phong cách bạn yêu thích - hệ thống sẽ sắp xếp lộ trình chuẩn gu dành riêng cho bạn.</p>
     </div>
 
     <div class="onboarding-card-wrapper">
@@ -146,7 +146,7 @@
     // Nếu khách chưa đăng nhập: mở ngay trình tạo lộ trình AI (cho phép tạo & xem miễn phí; chỉ yêu cầu đăng nhập khi Lưu!)
     if (!isVisitorLoggedIn) {
       const vibeLabels = { explore: 'khám phá văn hóa', chill: 'sinh thái thư giãn', food: 'ẩm thực & OCOP', craft: 'làng nghề & OCOP' };
-      const locName = '<%= (locality.name || "").split("—")[0].trim() %>';
+      const locName = '<%= (locality.name || "").split(/\s[\u2014-]\s|\u2014/)[0].trim() %>';
       const prompt = `Lên lịch trình ${selectedDuration} khám phá ${locName} theo phong cách ${vibeLabels[selectedVibe] || 'bản địa & OCOP'} cho 2 người`;
       window.location.href = '/hanh-trinh?prompt=' + encodeURIComponent(prompt);
       return;

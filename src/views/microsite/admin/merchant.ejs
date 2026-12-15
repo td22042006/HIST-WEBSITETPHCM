@@ -41,7 +41,7 @@
           <img src="/images/leco-link-logo.png" alt="LECO-LINK" style="height:24px;width:auto;max-width:120px;object-fit:contain;" />
         </a>
         <div>
-          <div class="fw-bold text-dark" style="font-size:0.98rem;">KÊNH CHỦ BÁN HÀNG — <span style="color:#922724;"><%= locality.name %></span></div>
+          <div class="fw-bold text-dark" style="font-size:0.98rem;">KÊNH CHỦ BÁN HÀNG - <span style="color:#922724;"><%= locality.name %></span></div>
           <small class="text-muted"><%= merchant.full_name %> (<%= merchant.phone || merchant.email %>)</small>
         </div>
       </div>
@@ -73,7 +73,7 @@
           <div>
             <span class="badge rounded-pill px-3 py-2 mb-2 <%= st === 'needs_revision' ? 'bg-warning text-dark' : (st === 'rejected' ? 'bg-danger' : 'bg-warning text-dark') %>">
               <i class="bi bi-clipboard2-check me-1"></i>
-              <%= st === 'needs_revision' ? 'CẦN BỔ SUNG HỒ SƠ THEO NHẬN XÉT ADMIN' : (st === 'rejected' ? 'HỒ SƠ BỊ TỪ CHỐI — VUI LÒNG CẬP NHẬT' : 'BƯỚC 2: HOÀN THIỆN HỒ SƠ ĐĂNG KÝ BÁN HÀNG') %>
+              <%= st === 'needs_revision' ? 'CẦN BỔ SUNG HỒ SƠ THEO NHẬN XÉT ADMIN' : (st === 'rejected' ? 'HỒ SƠ BỊ TỪ CHỐI - VUI LÒNG CẬP NHẬT' : 'BƯỚC 2: HOÀN THIỆN HỒ SƠ ĐĂNG KÝ BÁN HÀNG') %>
             </span>
             <h3 class="fw-bold mb-1">Đăng Ký Gian Hàng Tại <%= locality.name %></h3>
             <p class="text-muted small mb-0">
@@ -202,12 +202,12 @@
         <div class="p-4 rounded-4 bg-light border small">
           <div class="row g-3">
             <div class="col-md-6"><strong>Chủ hộ / Đại diện:</strong> <%= merchant.full_name %></div>
-            <div class="col-md-6"><strong>Ngày sinh:</strong> <%= merchant.dob || '—' %></div>
-            <div class="col-md-6"><strong>Số CCCD:</strong> <%= merchant.id_card || '—' %></div>
-            <div class="col-md-6"><strong>SĐT liên hệ:</strong> <%= merchant.shop_phone || '—' %></div>
+            <div class="col-md-6"><strong>Ngày sinh:</strong> <%= merchant.dob || '-' %></div>
+            <div class="col-md-6"><strong>Số CCCD:</strong> <%= merchant.id_card || '-' %></div>
+            <div class="col-md-6"><strong>SĐT liên hệ:</strong> <%= merchant.shop_phone || '-' %></div>
             <div class="col-md-6"><strong>Gian hàng:</strong> <%= merchant.shop_name %></div>
             <div class="col-md-6"><strong>Nhóm hàng:</strong> <%= merchant.shop_category %></div>
-            <div class="col-12"><strong>Địa chỉ:</strong> <%= merchant.shop_address || '—' %></div>
+            <div class="col-12"><strong>Địa chỉ:</strong> <%= merchant.shop_address || '-' %></div>
             <div class="col-12"><strong>Mô tả:</strong> <%= merchant.shop_desc %></div>
             <% if (merchant.business_license_image) { %>
               <div class="col-12">

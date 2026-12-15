@@ -1,5 +1,5 @@
 /**
- * Microsite Controller — Full Bình Lợi Feature Parity
+ * Microsite Controller - Full Bình Lợi Feature Parity
  */
 const microsite = require('../core/microsite');
 const db = require('../core/database');
@@ -51,7 +51,7 @@ const MicrositeController = {
     const locality = resolveLocalityOrRedirect(req, res);
     if (!locality) return;
 
-    const ctx = buildCommonLocals(req, locality, 'home', `${locality.name} — LECO-LINK`);
+    const ctx = buildCommonLocals(req, locality, 'home', `${locality.name} - LECO-LINK`);
     const posters = microsite.getLocalityPosters(locality.id);
     const featured = microsite.getLocalitySpots(locality.id);
     const stats = microsite.getLocalityStats(locality.id);
@@ -89,7 +89,7 @@ const MicrositeController = {
     const dest = microsite.getSpotBySlug(locality.id, req.params.spotSlug);
     if (!dest) return res.redirect(`/dia-phuong/${locality.id}/kham-pha`);
 
-    const ctx = buildCommonLocals(req, locality, 'explore', `${dest.name} — ${locality.name}`);
+    const ctx = buildCommonLocals(req, locality, 'explore', `${dest.name} - ${locality.name}`);
     const interaction = microsite.getSpotInteraction(dest.id, ctx.visitorKey);
     const related = microsite.getLocalitySpots(locality.id).filter(s => s.id !== dest.id).slice(0, 3);
     let galleryImages = [];
@@ -138,7 +138,7 @@ const MicrositeController = {
     const workshop = microsite.getShopById(locality.id, req.params.shopId);
     if (!workshop) return res.redirect(`/dia-phuong/${locality.id}/shop`);
 
-    const ctx = buildCommonLocals(req, locality, 'shops', `${workshop.title} — Shop ${locality.name}`);
+    const ctx = buildCommonLocals(req, locality, 'shops', `${workshop.title} - Shop ${locality.name}`);
     const userBookings = microsite.getVisitorShopBookings(locality.id, ctx.visitorKey)
       .filter(b => b.shop_id === workshop.id);
 
@@ -149,7 +149,7 @@ const MicrositeController = {
     const locality = resolveLocalityOrRedirect(req, res);
     if (!locality) return;
 
-    const ctx = buildCommonLocals(req, locality, 'shops', `Đơn đặt của tôi — ${locality.name}`);
+    const ctx = buildCommonLocals(req, locality, 'shops', `Đơn đặt của tôi - ${locality.name}`);
     const bookings = microsite.getVisitorShopBookings(locality.id, ctx.visitorKey);
     res.render('microsite/my_shops', { ...ctx, bookings });
   },
@@ -343,7 +343,7 @@ const MicrositeController = {
     if (!locality) return;
     const event = microsite.getEventById(locality.id, req.params.eventId);
     if (!event) return res.redirect(`/dia-phuong/${locality.id}/`);
-    const ctx = buildCommonLocals(req, locality, 'home', `${event.title} — ${locality.name}`);
+    const ctx = buildCommonLocals(req, locality, 'home', `${event.title} - ${locality.name}`);
     res.render('microsite/event_show', { ...ctx, event });
   },
 
@@ -361,7 +361,7 @@ const MicrositeController = {
   checkinPage: (req, res) => {
     const locality = resolveLocalityOrRedirect(req, res);
     if (!locality) return;
-    const ctx = buildCommonLocals(req, locality, 'checkin', `Check-in QR — ${locality.name}`);
+    const ctx = buildCommonLocals(req, locality, 'checkin', `Check-in QR - ${locality.name}`);
     const spots = microsite.getLocalitySpots(locality.id);
     const dest = req.query.dest ? microsite.getSpotBySlug(locality.id, req.query.dest) : null;
     res.render('microsite/checkin', { ...ctx, spots, dest });
@@ -385,7 +385,7 @@ const MicrositeController = {
   passportPage: (req, res) => {
     const locality = resolveLocalityOrRedirect(req, res);
     if (!locality) return;
-    const ctx = buildCommonLocals(req, locality, 'passport', `Hộ Chiếu Du Khách — ${locality.name}`);
+    const ctx = buildCommonLocals(req, locality, 'passport', `Hộ Chiếu Du Khách - ${locality.name}`);
     const history = microsite.getVisitorCheckins(locality.id, ctx.visitorKey);
     const totalSpots = microsite.getLocalitySpots(locality.id).length || 4;
     const xp = (ctx.visitor ? ctx.visitor.xp : 120) + history.reduce((acc, h) => acc + (h.points || 50), 0);
@@ -419,7 +419,7 @@ const MicrositeController = {
   profilePage: (req, res) => {
     const locality = resolveLocalityOrRedirect(req, res);
     if (!locality) return;
-    const ctx = buildCommonLocals(req, locality, 'profile', `Hồ sơ du khách — ${locality.name}`);
+    const ctx = buildCommonLocals(req, locality, 'profile', `Hồ sơ du khách - ${locality.name}`);
     const checkins = microsite.getVisitorCheckins(locality.id, ctx.visitorKey);
     const journeys = microsite.getVisitorJourneys(locality.id, ctx.visitorKey);
     const bookings = microsite.getVisitorShopBookings(locality.id, ctx.visitorKey);
@@ -429,7 +429,7 @@ const MicrositeController = {
   chatPage: (req, res) => {
     const locality = resolveLocalityOrRedirect(req, res);
     if (!locality) return;
-    const ctx = buildCommonLocals(req, locality, 'chat', `Hộp thư Hỗ trợ — ${locality.name}`);
+    const ctx = buildCommonLocals(req, locality, 'chat', `Hộp thư Hỗ trợ - ${locality.name}`);
     const messages = microsite.getChatMessages(locality.id, ctx.visitorKey);
     res.render('microsite/chat', { ...ctx, messages });
   },

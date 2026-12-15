@@ -1,6 +1,6 @@
 <%
   const page = typeof activePage !== 'undefined' ? activePage : 'home';
-  const shortTitle = (locality.name || 'ĐỊA PHƯƠNG').split('—')[0].trim().toUpperCase();
+  const shortTitle = (locality.name || 'ĐỊA PHƯƠNG').split(/\s[\u2014-]\s|\u2014/)[0].trim().toUpperCase();
   const brandSub = locality.category || 'Chạm sắc bản nguyên';
   const navUser = typeof user !== 'undefined' && user ? user : null;
 %>

@@ -1,6 +1,6 @@
 <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
   <div>
-    <h4 class="fw-bold mb-1">Quản lý Địa điểm — <%= locality.name %></h4>
+    <h4 class="fw-bold mb-1">Quản lý Địa điểm - <%= locality.name %></h4>
     <p class="mb-0 text-muted small">Thêm, sửa, xóa các điểm dừng chân xuất hiện ở Khám phá &amp; Bản đồ địa phương.</p>
   </div>
   <button class="btn btn-admin-primary rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#spotModal" onclick="openSpotModal()">
@@ -72,7 +72,7 @@
                 <input type="file" id="s_cover_file" class="d-none" accept="image/*" onchange="uploadLocImage(this, 's_cover', 's_cover_prev')" />
               </div>
             </div>
-            <div class="col-md-6"><label class="form-label small fw-bold">Giờ mở cửa</label><input type="text" id="s_hours" name="open_hours" class="form-control admin-input" value="7:00–17:00" /></div>
+            <div class="col-md-6"><label class="form-label small fw-bold">Giờ mở cửa</label><input type="text" id="s_hours" name="open_hours" class="form-control admin-input" value="7:00-17:00" /></div>
             <div class="col-md-6"><label class="form-label small fw-bold">Chi phí</label><input type="text" id="s_cost" name="cost" class="form-control admin-input" value="Miễn phí" /></div>
             <div class="col-md-6"><label class="form-label small fw-bold">Latitude</label><input type="text" id="s_lat" name="lat" class="form-control admin-input" value="<%= locality.lat %>" /></div>
             <div class="col-md-6"><label class="form-label small fw-bold">Longitude</label><input type="text" id="s_lng" name="lng" class="form-control admin-input" value="<%= locality.lng %>" /></div>

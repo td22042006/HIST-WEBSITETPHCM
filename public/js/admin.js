@@ -1,5 +1,5 @@
 /**
- * admin.js — Helpers dùng chung cho Admin Portal LECO-LINK (tham khảo Bình Lợi)
+ * admin.js - Helpers dùng chung cho Admin Portal LECO-LINK (tham khảo Bình Lợi)
  */
 'use strict';
 

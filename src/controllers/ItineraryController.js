@@ -1,5 +1,5 @@
 /**
- * ItineraryController — LECO-LINK AI Journey Planner (/hanh-trinh)
+ * ItineraryController - LECO-LINK AI Journey Planner (/hanh-trinh)
  * Anyone can generate & explore itineraries; saving/updating/deleting requires login!
  */
 const db = require('../core/database');
@@ -36,8 +36,8 @@ const ItineraryController = {
     res.render('pages/itinerary', {
       layout: 'layouts/main',
       activePage: 'itinerary',
-      title: `AI Thiết Kế Hành Trình — ${siteData.settings.brand_name || 'LECO-LINK'} TP.HCM`,
-      metaDescription: 'Trợ lý AI LECO-LINK thiết kế lịch trình du lịch bản địa & mua sắm đặc sản OCOP 4–5★ tại TP. Hồ Chí Minh kèm bản đồ lộ trình và dự toán ngân sách thông minh.',
+      title: `AI Thiết Kế Hành Trình - ${siteData.settings.brand_name || 'LECO-LINK'} TP.HCM`,
+      metaDescription: 'Trợ lý AI LECO-LINK thiết kế lịch trình du lịch bản địa & mua sắm đặc sản OCOP 4-5★ tại TP. Hồ Chí Minh kèm bản đồ lộ trình và dự toán ngân sách thông minh.',
       siteData,
       savedTrips,
       isLoggedIn: owner.isLoggedIn,

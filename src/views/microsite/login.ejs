@@ -1,5 +1,5 @@
 <%
-  const shortTitle = (locality.name || 'ĐỊA PHƯƠNG').split('—')[0].trim();
+  const shortTitle = (locality.name || 'ĐỊA PHƯƠNG').split(/\s[\u2014-]\s|\u2014/)[0].trim();
 %>
 <section class="py-5" style="margin-top: var(--navbar-height, 84px); background: #f8faf9; min-height: 82vh;">
   <div class="container py-4" style="max-width: 460px;">

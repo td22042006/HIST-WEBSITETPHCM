@@ -1,5 +1,5 @@
 <%
-  const shortTitle = (locality.name || 'ĐỊA PHƯƠNG').split('—')[0].trim();
+  const shortTitle = (locality.name || 'ĐỊA PHƯƠNG').split(/\s[\u2014-]\s|\u2014/)[0].trim();
 %>
 <section class="py-5" style="margin-top: var(--navbar-height, 84px); background: #f8faf9; min-height: 82vh;">
   <div class="container py-2" style="max-width: 720px;">
@@ -8,7 +8,7 @@
         <div class="d-flex align-items-center gap-2">
           <div class="rounded-circle bg-white text-danger d-flex align-items-center justify-content-center" style="width: 36px; height: 36px;"><i class="bi bi-chat-dots-fill"></i></div>
           <div>
-            <h6 class="fw-bold mb-0">Hỗ Trợ Du Khách — <%= shortTitle %></h6>
+            <h6 class="fw-bold mb-0">Hỗ Trợ Du Khách - <%= shortTitle %></h6>
             <small class="opacity-75" style="font-size: 0.72rem;">Ban Quản Trị • Trực tuyến</small>
           </div>
         </div>

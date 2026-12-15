@@ -1,5 +1,5 @@
 <%
-  const shortTitle = (locality.name || 'ĐỊA PHƯƠNG').split('—')[0].trim();
+  const shortTitle = (locality.name || 'ĐỊA PHƯƠNG').split(/\s[\u2014-]\s|\u2014/)[0].trim();
   const activeVisitor = user || { full_name: 'Du khách trải nghiệm', email: 'Chưa đăng nhập tài khoản riêng', avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&q=80', xp: 120 };
 %>
 <section class="py-5" style="margin-top: var(--navbar-height, 84px); background: #f8faf9; min-height: 85vh;">

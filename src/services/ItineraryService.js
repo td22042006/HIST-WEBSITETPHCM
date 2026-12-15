@@ -2,7 +2,7 @@
  * LECO-LINK AI Itinerary Service
  * Parses natural-language Vietnamese & English prompts, scores verified HCMC destinations
  * from SQLite (localities + locality_spots + Bình Lợi curated stops), matches authentic
- * OCOP 4–5★ specialties, sequences geo-coherent day timelines, and computes realistic VND budgets.
+ * OCOP 4-5★ specialties, sequences geo-coherent day timelines, and computes realistic VND budgets.
  */
 const db = require('../core/database');
 
@@ -43,7 +43,7 @@ const BINH_LOI_VERIFIED_STOPS = [
     cover_image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Hoa_mai.jpg?width=700',
     fallback_image: '/images/destinations/can-gio.jpg',
     description: 'Thủ phủ mai vàng hơn 600 ha thanh bình giữa ngoại thành TP.HCM, trải nghiệm chăm sóc cây cảnh, thưởng trà cùng nghệ nhân nhà vườn.',
-    open_hours: '07:00 – 17:30 hàng ngày',
+    open_hours: '07:00 - 17:30 hàng ngày',
     cost: 'Miễn phí tham quan • Trải nghiệm nhà vườn: 60.000đ/người',
     ticketCost: 60000,
     durationMin: 110,
@@ -64,7 +64,7 @@ const BINH_LOI_VERIFIED_STOPS = [
     cover_image: 'https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=800&q=80',
     fallback_image: '/images/hero/hcmc-skyline.jpg',
     description: 'Ngôi cổ tự uy nghiêm với bảo tượng Phật Thích Ca cao lớn giữa khuôn viên xanh mát, không gian tĩnh tại rất được du khách yêu mến.',
-    open_hours: '06:00 – 18:00 hàng ngày',
+    open_hours: '06:00 - 18:00 hàng ngày',
     cost: 'Miễn phí',
     ticketCost: 0,
     durationMin: 75,
@@ -85,7 +85,7 @@ const BINH_LOI_VERIFIED_STOPS = [
     cover_image: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80',
     fallback_image: '/images/hero/hcmc-skyline.jpg',
     description: 'Làng nghề se nhang truyền thống hơn 90 năm tuổi rực rỡ sắc đỏ vàng dưới nắng, du khách có thể tự tay se nhang thơm thảo mộc.',
-    open_hours: '07:30 – 16:30 hàng ngày',
+    open_hours: '07:30 - 16:30 hàng ngày',
     cost: 'Tham quan miễn phí • Workshop se nhang: 50.000đ/người',
     ticketCost: 50000,
     durationMin: 90,
@@ -98,7 +98,7 @@ const BINH_LOI_VERIFIED_STOPS = [
   {
     id: 'binh-loi-lang-le-bau-co',
     locality_id: 'binh-chanh',
-    name: 'Công viên Văn hóa Láng Le – Bàu Cò',
+    name: 'Công viên Văn hóa Láng Le - Bàu Cò',
     slug: 'lang-le-bau-co',
     type: 'nature',
     categoryLabel: 'Sinh thái & Ẩm thực vườn',
@@ -106,7 +106,7 @@ const BINH_LOI_VERIFIED_STOPS = [
     cover_image: '/images/destinations/can-gio.jpg',
     fallback_image: '/images/hero/hcmc-skyline.jpg',
     description: 'Khu sinh thái xanh rợp bóng cây với hồ nước, khu di tích lịch sử và ẩm thực đồng quê chuẩn vị miền Tây ngay giữa TP.HCM.',
-    open_hours: '07:00 – 18:00 hàng ngày',
+    open_hours: '07:00 - 18:00 hàng ngày',
     cost: 'Miễn phí vào cổng • Ẩm thực vườn: 120.000đ/người',
     ticketCost: 0,
     mealCost: 130000,
@@ -223,11 +223,11 @@ function parsePrompt(rawPrompt, explicitOpts = {}) {
 
   // 6. Optional date label
   let dateLabel = 'Linh hoạt theo lịch của bạn';
-  const mDateEn = text.match(/(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2}(?:\s*[–-]\s*\d{1,2})?/i);
-  const mDateVi = text.match(/(?:ngày\s*)?\d{1,2}(?:\s*[–-]\s*\d{1,2})?\/\d{1,2}/i);
+  const mDateEn = text.match(/(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2}(?:\s*[--]\s*\d{1,2})?/i);
+  const mDateVi = text.match(/(?:ngày\s*)?\d{1,2}(?:\s*[--]\s*\d{1,2})?\/\d{1,2}/i);
   if (mDateEn) dateLabel = mDateEn[0];
   else if (mDateVi) dateLabel = mDateVi[0];
-  else if (/(cuoi tuan|weekend)/.test(norm)) dateLabel = 'Cuối tuần (Thứ 7 – Chủ nhật)';
+  else if (/(cuoi tuan|weekend)/.test(norm)) dateLabel = 'Cuối tuần (Thứ 7 - Chủ nhật)';
 
   // 7. Budget tightness flag
   const perPersonPerDay = budgetTarget / (people * Math.max(0.5, days));
@@ -253,7 +253,7 @@ function loadVerifiedCatalog() {
 
   const normalizedSpots = dbSpots.map((sp) => {
     const loc = locMap.get(sp.locality_id) || {};
-    const shortLoc = (loc.name || sp.locality_id).split('—')[0].trim();
+    const shortLoc = (loc.name || sp.locality_id).split(/\s[\u2014-]\s|\u2014/)[0].trim();
     const ticketCost = parseFirstVnd(sp.cost);
     const mealCost = sp.type === 'food' ? 120000 : 0;
     return {
@@ -267,7 +267,7 @@ function loadVerifiedCatalog() {
       cover_image: sp.cover_image || loc.image || '/images/hero/hcmc-skyline.jpg',
       fallback_image: loc.fallbackImage || '/images/hero/hcmc-skyline.jpg',
       description: sp.short_desc || sp.description || loc.description || '',
-      open_hours: sp.open_hours || '07:30 – 17:30',
+      open_hours: sp.open_hours || '07:30 - 17:30',
       cost: sp.cost || 'Miễn phí',
       ticketCost,
       mealCost,
@@ -277,7 +277,7 @@ function loadVerifiedCatalog() {
       detailUrl: `/dia-phuong/${sp.locality_id}/kham-pha/${sp.slug}`,
       isExternal: false,
       aiReason: sp.highlight
-        ? `${sp.highlight} — điểm dừng chuẩn địa phương được kiểm duyệt tại ${shortLoc}.`
+        ? `${sp.highlight} - điểm dừng chuẩn địa phương được kiểm duyệt tại ${shortLoc}.`
         : `Điểm trải nghiệm tiêu biểu tại ${shortLoc}, phù hợp hoàn hảo với nhịp di chuyển và chủ đề hành trình của bạn.`
     };
   });
@@ -405,7 +405,7 @@ function generateItinerary(rawPrompt, explicitOpts = {}) {
     const primaryLocId = targetLocalities[d % targetLocalities.length];
     const secondaryLocId = targetLocalities[(d + 1) % targetLocalities.length];
     const primaryLoc = locMap.get(primaryLocId);
-    const primaryName = primaryLoc ? primaryLoc.name.split('—')[0].trim() : 'TP.HCM';
+    const primaryName = primaryLoc ? primaryLoc.name.split(/\s[\u2014-]\s|\u2014/)[0].trim() : 'TP.HCM';
 
     // Prefer spots in primaryLocId first, then top complementary stops
     let dayCandidates = scoredAll.filter((s) => s.locality_id === primaryLocId && !usedSpotIds.has(s.id));
@@ -457,12 +457,12 @@ function generateItinerary(rawPrompt, explicitOpts = {}) {
     });
 
     const themeNames = {
-      'binh-chanh': 'Bình Lợi — Làng Nghề, Vườn Mai & Thanh Bình Ngoại Thành',
-      'can-gio': 'Cần Giờ — Rừng Ngập Mặn, Biển Xanh & Đặc Sản Biển Rừng',
-      'cu-chi': 'Củ Chi — Huyền Thoại Địa Đạo & Làng Nghề Bánh Tráng',
-      'quan-1': 'Quận 1 — Dấu Ấn Di Sản 300 Năm & Nhịp Sống Trung Tâm',
-      'quan-4': 'Quận 4 — Di Tích Bến Nhà Rồng & Thiên Đường Ẩm Thực',
-      'thu-duc': 'TP. Thủ Đức — Không Gian Văn Hóa, Áo Dài & Bờ Sông Sáng Tạo'
+      'binh-chanh': 'Bình Lợi - Làng Nghề, Vườn Mai & Thanh Bình Ngoại Thành',
+      'can-gio': 'Cần Giờ - Rừng Ngập Mặn, Biển Xanh & Đặc Sản Biển Rừng',
+      'cu-chi': 'Củ Chi - Huyền Thoại Địa Đạo & Làng Nghề Bánh Tráng',
+      'quan-1': 'Quận 1 - Dấu Ấn Di Sản 300 Năm & Nhịp Sống Trung Tâm',
+      'quan-4': 'Quận 4 - Di Tích Bến Nhà Rồng & Thiên Đường Ẩm Thực',
+      'thu-duc': 'TP. Thủ Đức - Không Gian Văn Hóa, Áo Dài & Bờ Sông Sáng Tạo'
     };
 
     daysPlan.push({
@@ -496,7 +496,7 @@ function generateItinerary(rawPrompt, explicitOpts = {}) {
       estimatedPrice: p.estimatedPrice,
       unit: p.unit,
       detailUrl: p.detailUrl,
-      // Auto-select top 1–2 OCOP items while staying inside target budget
+      // Auto-select top 1-2 OCOP items while staying inside target budget
       selected: parsed.isTightBudget ? idx === 0 : idx < 2
     }));
 
@@ -533,7 +533,7 @@ function generateItinerary(rawPrompt, explicitOpts = {}) {
 
   // Build personalized LECO-LINK AI insight summary
   const locNamesJoined = routeLocIds
-    .map((id) => (locMap.get(id)?.name || id).split('—')[0].trim())
+    .map((id) => (locMap.get(id)?.name || id).split(/\s[\u2014-]\s|\u2014/)[0].trim())
     .join(' · ');
 
   const modeTitleMap = {
@@ -549,7 +549,7 @@ function generateItinerary(rawPrompt, explicitOpts = {}) {
   const diff = Math.abs(parsed.budgetTarget - totalEstimated);
 
   const aiInsight = withinBudget
-    ? `LECO-LINK AI đã chọn lọc ${allStops.length} điểm đến được kiểm duyệt chính thống tại ${locNamesJoined} kèm ${matchedOcop.length} đặc sản OCOP 4–5★ nổi bật. Lộ trình tối ưu cung đường cho ${parsed.people} người trong ${dayText.toLowerCase()}, dự toán chỉ khoảng ${totalEstimated.toLocaleString('vi-VN')}đ — tiết kiệm ${diff.toLocaleString('vi-VN')}đ so với ngân sách mục tiêu!`
+    ? `LECO-LINK AI đã chọn lọc ${allStops.length} điểm đến được kiểm duyệt chính thống tại ${locNamesJoined} kèm ${matchedOcop.length} đặc sản OCOP 4-5★ nổi bật. Lộ trình tối ưu cung đường cho ${parsed.people} người trong ${dayText.toLowerCase()}, dự toán chỉ khoảng ${totalEstimated.toLocaleString('vi-VN')}đ - tiết kiệm ${diff.toLocaleString('vi-VN')}đ so với ngân sách mục tiêu!`
     : `LECO-LINK AI đã thiết kế ${allStops.length} điểm trải nghiệm tinh hoa tại ${locNamesJoined} cho ${parsed.people} người (${dayText.toLowerCase()}). Bạn có thể bỏ tích bớt điểm tham quan hoặc đặc sản OCOP bên dưới để hạ chi phí gọn trong mức ${parsed.budgetTarget.toLocaleString('vi-VN')}đ.`;
 
   // Featured AI spotlight (like the Chùa Thanh Tâm dark glass popup in the reference video!)

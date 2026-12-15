@@ -92,7 +92,7 @@
   </style>
 </head>
 <body>
-  <% const shortTitle = (locality.name || '').split('—')[0].trim().toUpperCase(); %>
+  <% const shortTitle = (locality.name || '').split(/\s[\u2014-]\s|\u2014/)[0].trim().toUpperCase(); %>
   <div class="admin-wrap">
     <!-- Sidebar -->
     <aside class="admin-sb">

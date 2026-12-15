@@ -1,5 +1,5 @@
 <%
-  const shortTitle = (locality.name || 'ĐỊA PHƯƠNG').split('—')[0].trim();
+  const shortTitle = (locality.name || 'ĐỊA PHƯƠNG').split(/\s[\u2014-]\s|\u2014/)[0].trim();
   const fallbackImg = locality.fallback_image || locality.image || '/images/hero/hcmc-skyline.jpg';
 %>
 <style>

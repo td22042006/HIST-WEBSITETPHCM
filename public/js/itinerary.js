@@ -781,7 +781,7 @@
     });
   }
 
-  // Interactive Leaflet Route Map — 100% Free OpenStreetMap Tiles (NO API KEY REQUIRED!)
+  // Interactive Leaflet Route Map - 100% Free OpenStreetMap Tiles (NO API KEY REQUIRED!)
   function ensureMap() {
     if (routeMap || typeof L === 'undefined') return;
     const mapEl = document.getElementById('ai-route-map');
@@ -861,7 +861,7 @@
 
   if (btnMapFit) btnMapFit.addEventListener('click', fitRouteBounds);
 
-  // Save Trip (STRICTLY REQUIRES LOGIN — auto-saves after login!)
+  // Save Trip (STRICTLY REQUIRES LOGIN - auto-saves after login!)
   async function persistCurrentPlan() {
     if (!currentPlan) return;
     if (!initConfig.isLoggedIn) {
@@ -1000,14 +1000,14 @@
       (currentPlan.daysPlan || []).forEach((d) => {
         lines.push(`--- NGÀY ${d.day}: ${d.theme} ---`);
         (d.stops || []).filter((s) => s.selected !== false).forEach((s) => {
-          lines.push(`  • ${s.time} | ${s.name} (${s.areaBadge}) — ~${fmtVnd(s.estPerPerson)}/người${s.visited ? ' [✓ Đã đi]' : ''}`);
+          lines.push(`  • ${s.time} | ${s.name} (${s.areaBadge}) - ~${fmtVnd(s.estPerPerson)}/người${s.visited ? ' [✓ Đã đi]' : ''}`);
         });
         lines.push('');
       });
       const ocopPicked = (currentPlan.ocopRecommendations || []).filter((o) => o.selected !== false);
       if (ocopPicked.length) {
         lines.push('Đặc sản OCOP gợi ý:');
-        ocopPicked.forEach((o) => lines.push(`  ★ ${o.name} (${o.origin}) — ~${fmtVnd(o.estimatedPrice)}`));
+        ocopPicked.forEach((o) => lines.push(`  ★ ${o.name} (${o.origin}) - ~${fmtVnd(o.estimatedPrice)}`));
       }
       try {
         await navigator.clipboard.writeText(lines.join('\n'));

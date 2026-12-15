@@ -52,7 +52,7 @@ const LocalityAdminController = {
 
     res.render('microsite/admin/dashboard', {
       layout: 'microsite/admin/layout',
-      title: `Dashboard — ${locality.name}`,
+      title: `Dashboard - ${locality.name}`,
       adminPage: 'dashboard',
       locality, base, user: req.user, stats, pendingMerchants, recentBookings
     });
@@ -66,7 +66,7 @@ const LocalityAdminController = {
     const spots = db.all('SELECT * FROM locality_spots WHERE locality_id = ? ORDER BY sort_order ASC, created_at DESC', [locality.id]);
     res.render('microsite/admin/destinations', {
       layout: 'microsite/admin/layout',
-      title: `Quản lý Địa điểm — ${locality.name}`,
+      title: `Quản lý Địa điểm - ${locality.name}`,
       adminPage: 'destinations',
       locality, base, user: req.user, spots
     });
@@ -123,7 +123,7 @@ const LocalityAdminController = {
     const spots = microsite.getLocalitySpots(locality.id);
     res.render('microsite/admin/shops', {
       layout: 'microsite/admin/layout',
-      title: `Quản lý Shop & Sản phẩm — ${locality.name}`,
+      title: `Quản lý Shop & Sản phẩm - ${locality.name}`,
       adminPage: 'shops',
       locality, base, user: req.user, shops, bookings, spots
     });
@@ -180,7 +180,7 @@ const LocalityAdminController = {
     const checkins = db.all('SELECT full_name, COUNT(*) as total, MAX(created_at) as last_at FROM locality_checkins WHERE locality_id = ? GROUP BY visitor_key ORDER BY last_at DESC LIMIT 30', [locality.id]);
     res.render('microsite/admin/merchants', {
       layout: 'microsite/admin/layout',
-      title: `Chủ bán hàng & Người dùng — ${locality.name}`,
+      title: `Chủ bán hàng & Người dùng - ${locality.name}`,
       adminPage: 'merchants',
       locality, base, user: req.user, merchants, checkins
     });
@@ -244,7 +244,7 @@ const LocalityAdminController = {
     const reviews = microsite.getLocalityReviews(locality.id, 100);
     res.render('microsite/admin/reviews', {
       layout: 'microsite/admin/layout',
-      title: `Quản lý Cộng đồng — ${locality.name}`,
+      title: `Quản lý Cộng đồng - ${locality.name}`,
       adminPage: 'reviews',
       locality, base, user: req.user, reviews
     });
@@ -257,7 +257,7 @@ const LocalityAdminController = {
     if (!review_id || !content || !content.trim()) {
       return res.status(400).json({ success: false, message: 'Vui lòng nhập nội dung phản hồi.' });
     }
-    const adminName = `Ban Quản Trị ${locality.name.split('—')[0].trim()}`;
+    const adminName = `Ban Quản Trị ${locality.name.split(/\s[\u2014-]\s|\u2014/)[0].trim()}`;
     const comment = microsite.addReviewComment(
       review_id,
       `admin-${locality.id}`,
@@ -315,7 +315,7 @@ const LocalityAdminController = {
     const activeVisitor = req.query.visitor || (threads[0] ? threads[0].visitor_key : '');
     res.render('microsite/admin/chat', {
       layout: 'microsite/admin/layout',
-      title: `Hộp thư Hỗ trợ & CSKH — ${locality.name}`,
+      title: `Hộp thư Hỗ trợ & CSKH - ${locality.name}`,
       adminPage: 'chat',
       locality, base, user: req.user, threads, audience, activeVisitor
     });
@@ -348,7 +348,7 @@ const LocalityAdminController = {
     const fullMsg = title && title.trim() ? `${prefix}${title.trim()}\n${message.trim()}` : `${prefix}${message.trim()}`;
     const count = microsite.broadcastToLocalityVisitors({
       localityId: locality.id,
-      senderName: `Ban Quản Trị ${locality.name.split('—')[0].trim()}`,
+      senderName: `Ban Quản Trị ${locality.name.split(/\s[\u2014-]\s|\u2014/)[0].trim()}`,
       msgType: msg_type || 'promo',
       message: fullMsg,
       targetKeys: Array.isArray(target_keys) ? target_keys : []
@@ -364,7 +364,7 @@ const LocalityAdminController = {
     const events = db.all('SELECT * FROM locality_events WHERE locality_id = ? ORDER BY is_featured DESC, event_date ASC', [locality.id]);
     res.render('microsite/admin/events', {
       layout: 'microsite/admin/layout',
-      title: `Quản lý Sự kiện — ${locality.name}`,
+      title: `Quản lý Sự kiện - ${locality.name}`,
       adminPage: 'events',
       locality, base, user: req.user, events
     });
@@ -408,7 +408,7 @@ const LocalityAdminController = {
     const posters = db.all('SELECT * FROM locality_posters WHERE locality_id = ? ORDER BY sort_order ASC', [locality.id]);
     res.render('microsite/admin/posters', {
       layout: 'microsite/admin/layout',
-      title: `Poster Hero Trang Chủ — ${locality.name}`,
+      title: `Poster Hero Trang Chủ - ${locality.name}`,
       adminPage: 'posters',
       locality, base, user: req.user, posters
     });
@@ -438,7 +438,7 @@ const LocalityAdminController = {
     const base = `/dia-phuong/${locality.id}`;
     res.render('microsite/admin/settings', {
       layout: 'microsite/admin/layout',
-      title: `Cài đặt Web — ${locality.name}`,
+      title: `Cài đặt Web - ${locality.name}`,
       adminPage: 'settings',
       locality, base, user: req.user
     });
@@ -467,7 +467,7 @@ const LocalityAdminController = {
 
     res.render('microsite/admin/merchant', {
       layout: false,
-      title: `Kênh Chủ Bán Hàng — ${locality.name}`,
+      title: `Kênh Chủ Bán Hàng - ${locality.name}`,
       locality, base, merchant, myShops, myBookings, spots
     });
   },

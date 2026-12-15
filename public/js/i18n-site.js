@@ -1,5 +1,5 @@
 /**
- * i18n-site.js — Complete Bilingual VN ⇄ EN Engine for LECO-LINK TP.HCM
+ * i18n-site.js - Complete Bilingual VN ⇄ EN Engine for LECO-LINK TP.HCM
  * Covers 100% of static UI, homepage sections, DB-driven cards, Navbar, Footer,
  * Support Chat, AI Journey Planner (/hanh-trinh), and subpages with persistence.
  */
@@ -20,12 +20,12 @@
       destTitleItalic: 'Our Most Popular',
       destTitleTail: 'Local Destinations',
       ocopTitle: 'Signature',
-      ocopSub: 'Certified 4–5 star local specialties from Ho Chi Minh City cooperatives and heritage villages.',
+      ocopSub: 'Certified 4-5 star local specialties from Ho Chi Minh City cooperatives and heritage villages.',
       destTitle: 'Tourism Localities',
       destSub: 'Explore the distinct charm of districts across Ho Chi Minh City & Thu Duc.',
       missionBadge: 'OUR MISSION',
       infoItem1Title: 'About LECO-LINK Ecosystem',
-      infoItem2Title: '4–5 Star OCOP Showcase',
+      infoItem2Title: '4-5 Star OCOP Showcase',
       infoItem3Title: '22 Districts & Interactive Map',
       newsTitle: 'City Pulse & Stories',
       reviewsTitle: 'Traveler',
@@ -68,7 +68,7 @@
     // Hero & Search Dock
     'Hệ sinh thái kết nối du lịch và thương mại OCOP địa phương tại Thành phố Hồ Chí Minh':
       'Local Tourism & OCOP Commerce Ecosystem in Ho Chi Minh City',
-    'Đặc sản OCOP 4–5★': '4–5★ OCOP Specialties',
+    'Đặc sản OCOP 4-5★': '4-5★ OCOP Specialties',
     'Hỗ trợ du khách 24/7': '24/7 Traveler Support',
     'Tư vấn lịch trình & OCOP ngay': 'Instant itinerary & OCOP advice',
     'Tất cả': 'All',
@@ -82,19 +82,20 @@
 
     // Section 3: Bento
     'VỀ LECO-LINK TP.HCM': 'ABOUT LECO-LINK HCMC',
-    'TP. Hồ Chí Minh không chỉ là một điểm đến — đó là một': 'Ho Chi Minh City is not just a destination — it is a',
+    'TP. Hồ Chí Minh không chỉ là một điểm đến - đó là một': 'Ho Chi Minh City is not just a destination - it is a',
+    'TP. Hồ Chí Minh không chỉ là một điểm đến, mà còn là một': 'Ho Chi Minh City is not just a destination, it is also a',
     'hành trình sống động.': 'living journey.',
-    'Điểm văn hóa – sinh thái': 'Cultural & Eco Spots',
+    'Điểm văn hóa - sinh thái': 'Cultural & Eco Spots',
     'Điểm đến Văn hóa & Sinh thái': 'Cultural & Eco Destinations',
-    'Kết nối 22 Quận/Huyện & TP. Thủ Đức — kiểm duyệt chính thống cùng địa phương, làng nghề và HTX.':
-      'Connecting 22 Districts & Thu Duc City — officially verified with local authorities, craft villages & cooperatives.',
+    'Kết nối 22 Quận/Huyện & TP. Thủ Đức - kiểm duyệt chính thống cùng địa phương, làng nghề và HTX.':
+      'Connecting 22 Districts & Thu Duc City - officially verified with local authorities, craft villages & cooperatives.',
     'Khám phá': 'Explore',
     'Video giới thiệu': 'Featured Video',
     'Khung Video LECO-LINK': 'LECO-LINK Video Showcase',
     'Khám phá TP.HCM sống động': 'Experience Vibrant Ho Chi Minh City',
     'Tải video MP4 hoặc dán link YouTube trong Admin → Ảnh & Video Toàn Web':
       'Upload MP4 video or paste a YouTube link in Admin → Sitewide Media Hub',
-    'Sản phẩm OCOP 4–5★': '4–5★ OCOP Products',
+    'Sản phẩm OCOP 4-5★': '4-5★ OCOP Products',
     'Đặc sản bản địa đạt chuẩn chất lượng, truy xuất nguồn gốc minh bạch từ HTX & làng nghề.':
       'Certified local specialties with transparent origin from cooperatives & heritage craft villages.',
     'Xem OCOP': 'Browse OCOP',
@@ -107,40 +108,40 @@
     'Xem Tất Cả Địa Phương': 'View All Localities',
     'Trải nghiệm số': 'Digital Experience',
     'Quận 1': 'District 1',
-    'Quận 1 — Trung Tâm Di Sản': 'District 1 — Heritage Heart',
+    'Quận 1 - Trung Tâm Di Sản': 'District 1 - Heritage Heart',
     'Trung tâm Thành phố': 'City Center',
     'Di sản & Đô thị': 'Heritage & Urban',
-    '1 – 2 ngày • 25+ điểm đến': '1–2 Days • 25+ Landmarks',
+    '1 - 2 ngày • 25+ điểm đến': '1-2 Days • 25+ Landmarks',
     'Trái tim năng động của TP.HCM với Dinh Độc Lập, Nhà thờ Đức Bà, Bưu điện Thành phố, Chợ Bến Thành và Phố đi bộ Nguyễn Huệ.':
       'The vibrant heart of HCMC featuring Independence Palace, Notre-Dame Cathedral, Central Post Office, Ben Thanh Market & Nguyen Hue Walking Street.',
     'Cần Giờ': 'Can Gio',
-    'Cần Giờ — Rừng Ngập Mặn': 'Can Gio — Mangrove Biosphere',
+    'Cần Giờ - Rừng Ngập Mặn': 'Can Gio - Mangrove Biosphere',
     'Huyện Cần Giờ': 'Can Gio District',
     'Du lịch Sinh thái': 'Eco Tourism',
     '1 ngày • 12+ điểm sinh thái': '1 Day • 12+ Eco Spots',
     'Lá phổi xanh phía Đông Nam TP.HCM nổi bật với rừng đước bạt ngàn, Đảo Khỉ, chiến khu Rừng Sác và các sản phẩm OCOP biển rừng.':
       'The green lung of southeastern HCMC with UNESCO mangrove forests, Monkey Island, Rung Sac Base & coastal OCOP specialties.',
     'Củ Chi': 'Cu Chi',
-    'Củ Chi — Đất Thép Thành Đồng': 'Cu Chi — Historic Land',
+    'Củ Chi - Đất Thép Thành Đồng': 'Cu Chi - Historic Land',
     'Huyện Củ Chi': 'Cu Chi District',
     'Lịch sử & Làng nghề': 'History & Crafts',
-    'Nửa ngày – 1 ngày': 'Half Day – 1 Day',
+    'Nửa ngày - 1 ngày': 'Half Day - 1 Day',
     'Khám phá hệ thống địa đạo huyền thoại dài hơn 250 km cùng làng nghề bánh tráng truyền thống và nông trại xanh Củ Chi.':
       'Explore the legendary 250 km underground tunnel network alongside traditional rice paper craft villages and green farms.',
     'Quận 4': 'District 4',
-    'Quận 4 — Bến Nhà Rồng': 'District 4 — Nha Rong Wharf',
+    'Quận 4 - Bến Nhà Rồng': 'District 4 - Nha Rong Wharf',
     'Văn hóa & Ẩm thực': 'Culture & Street Food',
-    '3 – 4 giờ • Ven sông Sài Gòn': '3–4 Hours • Saigon Riverside',
+    '3 - 4 giờ • Ven sông Sài Gòn': '3-4 Hours • Saigon Riverside',
     'Địa danh lịch sử thiêng liêng bên dòng sông Sài Gòn gắn liền với hành trình tìm đường cứu nước, kết hợp thiên đường ẩm thực đường phố.':
       'Sacred historic landmark along the Saigon River paired with one of the city’s most celebrated street-food paradises.',
     'Bình Chánh': 'Binh Chanh',
-    'Bình Chánh — Làng Mai Bình Lợi': 'Binh Chanh — Binh Loi Apricot Village',
+    'Bình Chánh - Làng Mai Bình Lợi': 'Binh Chanh - Binh Loi Apricot Village',
     'Làng nghề & Sinh thái': 'Craft Villages & Eco',
     '1 ngày • Miền Tây giữa Sài Gòn': '1 Day • Countryside Retreat',
     'Vùng sinh thái thanh bình với Làng Mai Vàng Bình Lợi, Chùa Thanh Tâm, Công viên văn hóa Láng Le và các workshop trải nghiệm bản địa.':
       'Peaceful eco-countryside home to Binh Loi Yellow Apricot Village, Thanh Tam Pagoda, Lang Le Park & hands-on local workshops.',
     'TP. Thủ Đức': 'Thu Duc City',
-    'TP. Thủ Đức — Đô Thị Sáng Tạo': 'Thu Duc City — Creative Hub',
+    'TP. Thủ Đức - Đô Thị Sáng Tạo': 'Thu Duc City - Creative Hub',
     'Văn hóa & Sáng tạo': 'Culture & Innovation',
     '1 ngày • Phía Đông Thành phố': '1 Day • Eastern HCMC',
     'Không gian đô thị sáng tạo bên sông Sài Gòn với công viên bờ sông Thủ Thiêm, Bảo tàng Áo Dài và Khu du lịch văn hóa Suối Tiên.':
@@ -149,7 +150,7 @@
     // Section 5: 5 Categories
     'Chọn cách bạn muốn khám phá': 'Choose How You Want to Explore',
     '22 Quận/Huyện & Thủ Đức': '22 Districts & Thu Duc',
-    'Đặc sản đạt chuẩn 4–5★': 'Certified 4–5★ Specialties',
+    'Đặc sản đạt chuẩn 4-5★': 'Certified 4-5★ Specialties',
     'Tương tác trực quan 22 vùng': 'Interactive 22-District Map',
     'Câu chuyện & lịch trình mới': 'Fresh Stories & Guides',
     '4.9/5 từ 1,250+ du khách': '4.9/5 from 1,250+ Travelers',
@@ -158,13 +159,13 @@
     'TINH HOA ĐẶC SẢN ĐỊA PHƯƠNG': 'SIGNATURE LOCAL SPECIALTIES',
     'Sản Phẩm': 'Signature',
     'OCOP Tiêu Biểu': 'OCOP Products',
-    'Đặc sản địa phương đạt chuẩn 4–5 sao của TP.HCM, minh bạch nguồn gốc từ HTX & làng nghề.':
-      'Certified 4–5 star local specialties of Ho Chi Minh City with transparent origin from cooperatives & craft villages.',
+    'Đặc sản địa phương đạt chuẩn 4-5 sao của TP.HCM, minh bạch nguồn gốc từ HTX & làng nghề.':
+      'Certified 4-5 star local specialties of Ho Chi Minh City with transparent origin from cooperatives & craft villages.',
     'Xem tất cả OCOP': 'View All OCOP',
     'Xem chi tiết': 'View Details',
     'Mật ong rừng Cần Giờ': 'Can Gio Mangrove Forest Honey',
-    'Mật ong thiên nhiên thu hoạch từ rừng ngập mặn Cần Giờ – khu dự trữ sinh quyển thế giới, hương vị thanh khiết, giàu khoáng chất.':
-      'Pure natural honey harvested from the Can Gio UNESCO Biosphere Reserve mangroves — delicate floral aroma and rich in minerals.',
+    'Mật ong thiên nhiên thu hoạch từ rừng ngập mặn Cần Giờ - khu dự trữ sinh quyển thế giới, hương vị thanh khiết, giàu khoáng chất.':
+      'Pure natural honey harvested from the Can Gio UNESCO Biosphere Reserve mangroves - delicate floral aroma and rich in minerals.',
     'Rau sạch VietGAP': 'Cu Chi VietGAP Organic Greens',
     'Nông sản xanh đạt chuẩn VietGAP tại vùng nông nghiệp công nghệ cao Củ Chi.':
       'Clean, pesticide-safe greens grown to VietGAP standards in Cu Chi’s high-tech agricultural zone.',
@@ -181,23 +182,23 @@
       'Hand-woven rattan, herbal incense, and artisan ceramics crafted in heritage villages.',
     'Bánh tráng Củ Chi': 'Cu Chi Traditional Rice Paper',
     'Nghề tráng bánh truyền thống hơn 100 năm tuổi tại Phú Hòa Đông, bánh mỏng dai, thơm vị gạo mới.':
-      'Over 100 years of Phu Hoa Dong rice paper heritage — silky, chewy texture with fragrant fresh rice aroma.',
+      'Over 100 years of Phu Hoa Dong rice paper heritage - silky, chewy texture with fragrant fresh rice aroma.',
 
     // Section 7: Digital Ecosystem
     'HỆ SINH THÁI SỐ': 'DIGITAL ECOSYSTEM',
     'Hành trình': 'Personalized',
     'cá nhân hóa': 'Journeys',
-    'Khám phá theo nhịp điệu riêng của bạn – quét QR Check-in tích điểm Hộ chiếu Du khách, mua sắm đặc sản trực tiếp từ HTX & hộ kinh doanh chuẩn OCOP tại 22 quận/huyện.':
-      'Explore at your own pace — scan QR Check-in codes to earn Traveler Passport rewards and shop authentic OCOP specialties directly from local cooperatives across 22 districts.',
+    'Khám phá theo nhịp điệu riêng của bạn - quét QR Check-in tích điểm Hộ chiếu Du khách, mua sắm đặc sản trực tiếp từ HTX & hộ kinh doanh chuẩn OCOP tại 22 quận/huyện.':
+      'Explore at your own pace - scan QR Check-in codes to earn Traveler Passport rewards and shop authentic OCOP specialties directly from local cooperatives across 22 districts.',
     'Thiết Kế Hành Trình Riêng': 'Design Your Custom Journey',
     'Di sản & Văn hóa': 'Heritage & Culture',
     'Đặc sản OCOP': 'OCOP Specialties',
     'Sinh thái & Làng nghề': 'Eco & Craft Villages',
     'Trải Nghiệm & Sản Phẩm Đặc Trưng': 'Signature Experiences & Products',
-    'Bản Sắc Sài Gòn – TP.HCM': 'Essence of Saigon – HCMC',
+    'Bản Sắc Sài Gòn - TP.HCM': 'Essence of Saigon - HCMC',
     'Từ trung tâm di sản đến sinh thái ngoại thành': 'From heritage downtown to lush countryside',
     'Khám phá OCOP': 'Explore OCOP',
-    'OCOP 4–5★': '4–5★ OCOP Items',
+    'OCOP 4-5★': '4-5★ OCOP Items',
     '4 Mùa': '4 Seasons',
     'Lễ hội & Trải nghiệm': 'Festivals & Experiences',
 
@@ -209,7 +210,7 @@
     'Giới Thiệu Hệ Sinh Thái LECO-LINK': 'About LECO-LINK Ecosystem',
     'Nền tảng thông tin trực quan tổng hợp di sản, lễ hội, ẩm thực và bản đồ hành trình du lịch Thành phố Hồ Chí Minh theo mô hình chuẩn hóa địa phương.':
       'A unified visual platform aggregating heritage, festivals, cuisine, and local travel routes across Ho Chi Minh City with official locality verification.',
-    'Kết Nối Sản Phẩm OCOP 4–5 Sao': 'Connecting 4–5 Star OCOP Specialties',
+    'Kết Nối Sản Phẩm OCOP 4-5 Sao': 'Connecting 4-5 Star OCOP Specialties',
     'Quảng bá trực tiếp đặc sản Cần Giờ, Củ Chi, Bình Chánh và các làng nghề truyền thống giúp du khách tìm hiểu nguồn gốc và trải nghiệm bản địa.':
       'Directly promoting certified specialties from Can Gio, Cu Chi, Binh Chanh, and craft villages so visitors discover genuine local origins.',
     'Bản Đồ & Hành Trình 22 Quận/Huyện': '22-District Map & Routes',
@@ -238,13 +239,13 @@
       'Ho Chi Minh City: Discover a Multi-Experience Tourism Ecosystem with LECO-LINK',
     'THÀNH PHỐ HỒ CHÍ MINH: KHÁM PHÁ HỆ SINH THÁI DU LỊCH ĐA TRẢI NGHIỆM CÙNG LECO-LINK':
       'HO CHI MINH CITY: DISCOVER A MULTI-EXPERIENCE TOURISM ECOSYSTEM WITH LECO-LINK',
-    'Nhà thờ Tân Định — Khám phá nhà thờ màu hồng nổi tiếng tại TP.HCM':
-      'Tan Dinh Church — Discovering Ho Chi Minh City’s Iconic Pink Landmark',
+    'Nhà thờ Tân Định - Khám phá nhà thờ màu hồng nổi tiếng tại TP.HCM':
+      'Tan Dinh Church - Discovering Ho Chi Minh City’s Iconic Pink Landmark',
     'Bảo tàng Mỹ thuật TP.HCM: Khám phá Dinh chú Hỏa và những kho báu nghệ thuật':
       'HCMC Museum of Fine Arts: Exploring Hui Bon Hoa Mansion & Art Treasures',
     'LECO-LINK TP.HCM': 'LECO-LINK HCMC',
     'DU LỊCH BẢN ĐỊA 22 QUẬN/HUYỆN': 'LOCAL TOURISM ACROSS 22 DISTRICTS',
-    'ĐẶC SẢN OCOP 4–5★': '4–5★ OCOP SPECIALTIES',
+    'ĐẶC SẢN OCOP 4-5★': '4-5★ OCOP SPECIALTIES',
     'HÀNH TRÌNH AI CÁ NHÂN HÓA': 'PERSONALIZED AI JOURNEYS',
     'TRẢI NGHIỆM LÀNG NGHỀ & SINH THÁI': 'CRAFT VILLAGES & ECO EXPERIENCES',
 
@@ -276,9 +277,9 @@
     // Footer & Support Widget
     'Thông tin kiểm duyệt chính thống': 'Officially Verified Information',
     'Du lịch xanh bền vững': 'Sustainable Green Tourism',
-    'Đặc sản OCOP 4–5 sao': '4–5 Star OCOP Specialties',
-    'LECO-LINK là nền tảng số kết nối du lịch bản địa, sản phẩm OCOP 4–5 sao, hợp tác xã và hộ kinh doanh tại 22 quận/huyện & TP. Thủ Đức.':
-      'LECO-LINK is the digital platform connecting local tourism, 4–5 star OCOP specialties, cooperatives, and merchants across 22 districts & Thu Duc City.',
+    'Đặc sản OCOP 4-5 sao': '4-5 Star OCOP Specialties',
+    'LECO-LINK là nền tảng số kết nối du lịch bản địa, sản phẩm OCOP 4-5 sao, hợp tác xã và hộ kinh doanh tại 22 quận/huyện & TP. Thủ Đức.':
+      'LECO-LINK is the digital platform connecting local tourism, 4-5 star OCOP specialties, cooperatives, and merchants across 22 districts & Thu Duc City.',
     'Về Chúng Tôi': 'About Us',
     'Giới thiệu LECO-LINK': 'About LECO-LINK',
     'Đăng ký Chủ bán hàng (HTX/HKD)': 'Merchant & Cooperative Registration',
@@ -294,13 +295,13 @@
     'Gợi ý lịch trình': 'Itinerary Ideas',
     'Mua OCOP': 'Shop OCOP',
     'Đăng ký bán hàng': 'Become a Seller',
-    '© 2026 LECO-LINK TP.HCM — Hệ sinh thái Du lịch & OCOP Địa phương':
-      '© 2026 LECO-LINK HCMC — Local Tourism & OCOP Ecosystem',
+    '© 2026 LECO-LINK TP.HCM - Hệ sinh thái Du lịch & OCOP Địa phương':
+      '© 2026 LECO-LINK HCMC - Local Tourism & OCOP Ecosystem',
 
     // AI Journey Planner (/hanh-trinh)
     'Du lịch sâu hơn, sống trọn bản địa': 'Travel deeper, live local',
-    'Nhập mong muốn của bạn — AI tự phân tích điểm đến kiểm duyệt chính thống, đặc sản OCOP 4–5★ và dự toán ngân sách tại TP. Hồ Chí Minh.':
-      'Describe your ideal trip — AI curates verified local landmarks, 4–5★ OCOP specialties, and a realistic budget across Ho Chi Minh City.',
+    'Nhập mong muốn của bạn - AI tự phân tích điểm đến kiểm duyệt chính thống, đặc sản OCOP 4-5★ và dự toán ngân sách tại TP. Hồ Chí Minh.':
+      'Describe your ideal trip - AI curates verified local landmarks, 4-5★ OCOP specialties, and a realistic budget across Ho Chi Minh City.',
     'VD: Lên lịch trình 2 ngày khám phá Bình Lợi & Quận 1 cho 2 người, ngân sách 1.5 triệu, thích làng nghề & OCOP...':
       'e.g. Plan a 2-day trip to Binh Loi & District 1 for 2 people, 1.5M VND budget, local crafts & OCOP...',
     'Sinh thái & Làng nghề': 'Eco & Crafts',
@@ -317,7 +318,7 @@
       'Click any card to focus on the map, or uncheck stops to recalculate your budget live.',
     'GỢI Ý THEO TUYẾN HÀNH TRÌNH': 'MATCHED TO YOUR ROUTE',
     'Đặc sản': 'OCOP Products',
-    'OCOP 4–5★': '4–5★ OCOP',
+    'OCOP 4-5★': '4-5★ OCOP',
     'bạn không thể bỏ lỡ': 'You Can’t Miss',
     'GIỮ TRỌN TRONG NGÂN SÁCH': 'KEEPS WITHIN YOUR BUDGET',
     'Dự toán chi phí': 'Smart & Transparent',
@@ -360,7 +361,7 @@
     [/Huyện Củ Chi/g, 'Cu Chi District'],
     [/TP\. Thủ Đức/g, 'Thu Duc City'],
     [/TP\.HCM/g, 'HCMC'],
-    [/Văn phòng ([\d:–-]+) \(T2–T7\)/g, 'Office $1 (Mon–Sat)'],
+    [/Văn phòng ([\d:-]+) \(T2-T7\)/g, 'Office $1 (Mon-Sat)'],
     [/Miễn phí tư vấn/g, 'Free Consultation'],
     [/(\d+) ngày/g, '$1 days'],
     [/(\d+) người/g, '$1 travelers'],

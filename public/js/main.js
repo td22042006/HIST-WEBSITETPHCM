@@ -1,5 +1,5 @@
 /**
- * main.js — Controller chính cho Frontend LECO-LINK (Node.js + EJS Backend Data)
+ * main.js - Controller chính cho Frontend LECO-LINK (Node.js + EJS Backend Data)
  */
 'use strict';
 
@@ -204,7 +204,7 @@ function initDestinationsCarousel() {
 }
 
 /* ============================================================
-   4. SECTION 3 — CITY PHOTO / REAL LEAFLET MAP (Feedback 2)
+   4. SECTION 3 - CITY PHOTO / REAL LEAFLET MAP (Feedback 2)
    ============================================================ */
 function initCityVisualTabs(localities) {
   const tabBtns = document.querySelectorAll('[data-city-tab]');
@@ -310,7 +310,7 @@ function initCityVisualTabs(localities) {
 }
 
 /* ============================================================
-   5. SECTION 4 — TIN TỨC (Feedback 3)
+   5. SECTION 4 - TIN TỨC (Feedback 3)
    ============================================================ */
 function initNewsSection(articles) {
   const grid = document.getElementById('news-grid');
@@ -489,7 +489,7 @@ function openDetailModal(payload) {
 }
 
 /* ============================================================
-   9. BILINGUAL SWITCHER (VN / EN — powered by i18n-site.js)
+   9. BILINGUAL SWITCHER (VN / EN - powered by i18n-site.js)
    ============================================================ */
 function initLangSwitcher() {
   // Handled globally by public/js/i18n-site.js (full sitewide VN ⇄ EN + persistence)

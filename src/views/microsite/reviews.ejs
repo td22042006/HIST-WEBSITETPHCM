@@ -1,5 +1,5 @@
 <%
-  const shortTitle = (locality.name || 'ĐỊA PHƯƠNG').split('—')[0].trim();
+  const shortTitle = (locality.name || 'ĐỊA PHƯƠNG').split(/\s[\u2014-]\s|\u2014/)[0].trim();
   const fallbackImg = locality.fallback_image || locality.image || '/images/hero/hcmc-skyline.jpg';
   const currentUser = user || { full_name: 'Du khách trải nghiệm', avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&q=80' };
 %>

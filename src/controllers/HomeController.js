@@ -21,7 +21,7 @@ const HomeController = {
     res.render('home/index', {
       layout: 'layouts/main',
       activePage: 'home',
-      title: `${siteData.settings.brand_name || 'LECO-LINK'} — ${siteData.settings.hero_title_highlight || 'LOCAL ECOSYSTEM LINK'}`,
+      title: `${siteData.settings.brand_name || 'LECO-LINK'} - ${siteData.settings.hero_title_highlight || 'LOCAL ECOSYSTEM LINK'}`,
       siteData
     });
   },
@@ -49,7 +49,7 @@ const HomeController = {
     res.render('pages/ocop', {
       layout: 'layouts/main',
       activePage: 'ocop',
-      title: `Sản phẩm OCOP — ${siteData.settings.brand_name || 'LECO-LINK'}`,
+      title: `Sản phẩm OCOP - ${siteData.settings.brand_name || 'LECO-LINK'}`,
       siteData,
       products,
       q: req.query.q || '',
@@ -67,8 +67,8 @@ const HomeController = {
     res.render('pages/ocop_detail', {
       layout: 'layouts/main',
       activePage: 'ocop',
-      title: `${product.name} — OCOP TP.HCM`,
-      metaDescription: product.description || `${product.name} — Đặc sản OCOP ${product.stars} sao từ ${product.origin} trên hệ sinh thái LECO-LINK TP.HCM.`,
+      title: `${product.name} - OCOP TP.HCM`,
+      metaDescription: product.description || `${product.name} - Đặc sản OCOP ${product.stars} sao từ ${product.origin} trên hệ sinh thái LECO-LINK TP.HCM.`,
       ogImage: product.image || '/images/hero/hcmc-skyline.jpg',
       siteData,
       product,
@@ -98,7 +98,7 @@ const HomeController = {
       localities = localities.filter((l) => {
         const d = (l.duration || '').toLowerCase();
         if (durFilter === 'half') return d.includes('nửa') || d.includes('giờ') || d.includes('3');
-        if (durFilter === 'full') return d.includes('1 ngày') || d.includes('1 –');
+        if (durFilter === 'full') return d.includes('1 ngày') || d.includes('1 -');
         if (durFilter === 'weekend') return d.includes('2') || d.includes('cuối tuần') || d.includes('1 ngày');
         return true;
       });
@@ -107,7 +107,7 @@ const HomeController = {
     res.render('pages/localities', {
       layout: 'layouts/main',
       activePage: 'localities',
-      title: `Địa phương Du lịch — ${siteData.settings.brand_name || 'LECO-LINK'}`,
+      title: `Địa phương Du lịch - ${siteData.settings.brand_name || 'LECO-LINK'}`,
       siteData,
       localities,
       categories,
@@ -134,7 +134,7 @@ const HomeController = {
     res.render('pages/map', {
       layout: 'layouts/main',
       activePage: 'map',
-      title: `Bản đồ TP.HCM — ${siteData.settings.brand_name || 'LECO-LINK'}`,
+      title: `Bản đồ TP.HCM - ${siteData.settings.brand_name || 'LECO-LINK'}`,
       siteData
     });
   },
@@ -153,7 +153,7 @@ const HomeController = {
     res.render('pages/news', {
       layout: 'layouts/main',
       activePage: 'news',
-      title: `Tin tức & Trải nghiệm — ${siteData.settings.brand_name || 'LECO-LINK'}`,
+      title: `Tin tức & Trải nghiệm - ${siteData.settings.brand_name || 'LECO-LINK'}`,
       siteData,
       articles,
       q: req.query.q || ''
@@ -173,7 +173,7 @@ const HomeController = {
       ? siteData.localities.find((l) => l.id === article.locality_id)
       : siteData.localities.find((l) => {
           const hay = `${article.title} ${article.excerpt} ${article.content}`.toLowerCase();
-          const shortName = l.name.split('—')[0].trim().toLowerCase();
+          const shortName = l.name.split(/\s[\u2014-]\s|\u2014/)[0].trim().toLowerCase();
           return hay.includes(shortName) || hay.includes((l.area || '').toLowerCase());
         });
 
@@ -187,21 +187,21 @@ const HomeController = {
     if (linkedLocality) {
       if (linkedLocality.external_url && /^https?:\/\//i.test(linkedLocality.external_url)) {
         directHref = linkedLocality.external_url;
-        directLabel = `Khám phá ${linkedLocality.name.split('—')[0].trim()}`;
+        directLabel = `Khám phá ${linkedLocality.name.split(/\s[\u2014-]\s|\u2014/)[0].trim()}`;
         directExternal = true;
       } else if (linkedSpot) {
         directHref = `/dia-phuong/${linkedLocality.id}/kham-pha/${linkedSpot.slug}`;
         directLabel = `Khám phá ${linkedSpot.name}`;
       } else {
         directHref = `/dia-phuong/${linkedLocality.id}/`;
-        directLabel = `Khám phá ${linkedLocality.name.split('—')[0].trim()}`;
+        directLabel = `Khám phá ${linkedLocality.name.split(/\s[\u2014-]\s|\u2014/)[0].trim()}`;
       }
     }
 
     const { shops: recShops, spots: recSpots } = microsite.getLocalityRecommendedShopsAndSpots(linkedLocality ? linkedLocality.id : '');
     const recOcop = linkedLocality
       ? siteData.ocopProducts
-          .filter((p) => (p.origin || '').toLowerCase().includes((linkedLocality.area || '').toLowerCase().replace('huyện ', '').replace('tp. ', '')) || (p.origin || '').toLowerCase().includes(linkedLocality.name.split('—')[0].trim().toLowerCase()))
+          .filter((p) => (p.origin || '').toLowerCase().includes((linkedLocality.area || '').toLowerCase().replace('huyện ', '').replace('tp. ', '')) || (p.origin || '').toLowerCase().includes(linkedLocality.name.split(/\s[\u2014-]\s|\u2014/)[0].trim().toLowerCase()))
           .concat(siteData.ocopProducts)
           .filter((v, idx, arr) => arr.findIndex((x) => x.id === v.id) === idx)
           .slice(0, 3)
@@ -210,8 +210,8 @@ const HomeController = {
     res.render('pages/news_detail', {
       layout: 'layouts/main',
       activePage: 'news',
-      title: `${article.title} — LECO-LINK`,
-      metaDescription: article.excerpt || `${article.title} — Tin tức & Cẩm nang du lịch TP.HCM trên hệ sinh thái LECO-LINK.`,
+      title: `${article.title} - LECO-LINK`,
+      metaDescription: article.excerpt || `${article.title} - Tin tức & Cẩm nang du lịch TP.HCM trên hệ sinh thái LECO-LINK.`,
       ogImage: article.image || '/images/hero/hcmc-skyline.jpg',
       siteData,
       article,
@@ -232,7 +232,7 @@ const HomeController = {
     res.render('pages/about', {
       layout: 'layouts/main',
       activePage: 'about',
-      title: `Về Chúng Tôi & Liên Hệ — ${siteData.settings.brand_name || 'LECO-LINK'}`,
+      title: `Về Chúng Tôi & Liên Hệ - ${siteData.settings.brand_name || 'LECO-LINK'}`,
       siteData
     });
   },
@@ -284,7 +284,7 @@ const HomeController = {
     res.render('pages/reviews', {
       layout: 'layouts/main',
       activePage: 'reviews',
-      title: `Cảm nhận Du khách — ${siteData.settings.brand_name || 'LECO-LINK'}`,
+      title: `Cảm nhận Du khách - ${siteData.settings.brand_name || 'LECO-LINK'}`,
       siteData
     });
   },
@@ -370,7 +370,7 @@ Sitemap: ${origin}/sitemap.xml
     res.render('pages/visitor_login', {
       layout: 'layouts/main',
       activePage: 'login',
-      title: tab === 'register' ? 'Đăng ký tài khoản — LECO-LINK TP.HCM' : 'Đăng nhập — LECO-LINK TP.HCM',
+      title: tab === 'register' ? 'Đăng ký tài khoản - LECO-LINK TP.HCM' : 'Đăng nhập - LECO-LINK TP.HCM',
       siteData,
       internalLocalities,
       nextUrl,

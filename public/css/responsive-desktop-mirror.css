@@ -336,92 +336,114 @@ html, body {
     font-size: 0.56rem !important;
   }
 
-  /* SEARCH DOCK: Compact desktop-style horizontal bar */
+  /* SEARCH DOCK (Ảnh 1): Clean 2-row balanced bar, zero orphan button */
   .yc-search-dock {
     margin-top: 10px !important;
-    padding: 6px !important;
-    border-radius: 16px !important;
-    gap: 6px !important;
+    padding: 8px !important;
+    border-radius: 18px !important;
+    gap: 7px !important;
+    display: flex !important;
     flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
   }
   .yc-search-tabs {
+    order: 1 !important;
     padding: 2px !important;
+    flex: 0 1 auto !important;
   }
   .yc-search-tab {
-    padding: 5px 9px !important;
-    font-size: 0.68rem !important;
-  }
-  .yc-search-input-wrap {
-    flex: 1 1 55% !important;
-    padding: 0 10px !important;
-    height: 34px !important;
-  }
-  .yc-search-input-wrap input {
-    font-size: 0.74rem !important;
+    padding: 5px 10px !important;
+    font-size: 0.7rem !important;
   }
   .yc-search-select-wrap {
-    flex: 0 1 auto !important;
-    padding: 0 8px !important;
-    height: 34px !important;
+    order: 2 !important;
+    flex: 0 0 auto !important;
+    padding: 0 9px !important;
+    height: 32px !important;
+    margin-left: auto !important;
   }
   .yc-search-select-wrap select {
     font-size: 0.7rem !important;
   }
+  .yc-search-input-wrap {
+    order: 3 !important;
+    flex: 1 1 calc(100% - 88px) !important;
+    padding: 0 11px !important;
+    height: 36px !important;
+  }
+  .yc-search-input-wrap input {
+    font-size: 0.74rem !important;
+    padding: 6px 0 !important;
+  }
   .yc-search-submit {
-    padding: 7px 14px !important;
-    font-size: 0.72rem !important;
-    height: 34px !important;
+    order: 4 !important;
+    flex: 0 0 auto !important;
+    padding: 0 15px !important;
+    font-size: 0.74rem !important;
+    height: 36px !important;
   }
 
-  /* SECTION 3 BENTO: ALWAYS 3 COLUMNS SIDE-BY-SIDE LIKE DESKTOP! */
+  /* SECTION 3 BENTO (Ảnh 2): Centered clean header + crisp 1-line pills inside 3 cards */
   .yc-bento-header {
-    flex-direction: row !important;
+    flex-direction: column !important;
     align-items: center !important;
-    justify-content: space-between !important;
-    gap: 10px !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
     margin-bottom: 14px !important;
   }
   .yc-bento-lead {
-    font-size: clamp(0.76rem, 3.1vw, 1.05rem) !important;
-    max-width: 65% !important;
-    text-align: right;
+    font-size: clamp(0.92rem, 3.8vw, 1.15rem) !important;
+    max-width: 100% !important;
+    text-align: center !important;
+    line-height: 1.32 !important;
   }
   .yc-bento-3 {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 8px !important;
+    gap: 7px !important;
   }
   .yc-bento-card {
-    min-height: clamp(148px, 37vw, 195px) !important;
+    min-height: clamp(138px, 34vw, 185px) !important;
     border-radius: 14px !important;
-    padding: 10px 9px !important;
+    padding: 9px 8px !important;
+  }
+  .yc-bento-top-row,
+  .yc-bento-bottom-row {
+    gap: 4px !important;
+    align-items: center !important;
   }
   .yc-bento-icon-box,
   .yc-bento-corner-icon {
-    width: 26px !important;
-    height: 26px !important;
-    border-radius: 8px !important;
-    font-size: 0.72rem !important;
-    margin-bottom: 6px !important;
-    margin-top: 6px !important;
+    width: 20px !important;
+    height: 20px !important;
+    border-radius: 6px !important;
+    font-size: 0.62rem !important;
+    margin: 0 !important;
+    flex-shrink: 0 !important;
   }
   .yc-bento-mini-link {
-    padding: 3px 7px !important;
-    font-size: 0.56rem !important;
+    padding: 2px 6px !important;
+    font-size: 0.48rem !important;
     gap: 3px !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    line-height: 1.3 !important;
   }
   .yc-bento-num,
   .yc-bento-num--giant {
-    font-size: clamp(1.15rem, 4.6vw, 1.65rem) !important;
-    margin-bottom: 3px !important;
+    font-size: clamp(1.02rem, 4.2vw, 1.48rem) !important;
+    margin-bottom: 2px !important;
+    line-height: 1.05 !important;
   }
   .yc-bento-card h3 {
-    font-size: clamp(0.64rem, 2.3vw, 0.82rem) !important;
+    font-size: clamp(0.56rem, 2vw, 0.72rem) !important;
     line-height: 1.2 !important;
-    margin-bottom: 3px !important;
+    margin-bottom: 2px !important;
   }
   .yc-bento-card p {
-    font-size: clamp(0.54rem, 1.9vw, 0.68rem) !important;
-    line-height: 1.34 !important;
+    font-size: clamp(0.47rem, 1.7vw, 0.62rem) !important;
+    line-height: 1.3 !important;
     display: -webkit-box;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
@@ -431,21 +453,30 @@ html, body {
     left: 6px !important;
     right: 6px !important;
     bottom: 6px !important;
+    gap: 4px !important;
   }
   .yc-bento-video-pill {
     padding: 2px 6px !important;
-    font-size: 0.52rem !important;
+    font-size: 0.46rem !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    max-width: calc(100% - 48px) !important;
+  }
+  .yc-bento-video-actions {
+    gap: 3px !important;
+    flex-shrink: 0 !important;
   }
   .yc-bv-btn {
-    width: 24px !important;
-    height: 24px !important;
-    font-size: 0.62rem !important;
+    width: 20px !important;
+    height: 20px !important;
+    font-size: 0.52rem !important;
   }
   .yc-bento-has-waves {
-    padding-bottom: clamp(92px, 22vw, 120px) !important;
+    padding-bottom: clamp(86px, 21vw, 114px) !important;
   }
   .yc-hist-waves {
-    height: clamp(100px, 24vw, 130px) !important;
+    height: clamp(94px, 23vw, 124px) !important;
   }
 
   /* SECTION 4 COVERFLOW 3D: Desktop 3D peeking cards scaled cleanly */
@@ -665,66 +696,103 @@ html, body {
     margin-top: 2px !important;
   }
 
-  /* SECTION 8 OUR MISSION & MAP: ALWAYS 2 COLUMNS SIDE-BY-SIDE LIKE DESKTOP! */
+  /* SECTION 8 OUR MISSION & MAP (Ảnh 3): Single-line controls + sleek skyline overlay */
   .info-panel.yc-map-panel {
-    grid-template-columns: 1fr 1.05fr !important;
-    gap: 10px !important;
-    padding: 12px 10px !important;
+    grid-template-columns: 0.94fr 1.06fr !important;
+    gap: 9px !important;
+    padding: 11px 9px !important;
     border-radius: 18px !important;
+    align-items: stretch !important;
   }
   .info-left {
-    gap: 8px !important;
+    gap: 7px !important;
+  }
+  .info-left .yc-section-title {
+    font-size: clamp(0.95rem, 3.8vw, 1.25rem) !important;
   }
   .yc-feature-card {
-    padding: 8px 9px !important;
-    border-radius: 12px !important;
-    gap: 8px !important;
+    padding: 7px 8px !important;
+    border-radius: 11px !important;
+    gap: 7px !important;
   }
   .info-icon {
-    width: 28px !important;
-    height: 28px !important;
-    font-size: 0.72rem !important;
-    border-radius: 8px !important;
+    width: 24px !important;
+    height: 24px !important;
+    font-size: 0.64rem !important;
+    border-radius: 7px !important;
     flex-shrink: 0 !important;
   }
   .info-text h3 {
-    font-size: clamp(0.64rem, 2.2vw, 0.8rem) !important;
+    font-size: clamp(0.56rem, 2vw, 0.72rem) !important;
     margin-bottom: 2px !important;
   }
   .info-text p {
-    font-size: clamp(0.54rem, 1.8vw, 0.68rem) !important;
-    line-height: 1.35 !important;
+    font-size: clamp(0.48rem, 1.6vw, 0.6rem) !important;
+    line-height: 1.3 !important;
     display: -webkit-box;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
+  .info-right > div:first-child {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 4px !important;
+  }
+  .info-view-tabs {
+    display: inline-flex !important;
+    flex-wrap: nowrap !important;
+    padding: 2px !important;
+    gap: 2px !important;
+  }
   .yc-btn-navy--xs,
   .view-tab-btn {
-    padding: 5px 8px !important;
-    font-size: 0.58rem !important;
+    padding: 4px 6px !important;
+    font-size: 0.45rem !important;
+    gap: 3px !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    line-height: 1.2 !important;
   }
   .yc-visual-box {
-    height: clamp(205px, 50vw, 285px) !important;
+    height: clamp(200px, 50vw, 275px) !important;
     border-radius: 14px !important;
+  }
+  .city-photo-caption {
+    padding: 6px 8px !important;
+    font-size: 0.48rem !important;
+  }
+  .city-photo-caption strong {
+    font-size: 0.46rem !important;
+    white-space: nowrap !important;
   }
   .yc-map-float-card {
     left: 6px !important;
     right: 6px !important;
     bottom: 6px !important;
-    padding: 7px 9px !important;
+    padding: 5px 8px !important;
     border-radius: 10px !important;
     gap: 6px !important;
   }
   .yc-map-float-card strong {
-    font-size: 0.66rem !important;
+    font-size: 0.56rem !important;
+    margin-bottom: 1px !important;
   }
   .yc-map-float-card p {
-    font-size: 0.54rem !important;
+    font-size: 0.46rem !important;
+    line-height: 1.28 !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
   .yc-map-float-card .badge-green {
-    font-size: 0.52rem !important;
-    padding: 2px 6px !important;
+    font-size: 0.44rem !important;
+    padding: 2px 5px !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
   }
 
   /* SECTION 9 NEWS: ALWAYS 3 COLUMNS IN 1 ROW LIKE DESKTOP! */

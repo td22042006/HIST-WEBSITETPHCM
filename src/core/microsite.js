@@ -221,41 +221,41 @@ function seedBaseMicrositeData() {
         cover_image: 'https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=900&q=80',
         description: 'Kiệt tác kiến trúc Roman Gothic giữa lòng Sài Gòn, biểu tượng tâm linh hơn 140 năm.',
         highlight: 'Hai tháp chuông cao 58m xây bằng gạch đỏ Marseille không tô trát, giữ nguyên sắc hồng rực dưới nắng Sài Gòn.',
-        story: 'Nhà thờ Chính tòa Đức Bà Sài Gòn được xây dựng từ năm 1877 đến 1880 theo thiết kế của kiến trúc sư J. Bourad. Toàn bộ vật liệu xây dựng được vận chuyển từ Pháp sang — từ gạch đỏ Marseille đến kính màu và chuông đồng.\n\nHai tháp chuông cao 58m vươn lên bầu trời, trở thành điểm mốc không thể nhầm lẫn của trung tâm thành phố.',
-        open_hours: '8:00–11:00, 14:00–16:00 (Thứ 2–Thứ 7)', cost: 'Miễn phí', best_time: 'Sáng sớm (7:00–9:00)',
+        story: 'Nhà thờ Chính tòa Đức Bà Sài Gòn được xây dựng từ năm 1877 đến 1880 theo thiết kế của kiến trúc sư J. Bourad. Toàn bộ vật liệu xây dựng được vận chuyển từ Pháp sang - từ gạch đỏ Marseille đến kính màu và chuông đồng.\n\nHai tháp chuông cao 58m vươn lên bầu trời, trở thành điểm mốc không thể nhầm lẫn của trung tâm thành phố.',
+        open_hours: '8:00-11:00, 14:00-16:00 (Thứ 2-Thứ 7)', cost: 'Miễn phí', best_time: 'Sáng sớm (7:00-9:00)',
         checkin_tip: 'Ghé thăm vào sáng sớm để tránh đông, kết hợp chụp ảnh cùng Bưu điện Trung tâm đối diện.',
         points: 60, lat: 10.7798, lng: 106.6991, sort_order: 1 },
       { locality_id: 'quan-1', name: 'Dinh Độc Lập', slug: 'dinh-doc-lap', type: 'culture',
         cover_image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Independence_Palace_or_Reunification_Palace_(12110973526).jpg?width=1000',
-        description: 'Di tích lịch sử quốc gia đặc biệt — nơi chứng kiến thời khắc thống nhất đất nước.',
+        description: 'Di tích lịch sử quốc gia đặc biệt - nơi chứng kiến thời khắc thống nhất đất nước.',
         highlight: 'Kiến trúc Á Đông kết hợp hiện đại của KTS Ngô Viết Thụ với 100 phòng chức năng và hầm chỉ huy nguyên bản.',
         story: 'Dinh Độc Lập (nay là Dinh Thống Nhất) được thiết kế bởi kiến trúc sư Ngô Viết Thụ và khánh thành năm 1966. Sáng 30/4/1975, thời khắc lịch sử thống nhất đất nước đã diễn ra ngay tại cổng chính tòa dinh thự này.',
-        open_hours: '7:30–11:00, 13:00–16:00 hàng ngày', cost: '40.000đ/người lớn • 20.000đ/trẻ em', best_time: 'Buổi sáng (8:00–10:30)',
+        open_hours: '7:30-11:00, 13:00-16:00 hàng ngày', cost: '40.000đ/người lớn • 20.000đ/trẻ em', best_time: 'Buổi sáng (8:00-10:30)',
         checkin_tip: 'Mua vé sớm và ghé thăm khu triển lãm chuyên đề ở tòa nhà bên cạnh.',
         points: 80, lat: 10.7770, lng: 106.6953, sort_order: 2 },
       { locality_id: 'quan-1', name: 'Chợ Bến Thành', slug: 'cho-ben-thanh', type: 'craft',
         cover_image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ch%E1%BB%A3_B%E1%BA%BFn_Th%C3%A0nh,_2015.jpg?width=900',
-        description: 'Biểu tượng thương mại 100 năm tuổi — thiên đường ẩm thực và thủ công mỹ nghệ.',
+        description: 'Biểu tượng thương mại 100 năm tuổi - thiên đường ẩm thực và thủ công mỹ nghệ.',
         highlight: 'Cửa Nam với tháp đồng hồ biểu tượng và khu ẩm thực hơn 100 món đặc sản ba miền.',
         story: 'Chợ Bến Thành được xây dựng năm 1914, là ngôi chợ nổi tiếng nhất Sài Gòn với hơn 1.500 sạp hàng đặc sản, thủ công mỹ nghệ và khu ẩm thực truyền thống.',
-        open_hours: '6:00–18:00 (Chợ đêm: 18:00–24:00)', cost: 'Miễn phí vào cổng • Ẩm thực từ 35.000đ', best_time: 'Trưa hoặc Chợ đêm (19:00–21:30)',
+        open_hours: '6:00-18:00 (Chợ đêm: 18:00-24:00)', cost: 'Miễn phí vào cổng • Ẩm thực từ 35.000đ', best_time: 'Trưa hoặc Chợ đêm (19:00-21:30)',
         checkin_tip: 'Chụp ảnh góc Cửa Nam tháp đồng hồ và thưởng thức chè, bánh bèo tại khu ăn uống.',
         points: 50, lat: 10.7725, lng: 106.6980, sort_order: 3 },
       { locality_id: 'quan-1', name: 'Phố đi bộ Nguyễn Huệ', slug: 'pho-di-bo-nguyen-hue', type: 'culture',
         cover_image: 'https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=800&q=80',
-        description: 'Đại lộ bộ hành sôi động nhất Sài Gòn — trung tâm văn hóa và giải trí đêm.',
+        description: 'Đại lộ bộ hành sôi động nhất Sài Gòn - trung tâm văn hóa và giải trí đêm.',
         highlight: 'Không gian nhạc nước, chung cư 42 Nguyễn Huệ cà phê nghệ thuật và tầm nhìn ra Bến Bạch Đằng.',
         story: 'Phố đi bộ Nguyễn Huệ dài 670m trải dài từ UBND TP.HCM đến bến Bạch Đằng, là không gian sinh hoạt văn hóa cộng đồng rực rỡ sắc màu mỗi buổi tối.',
-        open_hours: 'Cả ngày (nhộn nhịp nhất 18:30–23:00)', cost: 'Miễn phí', best_time: 'Hoàng hôn & Buổi tối (17:30–22:00)',
+        open_hours: 'Cả ngày (nhộn nhịp nhất 18:30-23:00)', cost: 'Miễn phí', best_time: 'Hoàng hôn & Buổi tối (17:30-22:00)',
         checkin_tip: 'Kết hợp đi bộ ra Công viên Bến Bạch Đằng đón gió sông Sài Gòn.',
         points: 50, lat: 10.7740, lng: 106.7030, sort_order: 4 },
 
       { locality_id: 'can-gio', name: 'Rừng ngập mặn Cần Giờ', slug: 'rung-ngap-man', type: 'nature',
         cover_image: '/images/destinations/can-gio.jpg',
-        description: 'Khu Dự trữ Sinh quyển UNESCO — lá phổi xanh 75.000 ha phía Đông Nam thành phố.',
+        description: 'Khu Dự trữ Sinh quyển UNESCO - lá phổi xanh 75.000 ha phía Đông Nam thành phố.',
         highlight: 'Hệ sinh thái rừng ngập mặn phục hồi đẹp nhất thế giới với tour xuồng len lỏi rạch đước.',
         story: 'Rừng ngập mặn Cần Giờ được UNESCO công nhận là Khu Dự trữ Sinh quyển Thế giới năm 2000 với diện tích hơn 75.000 ha, nơi sinh sống của hàng trăm loài chim và thủy sinh.',
-        open_hours: '7:00–17:00 hàng ngày', cost: '80.000đ/người • Xuồng: 200.000đ/chuyến', best_time: 'Sáng sớm (7:00–10:00)',
+        open_hours: '7:00-17:00 hàng ngày', cost: '80.000đ/người • Xuồng: 200.000đ/chuyến', best_time: 'Sáng sớm (7:00-10:00)',
         checkin_tip: 'Mang thuốc chống muỗi, mũ rộng vành và áo dài tay thoáng mát.',
         points: 80, lat: 10.4114, lng: 106.9547, sort_order: 1 },
       { locality_id: 'can-gio', name: 'Đảo Khỉ', slug: 'dao-khi', type: 'nature',
@@ -263,73 +263,73 @@ function seedBaseMicrositeData() {
         description: 'Hòn đảo thiên nhiên nơi hơn 1.500 chú khỉ đuôi dài sống tự do giữa rừng.',
         highlight: 'Trải nghiệm đi bộ dưới tán đước xanh mát cùng đàn khỉ hoang dã và khu bảo tồn cá sấu.',
         story: 'Đảo Khỉ là nơi sinh sống của hơn 1.500 cá thể khỉ đuôi dài hoang dã giữa rừng đước Cần Giờ.',
-        open_hours: '7:00–17:00 hàng ngày', cost: '120.000đ/người lớn • 60.000đ/trẻ em', best_time: '8:30–11:00 sáng',
+        open_hours: '7:00-17:00 hàng ngày', cost: '120.000đ/người lớn • 60.000đ/trẻ em', best_time: '8:30-11:00 sáng',
         checkin_tip: 'Giữ chặt kính, mũ và điện thoại khi đi qua khu vực khỉ tập trung đông.',
         points: 60, lat: 10.4200, lng: 106.9450, sort_order: 2 },
       { locality_id: 'can-gio', name: 'Biển 30/4', slug: 'bien-30-4', type: 'nature',
         cover_image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80',
-        description: 'Bãi biển duy nhất của TP.HCM — điểm nghỉ dưỡng cuối tuần bình yên bên hàng dương.',
+        description: 'Bãi biển duy nhất của TP.HCM - điểm nghỉ dưỡng cuối tuần bình yên bên hàng dương.',
         highlight: 'Bờ cát mịn dài hàng cây số kết hợp chợ hải sản Hàng Dương tươi sống ngay cạnh bãi.',
         story: 'Biển 30/4 nằm tại thị trấn Cần Thạnh, sở hữu nét đẹp hoang sơ cùng hàng dương rì rào gió biển và ẩm thực hải sản phong phú.',
-        open_hours: '5:00–22:00 hàng ngày', cost: 'Miễn phí', best_time: 'Bình minh (5:30) hoặc Chiều mát (16:00)',
+        open_hours: '5:00-22:00 hàng ngày', cost: 'Miễn phí', best_time: 'Bình minh (5:30) hoặc Chiều mát (16:00)',
         checkin_tip: 'Ghé chợ Hàng Dương chọn hải sản tươi và nhờ chế biến tại chỗ.',
         points: 50, lat: 10.3900, lng: 106.9550, sort_order: 3 },
       { locality_id: 'can-gio', name: 'Chiến khu Rừng Sác', slug: 'chien-khu-rung-sac', type: 'culture',
         cover_image: 'https://images.unsplash.com/photo-1476362555312-ab9e108a0b7e?auto=format&fit=crop&w=800&q=80',
-        description: 'Di tích lịch sử huyền thoại — căn cứ đặc công Rừng Sác giữa đầm lầy.',
+        description: 'Di tích lịch sử huyền thoại - căn cứ đặc công Rừng Sác giữa đầm lầy.',
         highlight: 'Khu tái hiện đời sống chiến đấu anh dũng của Đoàn 10 Đặc công Rừng Sác trên vùng sình lầy.',
         story: 'Chiến khu Rừng Sác là căn cứ lịch sử của Đoàn 10 Đặc công Rừng Sác giữa vùng ngập mặn chiến lược phía Nam.',
-        open_hours: '7:30–16:30 hàng ngày', cost: '50.000đ/người', best_time: 'Buổi sáng',
+        open_hours: '7:30-16:30 hàng ngày', cost: '50.000đ/người', best_time: 'Buổi sáng',
         checkin_tip: 'Đi cano vào Chiến khu Rừng Sác để cảm nhận trọn vẹn địa hình sông nước hiểm trở.',
         points: 70, lat: 10.4300, lng: 106.9400, sort_order: 4 },
 
       { locality_id: 'cu-chi', name: 'Địa đạo Củ Chi', slug: 'dia-dao-cu-chi', type: 'culture',
         cover_image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Cu_Chi_Tunnel_Entry_(1).jpg?width=900',
-        description: 'Hệ thống địa đạo 250km — thành phố ngầm huyền thoại của Đất Thép Thành Đồng.',
+        description: 'Hệ thống địa đạo 250km - thành phố ngầm huyền thoại của Đất Thép Thành Đồng.',
         highlight: 'Trải nghiệm chui hầm địa đạo 3 tầng, bếp Hoàng Cầm không khói và thưởng thức khoai mì muối mè.',
         story: 'Hệ thống địa đạo Củ Chi dài hơn 250 km nằm sâu trong lòng đất với đầy đủ công năng chiến đấu và sinh hoạt kỳ vĩ.',
-        open_hours: '7:00–17:00 hàng ngày', cost: '110.000đ/người lớn • 20.000đ/trẻ em', best_time: 'Sáng sớm (7:30–10:30)',
+        open_hours: '7:00-17:00 hàng ngày', cost: '110.000đ/người lớn • 20.000đ/trẻ em', best_time: 'Sáng sớm (7:30-10:30)',
         checkin_tip: 'Mặc trang phục gọn nhẹ, tối màu và đi giày thể thao khi xuống đường hầm.',
         points: 90, lat: 11.1424, lng: 106.4626, sort_order: 1 },
       { locality_id: 'cu-chi', name: 'Làng bánh tráng Phú Hòa Đông', slug: 'lang-banh-trang', type: 'craft',
         cover_image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80',
-        description: 'Làng nghề truyền thống hơn 100 năm — cái nôi của bánh tráng OCOP Củ Chi.',
+        description: 'Làng nghề truyền thống hơn 100 năm - cái nôi của bánh tráng OCOP Củ Chi.',
         highlight: 'Xem nghệ nhân tráng bánh thủ công bằng khuôn vải trên bếp trấu và tự tay phơi bánh trên vỉ tre.',
         story: 'Làng nghề bánh tráng Phú Hòa Đông lưu giữ hơn 100 năm nghề tráng bánh gạo thủ công phơi nắng tự nhiên.',
-        open_hours: '6:00–17:00 hàng ngày', cost: 'Miễn phí tham quan • Workshop 80.000đ', best_time: 'Sáng sớm (6:30–9:30)',
+        open_hours: '6:00-17:00 hàng ngày', cost: 'Miễn phí tham quan • Workshop 80.000đ', best_time: 'Sáng sớm (6:30-9:30)',
         checkin_tip: 'Đến trước 9h sáng để bắt trọn khoảnh khắc giàn phơi bánh tráng trải dài dưới nắng mai.',
         points: 60, lat: 11.0800, lng: 106.5100, sort_order: 2 },
       { locality_id: 'cu-chi', name: 'Đền Bến Dược', slug: 'den-ben-duoc', type: 'temple',
         cover_image: 'https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=800&q=80',
-        description: 'Đền tưởng niệm liệt sĩ Bến Dược — không gian tâm linh thiêng liêng Đất Thép.',
+        description: 'Đền tưởng niệm liệt sĩ Bến Dược - không gian tâm linh thiêng liêng Đất Thép.',
         highlight: 'Ngọn tháp 9 tầng vươn cao cùng danh sách gần 45.000 anh hùng liệt sĩ khắc trang trọng trên đá hoa cương.',
         story: 'Đền Bến Dược là công trình tưởng niệm quy mô lớn nhất TP.HCM nằm bên bờ sông Sài Gòn ngay cạnh Địa đạo Củ Chi.',
-        open_hours: '7:00–17:00 hàng ngày', cost: 'Miễn phí', best_time: 'Buổi sáng',
+        open_hours: '7:00-17:00 hàng ngày', cost: 'Miễn phí', best_time: 'Buổi sáng',
         checkin_tip: 'Giữ không gian trang nghiêm và mặc trang phục lịch sự khi dâng hương.',
         points: 60, lat: 11.1400, lng: 106.4650, sort_order: 3 },
 
       { locality_id: 'quan-4', name: 'Bến Nhà Rồng', slug: 'ben-nha-rong', type: 'culture',
         cover_image: '/images/destinations/ben-nha-rong.jpg',
-        description: 'Bảo tàng Hồ Chí Minh — nơi Bác Hồ ra đi tìm đường cứu nước ngày 5/6/1911.',
+        description: 'Bảo tàng Hồ Chí Minh - nơi Bác Hồ ra đi tìm đường cứu nước ngày 5/6/1911.',
         highlight: 'Kiến trúc cổ 1863 mang dấu ấn Lưỡng Long Chầu Nguyệt bên ngã ba sông Sài Gòn.',
         story: 'Bến Nhà Rồng là nơi ngày 5/6/1911, người thanh niên Nguyễn Tất Thành lên tàu rời bến cảng Sài Gòn bắt đầu hành trình cứu nước.',
-        open_hours: '7:30–11:30, 13:30–17:00 (Thứ 2 nghỉ)', cost: 'Miễn phí / 20.000đ', best_time: 'Sáng (8:00–10:30)',
+        open_hours: '7:30-11:30, 13:30-17:00 (Thứ 2 nghỉ)', cost: 'Miễn phí / 20.000đ', best_time: 'Sáng (8:00-10:30)',
         checkin_tip: 'Kết hợp đi Waterbus từ Bến Bạch Đằng sang Quận 4 để ngắm toàn cảnh tòa nhà từ mặt sông.',
         points: 80, lat: 10.7682, lng: 106.7068, sort_order: 1 },
       { locality_id: 'quan-4', name: 'Phố ẩm thực Vĩnh Khánh', slug: 'pho-vinh-khanh', type: 'craft',
         cover_image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80',
-        description: 'Thiên đường ốc và hải sản nướng về đêm — biểu tượng ẩm thực đường phố Quận 4.',
+        description: 'Thiên đường ốc và hải sản nướng về đêm - biểu tượng ẩm thực đường phố Quận 4.',
         highlight: 'Con phố dài gần 1km sáng rực bếp than hồng với hàng trăm món ốc, sò, cua ghẹ đậm chất Sài Gòn.',
         story: 'Phố Vĩnh Khánh nổi tiếng là thủ phủ ốc và hải sản nướng vỉa hè sôi động nhất Sài Gòn về đêm.',
-        open_hours: '17:00–24:00 hàng ngày', cost: '100.000đ–250.000đ/người', best_time: 'Buổi tối (18:30–22:00)',
+        open_hours: '17:00-24:00 hàng ngày', cost: '100.000đ-250.000đ/người', best_time: 'Buổi tối (18:30-22:00)',
         checkin_tip: 'Đi nhóm 3-4 người để thưởng thức đa dạng món ốc hương, sò điệp nướng mỡ hành, phá lấu.',
         points: 50, lat: 10.7620, lng: 106.7050, sort_order: 2 },
       { locality_id: 'quan-4', name: 'Cầu Mống', slug: 'cau-mong', type: 'culture',
         cover_image: 'https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=800&q=80',
-        description: 'Cây cầu sắt Pháp hơn 130 năm tuổi — điểm ngắm hoàng hôn lãng mạn ven kênh Bến Nghé.',
+        description: 'Cây cầu sắt Pháp hơn 130 năm tuổi - điểm ngắm hoàng hôn lãng mạn ven kênh Bến Nghé.',
         highlight: 'Kết cấu vòm cầu thép xanh ngọc cổ điển từ năm 1893, dành riêng cho người đi bộ dạo mát.',
         story: 'Cầu Mống xây dựng năm 1893 bắc qua kênh Bến Nghé nối liền Quận 1 và Quận 4, là điểm hẹn hoàng hôn yêu thích của người dân.',
-        open_hours: 'Cả ngày', cost: 'Miễn phí', best_time: 'Hoàng hôn (17:15–18:45)',
+        open_hours: 'Cả ngày', cost: 'Miễn phí', best_time: 'Hoàng hôn (17:15-18:45)',
         checkin_tip: 'Đứng giữa vòm cầu chụp ngược sáng tòa Bitexco lúc mặt trời lặn cực đẹp.',
         points: 50, lat: 10.7710, lng: 106.7040, sort_order: 3 },
 
@@ -338,7 +338,7 @@ function seedBaseMicrositeData() {
         description: 'Không gian di sản tôn vinh tà áo dài Việt giữa khu vườn sông nước yên bình.',
         highlight: 'Hơn 500 mẫu áo dài lịch sử qua các thời kỳ cùng nhà rường cổ, hồ sen và cầu gỗ Nam Bộ.',
         story: 'Bảo tàng Áo Dài tọa lạc giữa cù lao xanh Long Phước, trưng bày hàng trăm bộ áo dài truyền thống và cách tân gắn liền lịch sử dân tộc.',
-        open_hours: '8:30–17:30 hàng ngày', cost: '50.000đ–100.000đ/người', best_time: 'Sáng (8:30–11:00)',
+        open_hours: '8:30-17:30 hàng ngày', cost: '50.000đ-100.000đ/người', best_time: 'Sáng (8:30-11:00)',
         checkin_tip: 'Thuê áo dài tại cổng để chụp bộ ảnh giữa vườn sen và cầu gỗ.',
         points: 70, lat: 10.8300, lng: 106.7700, sort_order: 1 },
       { locality_id: 'thu-duc', name: 'Khu du lịch Suối Tiên', slug: 'suoi-tien', type: 'nature',
@@ -346,15 +346,15 @@ function seedBaseMicrositeData() {
         description: 'Công viên văn hóa giải trí hàng đầu Nam Bộ gắn liền truyền thuyết dân tộc.',
         highlight: 'Biển Tiên Đồng Ngọc Nữ, Suối Tiên Farm công nghệ cao và kết nối trực tiếp tuyến Metro số 1.',
         story: 'Khu du lịch Văn hóa Suối Tiên kết hợp kiến trúc huyền thoại Việt Nam cùng công viên giải trí và nông trại sinh thái.',
-        open_hours: '8:00–17:30 hàng ngày', cost: '150.000đ–320.000đ/người', best_time: 'Cả ngày cuối tuần',
-        checkin_tip: 'Di chuyển bằng tuyến Metro số 1 dừng ngay ga Đại học Quốc gia — cổng Suối Tiên.',
+        open_hours: '8:00-17:30 hàng ngày', cost: '150.000đ-320.000đ/người', best_time: 'Cả ngày cuối tuần',
+        checkin_tip: 'Di chuyển bằng tuyến Metro số 1 dừng ngay ga Đại học Quốc gia - cổng Suối Tiên.',
         points: 60, lat: 10.8650, lng: 106.8000, sort_order: 2 },
       { locality_id: 'thu-duc', name: 'Công viên Bờ sông Thủ Thiêm', slug: 'bo-song-thu-thiem', type: 'nature',
         cover_image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80',
-        description: 'Không gian công cộng xanh ven sông — nơi ngắm skyline Quận 1 và cầu Ba Son tuyệt đẹp.',
+        description: 'Không gian công cộng xanh ven sông - nơi ngắm skyline Quận 1 và cầu Ba Son tuyệt đẹp.',
         highlight: 'Cánh đồng hoa hướng dương rực rỡ ven sông, cầu đi bộ và tổ hợp cafe acoustic buổi tối.',
         story: 'Công viên Bờ sông Sài Gòn đoạn Thủ Thiêm là điểm hẹn thư giãn đầy sức sống của TP. Thủ Đức nhìn sang trung tâm Quận 1.',
-        open_hours: 'Cả ngày', cost: 'Miễn phí', best_time: 'Chiều muộn & Tối (16:30–21:30)',
+        open_hours: 'Cả ngày', cost: 'Miễn phí', best_time: 'Chiều muộn & Tối (16:30-21:30)',
         checkin_tip: 'Mang máy ảnh hoặc điện thoại chụp toàn cảnh cầu Ba Son rực sáng từ 18:30.',
         points: 50, lat: 10.7860, lng: 106.7220, sort_order: 3 },
     ];
@@ -373,10 +373,10 @@ function seedBaseMicrositeData() {
     {
       locality_id: 'binh-chanh', name: 'Làng Mai Vàng Bình Lợi', slug: 'lang-mai-vang-binh-loi', type: 'craft',
       cover_image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Hoa_mai.jpg?width=900',
-      description: 'Thủ phủ mai vàng hơn 600 ha thanh bình giữa ngoại thành TP.HCM — trải nghiệm nhà vườn cùng nghệ nhân bản địa.',
+      description: 'Thủ phủ mai vàng hơn 600 ha thanh bình giữa ngoại thành TP.HCM - trải nghiệm nhà vườn cùng nghệ nhân bản địa.',
       highlight: 'Vườn mai vàng trải dài ngút ngàn cùng các workshop chăm sóc mai, uống trà vườn và check-in sắc xuân rực rỡ.',
       story: 'Làng nghề trồng mai vàng xã Bình Lợi (Bình Chánh) là thủ phủ mai vàng lớn nhất TP.HCM với hàng trăm hộ nghệ nhân gắn bó hơn 20 năm, cung ứng mai đẹp đi khắp cả nước mỗi dịp Tết.',
-      open_hours: '07:00 – 17:30 hàng ngày', cost: 'Miễn phí tham quan • Trải nghiệm nhà vườn: 60.000đ/người', best_time: 'Sáng sớm (7:00–10:00) hoặc Chiều mát',
+      open_hours: '07:00 - 17:30 hàng ngày', cost: 'Miễn phí tham quan • Trải nghiệm nhà vườn: 60.000đ/người', best_time: 'Sáng sớm (7:00-10:00) hoặc Chiều mát',
       checkin_tip: 'Ghé trò chuyện cùng các nghệ nhân HTX Hoa Mai Vàng Bình Lợi và trải nghiệm thưởng trà ngay tại vườn.',
       points: 80, lat: 10.7536, lng: 106.5055, sort_order: 1
     },
@@ -385,8 +385,8 @@ function seedBaseMicrositeData() {
       cover_image: 'https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80',
       description: 'Ngôi cổ tự uy nghiêm với bảo tượng Phật Thích Ca cao lớn giữa khuôn viên xanh mát thanh bình tại Bình Lợi.',
       highlight: 'Bảo tượng Đức Phật Thích Ca uy nghiêm ngoài trời, khuôn viên thiền tịnh rộng lớn và không gian tâm linh đặc biệt linh thiêng.',
-      story: 'Chùa Thanh Tâm (quen gọi là Chùa Phật Cô Đơn) tọa lạc tại xã Lê Minh Xuân – Bình Lợi, nổi tiếng với bức tượng Phật Thích Ca cao hơn 7m vẫn đứng vững vẹn nguyên qua bao thăng trầm lịch sử.',
-      open_hours: '06:00 – 18:00 hàng ngày', cost: 'Miễn phí', best_time: 'Buổi sáng thanh tịnh (6:30–10:00)',
+      story: 'Chùa Thanh Tâm (quen gọi là Chùa Phật Cô Đơn) tọa lạc tại xã Lê Minh Xuân - Bình Lợi, nổi tiếng với bức tượng Phật Thích Ca cao hơn 7m vẫn đứng vững vẹn nguyên qua bao thăng trầm lịch sử.',
+      open_hours: '06:00 - 18:00 hàng ngày', cost: 'Miễn phí', best_time: 'Buổi sáng thanh tịnh (6:30-10:00)',
       checkin_tip: 'Mặc trang phục lịch sự, kín đáo; dạo quanh khuôn viên xanh mát và kết hợp ghé Làng Mai Bình Lợi cách đó chỉ vài phút.',
       points: 70, lat: 10.7428, lng: 106.5194, sort_order: 2
     },
@@ -396,17 +396,17 @@ function seedBaseMicrositeData() {
       description: 'Làng nghề se nhang truyền thống hơn 90 năm tuổi rực rỡ sắc đỏ vàng dưới nắng ngoại thành.',
       highlight: 'Hàng nghìn bó chân nhang đỏ rực phơi nắng cùng workshop tự tay se nhang thảo mộc thơm dịu cùng nghệ nhân.',
       story: 'Làng nghề se nhang Lê Minh Xuân (Bình Chánh) tồn tại gần một thế kỷ, lưu giữ bí quyết pha bột thảo mộc tự nhiên và là điểm check-in văn hóa làng nghề độc đáo bậc nhất TP.HCM.',
-      open_hours: '07:30 – 16:30 hàng ngày', cost: 'Tham quan miễn phí • Workshop se nhang: 50.000đ/người', best_time: 'Sáng nắng đẹp (8:00–11:00)',
+      open_hours: '07:30 - 16:30 hàng ngày', cost: 'Tham quan miễn phí • Workshop se nhang: 50.000đ/người', best_time: 'Sáng nắng đẹp (8:00-11:00)',
       checkin_tip: 'Chọn ngày nắng để chiêm ngưỡng sân phơi nhang rực rỡ và mua nhang trầm thảo mộc chuẩn OCOP tại xưởng.',
       points: 70, lat: 10.7312, lng: 106.5131, sort_order: 3
     },
     {
-      locality_id: 'binh-chanh', name: 'Công viên Văn hóa Láng Le – Bàu Cò', slug: 'lang-le-bau-co', type: 'nature',
+      locality_id: 'binh-chanh', name: 'Công viên Văn hóa Láng Le - Bàu Cò', slug: 'lang-le-bau-co', type: 'nature',
       cover_image: '/images/destinations/can-gio.jpg',
       description: 'Khu sinh thái xanh rợp bóng cây với hồ nước, di tích lịch sử và ẩm thực đồng quê chuẩn vị miền Tây giữa TP.HCM.',
-      highlight: 'Hồ nước trong xanh, đường dạo bộ rợp bóng cây cổ thụ và khu di tích lịch sử Láng Le – Bàu Cò.',
-      story: 'Công viên Văn hóa Láng Le – Bàu Cò là lá phổi xanh phía Tây TP.HCM gắn liền chiến thắng lịch sử năm 1948, lý tưởng cho dã ngoại cuối tuần và thưởng thức ẩm thực dân dã.',
-      open_hours: '07:00 – 18:00 hàng ngày', cost: 'Miễn phí vào cổng • Ẩm thực vườn: 120.000đ/người', best_time: 'Trưa mát hoặc Chiều (11:00–16:30)',
+      highlight: 'Hồ nước trong xanh, đường dạo bộ rợp bóng cây cổ thụ và khu di tích lịch sử Láng Le - Bàu Cò.',
+      story: 'Công viên Văn hóa Láng Le - Bàu Cò là lá phổi xanh phía Tây TP.HCM gắn liền chiến thắng lịch sử năm 1948, lý tưởng cho dã ngoại cuối tuần và thưởng thức ẩm thực dân dã.',
+      open_hours: '07:00 - 18:00 hàng ngày', cost: 'Miễn phí vào cổng • Ẩm thực vườn: 120.000đ/người', best_time: 'Trưa mát hoặc Chiều (11:00-16:30)',
       checkin_tip: 'Rất hợp làm điểm dừng nghỉ trưa sau buổi sáng tham quan Chùa Thanh Tâm và Làng Mai Bình Lợi.',
       points: 60, lat: 10.7395, lng: 106.5262, sort_order: 4
     }
@@ -422,14 +422,14 @@ function seedBaseMicrositeData() {
   const posterCount = get('SELECT COUNT(*) as total FROM locality_posters');
   if (!posterCount || posterCount.total === 0) {
     const posters = [
-      { locality_id: 'quan-1', title: 'Quận 1 — Trái tim Sài Gòn', image_url: 'https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1600&q=80', sort_order: 1 },
+      { locality_id: 'quan-1', title: 'Quận 1 - Trái tim Sài Gòn', image_url: 'https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1600&q=80', sort_order: 1 },
       { locality_id: 'quan-1', title: 'Di sản kiến trúc & Lịch sử Sài Gòn', image_url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Independence_Palace_or_Reunification_Palace_(12110973526).jpg?width=1200', sort_order: 2 },
-      { locality_id: 'can-gio', title: 'Cần Giờ — Lá phổi xanh', image_url: 'https://images.unsplash.com/photo-1476362555312-ab9e108a0b7e?auto=format&fit=crop&w=1600&q=80', sort_order: 1 },
+      { locality_id: 'can-gio', title: 'Cần Giờ - Lá phổi xanh', image_url: 'https://images.unsplash.com/photo-1476362555312-ab9e108a0b7e?auto=format&fit=crop&w=1600&q=80', sort_order: 1 },
       { locality_id: 'can-gio', title: 'Rừng ngập mặn UNESCO', image_url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80', sort_order: 2 },
-      { locality_id: 'cu-chi', title: 'Củ Chi — Đất Thép Thành Đồng', image_url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Cu_Chi_Tunnel_Entry_(1).jpg?width=1200', sort_order: 1 },
+      { locality_id: 'cu-chi', title: 'Củ Chi - Đất Thép Thành Đồng', image_url: 'https://commons.wikimedia.org/wiki/Special:FilePath/Cu_Chi_Tunnel_Entry_(1).jpg?width=1200', sort_order: 1 },
       { locality_id: 'cu-chi', title: 'Làng nghề truyền thống', image_url: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=1600&q=80', sort_order: 2 },
-      { locality_id: 'quan-4', title: 'Quận 4 — Lịch sử & Ẩm thực', image_url: 'https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1600&q=80', sort_order: 1 },
-      { locality_id: 'thu-duc', title: 'TP. Thủ Đức — Đô thị sáng tạo', image_url: 'https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1600&q=80', sort_order: 1 },
+      { locality_id: 'quan-4', title: 'Quận 4 - Lịch sử & Ẩm thực', image_url: 'https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1600&q=80', sort_order: 1 },
+      { locality_id: 'thu-duc', title: 'TP. Thủ Đức - Đô thị sáng tạo', image_url: 'https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1600&q=80', sort_order: 1 },
       { locality_id: 'thu-duc', title: 'Skyline hiện đại bên sông Sài Gòn', image_url: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1600&q=80', sort_order: 2 },
     ];
     const pStmt = db.prepare(`INSERT INTO locality_posters (id, locality_id, title, image_url, sort_order, is_active) VALUES (?, ?, ?, ?, ?, 1)`);
@@ -444,7 +444,7 @@ function seedBaseMicrositeData() {
       { locality_id: 'can-gio', full_name: 'Lê Thu Hương', rating: 5, content: 'Rừng ngập mặn Cần Giờ đẹp không tưởng! Đi xuồng len lỏi qua các kênh rạch, nghe tiếng chim chóc, cảm giác chữa lành vô cùng.', avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=160&q=80', images: ['/images/destinations/can-gio.jpg'] },
       { locality_id: 'can-gio', full_name: 'Phạm Quốc Bảo', rating: 5, content: 'Đảo Khỉ rất thú vị cho gia đình có trẻ nhỏ. Biển 30/4 tắm mát, hải sản chợ Hàng Dương tươi rói!', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=80', images: ['https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80'] },
       { locality_id: 'cu-chi', full_name: 'Võ Thị Thanh Mai', rating: 5, content: 'Chui địa đạo xong mới thấm hết sự phi thường của cha ông. Làng bánh tráng Phú Hòa Đông rất thân thiện và mộc mạc.', avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&q=80', images: ['https://commons.wikimedia.org/wiki/Special:FilePath/Cu_Chi_Tunnel_Entry_(1).jpg?width=800'] },
-      { locality_id: 'quan-4', full_name: 'Huỳnh Thanh Tâm', rating: 5, content: 'Sáng thăm Bến Nhà Rồng, chiều ngắm hoàng hôn Cầu Mống rồi tối ăn hải sản nướng Vĩnh Khánh — lịch trình Quận 4 quá tuyệt!', avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=160&q=80', images: ['/images/destinations/ben-nha-rong.jpg'] },
+      { locality_id: 'quan-4', full_name: 'Huỳnh Thanh Tâm', rating: 5, content: 'Sáng thăm Bến Nhà Rồng, chiều ngắm hoàng hôn Cầu Mống rồi tối ăn hải sản nướng Vĩnh Khánh - lịch trình Quận 4 quá tuyệt!', avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=160&q=80', images: ['/images/destinations/ben-nha-rong.jpg'] },
       { locality_id: 'thu-duc', full_name: 'Ngô Gia Hân', rating: 5, content: 'Bảo tàng Áo Dài quá thơ mộng, chiều sang Công viên Bờ sông Thủ Thiêm ngắm skyline Sài Gòn cực chill!', avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&q=80', images: ['https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=800&q=80'] },
     ];
     const rStmt = db.prepare(`INSERT INTO locality_reviews (id, locality_id, full_name, avatar, rating, content, images_json, likes_count, comments_count, is_active) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1)`);
@@ -472,14 +472,14 @@ function seedShopsAndEvents() {
       { locality_id: 'cu-chi', destination_name: 'Địa đạo Củ Chi', destination_slug: 'dia-dao-cu-chi', title: 'Set Quà Khoai Mì Muối Mè & Trà Thảo Mộc Đất Thép', description: 'Hương vị dân dã gắn liền với vùng căn cứ địa đạo huyền thoại.', price: 120000, duration: 'Set 2 người', image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=80', sort_order: 3 },
       { locality_id: 'cu-chi', destination_name: 'Địa đạo Củ Chi', destination_slug: 'dia-dao-cu-chi', title: 'Vé Trải Nghiệm Nông Trại Xanh & Địa Đạo Cả Ngày', description: 'Kết hợp tham quan lịch sử buổi sáng và hái rau sạch VietGAP buổi chiều.', price: 350000, duration: '1 ngày', image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Cu_Chi_Tunnel_Entry_(1).jpg?width=700', sort_order: 4 },
 
-      { locality_id: 'quan-4', destination_name: 'Phố ẩm thực Vĩnh Khánh', destination_slug: 'pho-vinh-khanh', title: 'Food Tour Đêm Phố Ốc Vĩnh Khánh (5 Món Đỉnh)', description: 'Trải nghiệm 5 quán ốc – hải sản nổi tiếng nhất Quận 4 cùng thổ địa sành ăn.', price: 320000, duration: '2.5 giờ tối', image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=700&q=80', sort_order: 1 },
-      { locality_id: 'quan-4', destination_name: 'Bến Nhà Rồng', destination_slug: 'ben-nha-rong', title: 'Sách Ảnh & Mô Hình Bến Nhà Rồng Lưu Niệm', description: 'Ấn phẩm ký sự lịch sử Bến Nhà Rồng — Sài Gòn xưa in màu sắc nét.', price: 240000, duration: 'Ấn phẩm lưu niệm', image: '/images/destinations/ben-nha-rong.jpg', sort_order: 2 },
+      { locality_id: 'quan-4', destination_name: 'Phố ẩm thực Vĩnh Khánh', destination_slug: 'pho-vinh-khanh', title: 'Food Tour Đêm Phố Ốc Vĩnh Khánh (5 Món Đỉnh)', description: 'Trải nghiệm 5 quán ốc - hải sản nổi tiếng nhất Quận 4 cùng thổ địa sành ăn.', price: 320000, duration: '2.5 giờ tối', image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=700&q=80', sort_order: 1 },
+      { locality_id: 'quan-4', destination_name: 'Bến Nhà Rồng', destination_slug: 'ben-nha-rong', title: 'Sách Ảnh & Mô Hình Bến Nhà Rồng Lưu Niệm', description: 'Ấn phẩm ký sự lịch sử Bến Nhà Rồng - Sài Gòn xưa in màu sắc nét.', price: 240000, duration: 'Ấn phẩm lưu niệm', image: '/images/destinations/ben-nha-rong.jpg', sort_order: 2 },
       { locality_id: 'quan-4', destination_name: 'Phố ẩm thực Vĩnh Khánh', destination_slug: 'pho-vinh-khanh', title: 'Muối Ớt Xanh & Sốt Chấm Hải Sản Gia Truyền Q4', description: 'Công thức nước chấm đặc trưng tạo nên thương hiệu phố ẩm thực Vĩnh Khánh.', price: 75000, duration: 'Combo 2 chai', image: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=700&q=80', sort_order: 3 },
       { locality_id: 'quan-4', destination_name: 'Cầu Mống', destination_slug: 'cau-mong', title: 'Vé Waterbus Sông Sài Gòn & Ngắm Hoàng Hôn Cầu Mống', description: 'Trải nghiệm du ngoạn sông Sài Gòn kết thúc bằng check-in Cầu Mống lên đèn.', price: 150000, duration: '2 giờ chiều', image: 'https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=700&q=80', sort_order: 4 },
 
       { locality_id: 'thu-duc', destination_name: 'Bảo tàng Áo Dài', destination_slug: 'bao-tang-ao-dai', title: 'Thuê Áo Dài Truyền Thống & Chụp Ảnh Vườn Sen', description: 'Trọn bộ áo dài lụa thiết kế kèm phụ kiện nón lá trong khuôn viên Bảo tàng Áo Dài.', price: 220000, duration: 'Cả buổi', image: 'https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=700&q=80', sort_order: 1 },
       { locality_id: 'thu-duc', destination_name: 'Bảo tàng Áo Dài', destination_slug: 'bao-tang-ao-dai', title: 'Khăn Lụa Vẽ Hoa Sen Thủ Công TP. Thủ Đức', description: 'Lụa tơ tằm mềm mịn vẽ tay họa tiết sen, phù hợp làm quà tặng ngoại giao.', price: 480000, duration: 'Hộp quà cao cấp', image: 'https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?auto=format&fit=crop&w=700&q=80', sort_order: 2 },
-      { locality_id: 'thu-duc', destination_name: 'Khu du lịch Suối Tiên', destination_slug: 'suoi-tien', title: 'Combo Vé Trọn Gói Công Viên & Suối Tiên Farm', description: 'Vào cổng, tham quan vườn nho mẫu đơn – sung Mỹ hái tại vườn và Biển Tiên Đồng.', price: 360000, duration: '1 ngày', image: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=700&q=80', sort_order: 3 },
+      { locality_id: 'thu-duc', destination_name: 'Khu du lịch Suối Tiên', destination_slug: 'suoi-tien', title: 'Combo Vé Trọn Gói Công Viên & Suối Tiên Farm', description: 'Vào cổng, tham quan vườn nho mẫu đơn - sung Mỹ hái tại vườn và Biển Tiên Đồng.', price: 360000, duration: '1 ngày', image: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=700&q=80', sort_order: 3 },
       { locality_id: 'thu-duc', destination_name: 'Công viên Bờ sông Thủ Thiêm', destination_slug: 'bo-song-thu-thiem', title: 'Trà Sen & Bánh Mứt Thủ Công Ven Sông', description: 'Thưởng trà chiều phong vị Việt nhìn ngắm toàn cảnh thành phố bên bờ Thủ Thiêm.', price: 165000, duration: 'Set 2 khách', image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=700&q=80', sort_order: 4 },
     ];
     const sStmt = db.prepare(`INSERT INTO locality_shops (id, locality_id, destination_name, destination_slug, title, description, price, duration, image, sort_order, is_active) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)`);
@@ -493,12 +493,12 @@ function seedShopsAndEvents() {
       { locality_id: 'quan-1', title: 'Triển Lãm Ký Ức Sài Gòn 300 Năm tại Dinh Độc Lập', description: 'Trưng bày bộ ảnh tư liệu quý và tour thuyết minh đặc biệt về kiến trúc đô thị di sản trung tâm Sài Gòn.', image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Independence_Palace_or_Reunification_Palace_(12110973526).jpg?width=900', location: 'Dinh Độc Lập, Quận 1', event_date: '2026-12-28T08:30:00', is_featured: 0, sort_order: 2 },
       { locality_id: 'quan-1', title: 'Ngày Hội Cà Phê & Thủ Công Mỹ Nghệ Chợ Bến Thành', description: 'Thưởng thức miễn phí các dòng cà phê rang xay đặc sản và trình diễn nghề thủ công ngay cửa Nam chợ.', image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ch%E1%BB%A3_B%E1%BA%BFn_Th%C3%A0nh,_2015.jpg?width=900', location: 'Chợ Bến Thành, Quận 1', event_date: '2027-01-05T09:00:00', is_featured: 0, sort_order: 3 },
 
-      { locality_id: 'can-gio', title: 'Lễ Hội Nghinh Ông Cần Giờ — Di Sản Văn Hóa Biển', description: 'Lễ hội truyền thống lớn nhất của ngư dân Cần Giờ với đoàn thuyền nghinh Ông ra khơi rực rỡ cờ hoa.', image: '/images/destinations/can-gio.jpg', location: 'Thị trấn Cần Thạnh, Cần Giờ', event_date: '2026-12-24T07:00:00', is_featured: 1, sort_order: 1 },
+      { locality_id: 'can-gio', title: 'Lễ Hội Nghinh Ông Cần Giờ - Di Sản Văn Hóa Biển', description: 'Lễ hội truyền thống lớn nhất của ngư dân Cần Giờ với đoàn thuyền nghinh Ông ra khơi rực rỡ cờ hoa.', image: '/images/destinations/can-gio.jpg', location: 'Thị trấn Cần Thạnh, Cần Giờ', event_date: '2026-12-24T07:00:00', is_featured: 1, sort_order: 1 },
       { locality_id: 'can-gio', title: 'Ngày Hội Du Lịch Sinh Thái Rừng Ngập Mặn & Mật Ong OCOP', description: 'Trải nghiệm chèo xuồng xuyên rừng đước, tham quan trại ong mật thiên nhiên và thưởng thức đặc sản vùng biển.', image: 'https://images.unsplash.com/photo-1476362555312-ab9e108a0b7e?auto=format&fit=crop&w=900&q=80', location: 'KDL Sinh thái Vàm Sát, Cần Giờ', event_date: '2027-01-03T08:00:00', is_featured: 0, sort_order: 2 },
       { locality_id: 'can-gio', title: 'Đêm Acoustic & Ẩm Thực Hải Sản Biển 30/4', description: 'Không gian âm nhạc bên bờ biển gió lộng kết hợp các gian hàng hải sản tươi sống của ngư dân.', image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80', location: 'Bãi biển 30/4, Cần Giờ', event_date: '2027-01-12T17:30:00', is_featured: 0, sort_order: 3 },
 
       { locality_id: 'cu-chi', title: 'Ngày Hội Về Nguồn Đất Thép & Trình Diễn Bếp Hoàng Cầm', description: 'Hành trình trải nghiệm lịch sử đặc biệt tại khu di tích Địa đạo Củ Chi kết hợp giao lưu văn nghệ truyền thống.', image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Cu_Chi_Tunnel_Entry_(1).jpg?width=900', location: 'Địa đạo Bến Dược, Củ Chi', event_date: '2026-12-22T08:00:00', is_featured: 1, sort_order: 1 },
-      { locality_id: 'cu-chi', title: 'Liên Hoan Làng Nghề Bánh Tráng Phú Hòa Đông', description: 'Cuộc thi tráng bánh tráng nhanh — mỏng — đều cùng gian hàng 100+ đặc sản OCOP vùng ngoại thành.', image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=900&q=80', location: 'Xã Phú Hòa Đông, Củ Chi', event_date: '2027-01-04T07:30:00', is_featured: 0, sort_order: 2 },
+      { locality_id: 'cu-chi', title: 'Liên Hoan Làng Nghề Bánh Tráng Phú Hòa Đông', description: 'Cuộc thi tráng bánh tráng nhanh - mỏng - đều cùng gian hàng 100+ đặc sản OCOP vùng ngoại thành.', image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=900&q=80', location: 'Xã Phú Hòa Đông, Củ Chi', event_date: '2027-01-04T07:30:00', is_featured: 0, sort_order: 2 },
       { locality_id: 'cu-chi', title: 'Phiên Chợ Nông Sản Xanh & Vườn Lan Củ Chi', description: 'Kết nối du khách tham quan các nông trại sinh thái công nghệ cao và hoa kiểng đặc sắc.', image: 'https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80', location: 'Trung tâm Nông nghiệp Xanh Củ Chi', event_date: '2027-01-15T08:00:00', is_featured: 0, sort_order: 3 },
 
       { locality_id: 'quan-4', title: 'Tuần Lễ Văn Hóa Lịch Sử & Sông Nước Bến Nhà Rồng', description: 'Chuỗi hoạt động triển lãm ảnh tư liệu, biểu diễn đờn ca tài tử và tham quan chuyên đề trên bờ sông Sài Gòn.', image: '/images/destinations/ben-nha-rong.jpg', location: 'Bến Nhà Rồng, Quận 4', event_date: '2026-12-21T08:30:00', is_featured: 1, sort_order: 1 },
@@ -523,7 +523,7 @@ function migrateMicrositeAssets() {
       ['https://commons.wikimedia.org/wiki/Special:FilePath/Ch%E1%BB%A3_B%E1%BA%BFn_Th%C3%A0nh,_2015.jpg?width=900']);
     run(`UPDATE locality_posters SET image_url = ?, title = ? WHERE locality_id = 'quan-1' AND image_url LIKE '%photo-1555921015%'`,
       ['https://commons.wikimedia.org/wiki/Special:FilePath/Independence_Palace_or_Reunification_Palace_(12110973526).jpg?width=1200', 'Di sản kiến trúc & Lịch sử Sài Gòn']);
-    run(`UPDATE locality_spots SET highlight = 'Điểm dừng chân văn hóa – trải nghiệm đặc sắc không thể bỏ qua tại địa phương.' WHERE highlight IS NULL OR highlight = ''`);
+    run(`UPDATE locality_spots SET highlight = 'Điểm dừng chân văn hóa - trải nghiệm đặc sắc không thể bỏ qua tại địa phương.' WHERE highlight IS NULL OR highlight = ''`);
     run(`UPDATE locality_spots SET short_desc = description WHERE short_desc IS NULL OR short_desc = ''`);
   } catch (e) { /* ignore */ }
 }
@@ -1184,6 +1184,32 @@ function getLocalityRecommendedShopsAndSpots(localityId) {
   return { shops, spots };
 }
 
+function normalizeMicrositeShortDashes() {
+  const tables = [
+    'locality_spots',
+    'locality_posters',
+    'locality_shops',
+    'locality_events',
+    'locality_journeys',
+    'city_itineraries',
+    'locality_reviews'
+  ];
+  const skipCols = new Set(['id', 'slug', 'locality_id', 'spot_id', 'password_hash', 'created_at', 'updated_at']);
+  for (const tbl of tables) {
+    try {
+      const cols = db.prepare(`PRAGMA table_info(${tbl})`).all();
+      for (const col of cols) {
+        if (!col || !col.name || skipCols.has(col.name)) continue;
+        const type = String(col.type || '').toUpperCase();
+        if (!type.includes('TEXT')) continue;
+        db.prepare(
+          `UPDATE ${tbl} SET "${col.name}" = REPLACE(REPLACE("${col.name}", ?, '-'), ?, '-') WHERE "${col.name}" LIKE ? OR "${col.name}" LIKE ?`
+        ).run('\u2014', '\u2013', '%\u2014%', '%\u2013%');
+      }
+    } catch (_) {}
+  }
+}
+
 // ─── Init ─────────────────────────────────────────────────────────
 initMicrositeSchema();
 migrateColumns();
@@ -1191,6 +1217,7 @@ seedBaseMicrositeData();
 seedShopsAndEvents();
 migrateMicrositeAssets();
 seedRoleAccounts();
+normalizeMicrositeShortDashes();
 
 module.exports = {
   getLocalityBySlug,

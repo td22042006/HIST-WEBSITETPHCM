@@ -1,5 +1,5 @@
 /**
- * pwa.js — LECO-LINK TP.HCM Progressive Web App Registration & Smart Install Prompt
+ * pwa.js - LECO-LINK TP.HCM Progressive Web App Registration & Smart Install Prompt
  */
 (function () {
   'use strict';
