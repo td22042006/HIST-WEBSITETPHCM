@@ -20,24 +20,28 @@
         <button type="button" class="lang-pill" data-lang="en">EN</button>
       </div>
       <% if (typeof currentUser !== 'undefined' && currentUser && currentUser.role === 'merchant' && currentUser.locality_id) { %>
-        <a href="/dia-phuong/<%= currentUser.locality_id %>/merchant" class="btn btn-primary btn-nav-cta" title="Kênh Chủ Bán Hàng: <%= currentUser.full_name %>">
+        <a href="/dia-phuong/<%= currentUser.locality_id %>/merchant" class="btn-nav-ghost" title="Kênh Chủ Bán Hàng: <%= currentUser.full_name %>">
           <i class="fa-solid fa-store"></i> Kênh Bán Hàng
         </a>
         <a href="/dang-xuat" class="admin-nav-link" title="Đăng xuất (<%= currentUser.full_name %>)" aria-label="Đăng xuất">
           <i class="fa-solid fa-right-from-bracket"></i>
         </a>
       <% } else if (typeof currentVisitor !== 'undefined' && currentVisitor) { %>
-        <a href="/dia-phuong" class="btn btn-primary btn-nav-cta" title="Đã đăng nhập: <%= currentVisitor.full_name %>">
+        <a href="/dia-phuong" class="btn-nav-ghost" title="Đã đăng nhập: <%= currentVisitor.full_name %>">
           <i class="fa-solid fa-user-check"></i> <%= (currentVisitor.full_name || 'Du khách').split(' ').pop() %>
         </a>
         <a href="/dang-xuat" class="admin-nav-link" title="Đăng xuất (<%= currentVisitor.full_name %>)" aria-label="Đăng xuất">
           <i class="fa-solid fa-right-from-bracket"></i>
         </a>
       <% } else { %>
-        <a href="/dang-nhap" class="btn btn-primary btn-nav-cta">
-          <i class="fa-solid fa-user"></i> Đăng Nhập
+        <a href="/dang-nhap" class="btn-nav-ghost">
+          Đăng Nhập
         </a>
       <% } %>
+      <a href="<%= page === 'home' ? '#dia-phuong' : '/#dia-phuong' %>" class="btn btn-nav-cta btn-nav-navy btn-shimmer">
+        <span>Khám phá hành trình ngay</span>
+        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      </a>
       <a href="/admin" class="admin-nav-link" title="Trang Quản trị & Kênh Bán Hàng" aria-label="Trang Quản trị">
         <i class="fa-solid fa-sliders"></i>
       </a>

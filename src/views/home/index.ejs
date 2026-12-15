@@ -7,10 +7,9 @@
   const defaultLoc = localities[0] || {};
   const heroBg = s.hero_bg_image || '/images/hero/hcmc-skyline.jpg';
   const heroVideoUrl = (s.hero_video_url || '').trim();
-  const heroVideoPoster = (s.hero_video_poster || s.mosaic_4_image || '/images/destinations/can-gio.jpg').trim();
-  const bentoPhoto = s.mosaic_4_image || s.mosaic_1_image || s.city_photo_image || '/images/destinations/can-gio.jpg';
+  const heroVideoPoster = (s.hero_video_poster || heroBg).trim();
+  const bentoPhoto = s.mosaic_4_image || '/images/destinations/can-gio.jpg';
 
-  // Detect YouTube URL if admin pasted a YouTube link
   let youtubeEmbedUrl = '';
   if (heroVideoUrl) {
     const ytMatch = heroVideoUrl.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
@@ -21,192 +20,169 @@
   }
 %>
 
-<main id="main-content" class="ed-main">
+<main id="main-content" class="yc-main">
 
   <!-- ============================================================
-       SECTION 1: HERO — KHUNG ĐÈ CHIA 2 (2/3 THÔNG TIN + 1/3 VIDEO)
+       SECTION 2: HERO — KHỐI ẢNH/VIDEO LỚN BO GÓC 28PX (ẢNH 1)
        ============================================================ -->
-  <section class="ed-hero ed-hero--split" id="hero" aria-label="LECO-LINK: Local Ecosystem Link TP.HCM">
-    <div class="ed-hero-media" aria-hidden="true">
-      <div class="ed-hero-bg" id="ed-hero-bg" style="background-image: url('<%= heroBg %>');"></div>
-      <div class="ed-hero-scrim ed-hero-scrim--split"></div>
-    </div>
-
-    <div class="container ed-hero-split-wrap">
-      <div class="ed-hero-frame" data-reveal>
-
-        <!-- LEFT 2/3 PANEL: THÔNG TIN, TÌM KIẾM & 3 THẺ SỐ LIỆU -->
-        <div class="ed-hero-left-panel">
-          <div class="ed-hero-left-top">
-            <h1 class="ed-split-title ed-split-title--clean" data-i18n="heroHeadlineClean">
-              Hệ sinh thái kết nối <span class="ed-accent-text">du lịch và thương mại OCOP</span> địa phương tại Thành phố Hồ Chí Minh
-            </h1>
-
-            <div class="ed-split-cta-row">
-              <a href="#dia-phuong" class="ed-btn-dark btn-shimmer">
-                <span data-i18n="heroCtaPrimary">Khám phá hành trình ngay</span>
-                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-              </a>
-              <a href="/ocop" class="ed-btn-soft-pill">
-                <i class="fa-solid fa-award" aria-hidden="true"></i>
-                <span>Đặc sản OCOP 4–5★</span>
-              </a>
-            </div>
-
-            <!-- Inline Modern Search Dock -->
-            <form class="ed-split-search" id="hero-search-form" role="search" aria-label="Tìm kiếm điểm đến và sản phẩm OCOP">
-              <div class="ed-ss-cell">
-                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-                <input id="search-destination" name="destination" type="text" placeholder="Quận 1, Cần Giờ, Củ Chi, mật ong OCOP..." />
-              </div>
-              <div class="ed-ss-divider" aria-hidden="true"></div>
-              <div class="ed-ss-cell ed-ss-cell--sm">
-                <select id="search-type" name="type" aria-label="Chuyên mục">
-                  <option value="all">Tất cả</option>
-                  <option value="locality">Địa phương</option>
-                  <option value="ocop">OCOP</option>
-                </select>
-              </div>
-              <div class="ed-ss-divider" aria-hidden="true"></div>
-              <div class="ed-ss-cell ed-ss-cell--sm">
-                <select id="search-duration" name="duration" aria-label="Thời lượng">
-                  <option value="">Linh hoạt</option>
-                  <option value="half">Nửa ngày</option>
-                  <option value="full">1 ngày</option>
-                  <option value="weekend">Cuối tuần</option>
-                </select>
-              </div>
-              <button type="submit" class="ed-ss-btn btn-shimmer">
-                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-                <span data-i18n="searchBtn">Tìm</span>
-              </button>
-            </form>
-          </div>
-
-          <!-- 3 Mini Highlight Cards with Avatar Thumbnails (inspired by Reference #2) -->
-          <div class="ed-hero-mini-stats">
-            <a href="/dia-phuong" class="ed-mini-stat-card">
-              <img class="ed-mini-avatar" src="<%= s.mosaic_1_image || '/images/hero/hcmc-skyline.jpg' %>" alt="Quận huyện TP.HCM" />
-              <strong data-count-raw="<%= s.hero_metric_1_num || '22' %>"><%= s.hero_metric_1_num || '22' %></strong>
-              <span><%= s.hero_metric_1_label || 'Quận/Huyện & Thủ Đức' %></span>
-            </a>
-            <a href="/ocop" class="ed-mini-stat-card">
-              <img class="ed-mini-avatar" src="<%= (ocopProducts[0] && ocopProducts[0].image) || '/images/destinations/ben-nha-rong.jpg' %>" alt="Sản phẩm OCOP" />
-              <strong data-count-raw="<%= s.hero_metric_2_num || '120+' %>"><%= s.hero_metric_2_num || '120+' %></strong>
-              <span><%= s.hero_metric_2_label || 'Sản phẩm OCOP 4–5★' %></span>
-            </a>
-            <a href="/ban-do" class="ed-mini-stat-card">
-              <img class="ed-mini-avatar" src="<%= s.mosaic_4_image || '/images/destinations/can-gio.jpg' %>" alt="Điểm văn hóa sinh thái" />
-              <strong data-count-raw="<%= s.hero_metric_3_num || '500+' %>"><%= s.hero_metric_3_num || '500+' %></strong>
-              <span><%= s.hero_metric_3_label || 'Điểm văn hóa – sinh thái' %></span>
-            </a>
-          </div>
-        </div>
-
-        <!-- RIGHT 1/3 PANEL: VIDEO HERO TỪ TRANG QUẢN TRỊ -->
-        <div class="ed-hero-video-panel">
-          <div class="ed-video-top-pills">
-            <a href="/gioi-thieu" class="ed-v-pill">
-              <i class="fa-solid fa-sparkles" aria-hidden="true"></i> Khám phá TP.HCM
-            </a>
-            <a href="/ocop" class="ed-v-pill ed-v-pill--solid">
-              <i class="fa-solid fa-award" aria-hidden="true"></i> Du lịch &amp; OCOP
-            </a>
-          </div>
-
+  <section class="yc-hero-section ed-hero" id="hero" aria-label="LECO-LINK: Local Ecosystem Link TP.HCM">
+    <div class="container yc-container">
+      <div class="yc-hero-card" data-reveal>
+        <div class="yc-hero-media" aria-hidden="true">
           <% if (youtubeEmbedUrl) { %>
-            <iframe class="ed-hero-video-iframe"
+            <iframe class="yc-hero-video-iframe"
                     src="<%= youtubeEmbedUrl %>"
                     title="Video giới thiệu LECO-LINK TP.HCM"
                     allow="autoplay; encrypted-media; picture-in-picture"
                     allowfullscreen></iframe>
           <% } else if (heroVideoUrl) { %>
             <video id="ed-hero-video"
-                   class="ed-hero-video-el"
-                   autoplay
-                   muted
-                   loop
-                   playsinline
+                   class="yc-hero-video-el"
+                   autoplay muted loop playsinline
                    poster="<%= heroVideoPoster %>">
               <source src="<%= heroVideoUrl %>" type="video/mp4" />
             </video>
-            <div class="ed-video-controls">
-              <button type="button" class="ed-vc-btn" id="ed-video-play-btn" aria-label="Tạm dừng hoặc phát video">
-                <i class="fa-solid fa-pause"></i>
-              </button>
-              <button type="button" class="ed-vc-btn" id="ed-video-mute-btn" aria-label="Bật hoặc tắt âm thanh">
-                <i class="fa-solid fa-volume-xmark"></i>
-              </button>
-            </div>
           <% } else { %>
-            <img class="ed-hero-video-poster"
-                 src="<%= heroVideoPoster %>"
-                 alt="Khám phá Du lịch & OCOP TP.HCM"
-                 onerror="this.onerror=null;this.src='/images/hero/hcmc-skyline.jpg';" />
+            <div class="yc-hero-bg-img" id="ed-hero-bg" style="background-image: url('<%= heroBg %>');"></div>
           <% } %>
+          <div class="yc-hero-scrim"></div>
+        </div>
 
-          <div class="ed-video-scrim" aria-hidden="true"></div>
+        <div class="yc-hero-center">
+          <h1 class="yc-hero-title" data-i18n="heroHeadlineClean">
+            Hệ sinh thái kết nối du lịch và thương mại OCOP địa phương tại Thành phố Hồ Chí Minh
+          </h1>
 
-          <div class="ed-video-bottom-caption">
-            <span class="ed-video-live-tag">
-              <i class="fa-solid fa-clapperboard" aria-hidden="true"></i>
-              <%= heroVideoUrl ? 'VIDEO GIỚI THIỆU' : 'THƯỚC PHIM TP.HCM' %>
-            </span>
-            <strong>Sài Gòn — Nơi Di Sản Gặp Tương Lai</strong>
+          <div class="yc-hero-actions">
+            <a href="#dia-phuong" class="yc-btn-navy btn-shimmer">
+              <span data-i18n="heroCtaPrimary">Khám phá hành trình ngay</span>
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+            <a href="/ocop" class="yc-btn-outline-white">
+              <i class="fa-solid fa-award" aria-hidden="true"></i>
+              <span>Đặc sản OCOP 4–5★</span>
+            </a>
           </div>
         </div>
 
+        <!-- Bottom-left avatar support cluster (exact Reference #1 detail) -->
+        <button type="button" class="yc-hero-support-cluster" onclick="window.openLecoSupport && window.openLecoSupport()" aria-label="Mở hộp hỗ trợ du khách 24/7">
+          <span class="yc-avatar-stack" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=96&q=75" alt="" loading="lazy" />
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=96&q=75" alt="" loading="lazy" />
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=96&q=75" alt="" loading="lazy" />
+          </span>
+          <span class="yc-hero-support-text">
+            <strong>Hỗ trợ du khách 24/7</strong>
+            <small>Tư vấn lịch trình &amp; OCOP ngay</small>
+          </span>
+        </button>
+
+        <% if (heroVideoUrl && !youtubeEmbedUrl) { %>
+          <div class="yc-hero-video-controls">
+            <button type="button" class="ed-vc-btn" id="ed-video-play-btn" aria-label="Tạm dừng hoặc phát video">
+              <i class="fa-solid fa-pause"></i>
+            </button>
+            <button type="button" class="ed-vc-btn" id="ed-video-mute-btn" aria-label="Bật hoặc tắt âm thanh">
+              <i class="fa-solid fa-volume-xmark"></i>
+            </button>
+          </div>
+        <% } %>
+      </div>
+
+      <!-- Compact Search Bar directly below Hero -->
+      <form class="yc-search-dock" id="hero-search-form" role="search" aria-label="Tìm kiếm điểm đến và sản phẩm OCOP" data-reveal style="--reveal-delay: 80ms;">
+        <div class="yc-search-tabs" role="tablist" aria-label="Chuyên mục tìm kiếm">
+          <button type="button" class="yc-search-tab active" data-search-tab="all" role="tab" aria-selected="true">Tất cả</button>
+          <button type="button" class="yc-search-tab" data-search-tab="locality" role="tab" aria-selected="false">Địa phương</button>
+          <button type="button" class="yc-search-tab" data-search-tab="ocop" role="tab" aria-selected="false">OCOP</button>
+        </div>
+        <select id="search-type" name="type" class="sr-only" aria-hidden="true" tabindex="-1">
+          <option value="all" selected>Tất cả</option>
+          <option value="locality">Địa phương</option>
+          <option value="ocop">OCOP</option>
+        </select>
+
+        <div class="yc-search-input-wrap">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input id="search-destination" name="destination" type="text" placeholder="Tìm Quận 1, Cần Giờ, Củ Chi, mật ong OCOP..." />
+        </div>
+
+        <div class="yc-search-select-wrap">
+          <i class="fa-regular fa-clock" aria-hidden="true"></i>
+          <select id="search-duration" name="duration" aria-label="Bộ lọc thời gian">
+            <option value="">Linh hoạt</option>
+            <option value="half">Nửa ngày</option>
+            <option value="full">1 ngày</option>
+            <option value="weekend">Cuối tuần</option>
+          </select>
+        </div>
+
+        <button type="submit" class="yc-search-submit btn-shimmer">
+          <span data-i18n="searchBtn">Tìm</span>
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 3: BENTO 3 Ô (GIỐNG HÀNG 3 Ô Ở ẢNH 1)
+       ============================================================ -->
+  <section class="yc-section yc-bento-section" id="ve-leco-link" aria-labelledby="bento-heading">
+    <div class="container yc-container">
+      <div class="yc-bento-header" data-reveal>
+        <span class="yc-badge-pill">VỀ LECO-LINK TP.HCM</span>
+        <h2 id="bento-heading" class="yc-bento-lead">
+          TP. Hồ Chí Minh không chỉ là một điểm đến — đó là một <span>hành trình sống động.</span>
+        </h2>
+      </div>
+
+      <div class="yc-bento-3 ed-bento-grid">
+        <!-- Ô 1: Navy đậm -->
+        <article class="yc-bento-card yc-bento-card--navy ed-tilt-card" data-reveal style="--reveal-delay: 50ms;">
+          <div class="yc-bento-icon-box" aria-hidden="true">
+            <i class="fa-solid fa-map-location-dot"></i>
+          </div>
+          <div class="yc-bento-body">
+            <strong class="yc-bento-num" data-count-raw="<%= s.hero_metric_1_num || '22' %>"><%= s.hero_metric_1_num || '22' %></strong>
+            <h3><%= s.hero_metric_1_label || 'Quận/Huyện & Thủ Đức' %></h3>
+            <p>Kết nối trọn vẹn từ trung tâm đô thị đến vùng sinh thái ngoại thành.</p>
+          </div>
+        </article>
+
+        <!-- Ô 2: Ảnh nền Cần Giờ + overlay xanh -->
+        <article class="yc-bento-card yc-bento-card--photo ed-tilt-card" data-reveal style="--reveal-delay: 120ms;">
+          <img src="<%= bentoPhoto %>" alt="Rừng ngập mặn Cần Giờ — Điểm văn hóa sinh thái TP.HCM" loading="lazy"
+               onerror="this.onerror=null;this.src='/images/hero/hcmc-skyline.jpg';" />
+          <div class="yc-bento-photo-overlay" aria-hidden="true"></div>
+          <div class="yc-bento-body yc-bento-body--over">
+            <strong class="yc-bento-num" data-count-raw="<%= s.hero_metric_3_num || '500+' %>"><%= s.hero_metric_3_num || '500+' %></strong>
+            <h3><%= s.hero_metric_3_label || 'Điểm văn hóa – sinh thái' %></h3>
+            <p>Được kiểm duyệt chính thống cùng các quận/huyện, làng nghề và HTX.</p>
+          </div>
+        </article>
+
+        <!-- Ô 3: Nền sáng xám nhạt, số rất lớn -->
+        <article class="yc-bento-card yc-bento-card--light ed-tilt-card" data-reveal style="--reveal-delay: 190ms;">
+          <div class="yc-bento-body">
+            <strong class="yc-bento-num yc-bento-num--giant" data-count-raw="<%= s.hero_metric_2_num || '120+' %>"><%= s.hero_metric_2_num || '120+' %></strong>
+            <h3><%= s.hero_metric_2_label || 'Sản phẩm OCOP 4–5★' %></h3>
+            <p>Đặc sản bản địa đạt chuẩn chất lượng, truy xuất nguồn gốc minh bạch.</p>
+          </div>
+          <div class="yc-bento-corner-icon" aria-hidden="true">
+            <i class="fa-solid fa-award"></i>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- Subtle Marquee Ticker -->
-  <div class="leco-marquee-bar" aria-label="LECO-LINK: Local Ecosystem Link — Tourism — OCOP — Ho Chi Minh City">
-    <div class="leco-marquee-track">
-      <div class="leco-marquee-group">
-        <span>LECO-LINK: LOCAL ECOSYSTEM LINK</span>
-        <span class="leco-marquee-star" aria-hidden="true">✦</span>
-        <span>TOURISM</span>
-        <span class="leco-marquee-star" aria-hidden="true">✦</span>
-        <span>OCOP 4–5★</span>
-        <span class="leco-marquee-star" aria-hidden="true">✦</span>
-        <span>HO CHI MINH CITY</span>
-        <span class="leco-marquee-star" aria-hidden="true">✦</span>
-        <span>LECO-LINK: LOCAL ECOSYSTEM LINK</span>
-        <span class="leco-marquee-star" aria-hidden="true">✦</span>
-        <span>TOURISM</span>
-        <span class="leco-marquee-star" aria-hidden="true">✦</span>
-        <span>OCOP 4–5★</span>
-        <span class="leco-marquee-star" aria-hidden="true">✦</span>
-        <span>HO CHI MINH CITY</span>
-        <span class="leco-marquee-star" aria-hidden="true">✦</span>
-      </div>
-      <div class="leco-marquee-group" aria-hidden="true">
-        <span>LECO-LINK: LOCAL ECOSYSTEM LINK</span>
-        <span class="leco-marquee-star">✦</span>
-        <span>TOURISM</span>
-        <span class="leco-marquee-star">✦</span>
-        <span>OCOP 4–5★</span>
-        <span class="leco-marquee-star">✦</span>
-        <span>HO CHI MINH CITY</span>
-        <span class="leco-marquee-star">✦</span>
-        <span>LECO-LINK: LOCAL ECOSYSTEM LINK</span>
-        <span class="leco-marquee-star">✦</span>
-        <span>TOURISM</span>
-        <span class="leco-marquee-star">✦</span>
-        <span>OCOP 4–5★</span>
-        <span class="leco-marquee-star">✦</span>
-        <span>HO CHI MINH CITY</span>
-        <span class="leco-marquee-star">✦</span>
-      </div>
-    </div>
-  </div>
-
   <!-- ============================================================
-       SECTION 2: 3D INTERACTIVE COVERFLOW + MOTION BACKGROUND
+       SECTION 4: GIỮ NGUYÊN THEO ẢNH 2 — CAROUSEL COVERFLOW 3D
        ============================================================ -->
   <section class="ed-section ed-coverflow-section" id="dia-phuong" aria-labelledby="dest-heading">
-    <!-- Animated Motion Background -->
+    <!-- Animated Motion Background (dashed curves + soft rose/gold corners) -->
     <div class="ed-cf-motion-bg" aria-hidden="true">
       <span class="ed-cf-blob ed-cf-blob--1"></span>
       <span class="ed-cf-blob ed-cf-blob--2"></span>
@@ -219,19 +195,19 @@
       <div class="ed-cf-grid-dots"></div>
     </div>
 
-    <div class="container" style="position:relative;z-index:2;">
+    <div class="container yc-container" style="position:relative;z-index:2;">
       <div class="ed-center-head ed-center-head--compact" data-reveal>
-        <span class="ed-eyebrow-pill ed-eyebrow-pill--white">HÀNH TRÌNH CỦA BẠN</span>
+        <span class="yc-badge-pill">HÀNH TRÌNH CỦA BẠN</span>
         <h2 class="ed-display-title ed-display-title--compact" id="dest-heading">
           <span data-i18n="destTitleLead">Khám Phá</span>
-          <span class="ed-accent-text" data-i18n="destTitleItalic">Những Địa Phương</span>
+          <span class="yc-crimson-text" data-i18n="destTitleItalic">Những Địa Phương</span><br />
           <span data-i18n="destTitleTail">Nổi Bật Nhất TP.HCM</span>
         </h2>
       </div>
     </div>
 
-    <div class="ed-coverflow-stage" id="ed-coverflow-stage" data-reveal style="--reveal-delay: 80ms;">
-      <div class="ed-coverflow-track" id="ed-coverflow-track" role="region" aria-label="Bộ sưu tập 3D các địa phương du lịch TP.HCM">
+    <div class="ed-coverflow-stage" id="ed-coverflow-stage" data-default-slug="quan-4" data-reveal style="--reveal-delay: 80ms;">
+      <div class="ed-coverflow-track" id="ed-coverflow-track" role="region" aria-label="Carousel 3D các địa phương nổi bật TP.HCM">
         <% localities.forEach((item, idx) => {
              const locHref = item.external_url ? item.external_url : ('/dia-phuong/' + item.id + '/');
              const isExternal = Boolean(item.external_url);
@@ -274,13 +250,13 @@
       </div>
     </div>
 
-    <div class="container">
+    <div class="container yc-container" style="position:relative;z-index:2;">
       <div class="ed-cf-controls" data-reveal style="--reveal-delay: 120ms;">
         <button type="button" class="ed-cf-arrow" id="cf-prev" aria-label="Xem địa phương trước">
           <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
         </button>
         <a href="/dia-phuong" class="ed-cf-more-link">Xem Tất Cả Địa Phương</a>
-        <button type="button" class="ed-cf-arrow ed-cf-arrow--active" id="cf-next" aria-label="Xem địa phương tiếp theo">
+        <button type="button" class="ed-cf-arrow ed-cf-arrow--navy" id="cf-next" aria-label="Xem địa phương tiếp theo">
           <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
         </button>
       </div>
@@ -289,152 +265,107 @@
   </section>
 
   <!-- ============================================================
-       SECTION 3: VỀ LECO-LINK TP.HCM (SECTION ĐỘC LẬP RIÊNG BIỆT)
+       SECTION 5: CHỌN CÁCH BẠN MUỐN KHÁM PHÁ — 5 THẺ DANH MỤC (ẢNH 1)
        ============================================================ -->
-  <section class="ed-section ed-about-standalone" id="gioi-thieu" aria-labelledby="about-heading">
-    <div class="container">
-      <!-- Split Header -->
-      <div class="ed-split-header" data-reveal>
-        <div class="ed-split-left">
-          <span class="ed-eyebrow-pill ed-eyebrow-pill--white">VỀ LECO-LINK TP.HCM</span>
-        </div>
-        <div class="ed-split-right">
-          <h2 id="about-heading" class="ed-lead-statement">
-            TP. Hồ Chí Minh không chỉ là một điểm đến — đó là một <span class="ed-accent-text">hành trình sống động</span>. Từ di sản đô thị hơn 300 năm đến rừng ngập mặn Cần Giờ và tinh hoa OCOP 4–5 sao, mỗi trải nghiệm đều đưa bạn gần hơn với thiên nhiên, văn hóa và con người bản địa.
-          </h2>
-        </div>
+  <section class="yc-section yc-categories-section" id="kham-pha-nhanh" aria-labelledby="cat-heading">
+    <div class="container yc-container">
+      <div class="yc-section-head-simple" data-reveal>
+        <h2 id="cat-heading" class="yc-section-title-sm">Chọn cách bạn muốn khám phá</h2>
       </div>
 
-      <!-- 3-Card Bento Showcase -->
-      <div class="ed-bento-grid">
-        <!-- Bento Card 1: Midnight Dark Card -->
-        <article class="ed-bento-card ed-bento-card--dark ed-tilt-card" data-reveal style="--reveal-delay: 60ms;">
-          <div class="ed-bento-dark-top">
-            <span class="ed-bento-route-icon" aria-hidden="true">
-              <i class="fa-solid fa-route"></i>
-            </span>
-            <div class="ed-live-switch">
-              <span>HỆ SINH THÁI SỐ</span>
-              <span class="ed-toggle-pill" aria-hidden="true"><span></span></span>
-            </div>
+      <div class="yc-cat-grid-5" data-reveal style="--reveal-delay: 60ms;">
+        <a href="/dia-phuong" class="yc-cat-tile">
+          <div class="yc-cat-visual yc-cat-visual--red">
+            <i class="fa-solid fa-compass" aria-hidden="true"></i>
           </div>
+          <strong>Địa Phương Du Lịch</strong>
+          <span>22 Quận/Huyện &amp; Thủ Đức</span>
+        </a>
 
-          <div class="ed-bento-dark-body">
-            <h3>Hành trình cá nhân hóa</h3>
-            <p>
-              Khám phá theo nhịp điệu riêng của bạn — quét QR Check-in tích điểm Hộ chiếu Du khách, mua sắm đặc sản trực tiếp từ HTX &amp; hộ kinh doanh chuẩn OCOP tại 22 quận/huyện.
-            </p>
+        <a href="/ocop" class="yc-cat-tile">
+          <div class="yc-cat-visual yc-cat-visual--gold">
+            <i class="fa-solid fa-award" aria-hidden="true"></i>
           </div>
+          <strong>Sản Phẩm OCOP</strong>
+          <span>Đặc sản đạt chuẩn 4–5★</span>
+        </a>
 
-          <a href="/dia-phuong" class="ed-bento-dark-btn btn-shimmer">
-            <span>Thiết Kế Hành Trình Riêng</span>
-            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-          </a>
-        </article>
-
-        <!-- Bento Card 2: Full-Bleed Atmospheric Photo Card -->
-        <article class="ed-bento-card ed-bento-card--photo ed-tilt-card" data-reveal style="--reveal-delay: 130ms;">
-          <img src="<%= bentoPhoto %>" alt="Trải nghiệm du lịch sinh thái và văn hóa TP.HCM" loading="lazy"
-               onerror="this.onerror=null;this.src='/images/hero/hcmc-skyline.jpg';" />
-          <div class="ed-bento-photo-scrim" aria-hidden="true"></div>
-          <div class="ed-bento-glass-pill">Dành Riêng Cho Bạn</div>
-          <div class="ed-bento-photo-footer">
-            <strong>Bản Sắc Sài Gòn – TP.HCM</strong>
-            <span>Từ trung tâm di sản đến sinh thái ngoại thành</span>
-            <a href="/ocop" class="ed-photo-mini-link">Khám phá OCOP <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="/ban-do" class="yc-cat-tile">
+          <div class="yc-cat-visual yc-cat-visual--navy">
+            <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>
           </div>
-        </article>
+          <strong>Bản Đồ TP.HCM</strong>
+          <span>Trực quan theo tọa độ thực</span>
+        </a>
 
-        <!-- Bento Card 3: Light Metric + Animated Dot Matrix Card -->
-        <article class="ed-bento-card ed-bento-card--metrics ed-tilt-card" data-reveal style="--reveal-delay: 200ms;">
-          <div class="ed-metrics-head">
-            <strong class="ed-metrics-big" data-count-target="500" data-count-suffix="+">500+</strong>
-            <span class="ed-metrics-sub">Trải Nghiệm &amp; Sản Phẩm Đặc Trưng</span>
-            <p>Được kiểm duyệt chính thống cùng các quận/huyện, làng nghề và hợp tác xã TP. Hồ Chí Minh.</p>
+        <a href="/tin-tuc" class="yc-cat-tile">
+          <div class="yc-cat-visual yc-cat-visual--green">
+            <i class="fa-solid fa-newspaper" aria-hidden="true"></i>
           </div>
+          <strong>Tin Tức &amp; Cẩm Nang</strong>
+          <span>Nhịp sống &amp; trải nghiệm</span>
+        </a>
 
-          <div class="ed-dot-matrix" data-dot-matrix>
-            <div class="ed-dot-row">
-              <span class="ed-dot-label">Di sản &amp; Văn hóa</span>
-              <div class="ed-dots-track" data-filled="9" data-total="10" style="--dot-active: #922724;"></div>
-              <span class="ed-dot-val">220</span>
-            </div>
-            <div class="ed-dot-row">
-              <span class="ed-dot-label">Đặc sản OCOP</span>
-              <div class="ed-dots-track" data-filled="8" data-total="10" style="--dot-active: #1E5A3E;"></div>
-              <span class="ed-dot-val">120</span>
-            </div>
-            <div class="ed-dot-row">
-              <span class="ed-dot-label">Sinh thái &amp; Làng nghề</span>
-              <div class="ed-dots-track" data-filled="7" data-total="10" style="--dot-active: #2563EB;"></div>
-              <span class="ed-dot-val">160</span>
-            </div>
+        <a href="/danh-gia" class="yc-cat-tile">
+          <div class="yc-cat-visual yc-cat-visual--rose">
+            <i class="fa-solid fa-heart" aria-hidden="true"></i>
           </div>
-        </article>
-      </div>
-
-      <!-- 4-Column Oversized Impact Stats -->
-      <div class="ed-stats-row" data-reveal style="--reveal-delay: 120ms;">
-        <div class="ed-stat-item">
-          <strong class="ed-stat-num" data-count-raw="<%= s.hero_metric_1_num || '22' %>"><%= s.hero_metric_1_num || '22' %></strong>
-          <span class="ed-stat-label"><%= s.hero_metric_1_label || 'Quận/Huyện & Thủ Đức' %></span>
-        </div>
-        <div class="ed-stat-item">
-          <strong class="ed-stat-num" data-count-raw="<%= s.hero_metric_2_num || '120+' %>"><%= s.hero_metric_2_num || '120+' %></strong>
-          <span class="ed-stat-label"><%= s.hero_metric_2_label || 'Sản phẩm OCOP 4–5★' %></span>
-        </div>
-        <div class="ed-stat-item">
-          <strong class="ed-stat-num" data-count-raw="<%= s.hero_metric_3_num || '500+' %>"><%= s.hero_metric_3_num || '500+' %></strong>
-          <span class="ed-stat-label"><%= s.hero_metric_3_label || 'Điểm văn hóa – sinh thái' %></span>
-        </div>
-        <div class="ed-stat-item">
-          <strong class="ed-stat-num">4 Mùa</strong>
-          <span class="ed-stat-label">Lễ hội &amp; Trải nghiệm quanh năm</span>
-        </div>
+          <strong>Cảm Nhận Du Khách</strong>
+          <span>Đánh giá 4.9/5 thực tế</span>
+        </a>
       </div>
     </div>
   </section>
 
   <!-- ============================================================
-       SECTION 4: SẢN PHẨM OCOP TIÊU BIỂU (3 THẺ / HÀNG + ẢNH VUÔNG TO)
+       SECTION 6: SẢN PHẨM OCOP TIÊU BIỂU — LƯỚI 4 CỘT + NÚT TIM (ẢNH 1)
        ============================================================ -->
-  <section class="ed-section ed-ocop-section" id="ocop" aria-labelledby="ocop-heading">
-    <div class="container">
-      <div class="ed-section-bar" data-reveal>
+  <section class="yc-section yc-ocop-section" id="ocop" aria-labelledby="ocop-heading">
+    <div class="container yc-container">
+      <div class="yc-section-bar" data-reveal>
         <div>
-          <span class="ed-eyebrow-pill">TINH HOA ĐẶC SẢN</span>
-          <h2 class="ed-display-title ed-display-title--left" id="ocop-heading">
-            <span data-i18n="ocopTitle">Sản Phẩm</span> <span class="ed-accent-text">OCOP Tiêu Biểu</span>
+          <span class="yc-badge-pill">TINH HOA ĐẶC SẢN</span>
+          <h2 class="yc-section-title" id="ocop-heading">
+            <span data-i18n="ocopTitle">Sản Phẩm</span> <span class="yc-crimson-text">OCOP Tiêu Biểu</span>
           </h2>
-          <p class="section-subtitle" data-i18n="ocopSub">
-            Đặc sản địa phương đạt chuẩn 4–5 sao của Thành phố Hồ Chí Minh, minh bạch nguồn gốc từ HTX &amp; làng nghề.
+          <p class="yc-section-sub" data-i18n="ocopSub">
+            Đặc sản địa phương đạt chuẩn 4–5 sao của TP.HCM, minh bạch nguồn gốc từ HTX &amp; làng nghề.
           </p>
         </div>
-        <a href="/ocop" class="ed-outline-pill">
+        <a href="/ocop" class="yc-link-arrow">
           Xem tất cả OCOP <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
         </a>
       </div>
 
-      <ul class="ed-ocop-grid-3" id="ocop-grid" data-reveal style="--reveal-delay: 80ms;">
-        <% ocopProducts.slice(0, 6).forEach((item) => { %>
+      <ul class="yc-ocop-grid-4" id="ocop-grid" data-reveal style="--reveal-delay: 80ms;">
+        <% ocopProducts.slice(0, 8).forEach((item) => { %>
           <li>
-            <a href="/ocop/<%= item.id %>" class="ed-ocop-card-sq ed-tilt-card" aria-label="Xem chi tiết <%= item.name %>">
-              <div class="ed-ocop-sq-media">
+            <article class="yc-product-card">
+              <a href="/ocop/<%= item.id %>" class="yc-product-media" aria-label="Xem chi tiết <%= item.name %>">
                 <img src="<%= item.image %>" alt="<%= item.name %>" loading="lazy"
                      onerror="this.onerror=null;this.src='<%= item.fallbackImage || '/images/hero/hcmc-skyline.jpg' %>';" />
-                <span class="ed-ocop-sq-badge">
-                  <i class="fa-solid fa-award" aria-hidden="true"></i> <%= item.badge || ('OCOP ' + (item.stars || 5) + '★') %>
+                <span class="yc-product-star-pill">
+                  <i class="fa-solid fa-star" aria-hidden="true"></i> <%= item.badge || ('OCOP ' + (item.stars || 5) + '★') %>
                 </span>
+              </a>
+
+              <div class="yc-product-body">
+                <span class="yc-product-origin"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <%= item.origin %></span>
+                <h3 class="yc-product-title">
+                  <a href="/ocop/<%= item.id %>"><%= item.name %></a>
+                </h3>
+                <p class="yc-product-desc"><%= item.description || 'Đặc sản OCOP chính gốc TP. Hồ Chí Minh, kiểm định chất lượng và truy xuất nguồn gốc rõ ràng.' %></p>
+
+                <div class="yc-product-actions">
+                  <a href="/ocop/<%= item.id %>" class="yc-btn-navy yc-btn-navy--sm btn-shimmer">
+                    Xem chi tiết
+                  </a>
+                  <button type="button" class="yc-heart-btn" data-fav-id="<%= item.id %>" aria-label="Lưu yêu thích <%= item.name %>" aria-pressed="false">
+                    <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                  </button>
+                </div>
               </div>
-              <div class="ed-ocop-sq-body">
-                <span class="ed-ocop-sq-origin"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <%= item.origin %></span>
-                <h3 class="ed-ocop-sq-title"><%= item.name %></h3>
-                <p class="ed-ocop-sq-desc"><%= item.description || 'Đặc sản OCOP chính gốc TP. Hồ Chí Minh, kiểm định chất lượng và truy xuất nguồn gốc rõ ràng.' %></p>
-                <span class="ed-ocop-sq-link">
-                  Xem chi tiết <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                </span>
-              </div>
-            </a>
+            </article>
           </li>
         <% }) %>
       </ul>
@@ -442,18 +373,116 @@
   </section>
 
   <!-- ============================================================
-       SECTION 5: BẢN ĐỒ THỰC TẾ LEAFLET TP.HCM & TOÀN CẢNH
+       SECTION 7: GIỚI THIỆU HỆ SINH THÁI SỐ (2 CỘT + 3 THANH + 4 SỐ LIỆU)
        ============================================================ -->
-  <section class="ed-section ed-map-section" id="ban-do-truc-quan" aria-labelledby="info-heading">
-    <div class="container">
-      <div class="info-panel ed-info-panel" data-reveal>
+  <section class="yc-section yc-eco-section" id="gioi-thieu" aria-labelledby="eco-heading">
+    <div class="container yc-container">
+      <div class="yc-eco-grid">
+        <!-- Left Copy -->
+        <div class="yc-eco-left" data-reveal>
+          <span class="yc-badge-pill">HỆ SINH THÁI SỐ</span>
+          <h2 id="eco-heading" class="yc-section-title">
+            Hành trình <span class="yc-crimson-text">cá nhân hóa</span>
+          </h2>
+          <p class="yc-eco-desc">
+            Khám phá theo nhịp điệu riêng của bạn – quét QR Check-in tích điểm Hộ chiếu Du khách, mua sắm đặc sản trực tiếp từ HTX &amp; hộ kinh doanh chuẩn OCOP tại 22 quận/huyện.
+          </p>
+
+          <div class="yc-eco-cta">
+            <a href="/dia-phuong" class="yc-btn-navy btn-shimmer">
+              <span>Thiết Kế Hành Trình Riêng</span>
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <!-- 3 Metric Progress & Dot Bars -->
+          <div class="yc-eco-bars" data-dot-matrix>
+            <div class="yc-bar-item">
+              <div class="yc-bar-head">
+                <span>Di sản &amp; Văn hóa</span>
+                <strong>220</strong>
+              </div>
+              <div class="ed-dots-track" data-filled="9" data-total="10" style="--dot-active: #922724;"></div>
+            </div>
+            <div class="yc-bar-item">
+              <div class="yc-bar-head">
+                <span>Đặc sản OCOP</span>
+                <strong>120</strong>
+              </div>
+              <div class="ed-dots-track" data-filled="8" data-total="10" style="--dot-active: #1E5A3E;"></div>
+            </div>
+            <div class="yc-bar-item">
+              <div class="yc-bar-head">
+                <span>Sinh thái &amp; Làng nghề</span>
+                <strong>160</strong>
+              </div>
+              <div class="ed-dots-track" data-filled="7" data-total="10" style="--dot-active: #0B1B3A;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Photo + Floating Cards -->
+        <div class="yc-eco-right" data-reveal style="--reveal-delay: 100ms;">
+          <div class="yc-eco-photo-frame">
+            <img src="<%= bentoPhoto %>" alt="Bản Sắc Sài Gòn – TP.HCM từ trung tâm di sản đến sinh thái ngoại thành" loading="lazy"
+                 onerror="this.onerror=null;this.src='/images/hero/hcmc-skyline.jpg';" />
+            <div class="yc-eco-photo-scrim" aria-hidden="true"></div>
+
+            <!-- Floating Top-Right Metric Card -->
+            <div class="yc-eco-float-stat">
+              <strong data-count-target="500" data-count-suffix="+">500+</strong>
+              <span>Trải Nghiệm &amp; Sản Phẩm Đặc Trưng</span>
+            </div>
+
+            <!-- Floating Bottom Glass Card -->
+            <div class="yc-eco-float-glass">
+              <div>
+                <strong>Bản Sắc Sài Gòn – TP.HCM</strong>
+                <p>Từ trung tâm di sản đến sinh thái ngoại thành</p>
+              </div>
+              <a href="/ocop" class="yc-eco-mini-btn">
+                Khám phá OCOP <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Impact Stats Row -->
+      <div class="yc-stats-strip" data-reveal style="--reveal-delay: 120ms;">
+        <div class="yc-stat-box">
+          <strong data-count-raw="<%= s.hero_metric_1_num || '22' %>"><%= s.hero_metric_1_num || '22' %></strong>
+          <span>Quận/Huyện &amp; Thủ Đức</span>
+        </div>
+        <div class="yc-stat-box">
+          <strong data-count-raw="<%= s.hero_metric_2_num || '120+' %>"><%= s.hero_metric_2_num || '120+' %></strong>
+          <span>OCOP 4–5★</span>
+        </div>
+        <div class="yc-stat-box">
+          <strong data-count-raw="<%= s.hero_metric_3_num || '500+' %>"><%= s.hero_metric_3_num || '500+' %></strong>
+          <span>Điểm văn hóa – sinh thái</span>
+        </div>
+        <div class="yc-stat-box">
+          <strong>4 Mùa</strong>
+          <span>Lễ hội &amp; Trải nghiệm</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 8: BẢN ĐỒ SỐ — "KẾT NỐI 22 QUẬN/HUYỆN"
+       ============================================================ -->
+  <section class="yc-section yc-map-section" id="ban-do-truc-quan" aria-labelledby="info-heading">
+    <div class="container yc-container">
+      <div class="info-panel yc-map-panel" data-reveal>
         <div class="info-left">
-          <span class="ed-eyebrow-pill" style="align-self:flex-start;">BẢN ĐỒ SỐ TRỰC QUAN</span>
-          <h2 id="info-heading" class="ed-display-title ed-display-title--left" style="font-size:clamp(1.6rem,2.6vw,2.2rem);margin-bottom:4px;">
-            Kết Nối <span class="ed-accent-text">22 Quận/Huyện</span>
+          <span class="yc-badge-pill" style="align-self:flex-start;">BẢN ĐỒ SỐ TRỰC QUAN</span>
+          <h2 id="info-heading" class="yc-section-title" style="margin-top:10px;margin-bottom:4px;">
+            Kết Nối <span class="yc-crimson-text">22 Quận/Huyện</span>
           </h2>
 
-          <article class="info-item">
+          <article class="info-item yc-feature-card">
             <div class="info-icon info-icon--primary" aria-hidden="true">
               <i class="fa-solid fa-shield-halved"></i>
             </div>
@@ -463,7 +492,7 @@
             </div>
           </article>
 
-          <article class="info-item">
+          <article class="info-item yc-feature-card">
             <div class="info-icon info-icon--green" aria-hidden="true">
               <i class="fa-solid fa-award"></i>
             </div>
@@ -473,7 +502,7 @@
             </div>
           </article>
 
-          <article class="info-item">
+          <article class="info-item yc-feature-card">
             <div class="info-icon info-icon--gold" aria-hidden="true">
               <i class="fa-solid fa-map-location-dot"></i>
             </div>
@@ -486,8 +515,8 @@
 
         <div class="info-right">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-            <a href="/ban-do" class="btn btn-soft">
-              <i class="fa-solid fa-expand"></i> Mở bản đồ toàn trang
+            <a href="/ban-do" class="yc-btn-navy yc-btn-navy--xs">
+              <i class="fa-solid fa-expand" aria-hidden="true"></i> Mở bản đồ toàn trang
             </a>
             <div class="info-view-tabs" role="tablist" aria-label="Chuyển giữa ảnh thành phố và bản đồ">
               <button type="button" class="view-tab-btn active" data-city-tab="photo" role="tab" aria-selected="true">
@@ -499,11 +528,11 @@
             </div>
           </div>
 
-          <div class="info-visual-box">
+          <div class="info-visual-box yc-visual-box">
             <div class="info-view-pane active" data-city-pane="photo">
               <img id="city-skyline-img"
                    src="<%= s.city_photo_image || '/images/hero/hcmc-skyline.jpg' %>"
-                   alt="Toàn cảnh Thành phố Hồ Chí Minh bên dòng sông Sài Gòn" />
+                   alt="Toàn cảnh Thành phố Hồ Chí Minh bên dòng sông Sài Gòn" loading="lazy" />
               <div class="city-photo-caption">
                 <span><i class="fa-solid fa-city" aria-hidden="true"></i> <%= s.city_photo_caption || 'Toàn cảnh TP. Hồ Chí Minh & Sông Sài Gòn' %></span>
                 <strong><%= s.city_photo_badge || '300+ năm lịch sử' %></strong>
@@ -516,14 +545,15 @@
                 <button type="button" class="map-reset-btn" id="map-reset-btn">
                   <i class="fa-solid fa-compress" aria-hidden="true"></i> Toàn cảnh TP.HCM
                 </button>
-                <div class="map-tooltip-bar">
-                  <div>
-                    <strong id="map-pin-title"><%= defaultLoc.pin_title || defaultLoc.name || 'Quận 1 & Trung tâm' %></strong>
-                    <p id="map-pin-desc"><%= defaultLoc.pin_desc || defaultLoc.description || '' %></p>
-                  </div>
-                  <span class="badge-green" id="map-pin-tag"><%= defaultLoc.pin_tag || defaultLoc.category || 'Trung tâm Di sản' %></span>
-                </div>
               </div>
+            </div>
+
+            <div class="yc-map-float-card">
+              <div>
+                <strong id="map-pin-title"><%= defaultLoc.pin_title || 'Quận 1 & Trung tâm' %></strong>
+                <p id="map-pin-desc"><%= defaultLoc.pin_desc || 'Dinh Độc Lập, Nhà thờ Đức Bà, Chợ Bến Thành, Phố đi bộ Nguyễn Huệ.' %></p>
+              </div>
+              <span class="badge-green" id="map-pin-tag"><%= defaultLoc.pin_tag || defaultLoc.category || 'Trung tâm Di sản' %></span>
             </div>
           </div>
         </div>
@@ -532,28 +562,28 @@
   </section>
 
   <!-- ============================================================
-       SECTION 6: TIN TỨC ("Nhịp sống & Trải nghiệm")
+       SECTION 9: TIN TỨC — "NHỊP SỐNG & TRẢI NGHIỆM"
        ============================================================ -->
-  <section class="ed-section ed-news-section" id="tin-tuc" aria-labelledby="news-heading">
-    <div class="container">
-      <div class="ed-section-bar" data-reveal>
+  <section class="yc-section yc-news-section" id="tin-tuc" aria-labelledby="news-heading">
+    <div class="container yc-container">
+      <div class="yc-section-bar" data-reveal>
         <div>
-          <span class="ed-eyebrow-pill"><%= s.news_eyebrow || 'TIN TỨC & CẨM NANG' %></span>
-          <h2 class="ed-display-title ed-display-title--left" id="news-heading" data-i18n="newsTitle">
-            Nhịp Sống &amp; <span class="ed-accent-text">Trải Nghiệm</span>
+          <span class="yc-badge-pill"><%= s.news_eyebrow || 'TIN TỨC & CẨM NANG' %></span>
+          <h2 class="yc-section-title" id="news-heading" data-i18n="newsTitle">
+            Nhịp Sống &amp; <span class="yc-crimson-text">Trải Nghiệm</span>
           </h2>
-          <p class="section-subtitle">
+          <p class="yc-section-sub">
             <%= s.news_subtitle || 'Khám phá Thành phố qua những góc nhìn bản địa, cẩm nang thực tế và câu chuyện du lịch sống động từng khoảnh khắc.' %>
           </p>
         </div>
-        <a href="/tin-tuc" class="ed-outline-pill">
+        <a href="/tin-tuc" class="yc-link-arrow">
           Xem tất cả tin tức <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
         </a>
       </div>
 
-      <div class="news-grid ed-news-grid" id="news-grid" data-reveal style="--reveal-delay: 80ms;">
+      <div class="news-grid yc-news-grid" id="news-grid" data-reveal style="--reveal-delay: 80ms;">
         <% newsArticles.slice(0, 3).forEach((article) => { %>
-          <article class="news-card ed-news-card ed-tilt-card" data-news-id="<%= article.id %>">
+          <article class="news-card yc-news-card" data-news-id="<%= article.id %>">
             <a href="/tin-tuc/<%= article.id %>" class="news-card-media" style="display:block;">
               <img src="<%= article.image || '/images/hero/hcmc-skyline.jpg' %>"
                    alt="<%= article.title %>"
@@ -580,23 +610,23 @@
   </section>
 
   <!-- ============================================================
-       SECTION 7: CẢM NHẬN DU KHÁCH
+       SECTION 10: CẢM NHẬN DU KHÁCH
        ============================================================ -->
-  <section class="ed-section ed-reviews-section" id="cam-nhan" aria-labelledby="reviews-heading">
-    <div class="container">
-      <div class="ed-section-bar" data-reveal>
+  <section class="yc-section yc-reviews-section" id="cam-nhan" aria-labelledby="reviews-heading">
+    <div class="container yc-container">
+      <div class="yc-section-bar" data-reveal>
         <div>
-          <span class="ed-eyebrow-pill">CỘNG ĐỒNG DU KHÁCH</span>
-          <h2 class="ed-display-title ed-display-title--left" id="reviews-heading">
-            <span data-i18n="reviewsTitle">Cảm Nhận</span> <span class="ed-accent-text">Du Khách</span>
+          <span class="yc-badge-pill">CỘNG ĐỒNG DU KHÁCH</span>
+          <h2 class="yc-section-title" id="reviews-heading">
+            <span data-i18n="reviewsTitle">Cảm Nhận</span> <span class="yc-crimson-text">Du Khách</span>
           </h2>
-          <p class="section-subtitle" data-i18n="reviewsSub">
+          <p class="yc-section-sub" data-i18n="reviewsSub">
             Chia sẻ thực tế từ những du khách đã trải nghiệm Thành phố Hồ Chí Minh.
           </p>
         </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <a href="/danh-gia#viet-danh-gia" class="btn btn-primary btn-shimmer">Gửi đánh giá</a>
-          <a href="/danh-gia" class="ed-outline-pill">Xem tất cả <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <a href="/danh-gia#viet-danh-gia" class="yc-btn-navy yc-btn-navy--xs btn-shimmer">Gửi đánh giá</a>
+          <a href="/danh-gia" class="yc-link-arrow">Xem tất cả <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </div>
       </div>
 
@@ -643,25 +673,25 @@
   </section>
 
   <!-- ============================================================
-       SECTION 8: MẠNG LƯỚI HỢP TÁC & ĐỒNG HÀNH (SÁNG NỔI BẬT)
+       SECTION 11: ĐỐI TÁC ĐỒNG HÀNH + CAM KẾT
        ============================================================ -->
   <% const partnersList = Array.isArray(siteData.partners) ? siteData.partners : []; %>
   <% if (partnersList.length > 0) { %>
   <section class="partners-section ed-partners-light" id="doi-tac" aria-labelledby="partners-heading">
-    <div class="container">
+    <div class="container yc-container">
       <div class="ed-partners-top" data-reveal>
         <div>
-          <span class="ed-eyebrow-pill ed-eyebrow-pill--white">
+          <span class="yc-badge-pill">
             <i class="fa-solid fa-handshake" aria-hidden="true"></i> Mạng Lưới Hợp Tác &amp; Đồng Hành
           </span>
-          <h2 class="ed-partners-title-light" id="partners-heading">
-            Đơn Vị Tài Trợ, <span class="ed-accent-text">HTX &amp; Hộ Kinh Doanh</span>
+          <h2 class="yc-section-title" id="partners-heading" style="margin-top:10px;">
+            Đơn Vị Tài Trợ, <span class="yc-crimson-text">HTX &amp; Hộ Kinh Doanh</span>
           </h2>
-          <p class="ed-partners-sub-light">
+          <p class="yc-section-sub">
             Đồng hành cùng các cơ quan xúc tiến du lịch, nhà tài trợ, hợp tác xã và doanh nghiệp OCOP tiêu biểu kiến tạo hệ sinh thái số LECO-LINK TP.HCM.
           </p>
         </div>
-        <a href="/dang-nhap?tab=register" class="ed-btn-dark btn-shimmer">
+        <a href="/dang-nhap?tab=register" class="yc-btn-navy btn-shimmer">
           <i class="fa-solid fa-store" aria-hidden="true"></i>
           <span>Đăng ký Đối tác / HTX</span>
           <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
@@ -695,6 +725,16 @@
             </a>
           <% }) %>
         <% } %>
+      </div>
+    </div>
+
+    <!-- Trust Commitment Strip -->
+    <div class="container yc-container">
+      <div class="yc-trust-strip" data-reveal style="--reveal-delay: 80ms;">
+        <span><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Thông tin kiểm duyệt chính thống</span>
+        <span><i class="fa-solid fa-headset" aria-hidden="true"></i> Hỗ trợ du khách 24/7</span>
+        <span><i class="fa-solid fa-leaf" aria-hidden="true"></i> Du lịch xanh bền vững</span>
+        <span><i class="fa-solid fa-award" aria-hidden="true"></i> Đặc sản OCOP 4–5 sao</span>
       </div>
     </div>
   </section>

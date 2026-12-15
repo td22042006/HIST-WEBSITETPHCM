@@ -19,6 +19,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initCityVisualTabs(data.localities || []);
   initReviewsCarousel(data.reviews || []);
   initSearch();
+  initSearchTabs();
+  initFavoriteHearts();
   initLangSwitcher(data.settings || {});
   initModal();
   initRevealAnimations();
@@ -227,8 +229,9 @@ function initCityVisualTabs(localities) {
         scrollWheelZoom: false
       });
 
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; OpenStreetMap contributors',
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; OpenStreetMap &copy; CARTO',
+        subdomains: 'abcd',
         maxZoom: 19
       }).addTo(leafletMap);
 
@@ -688,13 +691,15 @@ function initEditorialCoverflow() {
   if (cards.length === 0) return;
 
   const count = cards.length;
-  let active = Math.min(2, Math.floor(count / 2));
+  const defaultSlug = stage.dataset.defaultSlug || '';
+  const defaultIdx = defaultSlug ? cards.findIndex((c) => c.dataset.destId === defaultSlug) : -1;
+  let active = defaultIdx >= 0 ? defaultIdx : Math.min(2, Math.floor(count / 2));
   let timer = null;
 
   const getStepPx = () => {
-    if (window.innerWidth <= 680) return 134;
-    if (window.innerWidth <= 1024) return 175;
-    return 205;
+    if (window.innerWidth <= 680) return 155;
+    if (window.innerWidth <= 1024) return 195;
+    return 240;
   };
 
   const buildDots = () => {
@@ -718,9 +723,10 @@ function initEditorialCoverflow() {
 
       const abs = Math.abs(diff);
       const visible = abs <= 2;
-      const scale = abs === 0 ? 1 : abs === 1 ? 0.88 : abs === 2 ? 0.77 : 0.65;
-      const opacity = abs === 0 ? 1 : abs === 1 ? 0.94 : abs === 2 ? 0.78 : 0;
-      const bright = abs === 0 ? 1 : abs === 1 ? 0.84 : 0.7;
+      const scale = abs === 0 ? 1 : abs === 1 ? 0.87 : abs === 2 ? 0.75 : 0.64;
+      const opacity = abs === 0 ? 1 : abs === 1 ? 0.88 : abs === 2 ? 0.68 : 0;
+      const bright = abs === 0 ? 1 : abs === 1 ? 0.85 : 0.72;
+      const blur = abs === 0 ? '0px' : abs === 1 ? '0.6px' : '1.4px';
       const z = 10 - abs;
 
       card.style.setProperty('--cf-offset', String(diff));
@@ -729,6 +735,7 @@ function initEditorialCoverflow() {
       card.style.setProperty('--cf-scale', String(scale));
       card.style.setProperty('--cf-opacity', String(opacity));
       card.style.setProperty('--cf-bright', String(bright));
+      card.style.setProperty('--cf-blur', blur);
       card.style.setProperty('--cf-z', String(z));
       card.style.pointerEvents = visible ? 'auto' : 'none';
       card.classList.toggle('is-center', abs === 0);
@@ -777,7 +784,7 @@ function initEditorialCoverflow() {
   const startAuto = () => {
     if (prefersReducedMotion()) return;
     clearInterval(timer);
-    timer = setInterval(() => goTo(active + 1), 5500);
+    timer = setInterval(() => goTo(active + 1), 5000);
   };
 
   stage.addEventListener('mouseenter', () => clearInterval(timer));
@@ -883,6 +890,68 @@ function initCardTilt() {
 
     card.addEventListener('mouseleave', () => {
       card.style.transform = '';
+    });
+  });
+}
+
+
+function initSearchTabs() {
+  const tabs = document.querySelectorAll('.yc-search-tab[data-search-tab]');
+  const typeSelect = document.getElementById('search-type');
+  if (tabs.length === 0 || !typeSelect) return;
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const val = tab.dataset.searchTab || 'all';
+      typeSelect.value = val;
+      tabs.forEach((t) => {
+        const isActive = t === tab;
+        t.classList.toggle('active', isActive);
+        t.setAttribute('aria-selected', String(isActive));
+      });
+    });
+  });
+}
+
+function initFavoriteHearts() {
+  const btns = document.querySelectorAll('.yc-heart-btn[data-fav-id]');
+  if (btns.length === 0) return;
+
+  const storageKey = 'lecolink_fav_ocop';
+  let saved = [];
+  try {
+    saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+    if (!Array.isArray(saved)) saved = [];
+  } catch (e) {
+    saved = [];
+  }
+
+  const syncBtn = (btn, liked) => {
+    btn.classList.toggle('is-liked', liked);
+    btn.setAttribute('aria-pressed', String(liked));
+    const icon = btn.querySelector('i');
+    if (icon) {
+      icon.className = liked ? 'fa-solid fa-heart' : 'fa-regular fa-heart';
+    }
+  };
+
+  btns.forEach((btn) => {
+    const id = btn.dataset.favId;
+    syncBtn(btn, saved.includes(id));
+
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const exists = saved.includes(id);
+      if (exists) {
+        saved = saved.filter((x) => x !== id);
+      } else {
+        saved.push(id);
+      }
+      syncBtn(btn, !exists);
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(saved));
+      } catch (err) { /* ignore */ }
     });
   });
 }
