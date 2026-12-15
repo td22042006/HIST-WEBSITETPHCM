@@ -126,7 +126,7 @@
   bottom: 2px;
   height: 2.5px;
   border-radius: 999px;
-  background: var(--yc-navy);
+  background: var(--yc-crimson);
   transform: scaleX(0);
   transform-origin: center;
   transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
@@ -134,7 +134,7 @@
 
 .navbar-nav--coca .nav-link:hover,
 .navbar-nav--coca .nav-link.active {
-  color: var(--yc-navy);
+  color: var(--yc-crimson);
   font-weight: 700;
 }
 
@@ -151,35 +151,35 @@
   border-radius: 999px;
   font-size: 0.82rem;
   font-weight: 700;
-  color: var(--yc-ink);
-  border: 1.5px solid var(--yc-border);
+  color: var(--yc-crimson);
+  border: 1.5px solid rgba(146, 39, 36, 0.3);
   background: #ffffff;
   white-space: nowrap;
   transition: all 0.2s ease;
 }
 
 .btn-nav-ghost:hover {
-  border-color: var(--yc-navy);
-  background: var(--yc-soft);
+  border-color: var(--yc-crimson);
+  background: #fdf2f2;
 }
 
 .navbar-coca .btn-nav-navy {
-  background: var(--yc-navy) !important;
+  background: linear-gradient(135deg, #922724 0%, #b03331 100%) !important;
   color: #ffffff !important;
-  border: 1.5px solid var(--yc-navy);
+  border: 1.5px solid #922724;
   border-radius: 999px;
   padding: 9px 18px;
   font-size: 0.82rem;
   font-weight: 700;
-  box-shadow: 0 6px 18px rgba(11, 27, 58, 0.18);
+  box-shadow: 0 6px 18px rgba(146, 39, 36, 0.24);
   transition: transform 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
 }
 
 .navbar-coca .btn-nav-navy:hover {
-  background: var(--yc-navy-hover) !important;
-  border-color: var(--yc-navy-hover);
+  background: linear-gradient(135deg, #7a1f1d 0%, #922724 100%) !important;
+  border-color: #7a1f1d;
   transform: translateY(-1px);
-  box-shadow: 0 10px 22px rgba(11, 27, 58, 0.28);
+  box-shadow: 0 10px 22px rgba(146, 39, 36, 0.34);
 }
 
 .navbar-coca .lang-switcher {
@@ -193,7 +193,7 @@
 }
 
 .navbar-coca .lang-pill.active {
-  background: var(--yc-navy);
+  background: var(--yc-crimson);
   color: #ffffff;
 }
 
@@ -204,8 +204,8 @@
 }
 
 .navbar-coca .admin-nav-link:hover {
-  background: var(--yc-navy);
-  border-color: var(--yc-navy);
+  background: var(--yc-crimson);
+  border-color: var(--yc-crimson);
   color: #ffffff;
 }
 
@@ -2023,11 +2023,10 @@ body.page-home-editorial .reviews-section {
   color: var(--yc-crimson);
 }
 
-/* 12. SECTION 12 — DEEP NAVY FOOTER (#0B1B3A)
+/* 12. SECTION 12 — CLASSIC CRIMSON-MAROON FOOTER (#922724)
    ------------------------------------------------------------ */
-.footer-main.footer-navy {
-  background: linear-gradient(160deg, #0b1b3a 0%, #071228 100%) !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+.footer-main {
+  background: linear-gradient(160deg, #7f1d1d 0%, #922724 55%, #751b19 100%) !important;
 }
 
 /* 13. RESPONSIVE BREAKPOINTS

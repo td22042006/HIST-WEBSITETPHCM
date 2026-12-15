@@ -368,14 +368,14 @@ h1, h2, h3, h4 {
 }
 
 .nav-link:hover {
-  color: #0b1b3a;
-  background: #f1f5f9;
+  color: var(--color-primary);
+  background: var(--color-primary-100);
 }
 
 .nav-link.active {
-  background: #0b1b3a;
+  background: var(--grad-primary);
   color: #ffffff;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .navbar-actions {
@@ -405,7 +405,7 @@ h1, h2, h3, h4 {
 }
 
 .lang-pill.active {
-  background: #0b1b3a;
+  background: var(--color-primary);
   color: #ffffff;
 }
 
@@ -1764,7 +1764,7 @@ h1, h2, h3, h4 {
 /* 10B. FOOTER (Upgraded Multi-Column with About Us & Contact — Feedback 6)
    ------------------------------------------------------------ */
 .footer-main {
-  background: linear-gradient(160deg, #0b1b3a 0%, #071228 100%);
+  background: linear-gradient(160deg, #7F1D1D 0%, #922724 55%, #751B19 100%);
   color: #ffffff;
   padding: 44px 0 26px;
   position: relative;
