@@ -1,21 +1,56 @@
 {
+  "id": "/?source=pwa",
   "name": "LECO-LINK: Local Ecosystem Link TP.HCM",
   "short_name": "LECO-LINK",
-  "description": "Hệ sinh thái Du lịch, Địa phương & Sản phẩm OCOP 4–5 sao Thành phố Hồ Chí Minh",
-  "start_url": "/",
+  "description": "Hệ sinh thái Du lịch bản địa, Hành trình AI & Sản phẩm OCOP 4–5 sao Thành phố Hồ Chí Minh",
+  "lang": "vi",
+  "dir": "ltr",
+  "start_url": "/?source=pwa",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#FAFBF9",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#FFFFFF",
   "theme_color": "#922724",
+  "categories": ["travel", "shopping", "lifestyle"],
   "icons": [
     {
       "src": "/images/leco-link-favicon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/leco-link-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
       "src": "/images/leco-link-icon.svg",
       "sizes": "any",
-      "type": "image/svg+xml"
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Thiết kế Hành trình AI",
+      "short_name": "Hành trình AI",
+      "url": "/hanh-trinh",
+      "icons": [{ "src": "/images/leco-link-favicon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Đặc sản OCOP 4–5★",
+      "short_name": "OCOP",
+      "url": "/ocop",
+      "icons": [{ "src": "/images/leco-link-favicon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Bản đồ TP.HCM",
+      "short_name": "Bản đồ",
+      "url": "/ban-do",
+      "icons": [{ "src": "/images/leco-link-favicon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }

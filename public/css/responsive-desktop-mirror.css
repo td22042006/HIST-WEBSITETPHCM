@@ -1,0 +1,953 @@
+/* ============================================================
+   RESPONSIVE-DESKTOP-MIRROR.CSS — LECO-LINK TP.HCM
+   Desktop-Proportional Layout for Mobile & iPad + PWA Polish
+   - ONLY Navbar collapses into a sleek 3-bar Sidebar Drawer (≡)
+   - ALL content sections preserve desktop multi-column structure
+     proportionally scaled with clamp() & Archivo typography!
+   ============================================================ */
+
+/* 0. GLOBAL ARCHIVO FONT LOCK & PWA SAFE AREAS
+   ------------------------------------------------------------ */
+html, body {
+  font-family: 'Archivo', 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  max-width: 100vw;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+.navbar-main.navbar-coca {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.footer-main {
+  padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+}
+
+/* PWA Install button inside Mobile Sidebar Drawer */
+.pwa-drawer-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 10px;
+  padding: 11px 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #102552 0%, #1d3f82 100%);
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 0.84rem;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(16, 37, 82, 0.22);
+}
+.pwa-drawer-btn[hidden] {
+  display: none !important;
+}
+
+/* ============================================================
+   1. SLEEK 3-BAR SIDEBAR DRAWER (TABLET & MOBILE <= 1120px)
+   ============================================================ */
+@media (max-width: 1120px) {
+  .navbar-main.navbar-coca {
+    height: clamp(58px, 8vw, 68px);
+  }
+  .navbar-main.navbar-coca .navbar-nav--coca,
+  .navbar-main.navbar-coca .btn-nav-cta {
+    display: none !important;
+  }
+  .navbar-main.navbar-coca .hamburger {
+    display: inline-flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4.5px;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: #fdf2f2;
+    border: 1px solid rgba(146, 39, 36, 0.22);
+    padding: 0;
+  }
+  .navbar-main.navbar-coca .hamburger span {
+    width: 18px;
+    height: 2px;
+    border-radius: 99px;
+    background: #922724;
+  }
+  .navbar-logo-wordmark--coca {
+    height: clamp(22px, 3.8vw, 27px);
+  }
+  .navbar-actions {
+    gap: 6px !important;
+  }
+  .navbar-coca .btn-nav-ghost {
+    padding: 6px 11px;
+    font-size: 0.74rem;
+  }
+  .navbar-coca .lang-pill {
+    padding: 4px 8px;
+    font-size: 0.7rem;
+  }
+  .navbar-coca .admin-nav-link {
+    width: 34px;
+    height: 34px;
+    font-size: 0.8rem;
+  }
+
+  /* Polished Right Sidebar Drawer */
+  .nav-mobile-menu {
+    position: fixed !important;
+    top: clamp(58px, 8vw, 68px) !important;
+    right: 0 !important;
+    left: auto !important;
+    width: min(310px, 84vw) !important;
+    height: calc(100svh - clamp(58px, 8vw, 68px)) !important;
+    background: rgba(255, 255, 255, 0.98) !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-left: 1px solid rgba(146, 39, 36, 0.14);
+    box-shadow: -16px 0 44px rgba(15, 23, 42, 0.18);
+    padding: 18px 18px calc(24px + env(safe-area-inset-bottom, 0px)) !important;
+    overflow-y: auto;
+    transform: translateX(105%);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex !important;
+    flex-direction: column;
+    gap: 6px;
+    z-index: 1250;
+  }
+  .nav-mobile-menu.open {
+    transform: translateX(0) !important;
+  }
+  .nav-mobile-menu .mobile-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #0f172a;
+    border-bottom: none !important;
+  }
+  .nav-mobile-menu .mobile-nav-link.active,
+  .nav-mobile-menu .mobile-nav-link:hover {
+    background: #fdf2f2;
+    color: #922724;
+    font-weight: 700;
+  }
+}
+
+/* ============================================================
+   2. IPAD & TABLET (681px – 1180px): 100% DESKTOP MIRROR
+   ============================================================ */
+@media (max-width: 1180px) {
+  .yc-container,
+  .navbar-main.navbar-coca .container,
+  .footer-main > .container {
+    padding-inline: clamp(10px, 2vw, 22px) !important;
+  }
+
+  /* Keep OCOP 4 columns on iPad/Tablet just like desktop! */
+  .yc-ocop-grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: clamp(10px, 1.5vw, 18px) !important;
+  }
+  .yc-product-card {
+    padding: 10px !important;
+    border-radius: 18px !important;
+  }
+  .yc-product-title {
+    font-size: clamp(0.76rem, 1.35vw, 0.96rem) !important;
+  }
+  .yc-product-desc {
+    font-size: clamp(0.68rem, 1.1vw, 0.8rem) !important;
+  }
+  .yc-btn-navy--sm {
+    padding: 7px 10px !important;
+    font-size: clamp(0.68rem, 1.1vw, 0.78rem) !important;
+  }
+  .yc-heart-btn {
+    width: 32px !important;
+    height: 32px !important;
+    font-size: 0.8rem !important;
+  }
+
+  /* Keep 5 Categories in 1 row! */
+  .yc-cat-grid-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: clamp(6px, 1.3vw, 14px) !important;
+  }
+
+  /* Keep 3 Bento Cards in 1 row! */
+  .yc-bento-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: clamp(8px, 1.5vw, 16px) !important;
+  }
+
+  /* Keep Digital Ecosystem 2 columns side-by-side + 4 stats in 1 row! */
+  .yc-eco-grid {
+    grid-template-columns: 1.05fr 0.95fr !important;
+    gap: clamp(14px, 2.4vw, 32px) !important;
+  }
+  .yc-stats-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: clamp(8px, 1.4vw, 16px) !important;
+  }
+
+  /* Keep Our Mission & Map 2 columns side-by-side! */
+  .info-panel.yc-map-panel {
+    grid-template-columns: 1fr 1.08fr !important;
+    gap: clamp(14px, 2vw, 24px) !important;
+    padding: clamp(14px, 2.2vw, 24px) !important;
+  }
+
+  /* Keep News 3 columns in 1 row! */
+  .news-grid.yc-news-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: clamp(10px, 1.6vw, 18px) !important;
+  }
+
+  /* Keep Reviews 2 columns side-by-side! */
+  .reviews-grid {
+    grid-template-columns: clamp(160px, 24vw, 250px) 1fr !important;
+    gap: clamp(14px, 2.5vw, 30px) !important;
+    align-items: center !important;
+  }
+
+  /* Keep Footer 4 features + 4 columns on iPad! */
+  .footer-features-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: clamp(6px, 1.2vw, 14px) !important;
+  }
+  .footer-grid-main {
+    grid-template-columns: 1.3fr 1fr 1fr 1.2fr !important;
+    gap: clamp(14px, 2vw, 26px) !important;
+  }
+
+  /* AI Planner (/hanh-trinh) desktop-proportional on iPad */
+  .ai-insight-grid {
+    grid-template-columns: 1.3fr 1fr !important;
+  }
+  .ai-workspace-grid {
+    grid-template-columns: 1.12fr 0.88fr !important;
+    gap: 16px !important;
+  }
+  .ai-map-col {
+    position: sticky !important;
+    top: 78px !important;
+  }
+  .ai-ocop-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+  .ai-budget-grid {
+    grid-template-columns: 0.92fr 1.08fr !important;
+    gap: 20px !important;
+  }
+  .ai-saved-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+}
+
+/* ============================================================
+   3. PHONES (<= 767px): DESKTOP-FAITHFUL PROPORTIONAL SCALING
+   Same multi-column structure as desktop, compact scaled sizes!
+   ============================================================ */
+@media (max-width: 767px) {
+  body.page-home-editorial {
+    font-size: 14px;
+  }
+
+  .yc-section {
+    padding: clamp(26px, 5vw, 40px) 0 !important;
+  }
+
+  .yc-badge-pill {
+    padding: 4px 10px !important;
+    font-size: 0.58rem !important;
+    letter-spacing: 0.08em !important;
+  }
+  .yc-section-title {
+    font-size: clamp(1.25rem, 5.2vw, 1.7rem) !important;
+    margin: 6px 0 4px !important;
+  }
+  .yc-section-title-sm {
+    font-size: clamp(1.05rem, 4.4vw, 1.38rem) !important;
+    margin-bottom: 14px !important;
+  }
+  .yc-section-sub {
+    font-size: clamp(0.72rem, 2.8vw, 0.84rem) !important;
+    line-height: 1.48 !important;
+  }
+  .yc-section-bar {
+    margin-bottom: 16px !important;
+    gap: 10px !important;
+  }
+  .yc-link-arrow {
+    padding: 6px 12px !important;
+    font-size: 0.7rem !important;
+  }
+
+  /* HERO: Desktop-identical rounded landscape banner scaled neatly */
+  .yc-hero-section {
+    padding: 8px 0 12px !important;
+  }
+  .yc-hero-card {
+    min-height: clamp(220px, 54vw, 310px) !important;
+    border-radius: 18px !important;
+    padding: 26px 16px 56px !important;
+  }
+  .yc-hero-center {
+    gap: 12px !important;
+  }
+  .yc-hero-title {
+    font-size: clamp(1.05rem, 4.4vw, 1.55rem) !important;
+    line-height: 1.22 !important;
+  }
+  .yc-hero-actions {
+    gap: 8px !important;
+    flex-wrap: nowrap !important;
+  }
+  .yc-hero-actions .yc-btn-navy,
+  .yc-hero-actions .yc-btn-outline-white {
+    padding: 8px 13px !important;
+    font-size: clamp(0.66rem, 2.5vw, 0.78rem) !important;
+    gap: 5px !important;
+  }
+  .yc-hero-support-cluster {
+    left: 12px !important;
+    bottom: 10px !important;
+    transform: none !important;
+    padding: 4px 10px 4px 6px !important;
+    gap: 7px !important;
+  }
+  .yc-avatar-stack img {
+    width: 22px !important;
+    height: 22px !important;
+    margin-left: -6px !important;
+  }
+  .yc-hero-support-text strong {
+    font-size: 0.64rem !important;
+  }
+  .yc-hero-support-text small {
+    font-size: 0.56rem !important;
+  }
+
+  /* SEARCH DOCK: Compact desktop-style horizontal bar */
+  .yc-search-dock {
+    margin-top: 10px !important;
+    padding: 6px !important;
+    border-radius: 16px !important;
+    gap: 6px !important;
+    flex-wrap: wrap !important;
+  }
+  .yc-search-tabs {
+    padding: 2px !important;
+  }
+  .yc-search-tab {
+    padding: 5px 9px !important;
+    font-size: 0.68rem !important;
+  }
+  .yc-search-input-wrap {
+    flex: 1 1 55% !important;
+    padding: 0 10px !important;
+    height: 34px !important;
+  }
+  .yc-search-input-wrap input {
+    font-size: 0.74rem !important;
+  }
+  .yc-search-select-wrap {
+    flex: 0 1 auto !important;
+    padding: 0 8px !important;
+    height: 34px !important;
+  }
+  .yc-search-select-wrap select {
+    font-size: 0.7rem !important;
+  }
+  .yc-search-submit {
+    padding: 7px 14px !important;
+    font-size: 0.72rem !important;
+    height: 34px !important;
+  }
+
+  /* SECTION 3 BENTO: ALWAYS 3 COLUMNS SIDE-BY-SIDE LIKE DESKTOP! */
+  .yc-bento-header {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    margin-bottom: 14px !important;
+  }
+  .yc-bento-lead {
+    font-size: clamp(0.76rem, 3.1vw, 1.05rem) !important;
+    max-width: 65% !important;
+    text-align: right;
+  }
+  .yc-bento-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .yc-bento-card {
+    min-height: clamp(148px, 37vw, 195px) !important;
+    border-radius: 14px !important;
+    padding: 10px 9px !important;
+  }
+  .yc-bento-icon-box,
+  .yc-bento-corner-icon {
+    width: 26px !important;
+    height: 26px !important;
+    border-radius: 8px !important;
+    font-size: 0.72rem !important;
+    margin-bottom: 6px !important;
+    margin-top: 6px !important;
+  }
+  .yc-bento-mini-link {
+    padding: 3px 7px !important;
+    font-size: 0.56rem !important;
+    gap: 3px !important;
+  }
+  .yc-bento-num,
+  .yc-bento-num--giant {
+    font-size: clamp(1.15rem, 4.6vw, 1.65rem) !important;
+    margin-bottom: 3px !important;
+  }
+  .yc-bento-card h3 {
+    font-size: clamp(0.64rem, 2.3vw, 0.82rem) !important;
+    line-height: 1.2 !important;
+    margin-bottom: 3px !important;
+  }
+  .yc-bento-card p {
+    font-size: clamp(0.54rem, 1.9vw, 0.68rem) !important;
+    line-height: 1.34 !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .yc-bento-video-bar {
+    left: 6px !important;
+    right: 6px !important;
+    bottom: 6px !important;
+  }
+  .yc-bento-video-pill {
+    padding: 2px 6px !important;
+    font-size: 0.52rem !important;
+  }
+  .yc-bv-btn {
+    width: 24px !important;
+    height: 24px !important;
+    font-size: 0.62rem !important;
+  }
+  .yc-bento-has-waves {
+    padding-bottom: clamp(92px, 22vw, 120px) !important;
+  }
+  .yc-hist-waves {
+    height: clamp(100px, 24vw, 130px) !important;
+  }
+
+  /* SECTION 4 COVERFLOW 3D: Desktop 3D peeking cards scaled cleanly */
+  .ed-coverflow-section {
+    padding: 30px 0 34px !important;
+  }
+  .ed-display-title--compact {
+    font-size: clamp(1.25rem, 5.2vw, 1.7rem) !important;
+  }
+  .ed-coverflow-stage {
+    height: clamp(275px, 68vw, 340px) !important;
+  }
+  .ed-cf-card {
+    width: clamp(208px, 54vw, 260px) !important;
+    height: clamp(255px, 63vw, 315px) !important;
+    border-radius: 18px !important;
+    padding: 11px !important;
+    --cf-step: clamp(104px, 28vw, 145px);
+  }
+  .ed-cf-badge,
+  .ed-cf-area-chip {
+    padding: 3px 7px !important;
+    font-size: 0.56rem !important;
+  }
+  .ed-cf-title {
+    font-size: 0.96rem !important;
+  }
+  .ed-cf-desc {
+    font-size: 0.66rem !important;
+  }
+  .ed-cf-meta-pills span {
+    padding: 2px 7px !important;
+    font-size: 0.56rem !important;
+  }
+  .ed-cf-btn {
+    padding: 7px 10px !important;
+    font-size: 0.72rem !important;
+  }
+  .ed-cf-controls {
+    gap: 16px !important;
+    margin-top: 12px !important;
+  }
+  .ed-cf-arrow {
+    width: 34px !important;
+    height: 34px !important;
+    font-size: 0.78rem !important;
+  }
+  .ed-cf-more-link {
+    font-size: 0.76rem !important;
+  }
+
+  /* SECTION 5 CATEGORIES: ALWAYS 5 IN 1 ROW LIKE DESKTOP! */
+  .yc-cat-grid-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+  .yc-cat-tile {
+    padding: 10px 4px 8px !important;
+    border-radius: 14px !important;
+    gap: 5px !important;
+  }
+  .yc-cat-visual {
+    width: clamp(32px, 8.2vw, 44px) !important;
+    height: clamp(32px, 8.2vw, 44px) !important;
+    border-radius: 11px !important;
+    font-size: clamp(0.85rem, 3vw, 1.15rem) !important;
+    margin-bottom: 1px !important;
+  }
+  .yc-cat-tile strong {
+    font-size: clamp(0.56rem, 2.1vw, 0.72rem) !important;
+    line-height: 1.2 !important;
+  }
+  .yc-cat-tile span {
+    font-size: clamp(0.48rem, 1.7vw, 0.62rem) !important;
+    line-height: 1.2 !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* SECTION 6 OCOP: Crisp 2-Column Grid (never single-column stack) */
+  .yc-ocop-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  .yc-product-card {
+    padding: 8px !important;
+    border-radius: 16px !important;
+  }
+  .yc-product-media {
+    border-radius: 12px !important;
+  }
+  .yc-product-star-pill {
+    top: 6px !important;
+    left: 6px !important;
+    padding: 3px 7px !important;
+    font-size: 0.58rem !important;
+  }
+  .yc-product-body {
+    padding: 8px 2px 2px !important;
+    gap: 4px !important;
+  }
+  .yc-product-origin {
+    font-size: 0.64rem !important;
+  }
+  .yc-product-title {
+    font-size: 0.82rem !important;
+  }
+  .yc-product-desc {
+    font-size: 0.68rem !important;
+    margin-bottom: 6px !important;
+  }
+  .yc-btn-navy--sm {
+    padding: 7px 10px !important;
+    font-size: 0.7rem !important;
+  }
+  .yc-heart-btn {
+    width: 32px !important;
+    height: 32px !important;
+    font-size: 0.82rem !important;
+  }
+
+  /* SECTION 7 DIGITAL ECOSYSTEM: ALWAYS 2 COLUMNS SIDE-BY-SIDE + 4 STATS IN 1 ROW! */
+  .yc-eco-grid {
+    grid-template-columns: 1.05fr 0.95fr !important;
+    gap: 10px !important;
+    align-items: stretch !important;
+  }
+  .yc-eco-desc {
+    font-size: clamp(0.64rem, 2.3vw, 0.78rem) !important;
+    line-height: 1.44 !important;
+    margin: 6px 0 10px !important;
+  }
+  .yc-eco-cta .yc-btn-navy {
+    padding: 7px 11px !important;
+    font-size: 0.66rem !important;
+    gap: 5px !important;
+  }
+  .yc-eco-bars {
+    margin-top: 10px !important;
+    padding: 8px 10px !important;
+    border-radius: 14px !important;
+    gap: 6px !important;
+  }
+  .yc-bar-item {
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 6px !important;
+  }
+  .yc-bar-head {
+    min-width: 0 !important;
+    flex: 1 !important;
+    gap: 4px !important;
+  }
+  .yc-bar-head span,
+  .yc-bar-head strong {
+    font-size: 0.58rem !important;
+  }
+  .ed-dots-track {
+    gap: 2.5px !important;
+  }
+  .ed-dot {
+    width: 5px !important;
+    height: 5px !important;
+  }
+  .yc-eco-photo-frame {
+    min-height: 220px !important;
+    border-radius: 16px !important;
+  }
+  .yc-eco-float-stat {
+    top: 8px !important;
+    right: 8px !important;
+    padding: 7px 9px !important;
+    border-radius: 12px !important;
+    max-width: 120px !important;
+  }
+  .yc-eco-float-stat strong {
+    font-size: 0.98rem !important;
+  }
+  .yc-eco-float-stat span {
+    font-size: 0.54rem !important;
+  }
+  .yc-eco-float-glass {
+    left: 8px !important;
+    right: 8px !important;
+    bottom: 8px !important;
+    padding: 8px 10px !important;
+    border-radius: 12px !important;
+    gap: 6px !important;
+  }
+  .yc-eco-float-glass strong {
+    font-size: 0.68rem !important;
+  }
+  .yc-eco-float-glass p {
+    font-size: 0.56rem !important;
+  }
+  .yc-eco-mini-btn {
+    padding: 5px 9px !important;
+    font-size: 0.6rem !important;
+  }
+  .yc-stats-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    margin-top: 14px !important;
+    padding-top: 14px !important;
+  }
+  .yc-stat-box {
+    padding: 9px 4px !important;
+    border-radius: 12px !important;
+  }
+  .yc-stat-box strong {
+    font-size: clamp(0.92rem, 3.6vw, 1.35rem) !important;
+  }
+  .yc-stat-box span {
+    font-size: clamp(0.5rem, 1.9vw, 0.66rem) !important;
+    margin-top: 2px !important;
+  }
+
+  /* SECTION 8 OUR MISSION & MAP: ALWAYS 2 COLUMNS SIDE-BY-SIDE LIKE DESKTOP! */
+  .info-panel.yc-map-panel {
+    grid-template-columns: 1fr 1.05fr !important;
+    gap: 10px !important;
+    padding: 12px 10px !important;
+    border-radius: 18px !important;
+  }
+  .info-left {
+    gap: 8px !important;
+  }
+  .yc-feature-card {
+    padding: 8px 9px !important;
+    border-radius: 12px !important;
+    gap: 8px !important;
+  }
+  .info-icon {
+    width: 28px !important;
+    height: 28px !important;
+    font-size: 0.72rem !important;
+    border-radius: 8px !important;
+    flex-shrink: 0 !important;
+  }
+  .info-text h3 {
+    font-size: clamp(0.64rem, 2.2vw, 0.8rem) !important;
+    margin-bottom: 2px !important;
+  }
+  .info-text p {
+    font-size: clamp(0.54rem, 1.8vw, 0.68rem) !important;
+    line-height: 1.35 !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .yc-btn-navy--xs,
+  .view-tab-btn {
+    padding: 5px 8px !important;
+    font-size: 0.58rem !important;
+  }
+  .yc-visual-box {
+    height: clamp(205px, 50vw, 285px) !important;
+    border-radius: 14px !important;
+  }
+  .yc-map-float-card {
+    left: 6px !important;
+    right: 6px !important;
+    bottom: 6px !important;
+    padding: 7px 9px !important;
+    border-radius: 10px !important;
+    gap: 6px !important;
+  }
+  .yc-map-float-card strong {
+    font-size: 0.66rem !important;
+  }
+  .yc-map-float-card p {
+    font-size: 0.54rem !important;
+  }
+  .yc-map-float-card .badge-green {
+    font-size: 0.52rem !important;
+    padding: 2px 6px !important;
+  }
+
+  /* SECTION 9 NEWS: ALWAYS 3 COLUMNS IN 1 ROW LIKE DESKTOP! */
+  .news-grid.yc-news-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .yc-news-card {
+    border-radius: 14px !important;
+  }
+  .yc-news-card .news-card-media {
+    height: clamp(78px, 20vw, 120px) !important;
+  }
+  .news-date-badge {
+    padding: 3px 6px !important;
+    top: 6px !important;
+    left: 6px !important;
+    border-radius: 8px !important;
+  }
+  .news-date-badge strong { font-size: 0.72rem !important; }
+  .news-date-badge span { font-size: 0.5rem !important; }
+  .yc-news-card .news-card-body {
+    padding: 8px 7px !important;
+  }
+  .news-cat {
+    font-size: 0.52rem !important;
+  }
+  .news-card-title {
+    font-size: clamp(0.62rem, 2.2vw, 0.78rem) !important;
+    line-height: 1.28 !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .news-read-btn {
+    padding: 5px 8px !important;
+    font-size: 0.58rem !important;
+  }
+
+  /* MARQUEE RIBBON */
+  .yc-brand-marquee {
+    padding: 10px 0 !important;
+  }
+  .yc-brand-marquee-group {
+    gap: 16px !important;
+    padding-right: 16px !important;
+  }
+  .yc-brand-marquee-group span {
+    font-size: 0.72rem !important;
+  }
+
+  /* SECTION 10 REVIEWS: ALWAYS 2 COLUMNS SIDE-BY-SIDE LIKE DESKTOP! */
+  .reviews-grid {
+    grid-template-columns: clamp(92px, 26vw, 145px) 1fr !important;
+    gap: 12px !important;
+    align-items: center !important;
+  }
+  .review-img-blob {
+    width: clamp(90px, 25vw, 140px) !important;
+    height: clamp(90px, 25vw, 140px) !important;
+    margin: 0 auto !important;
+  }
+  .review-rating-badge {
+    padding: 4px 8px !important;
+    border-radius: 10px !important;
+    right: -4px !important;
+    bottom: -4px !important;
+  }
+  .review-rating-badge strong { font-size: 0.72rem !important; }
+  .review-rating-badge span { font-size: 0.5rem !important; }
+  .reviews-carousel {
+    padding: 12px 14px !important;
+    border-radius: 16px !important;
+  }
+  .review-quote-icon { font-size: 1.4rem !important; margin-bottom: 4px !important; }
+  .review-text { font-size: 0.72rem !important; line-height: 1.48 !important; min-height: auto !important; }
+  .review-avatar { width: 32px !important; height: 32px !important; }
+  .review-name { font-size: 0.74rem !important; }
+  .review-city { font-size: 0.62rem !important; }
+  .circle-btn { width: 28px !important; height: 28px !important; font-size: 0.68rem !important; }
+
+  /* SECTION 11 PARTNERS */
+  .ed-partner-card-bright {
+    min-width: 225px !important;
+    max-width: 245px !important;
+    padding: 10px 12px !important;
+    border-radius: 15px !important;
+    gap: 10px !important;
+  }
+  .ed-partner-logo-bright {
+    width: 42px !important;
+    height: 42px !important;
+    border-radius: 11px !important;
+    font-size: 1rem !important;
+  }
+  .ed-partner-name-bright { font-size: 0.76rem !important; }
+  .ed-partner-desc-bright { font-size: 0.64rem !important; }
+
+  /* SECTION 12 FOOTER: 4 FEATURES IN 1 ROW + 2x2 COLUMNS */
+  .footer-features-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    margin-bottom: 24px !important;
+  }
+  .footer-feature-item {
+    padding: 8px 6px !important;
+    border-radius: 10px !important;
+    flex-direction: column !important;
+    text-align: center !important;
+    gap: 4px !important;
+    font-size: 0.56rem !important;
+    line-height: 1.25 !important;
+  }
+  .footer-grid-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 18px 14px !important;
+  }
+  .footer-col-title { font-size: 0.8rem !important; margin-bottom: 8px !important; }
+  .footer-col-links a,
+  .footer-about-text,
+  .footer-contact-list li {
+    font-size: 0.7rem !important;
+    line-height: 1.48 !important;
+  }
+  .footer-bottom-bar {
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    font-size: 0.66rem !important;
+  }
+
+  /* FLOATING SUPPORT FAB: Compact so it never covers buttons */
+  .leco-support-fab {
+    right: 12px !important;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+    padding: 8px 13px !important;
+    font-size: 0.72rem !important;
+  }
+
+  /* AI JOURNEY PLANNER (/hanh-trinh) ON MOBILE */
+  .ai-cloud-hero {
+    min-height: calc(100svh - 58px) !important;
+    padding: 28px 0 36px !important;
+  }
+  .ai-cloud-title { font-size: clamp(1.45rem, 6.2vw, 2rem) !important; }
+  .ai-cloud-subtitle { font-size: 0.82rem !important; margin-bottom: 18px !important; }
+  .ai-glass-prompt-box { padding: 14px 14px 12px !important; border-radius: 22px !important; }
+  .ai-prompt-input-row textarea { font-size: 0.86rem !important; min-height: 48px !important; }
+  .ai-plane-submit { width: 46px !important; height: 46px !important; font-size: 1.05rem !important; }
+  .ai-mode-pill { padding: 4px 9px !important; font-size: 0.68rem !important; }
+  .ai-sample-chip { padding: 5px 10px !important; font-size: 0.68rem !important; }
+  .ai-insight-grid { grid-template-columns: 1.2fr 0.8fr !important; gap: 10px !important; }
+  .ai-insight-bubble { padding: 14px !important; border-radius: 16px !important; }
+  .ai-insight-bubble p { font-size: 0.74rem !important; }
+  .ai-ocop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+  .ai-budget-breakdown { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
+  .ai-saved-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+  .ai-stop-card { grid-template-columns: 112px 1fr !important; border-radius: 16px !important; }
+  .ai-stop-media { min-height: 130px !important; }
+  .ai-stop-body { padding: 10px 11px !important; gap: 4px !important; }
+  .ai-stop-title { font-size: 0.84rem !important; }
+  .ai-stop-desc, .ai-stop-ai-note { font-size: 0.68rem !important; }
+}
+
+/* ============================================================
+   4. INNER PAGES (/ocop, /dia-phuong, /tin-tuc, /danh-gia, /gioi-thieu, /ban-do)
+      KEEP DESKTOP MULTI-COLUMN STRUCTURE ON TABLET & MOBILE
+   ============================================================ */
+@media (max-width: 1180px) {
+  .pg-ocop-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 14px !important; }
+  .pg-loc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 14px !important; }
+  .pg-news-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 14px !important; }
+  .pg-reviews-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 14px !important; }
+  .pg-about-grid { grid-template-columns: 1.3fr 1fr !important; gap: 18px !important; }
+  .pg-policy-grid { grid-template-columns: 1fr 1fr !important; gap: 16px !important; }
+  .pg-form-row { grid-template-columns: 1fr 1fr !important; }
+}
+
+@media (max-width: 767px) {
+  .pg-ocop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+  .pg-loc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+  .pg-news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+  .pg-reviews-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+  .pg-about-grid { grid-template-columns: 1.2fr 1fr !important; gap: 10px !important; }
+  .pg-policy-grid { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+  .pg-form-row { grid-template-columns: 1fr 1fr !important; gap: 8px !important; }
+  .pg-ocop-card-img, .pg-loc-card img { height: 120px !important; }
+  .pg-ocop-card-body { padding: 10px !important; }
+  .pg-ocop-card-title { font-size: 0.84rem !important; }
+  .pg-ocop-card-desc { font-size: 0.7rem !important; }
+}
+
+/* ============================================================
+   5. MICROSITES (/dia-phuong/:slug/) — DESKTOP PROPORTIONS + ARCHIVO
+   ============================================================ */
+.ms-body,
+body[data-microsite] {
+  font-family: 'Archivo', 'Be Vietnam Pro', system-ui, -apple-system, sans-serif !important;
+}
+
+@media (max-width: 767.98px) {
+  /* Keep 4 stats side-by-side cleanly scaled on phone just like desktop */
+  .stats-dark .row > .col-6 {
+    width: 25% !important;
+    flex: 0 0 25% !important;
+    padding-inline: 4px !important;
+  }
+  .stats-dark .stat-item-dark {
+    padding: 12px 4px !important;
+    border-radius: 14px !important;
+  }
+  .stats-dark .stat-number {
+    font-size: clamp(0.95rem, 4vw, 1.35rem) !important;
+  }
+  .stats-dark .stat-text {
+    font-size: 0.5rem !important;
+    letter-spacing: 0.3px !important;
+    min-height: 22px !important;
+  }
+  .hero-poster-img {
+    height: clamp(220px, 52vw, 340px) !important;
+  }
+}

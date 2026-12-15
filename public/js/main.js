@@ -645,7 +645,8 @@ function initEditorialCoverflow() {
 
   const getStepPx = () => {
     const cardW = cards[0]?.offsetWidth || 300;
-    if (window.innerWidth <= 680) return Math.round(cardW * 0.56);
+    if (window.innerWidth <= 420) return Math.round(cardW * 0.48);
+    if (window.innerWidth <= 680) return Math.round(cardW * 0.54);
     if (window.innerWidth <= 1024) return Math.round(cardW * 0.66);
     return Math.round(cardW * 0.72);
   };

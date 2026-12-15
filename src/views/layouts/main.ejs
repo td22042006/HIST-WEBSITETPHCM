@@ -48,11 +48,15 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title><%= pageTitle %></title>
   <meta name="description" content="<%= pageDesc %>" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="theme-color" content="#922724" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="LECO-LINK" />
   <link rel="canonical" href="<%= pageUrl %>" />
   <% if (typeof googleSiteVerification !== 'undefined' && googleSiteVerification) { %>
     <meta name="google-site-verification" content="<%= googleSiteVerification %>" />
@@ -98,7 +102,8 @@
   <!-- Project Styles -->
   <link rel="stylesheet" href="/css/tokens.css?v=4" />
   <link rel="stylesheet" href="/css/main.css?v=13" />
-  <link rel="stylesheet" href="/css/editorial-home.css?v=15" />
+  <link rel="stylesheet" href="/css/editorial-home.css?v=16" />
+  <link rel="stylesheet" href="/css/responsive-desktop-mirror.css?v=2" />
 </head>
 <body class="<%= (typeof activePage !== 'undefined' && activePage === 'home') ? 'page-home-editorial' : '' %>">
   <div class="scroll-progress-bar" id="scroll-progress-bar" aria-hidden="true"></div>
@@ -120,5 +125,6 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="/js/i18n-site.js?v=2"></script>
   <script src="/js/main.js?v=11"></script>
+  <script src="/js/pwa.js?v=1"></script>
 </body>
 </html>

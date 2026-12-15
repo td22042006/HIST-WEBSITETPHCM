@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Ngoại tuyến — LECO-LINK TP.HCM</title>
+  <meta name="theme-color" content="#922724" />
+  <link rel="icon" href="/favicon.ico" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Archivo', system-ui, -apple-system, sans-serif;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: linear-gradient(160deg, #faf4f2 0%, #f2f6fc 100%);
+      color: #0f172a;
+      text-align: center;
+    }
+    .card {
+      max-width: 420px;
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid #e6eaf2;
+      border-radius: 26px;
+      padding: 36px 28px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+    }
+    .logo { height: 34px; margin: 0 auto 20px; display: block; }
+    h1 { font-size: 1.4rem; font-weight: 800; color: #922724; margin-bottom: 10px; }
+    p { font-size: 0.92rem; color: #526074; line-height: 1.6; margin-bottom: 24px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 26px; border-radius: 999px; background: #922724; color: #ffffff;
+      font-weight: 700; font-size: 0.9rem; border: none; cursor: pointer; text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img src="/images/leco-link-logo.png" alt="LECO-LINK" class="logo" />
+    <h1>Bạn đang ngoại tuyến</h1>
+    <p>Không có kết nối Internet. Vui lòng kiểm tra Wi-Fi hoặc 4G/5G rồi tải lại để tiếp tục khám phá du lịch &amp; OCOP TP.HCM cùng LECO-LINK.</p>
+    <button type="button" class="btn" onclick="location.reload()">Thử kết nối lại</button>
+  </div>
+</body>
+</html>
