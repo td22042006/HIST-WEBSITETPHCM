@@ -166,11 +166,28 @@
     });
   }
 
+  function autoSizePrompt() {
+    if (!promptInput) return;
+    if (!promptInput.value) {
+      promptInput.style.height = '';
+      promptInput.style.overflowY = 'hidden';
+      return;
+    }
+    promptInput.style.height = 'auto';
+    const nextH = Math.min(promptInput.scrollHeight, 170);
+    promptInput.style.height = `${Math.max(nextH, 36)}px`;
+    promptInput.style.overflowY = promptInput.scrollHeight > 170 ? 'auto' : 'hidden';
+  }
+
+  promptInput.addEventListener('input', autoSizePrompt);
+  autoSizePrompt();
+
   // Sample prompt quick-clicks
   document.querySelectorAll('.ai-sample-chip').forEach((chip) => {
     chip.addEventListener('click', () => {
       const text = chip.dataset.sample || '';
       promptInput.value = text;
+      autoSizePrompt();
       promptInput.focus();
       runGenerate(text);
     });
@@ -1031,6 +1048,7 @@
           currentPlan = pendingPlan;
           currentSavedId = null;
           promptInput.value = pendingPlan.prompt || '';
+          autoSizePrompt();
           renderPlan(currentPlan);
           resultsRoot.hidden = false;
           setTimeout(() => {

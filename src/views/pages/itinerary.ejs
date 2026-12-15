@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="/css/itinerary.css?v=2" />
+<link rel="stylesheet" href="/css/itinerary.css?v=3" />
 
 <main id="main-content" class="ai-planner-page">
 
@@ -29,8 +29,8 @@
           <textarea
             id="ai-prompt-input"
             name="prompt"
-            rows="2"
-            placeholder="VD: Lên lịch trình 2 ngày khám phá Bình Lợi & Quận 1 cho 2 người, ngân sách 1.5 triệu, thích làng nghề & OCOP..."
+            rows="1"
+            placeholder="VD: Bình Lợi & Quận 1, 2 ngày cho 2 người, ngân sách 1.5tr..."
             aria-label="Mô tả hành trình du lịch bạn mong muốn"
           ><%= initialPrompt || '' %></textarea>
 
@@ -435,4 +435,4 @@
 <script id="ai-saved-bootstrap" type="application/json"><%- JSON.stringify(savedTrips || []) %></script>
 <script id="ai-spots-catalog" type="application/json"><%- JSON.stringify(verifiedSpots || []) %></script>
 <script id="ai-init-config" type="application/json"><%- JSON.stringify({ initialPrompt: initialPrompt || '', initialMode: initialMode || 'tours-ocop', isLoggedIn: Boolean(isLoggedIn), autoSave: Boolean(autoSave) }) %></script>
-<script src="/js/itinerary.js?v=2"></script>
+<script src="/js/itinerary.js?v=3"></script>

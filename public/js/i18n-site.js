@@ -302,8 +302,8 @@
     'Du lịch sâu hơn, sống trọn bản địa': 'Travel deeper, live local',
     'Nhập mong muốn của bạn - AI tự phân tích điểm đến kiểm duyệt chính thống, đặc sản OCOP 4-5★ và dự toán ngân sách tại TP. Hồ Chí Minh.':
       'Describe your ideal trip - AI curates verified local landmarks, 4-5★ OCOP specialties, and a realistic budget across Ho Chi Minh City.',
-    'VD: Lên lịch trình 2 ngày khám phá Bình Lợi & Quận 1 cho 2 người, ngân sách 1.5 triệu, thích làng nghề & OCOP...':
-      'e.g. Plan a 2-day trip to Binh Loi & District 1 for 2 people, 1.5M VND budget, local crafts & OCOP...',
+    'VD: Bình Lợi & Quận 1, 2 ngày cho 2 người, ngân sách 1.5tr...':
+      'e.g. Binh Loi & District 1, 2 days for 2, 1.5M VND budget...',
     'Sinh thái & Làng nghề': 'Eco & Crafts',
     'Di sản & Văn hóa': 'Heritage & Culture',
     'Ẩm thực & OCOP': 'Food & OCOP',

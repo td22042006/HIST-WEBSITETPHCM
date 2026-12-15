@@ -943,7 +943,17 @@ html, body {
   .ai-cloud-title { font-size: clamp(1.45rem, 6.2vw, 2rem) !important; }
   .ai-cloud-subtitle { font-size: 0.82rem !important; margin-bottom: 18px !important; }
   .ai-glass-prompt-box { padding: 14px 14px 12px !important; border-radius: 22px !important; }
-  .ai-prompt-input-row textarea { font-size: 0.86rem !important; min-height: 48px !important; }
+  .ai-prompt-input-row textarea {
+    font-size: 0.84rem !important;
+    min-height: 36px !important;
+    height: 38px;
+    padding: 4px 0 !important;
+    line-height: 1.4 !important;
+  }
+  .ai-prompt-input-row textarea::placeholder {
+    font-size: 0.69rem !important;
+    line-height: 1.35 !important;
+  }
   .ai-plane-submit { width: 46px !important; height: 46px !important; font-size: 1.05rem !important; }
   .ai-mode-pill { padding: 4px 9px !important; font-size: 0.68rem !important; }
   .ai-sample-chip { padding: 5px 10px !important; font-size: 0.68rem !important; }
