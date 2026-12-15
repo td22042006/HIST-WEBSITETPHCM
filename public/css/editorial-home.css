@@ -2323,3 +2323,118 @@ body.page-home-editorial .reviews-section {
     margin-bottom: 6px;
   }
 }
+
+
+/* 16. HIST-INSPIRED FLOWING RIBBON WAVE BACKGROUND (SECTION 3 — BENTO)
+   ------------------------------------------------------------ */
+.yc-bento-has-waves {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafd 62%, #f4f7fc 100%);
+  padding-bottom: clamp(145px, 21vh, 230px) !important;
+  --wave-swell: 1;
+}
+
+.yc-bento-has-waves:hover {
+  --wave-swell: 1.6;
+}
+
+.yc-bento-has-waves .yc-bento-card {
+  box-shadow: 0 18px 44px rgba(11, 27, 58, 0.1);
+}
+
+.yc-hist-waves {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  height: clamp(165px, 24vh, 245px);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.yc-hist-waves svg {
+  position: absolute;
+  left: -3%;
+  bottom: -4px;
+  width: 106%;
+  height: 100%;
+  overflow: visible;
+  display: block;
+}
+
+.yc-wave-ribbon {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform-box: fill-box;
+  transform-origin: center center;
+  will-change: transform;
+  animation: ycHistSeaBreathe 7s ease-in-out infinite alternate;
+}
+
+.yc-wave-ribbon--1 {
+  stroke: #b9d5ec;
+  stroke-width: 40;
+  opacity: 0.92;
+  animation-duration: 6.2s;
+  animation-delay: 0s;
+}
+
+.yc-wave-ribbon--2 {
+  stroke: #7aaddc;
+  stroke-width: 50;
+  opacity: 0.96;
+  animation-duration: 7.8s;
+  animation-delay: -3s;
+}
+
+.yc-wave-ribbon--3 {
+  stroke: #183166;
+  stroke-width: 56;
+  opacity: 0.98;
+  animation-duration: 9.2s;
+  animation-delay: -5s;
+}
+
+.yc-wave-base {
+  fill: #0b1b3a;
+  opacity: 0.96;
+}
+
+@keyframes ycHistSeaBreathe {
+  from {
+    transform: translate(-26px, calc(-13px * var(--wave-swell, 1))) rotate(-0.65deg);
+  }
+  to {
+    transform: translate(26px, calc(13px * var(--wave-swell, 1))) rotate(0.65deg);
+  }
+}
+
+@media (min-width: 1025px) and (min-height: 520px) {
+  .yc-bento-section.yc-bento-has-waves {
+    min-height: calc(100svh - 76px);
+    justify-content: flex-start;
+    padding-top: clamp(32px, 5.5vh, 66px) !important;
+    padding-bottom: clamp(165px, 24vh, 235px) !important;
+  }
+}
+
+@media (max-width: 680px) {
+  .yc-bento-has-waves {
+    padding-bottom: 145px !important;
+  }
+  .yc-hist-waves {
+    height: 145px;
+  }
+  .yc-wave-ribbon--1 { stroke-width: 32; }
+  .yc-wave-ribbon--2 { stroke-width: 40; }
+  .yc-wave-ribbon--3 { stroke-width: 46; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yc-wave-ribbon {
+    animation: none !important;
+  }
+}

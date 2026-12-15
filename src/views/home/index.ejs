@@ -127,10 +127,10 @@
   </section>
 
   <!-- ============================================================
-       SECTION 3: BENTO 3 Ô (GIỐNG HÀNG 3 Ô Ở ẢNH 1)
+       SECTION 3: BENTO 3 Ô + NỀN SÓNG ĐÁNH DẬP DÌU (HIST WAVE)
        ============================================================ -->
-  <section class="yc-section yc-bento-section" id="ve-leco-link" aria-labelledby="bento-heading">
-    <div class="container yc-container">
+  <section class="yc-section yc-bento-section yc-bento-has-waves" id="ve-leco-link" aria-labelledby="bento-heading">
+    <div class="container yc-container" style="position:relative;z-index:3;">
       <div class="yc-bento-header" data-reveal>
         <span class="yc-badge-pill">VỀ LECO-LINK TP.HCM</span>
         <h2 id="bento-heading" class="yc-bento-lead">
@@ -175,6 +175,24 @@
           </div>
         </article>
       </div>
+    </div>
+
+    <!-- Animated Flowing Ribbon Waves (inspired by HIST Saigon River Wave) -->
+    <div class="yc-hist-waves" aria-hidden="true">
+      <svg viewBox="0 0 1440 260" preserveAspectRatio="none">
+        <!-- Back soft sky ribbon -->
+        <path class="yc-wave-ribbon yc-wave-ribbon--1"
+              d="M-60,74 C160,24 340,126 560,72 C780,18 980,122 1210,68 C1340,38 1440,86 1540,66" />
+        <!-- Mid river blue ribbon -->
+        <path class="yc-wave-ribbon yc-wave-ribbon--2"
+              d="M-70,130 C180,82 370,184 610,126 C840,70 1030,178 1260,122 C1380,94 1460,142 1550,124" />
+        <!-- Front deep navy ribbon -->
+        <path class="yc-wave-ribbon yc-wave-ribbon--3"
+              d="M-60,188 C190,140 390,236 640,182 C880,130 1070,230 1300,178 C1410,152 1470,196 1550,182" />
+        <!-- Solid soft bottom wave anchor -->
+        <path class="yc-wave-base"
+              d="M-40,224 C210,182 410,256 670,214 C910,176 1110,248 1340,208 C1420,194 1470,214 1520,210 L1520,270 L-40,270 Z" />
+      </svg>
     </div>
   </section>
 
