@@ -672,16 +672,16 @@
   <!-- ============================================================
        MARQUEE RIBBON — THANH CHẠY CHỮ THƯƠNG HIỆU LECO-LINK
        ============================================================ -->
-  <div class="yc-brand-marquee" aria-label="Hệ sinh thái LECO-LINK TP.HCM">
+  <div class="yc-brand-marquee" data-no-i18n aria-label="LECO-LINK: LOCAL ECOSYSTEM LINK — TOURISM — OCOP — HO CHI MINH CITY">
     <div class="yc-brand-marquee-track">
       <% for (let m = 0; m < 2; m++) { %>
         <div class="yc-brand-marquee-group" <%- m === 1 ? 'aria-hidden="true"' : '' %>>
-          <span>LECO-LINK TP.HCM</span><i class="yc-mq-star">✳</i>
-          <span>LOCAL ECOSYSTEM LINK</span><i class="yc-mq-star">✳</i>
-          <span>DU LỊCH BẢN ĐỊA 22 QUẬN/HUYỆN</span><i class="yc-mq-star">✳</i>
-          <span>ĐẶC SẢN OCOP 4–5★</span><i class="yc-mq-star">✳</i>
-          <span>HÀNH TRÌNH AI CÁ NHÂN HÓA</span><i class="yc-mq-star">✳</i>
-          <span>TRẢI NGHIỆM LÀNG NGHỀ &amp; SINH THÁI</span><i class="yc-mq-star">✳</i>
+          <% for (let r = 0; r < 2; r++) { %>
+            <span>LECO-LINK: LOCAL ECOSYSTEM LINK</span><i class="yc-mq-star">✳</i>
+            <span>TOURISM</span><i class="yc-mq-star">✳</i>
+            <span>OCOP</span><i class="yc-mq-star">✳</i>
+            <span>HO CHI MINH CITY</span><i class="yc-mq-star">✳</i>
+          <% } %>
         </div>
       <% } %>
     </div>
