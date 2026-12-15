@@ -515,7 +515,7 @@
               <h4 class="ai-stop-title">${escapeHtml(stop.name)}</h4>
               <p class="ai-stop-desc">${escapeHtml(stop.description)}</p>
               <div class="ai-stop-ai-note">
-                <strong>✳ AI gợi ý:</strong> ${escapeHtml(stop.aiReason)}
+                <strong><i class="fa-solid fa-star" aria-hidden="true"></i> AI gợi ý:</strong> ${escapeHtml(stop.aiReason)}
               </div>
               <div class="ai-stop-footer">
                 <span class="ai-stop-cost">

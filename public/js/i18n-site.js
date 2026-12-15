@@ -331,7 +331,7 @@
     'Mở lại lộ trình': 'Reopen Itinerary',
     'Muốn đổi gì? VD: Giảm ngân sách xuống 900k, thêm Cần Giờ...': 'Refine trip? e.g. Lower budget to 900k, add Can Gio...',
     '💸 Tiết kiệm hơn': '💸 More Budget-Friendly',
-    '✳ Thêm OCOP': '✳ Add OCOP Stops',
+    'Thêm OCOP': 'Add OCOP Stops',
     '🗓️ Thành 2 ngày': '🗓️ Extend to 2 Days',
     '🌸 Bình Lợi & Quận 1 · 2 ngày · 1.5tr': '🌸 Binh Loi & District 1 · 2 Days · 1.5M',
     '🌿 Cần Giờ sinh thái · 1 ngày · 1.2tr': '🌿 Can Gio Eco · 1 Day · 1.2M',
