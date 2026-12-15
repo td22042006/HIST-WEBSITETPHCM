@@ -4,13 +4,13 @@
 const microsite = require('../core/microsite');
 const db = require('../core/database');
 
-function resolveLocalityOrRedirect(req, res) {
+function resolveLocalityOrRedirect(req, res, opts = {}) {
   const locality = microsite.getLocalityBySlug(req.params.slug);
   if (!locality) {
     res.redirect('/dia-phuong');
     return null;
   }
-  if (locality.external_url && /^https?:\/\//i.test(locality.external_url)) {
+  if (!opts.allowExternalSpotView && locality.external_url && /^https?:\/\//i.test(locality.external_url)) {
     res.redirect(locality.external_url);
     return null;
   }
@@ -68,7 +68,7 @@ const MicrositeController = {
 
   // ── 2. Explore List & Detail & Audio ────────────────────────────
   exploreList: (req, res) => {
-    const locality = resolveLocalityOrRedirect(req, res);
+    const locality = resolveLocalityOrRedirect(req, res, { allowExternalSpotView: true });
     if (!locality) return;
 
     const currentType = req.query.type || '';
@@ -83,7 +83,7 @@ const MicrositeController = {
   },
 
   exploreShow: (req, res) => {
-    const locality = resolveLocalityOrRedirect(req, res);
+    const locality = resolveLocalityOrRedirect(req, res, { allowExternalSpotView: true });
     if (!locality) return;
 
     const dest = microsite.getSpotBySlug(locality.id, req.params.spotSlug);
@@ -110,7 +110,7 @@ const MicrositeController = {
   },
 
   exploreAudio: (req, res) => {
-    const locality = resolveLocalityOrRedirect(req, res);
+    const locality = resolveLocalityOrRedirect(req, res, { allowExternalSpotView: true });
     if (!locality) return;
 
     const dest = microsite.getSpotBySlug(locality.id, req.params.spotSlug);

@@ -1,11 +1,14 @@
 /**
  * LECO-LINK AI Journey Planner Client Engine (/hanh-trinh)
- * Handles prompt submission, AI thinking animation, verified timeline rendering,
- * interactive Leaflet route map with live conversational refinement, OCOP selection,
- * real-time VND budget calculation, and SQLite saved itinerary management.
+ * - Free OpenStreetMap Leaflet tiles (zero API key required!)
+ * - Guest generation & exploration; login required to save/update/delete (auto-resumes save after login!)
+ * - Full personal journey controls: Add verified stops, reorder up/down, mark visited + progress bar,
+ *   Google Maps multi-stop directions, live VND budget calculator, copy & print.
  */
 (function () {
   'use strict';
+
+  const PENDING_SAVE_KEY = 'lecolink_pending_save_plan';
 
   const form = document.getElementById('ai-planner-form');
   const promptInput = document.getElementById('ai-prompt-input');
@@ -30,6 +33,11 @@
   const resSpotlightName = document.getElementById('res-spotlight-name');
   const resSpotlightMsg = document.getElementById('res-spotlight-msg');
 
+  const resProgressText = document.getElementById('res-progress-text');
+  const resProgressFill = document.getElementById('res-progress-fill');
+  const btnOpenSpotPicker = document.getElementById('btn-open-spot-picker');
+  const btnGoogleMapsRoute = document.getElementById('btn-google-maps-route');
+
   const resDayTabs = document.getElementById('res-day-tabs');
   const resStopsList = document.getElementById('res-stops-list');
   const resMapCaption = document.getElementById('res-map-caption');
@@ -48,31 +56,45 @@
   const budgetBreakdownEl = document.getElementById('res-budget-breakdown');
 
   const btnSaveTrip = document.getElementById('btn-save-trip');
+  const btnSaveTripLabel = document.getElementById('btn-save-trip-label');
   const btnCopyTrip = document.getElementById('btn-copy-trip');
   const btnPrintTrip = document.getElementById('btn-print-trip');
   const savedGrid = document.getElementById('ai-saved-grid');
   const toastEl = document.getElementById('ai-toast');
 
+  const loginModal = document.getElementById('ai-login-modal');
+  const loginModalClose = document.getElementById('ai-login-modal-close');
+  const spotModal = document.getElementById('ai-spot-modal');
+  const spotModalClose = document.getElementById('ai-spot-modal-close');
+  const pickerSearch = document.getElementById('ai-picker-search');
+  const pickerDaySelect = document.getElementById('ai-picker-day');
+  const pickerList = document.getElementById('ai-picker-list');
+
   if (!form || !promptInput) return;
 
   let currentMode = 'tours-ocop';
   let currentPlan = null;
+  let currentSavedId = null;
   let activeDayFilter = 'all';
   let routeMap = null;
   let routeLayerGroup = null;
   let routeMarkersById = new Map();
   let savedTripsMap = new Map();
+  let verifiedSpotsCatalog = [];
   let toastTimer = null;
 
-  // Bootstrap initial saved trips & URL config
   try {
     const savedBootstrap = JSON.parse(document.getElementById('ai-saved-bootstrap')?.textContent || '[]');
     savedBootstrap.forEach((t) => savedTripsMap.set(t.id, t));
   } catch (_) {}
 
-  let initConfig = { initialPrompt: '', initialMode: 'tours-ocop' };
   try {
-    initConfig = JSON.parse(document.getElementById('ai-init-config')?.textContent || '{}');
+    verifiedSpotsCatalog = JSON.parse(document.getElementById('ai-spots-catalog')?.textContent || '[]');
+  } catch (_) {}
+
+  let initConfig = { initialPrompt: '', initialMode: 'tours-ocop', isLoggedIn: false, autoSave: false };
+  try {
+    initConfig = Object.assign(initConfig, JSON.parse(document.getElementById('ai-init-config')?.textContent || '{}'));
     if (initConfig.initialMode) currentMode = initConfig.initialMode;
   } catch (_) {}
 
@@ -93,7 +115,18 @@
     toastEl.textContent = msg;
     toastEl.classList.add('is-visible');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 2800);
+    toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 3000);
+  }
+
+  function updateSaveButtonLabel() {
+    if (!btnSaveTripLabel) return;
+    if (!initConfig.isLoggedIn) {
+      btnSaveTripLabel.textContent = 'Đăng nhập để lưu';
+    } else if (currentSavedId) {
+      btnSaveTripLabel.textContent = 'Cập nhật hành trình';
+    } else {
+      btnSaveTripLabel.textContent = 'Lưu hành trình';
+    }
   }
 
   function updatePrefBadges() {
@@ -151,6 +184,17 @@
     }
   });
 
+  // Modals close handlers
+  function closeLoginModal() { if (loginModal) loginModal.hidden = true; }
+  function closeSpotModal() { if (spotModal) spotModal.hidden = true; }
+  if (loginModalClose) loginModalClose.addEventListener('click', closeLoginModal);
+  if (loginModal) loginModal.addEventListener('click', (e) => { if (e.target === loginModal) closeLoginModal(); });
+  if (spotModalClose) spotModalClose.addEventListener('click', closeSpotModal);
+  if (spotModal) spotModal.addEventListener('click', (e) => { if (e.target === spotModal) closeSpotModal(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { closeLoginModal(); closeSpotModal(); }
+  });
+
   // Animated AI thinking progression
   function animateThinking(promise) {
     thinkingBand.hidden = false;
@@ -174,19 +218,17 @@
     setStep(0);
     thinkingBand.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
-    const t1 = setTimeout(() => setStep(1), 240);
-    const t2 = setTimeout(() => setStep(2), 520);
+    const t1 = setTimeout(() => setStep(1), 220);
+    const t2 = setTimeout(() => setStep(2), 480);
 
     return Promise.all([
       promise,
-      new Promise((resolve) => setTimeout(resolve, 760))
+      new Promise((resolve) => setTimeout(resolve, 720))
     ]).then(([res]) => {
       clearTimeout(t1);
       clearTimeout(t2);
       setStep(3);
-      setTimeout(() => {
-        thinkingBand.hidden = true;
-      }, 140);
+      setTimeout(() => { thinkingBand.hidden = true; }, 120);
       return res;
     }).catch((err) => {
       clearTimeout(t1);
@@ -228,6 +270,7 @@
       }
 
       currentPlan = data.plan;
+      currentSavedId = null;
       activeDayFilter = 'all';
       renderPlan(currentPlan);
       resultsRoot.hidden = false;
@@ -292,9 +335,7 @@
   if (refineForm) {
     refineForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      if (refineInput && refineInput.value.trim()) {
-        runRefine(refineInput.value);
-      }
+      if (refineInput && refineInput.value.trim()) runRefine(refineInput.value);
     });
   }
 
@@ -305,9 +346,52 @@
     });
   });
 
-  // Render entire plan
+  function reindexOrders(plan) {
+    let idx = 1;
+    const defaultTimes = ['08:00', '10:30', '13:30', '16:00', '18:30', '20:00'];
+    (plan.daysPlan || []).forEach((d) => {
+      (d.stops || []).forEach((s, i) => {
+        s.order = idx++;
+        s.dayIndex = d.day;
+        if (!s.time) s.time = defaultTimes[i] || '17:00';
+      });
+    });
+  }
+
+  function updateProgressAndMapsLink(plan) {
+    const activeStops = (plan.daysPlan || []).flatMap((d) => d.stops || []).filter((s) => s.selected !== false);
+    const doneCount = activeStops.filter((s) => s.visited === true).length;
+    const totalCount = activeStops.length;
+    const pct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
+
+    if (resProgressText) {
+      resProgressText.innerHTML = `<i class="fa-solid fa-flag-checkered text-danger me-1"></i> Tiến độ: ${doneCount}/${totalCount} điểm đã đi (${pct}%)`;
+    }
+    if (resProgressFill) {
+      resProgressFill.style.width = `${pct}%`;
+    }
+
+    if (btnGoogleMapsRoute) {
+      const coords = activeStops.filter((s) => s.lat && s.lng).map((s) => `${s.lat},${s.lng}`);
+      if (coords.length >= 2) {
+        const origin = coords[0];
+        const dest = coords[coords.length - 1];
+        const waypoints = coords.slice(1, -1).join('|');
+        const url = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(dest)}${waypoints ? '&waypoints=' + encodeURIComponent(waypoints) : ''}&travelmode=driving`;
+        btnGoogleMapsRoute.href = url;
+      } else if (coords.length === 1) {
+        btnGoogleMapsRoute.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(coords[0])}`;
+      } else {
+        btnGoogleMapsRoute.href = '/ban-do';
+      }
+    }
+  }
+
   function renderPlan(plan) {
     if (!plan) return;
+    reindexOrders(plan);
+    updateSaveButtonLabel();
+
     resTitle.textContent = plan.title || 'Hành trình TP.HCM';
     resAiInsight.textContent = plan.aiInsight || '';
 
@@ -320,7 +404,6 @@
       <span class="ai-meta-pill"><i class="fa-regular fa-calendar"></i> ${escapeHtml(plan.dateLabel || 'Linh hoạt')}</span>
     `;
 
-    // Spotlight stop card
     if (plan.spotlight && resSpotlight) {
       resSpotlight.hidden = false;
       resSpotlightImg.src = plan.spotlight.image || '/images/hero/hcmc-skyline.jpg';
@@ -333,7 +416,6 @@
       resSpotlight.hidden = true;
     }
 
-    // Sync target budget slider
     if (budgetSlider && plan.budget) {
       const tgt = Math.min(6000000, Math.max(300000, Math.round(plan.budget.target / 100000) * 100000));
       budgetSlider.value = String(tgt);
@@ -344,6 +426,7 @@
     renderStopsList(plan);
     renderOcopGrid(plan);
     recalcAndRenderBudget(plan);
+    updateProgressAndMapsLink(plan);
     renderRouteMap(plan);
   }
 
@@ -380,15 +463,16 @@
         </div>
       `);
 
-      (d.stops || []).forEach((stop) => {
+      (d.stops || []).forEach((stop, idxInDay) => {
         const checked = stop.selected !== false;
+        const visited = stop.visited === true;
         const extAttr = stop.isExternal ? 'target="_blank" rel="noopener noreferrer"' : '';
         const estCostText = stop.ticketCost > 0
           ? `Vé ~${fmtVnd(stop.ticketCost)}/người`
           : 'Vào cổng miễn phí';
 
         html.push(`
-          <article class="ai-stop-card ${checked ? '' : 'is-unchecked'}" data-stop-id="${escapeHtml(stop.id)}">
+          <article class="ai-stop-card ${checked ? '' : 'is-unchecked'} ${visited ? 'is-visited' : ''}" data-stop-id="${escapeHtml(stop.id)}">
             <div class="ai-stop-media">
               <img src="${escapeHtml(stop.image)}" alt="${escapeHtml(stop.name)}" loading="lazy"
                    onerror="this.onerror=null;this.src='${escapeHtml(stop.fallbackImage || '/images/hero/hcmc-skyline.jpg')}';" />
@@ -398,10 +482,18 @@
             <div class="ai-stop-body">
               <div class="ai-stop-top-row">
                 <span class="ai-stop-area"><i class="fa-solid fa-location-dot"></i> ${escapeHtml(stop.areaBadge)} · ${escapeHtml(stop.category)}</span>
-                <label class="ai-stop-toggle-label" onclick="event.stopPropagation()">
-                  <input type="checkbox" data-toggle-stop="${escapeHtml(stop.id)}" ${checked ? 'checked' : ''} />
-                  <span>Đi điểm này</span>
-                </label>
+                <div class="ai-stop-controls" onclick="event.stopPropagation()">
+                  <button type="button" class="ai-mini-ctrl" data-move-stop="${escapeHtml(stop.id)}" data-move-day="${d.day}" data-move-dir="-1" title="Đẩy lên trước" ${idxInDay === 0 ? 'disabled style="opacity:0.35"' : ''}>
+                    <i class="fa-solid fa-arrow-up"></i>
+                  </button>
+                  <button type="button" class="ai-mini-ctrl" data-move-stop="${escapeHtml(stop.id)}" data-move-day="${d.day}" data-move-dir="1" title="Đẩy xuống sau" ${idxInDay === d.stops.length - 1 ? 'disabled style="opacity:0.35"' : ''}>
+                    <i class="fa-solid fa-arrow-down"></i>
+                  </button>
+                  <label class="ai-stop-toggle-label">
+                    <input type="checkbox" data-toggle-stop="${escapeHtml(stop.id)}" ${checked ? 'checked' : ''} />
+                    <span>Đi điểm này</span>
+                  </label>
+                </div>
               </div>
               <h4 class="ai-stop-title">${escapeHtml(stop.name)}</h4>
               <p class="ai-stop-desc">${escapeHtml(stop.description)}</p>
@@ -413,9 +505,14 @@
                   <span><i class="fa-solid fa-ticket"></i> ${estCostText}</span>
                   <strong>~${fmtVnd(stop.estPerPerson)}/người</strong>
                 </span>
-                <a href="${escapeHtml(stop.detailUrl || '/dia-phuong')}" ${extAttr} class="ai-stop-detail-link" onclick="event.stopPropagation()">
-                  Xem chi tiết <i class="fa-solid ${stop.isExternal ? 'fa-arrow-up-right-from-square' : 'fa-arrow-right'}"></i>
-                </a>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;" onclick="event.stopPropagation()">
+                  <button type="button" class="ai-visited-btn ${visited ? 'is-done' : ''}" data-visit-stop="${escapeHtml(stop.id)}">
+                    <i class="fa-${visited ? 'solid' : 'regular'} fa-circle-check"></i> ${visited ? 'Đã đi' : 'Đánh dấu đã đi'}
+                  </button>
+                  <a href="${escapeHtml(stop.detailUrl || '/dia-phuong')}" ${extAttr} class="ai-stop-detail-link">
+                    Xem chi tiết <i class="fa-solid ${stop.isExternal ? 'fa-arrow-up-right-from-square' : 'fa-arrow-right'}"></i>
+                  </a>
+                </div>
               </div>
             </div>
           </article>
@@ -425,7 +522,7 @@
 
     resStopsList.innerHTML = html.join('');
 
-    // Wire click-to-focus on map
+    // Focus marker on map
     resStopsList.querySelectorAll('.ai-stop-card').forEach((card) => {
       card.addEventListener('click', () => {
         const sid = card.dataset.stopId;
@@ -433,27 +530,151 @@
         card.classList.add('is-focused');
         const marker = routeMarkersById.get(sid);
         if (marker && routeMap) {
-          routeMap.setView(marker.getLatLng(), 13, { animate: true });
+          routeMap.setView(marker.getLatLng(), 14, { animate: true });
           marker.openPopup();
         }
       });
     });
 
-    // Wire stop checkbox toggles
+    // Include/exclude stop toggle
     resStopsList.querySelectorAll('[data-toggle-stop]').forEach((cb) => {
       cb.addEventListener('change', () => {
         const sid = cb.dataset.toggleStop;
         (currentPlan.daysPlan || []).forEach((d) => {
-          (d.stops || []).forEach((s) => {
-            if (s.id === sid) s.selected = cb.checked;
-          });
+          (d.stops || []).forEach((s) => { if (s.id === sid) s.selected = cb.checked; });
         });
         const card = cb.closest('.ai-stop-card');
         if (card) card.classList.toggle('is-unchecked', !cb.checked);
         recalcAndRenderBudget(currentPlan);
+        updateProgressAndMapsLink(currentPlan);
         renderRouteMap(currentPlan);
       });
     });
+
+    // Mark visited toggle
+    resStopsList.querySelectorAll('[data-visit-stop]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const sid = btn.dataset.visitStop;
+        (currentPlan.daysPlan || []).forEach((d) => {
+          (d.stops || []).forEach((s) => { if (s.id === sid) s.visited = !s.visited; });
+        });
+        renderStopsList(currentPlan);
+        updateProgressAndMapsLink(currentPlan);
+      });
+    });
+
+    // Reorder up/down within day
+    resStopsList.querySelectorAll('[data-move-stop]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const sid = btn.dataset.moveStop;
+        const dayNum = Number(btn.dataset.moveDay);
+        const dir = Number(btn.dataset.moveDir);
+        const dayObj = (currentPlan.daysPlan || []).find((d) => d.day === dayNum);
+        if (!dayObj || !dayObj.stops) return;
+        const i = dayObj.stops.findIndex((s) => s.id === sid);
+        const target = i + dir;
+        if (i < 0 || target < 0 || target >= dayObj.stops.length) return;
+        const tmp = dayObj.stops[i];
+        dayObj.stops[i] = dayObj.stops[target];
+        dayObj.stops[target] = tmp;
+        // Swap time slots cleanly
+        const tA = dayObj.stops[i].time;
+        dayObj.stops[i].time = dayObj.stops[target].time;
+        dayObj.stops[target].time = tA;
+
+        reindexOrders(currentPlan);
+        renderStopsList(currentPlan);
+        updateProgressAndMapsLink(currentPlan);
+        renderRouteMap(currentPlan);
+        showToast('Đã sắp xếp lại thứ tự điểm dừng & cập nhật tuyến bản đồ!');
+      });
+    });
+  }
+
+  // Add Verified Stop Modal
+  function renderSpotPickerList(query) {
+    if (!pickerList || !currentPlan) return;
+    const q = (query || '').trim().toLowerCase();
+    const existingIds = new Set((currentPlan.daysPlan || []).flatMap((d) => (d.stops || []).map((s) => s.id)));
+    const filtered = verifiedSpotsCatalog.filter((sp) => {
+      if (!q) return true;
+      return `${sp.name} ${sp.areaBadge} ${sp.categoryLabel}`.toLowerCase().includes(q);
+    });
+
+    pickerList.innerHTML = filtered.map((sp) => {
+      const already = existingIds.has(sp.id);
+      return `
+        <div class="ai-picker-row">
+          <img src="${escapeHtml(sp.cover_image)}" alt="${escapeHtml(sp.name)}" onerror="this.src='/images/hero/hcmc-skyline.jpg';" />
+          <div class="ai-picker-info">
+            <strong>${escapeHtml(sp.name)}</strong>
+            <span>${escapeHtml(sp.areaBadge)} · ${escapeHtml(sp.categoryLabel)} · ${sp.ticketCost > 0 ? fmtVnd(sp.ticketCost) : 'Miễn phí'}</span>
+          </div>
+          <button type="button" class="ai-picker-add-btn" data-pick-spot="${escapeHtml(sp.id)}" ${already ? 'disabled style="opacity:0.5;background:#64748b;"' : ''}>
+            ${already ? 'Đã có' : '+ Thêm'}
+          </button>
+        </div>
+      `;
+    }).join('') || '<div style="text-align:center;color:#64748b;padding:24px;">Không tìm thấy địa điểm phù hợp.</div>';
+
+    pickerList.querySelectorAll('[data-pick-spot]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const sp = verifiedSpotsCatalog.find((x) => x.id === btn.dataset.pickSpot);
+        if (!sp || !currentPlan) return;
+        const targetDayNum = Number(pickerDaySelect?.value || 1);
+        const dayObj = (currentPlan.daysPlan || []).find((d) => d.day === targetDayNum) || currentPlan.daysPlan[0];
+        if (!dayObj) return;
+        const nextHour = `${Math.min(20, 8 + dayObj.stops.length * 2).toString().padStart(2, '0')}:30`;
+        dayObj.stops.push({
+          order: 99,
+          dayIndex: dayObj.day,
+          time: nextHour,
+          id: sp.id,
+          name: sp.name,
+          localityId: sp.locality_id,
+          areaBadge: sp.areaBadge,
+          category: sp.categoryLabel,
+          type: sp.type,
+          image: sp.cover_image,
+          fallbackImage: sp.fallback_image,
+          description: sp.description,
+          aiReason: sp.aiReason,
+          openHours: sp.open_hours,
+          costLabel: sp.cost,
+          ticketCost: sp.ticketCost || 0,
+          foodDrinkCost: sp.mealCost || 0,
+          estPerPerson: (sp.ticketCost || 0) + (sp.mealCost || 0),
+          durationMin: sp.durationMin || 85,
+          lat: sp.lat,
+          lng: sp.lng,
+          detailUrl: sp.detailUrl,
+          isExternal: Boolean(sp.isExternal),
+          verifiedLabel: 'Kiểm duyệt chính thống địa phương',
+          selected: true,
+          visited: false
+        });
+        renderPlan(currentPlan);
+        renderSpotPickerList(pickerSearch?.value || '');
+        showToast(`Đã thêm "${sp.name}" vào Ngày ${dayObj.day}!`);
+      });
+    });
+  }
+
+  if (btnOpenSpotPicker && spotModal) {
+    btnOpenSpotPicker.addEventListener('click', () => {
+      if (!currentPlan) return;
+      if (pickerDaySelect) {
+        pickerDaySelect.innerHTML = (currentPlan.daysPlan || [])
+          .map((d) => `<option value="${d.day}">Thêm vào Ngày ${d.day}</option>`)
+          .join('');
+      }
+      if (pickerSearch) pickerSearch.value = '';
+      renderSpotPickerList('');
+      spotModal.hidden = false;
+    });
+  }
+  if (pickerSearch) {
+    pickerSearch.addEventListener('input', () => renderSpotPickerList(pickerSearch.value));
   }
 
   function renderOcopGrid(plan) {
@@ -560,16 +781,15 @@
     });
   }
 
-  // Interactive Leaflet Route Map
+  // Interactive Leaflet Route Map — 100% Free OpenStreetMap Tiles (NO API KEY REQUIRED!)
   function ensureMap() {
     if (routeMap || typeof L === 'undefined') return;
     const mapEl = document.getElementById('ai-route-map');
     if (!mapEl) return;
 
     routeMap = L.map(mapEl, { scrollWheelZoom: false }).setView([10.7769, 106.7009], 11);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-      attribution: '&copy; OpenStreetMap &copy; CARTO',
-      subdomains: 'abcd',
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors',
       maxZoom: 19
     }).addTo(routeMap);
     routeLayerGroup = L.layerGroup().addTo(routeMap);
@@ -609,7 +829,7 @@
 
       const icon = L.divIcon({
         className: 'ai-route-pin-wrap',
-        html: `<div class="ai-route-pin">${s.order}</div>`,
+        html: `<div class="ai-route-pin" style="${s.visited ? 'background:#16a34a;' : ''}">${s.order}</div>`,
         iconSize: [30, 30],
         iconAnchor: [15, 15],
         popupAnchor: [0, -16]
@@ -631,7 +851,7 @@
       L.polyline(latLngs, {
         color: '#922724',
         weight: 3.5,
-        opacity: 0.82,
+        opacity: 0.85,
         dashArray: '8 8'
       }).addTo(routeLayerGroup);
     }
@@ -639,36 +859,58 @@
     fitRouteBounds();
   }
 
-  if (btnMapFit) {
-    btnMapFit.addEventListener('click', fitRouteBounds);
+  if (btnMapFit) btnMapFit.addEventListener('click', fitRouteBounds);
+
+  // Save Trip (STRICTLY REQUIRES LOGIN — auto-saves after login!)
+  async function persistCurrentPlan() {
+    if (!currentPlan) return;
+    if (!initConfig.isLoggedIn) {
+      try { sessionStorage.setItem(PENDING_SAVE_KEY, JSON.stringify(currentPlan)); } catch (_) {}
+      if (loginModal) loginModal.hidden = false;
+      return;
+    }
+
+    btnSaveTrip.disabled = true;
+    try {
+      const response = await fetch('/api/itinerary/save', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ plan: currentPlan, savedId: currentSavedId })
+      });
+      const res = await response.json();
+
+      if (response.status === 401 || res.requireLogin) {
+        initConfig.isLoggedIn = false;
+        try { sessionStorage.setItem(PENDING_SAVE_KEY, JSON.stringify(currentPlan)); } catch (_) {}
+        if (loginModal) loginModal.hidden = false;
+        return;
+      }
+
+      if (!res.ok || !res.saved) {
+        showToast(res.message || 'Không thể lưu hành trình.');
+        return;
+      }
+
+      currentSavedId = res.saved.id;
+      savedTripsMap.set(res.saved.id, res.saved);
+      updateSaveButtonLabel();
+
+      if (res.updated) {
+        const existingCard = savedGrid?.querySelector(`[data-saved-id="${CSS.escape(res.saved.id)}"]`);
+        if (existingCard) existingCard.remove();
+      }
+      prependSavedCard(res.saved);
+      showToast(res.updated ? 'Đã cập nhật hành trình đã lưu!' : 'Đã lưu hành trình vào tài khoản của bạn!');
+    } catch (err) {
+      console.error(err);
+      showToast('Không thể lưu hành trình lúc này.');
+    } finally {
+      btnSaveTrip.disabled = false;
+    }
   }
 
-  // Save Trip to SQLite
   if (btnSaveTrip) {
-    btnSaveTrip.addEventListener('click', async () => {
-      if (!currentPlan) return;
-      btnSaveTrip.disabled = true;
-      try {
-        const res = await fetch('/api/itinerary/save', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ plan: currentPlan })
-        }).then((r) => r.json());
-
-        if (!res.ok || !res.saved) {
-          showToast(res.message || 'Không thể lưu hành trình.');
-          return;
-        }
-        savedTripsMap.set(res.saved.id, res.saved);
-        prependSavedCard(res.saved);
-        showToast('Đã lưu hành trình vào Hộ chiếu của bạn!');
-      } catch (err) {
-        console.error(err);
-        showToast('Không thể lưu hành trình lúc này.');
-      } finally {
-        btnSaveTrip.disabled = false;
-      }
-    });
+    btnSaveTrip.addEventListener('click', persistCurrentPlan);
   }
 
   function prependSavedCard(trip) {
@@ -706,6 +948,7 @@
         const trip = savedTripsMap.get(id);
         if (!trip || !trip.plan) return;
         currentPlan = trip.plan;
+        currentSavedId = trip.id;
         activeDayFilter = 'all';
         promptInput.value = trip.prompt || '';
         renderPlan(currentPlan);
@@ -715,7 +958,7 @@
           fitRouteBounds();
           resultsRoot.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }, 120);
-        showToast('Đã mở lại hành trình đã lưu!');
+        showToast('Đã mở lại hành trình cá nhân của bạn!');
       });
     });
 
@@ -723,8 +966,16 @@
       btn.addEventListener('click', async () => {
         const id = btn.dataset.delSaved;
         try {
-          await fetch(`/api/itinerary/${encodeURIComponent(id)}`, { method: 'DELETE' });
+          const r = await fetch(`/api/itinerary/${encodeURIComponent(id)}`, { method: 'DELETE' });
+          if (r.status === 401) {
+            if (loginModal) loginModal.hidden = false;
+            return;
+          }
           savedTripsMap.delete(id);
+          if (currentSavedId === id) {
+            currentSavedId = null;
+            updateSaveButtonLabel();
+          }
           const card = savedGrid.querySelector(`[data-saved-id="${CSS.escape(id)}"]`);
           if (card) card.remove();
           showToast('Đã xóa hành trình khỏi danh sách.');
@@ -749,7 +1000,7 @@
       (currentPlan.daysPlan || []).forEach((d) => {
         lines.push(`--- NGÀY ${d.day}: ${d.theme} ---`);
         (d.stops || []).filter((s) => s.selected !== false).forEach((s) => {
-          lines.push(`  • ${s.time} | ${s.name} (${s.areaBadge}) — ~${fmtVnd(s.estPerPerson)}/người`);
+          lines.push(`  • ${s.time} | ${s.name} (${s.areaBadge}) — ~${fmtVnd(s.estPerPerson)}/người${s.visited ? ' [✓ Đã đi]' : ''}`);
         });
         lines.push('');
       });
@@ -767,11 +1018,33 @@
     });
   }
 
-  if (btnPrintTrip) {
-    btnPrintTrip.addEventListener('click', () => window.print());
+  if (btnPrintTrip) btnPrintTrip.addEventListener('click', () => window.print());
+
+  // Auto-restore & auto-save pending draft if user just logged in (?autosave=1)
+  if (initConfig.autoSave && initConfig.isLoggedIn) {
+    try {
+      const raw = sessionStorage.getItem(PENDING_SAVE_KEY);
+      if (raw) {
+        sessionStorage.removeItem(PENDING_SAVE_KEY);
+        const pendingPlan = JSON.parse(raw);
+        if (pendingPlan && pendingPlan.title) {
+          currentPlan = pendingPlan;
+          currentSavedId = null;
+          promptInput.value = pendingPlan.prompt || '';
+          renderPlan(currentPlan);
+          resultsRoot.hidden = false;
+          setTimeout(() => {
+            if (routeMap) routeMap.invalidateSize();
+            fitRouteBounds();
+            persistCurrentPlan();
+            resultsRoot.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 180);
+          return;
+        }
+      }
+    } catch (_) {}
   }
 
-  // Auto-generate if navigated with ?prompt=...
   if (initConfig.initialPrompt) {
     runGenerate(initConfig.initialPrompt);
   }

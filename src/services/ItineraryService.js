@@ -39,7 +39,7 @@ const BINH_LOI_VERIFIED_STOPS = [
     slug: 'lang-mai-vang-binh-loi',
     type: 'craft',
     categoryLabel: 'Làng nghề & Sinh thái',
-    areaBadge: 'Xã Bình Lợi, TP.HCM',
+    areaBadge: 'Xã Bình Lợi, Bình Chánh',
     cover_image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Hoa_mai.jpg?width=700',
     fallback_image: '/images/destinations/can-gio.jpg',
     description: 'Thủ phủ mai vàng hơn 600 ha thanh bình giữa ngoại thành TP.HCM, trải nghiệm chăm sóc cây cảnh, thưởng trà cùng nghệ nhân nhà vườn.',
@@ -49,8 +49,8 @@ const BINH_LOI_VERIFIED_STOPS = [
     durationMin: 110,
     lat: 10.7536,
     lng: 106.5055,
-    detailUrl: 'https://dulichbinhloi.com',
-    isExternal: true,
+    detailUrl: '/dia-phuong/binh-chanh/kham-pha/lang-mai-vang-binh-loi',
+    isExternal: false,
     aiReason: 'Điểm nhấn biểu tượng của Bình Lợi với không gian vườn mai xanh mát và các nghệ nhân bản địa vô cùng hiếu khách.'
   },
   {
@@ -61,7 +61,7 @@ const BINH_LOI_VERIFIED_STOPS = [
     type: 'temple',
     categoryLabel: 'Tâm linh & Thanh bình',
     areaBadge: 'Bình Lợi, Bình Chánh',
-    cover_image: 'https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=800&q=80',
+    cover_image: 'https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=800&q=80',
     fallback_image: '/images/hero/hcmc-skyline.jpg',
     description: 'Ngôi cổ tự uy nghiêm với bảo tượng Phật Thích Ca cao lớn giữa khuôn viên xanh mát, không gian tĩnh tại rất được du khách yêu mến.',
     open_hours: '06:00 – 18:00 hàng ngày',
@@ -70,8 +70,8 @@ const BINH_LOI_VERIFIED_STOPS = [
     durationMin: 75,
     lat: 10.7428,
     lng: 106.5194,
-    detailUrl: 'https://dulichbinhloi.com',
-    isExternal: true,
+    detailUrl: '/dia-phuong/binh-chanh/kham-pha/chua-thanh-tam',
+    isExternal: false,
     aiReason: 'Lựa chọn tuyệt vời! Chùa Thanh Tâm là một trong những điểm đến được yêu thích nhất tại Bình Lợi với không gian thanh bình và cộng đồng địa phương thân thiện.'
   },
   {
@@ -91,8 +91,8 @@ const BINH_LOI_VERIFIED_STOPS = [
     durationMin: 90,
     lat: 10.7312,
     lng: 106.5131,
-    detailUrl: 'https://dulichbinhloi.com',
-    isExternal: true,
+    detailUrl: '/dia-phuong/binh-chanh/kham-pha/lang-nhang-le-minh-xuan',
+    isExternal: false,
     aiReason: 'Góc check-in văn hóa làng nghề độc bản và là nơi mua nhang thảo mộc thủ công đạt chuẩn OCOP ngay tại xưởng.'
   },
   {
@@ -113,8 +113,8 @@ const BINH_LOI_VERIFIED_STOPS = [
     durationMin: 105,
     lat: 10.7395,
     lng: 106.5262,
-    detailUrl: 'https://dulichbinhloi.com',
-    isExternal: true,
+    detailUrl: '/dia-phuong/binh-chanh/kham-pha/lang-le-bau-co',
+    isExternal: false,
     aiReason: 'Điểm dừng nghỉ trưa và thưởng thức ẩm thực đồng quê siêu hợp lý sau buổi sáng khám phá làng nghề Bình Lợi.'
   }
 ];
@@ -610,6 +610,7 @@ function refineItinerary(previousPrompt, instruction, currentOpts = {}) {
 
 module.exports = {
   parsePrompt,
+  loadVerifiedCatalog,
   generateItinerary,
   refineItinerary
 };

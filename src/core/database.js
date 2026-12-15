@@ -888,6 +888,25 @@ function getCityItineraries(ownerKey) {
   });
 }
 
+function updateCityItinerary({ id, ownerKey, title, budgetTarget, budgetEstimated, plan }) {
+  run(
+    `UPDATE city_itineraries
+     SET title = ?, budget_target = ?, budget_estimated = ?, plan_json = ?
+     WHERE id = ? AND owner_key = ?`,
+    [
+      title || 'Hành trình TP.HCM',
+      Number(budgetTarget) || 1500000,
+      Number(budgetEstimated) || 0,
+      JSON.stringify(plan || {}),
+      id,
+      ownerKey
+    ]
+  );
+  const row = get('SELECT * FROM city_itineraries WHERE id = ? AND owner_key = ?', [id, ownerKey]);
+  if (!row) return null;
+  return { ...row, plan };
+}
+
 function deleteCityItinerary(id, ownerKey) {
   return run('DELETE FROM city_itineraries WHERE id = ? AND owner_key = ?', [id, ownerKey]);
 }
@@ -903,6 +922,7 @@ module.exports = {
   addCitySupportMessage,
   getAllCitySupportThreads,
   saveCityItinerary,
+  updateCityItinerary,
   getCityItineraries,
   deleteCityItinerary
 };

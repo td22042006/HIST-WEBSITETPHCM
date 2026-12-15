@@ -28,7 +28,7 @@
           <i class="fa-solid fa-right-from-bracket"></i>
         </a>
       <% } else if (typeof currentVisitor !== 'undefined' && currentVisitor) { %>
-        <a href="/dia-phuong" class="btn-nav-ghost" title="Đã đăng nhập: <%= currentVisitor.full_name %>">
+        <a href="/hanh-trinh#ai-saved-section" class="btn-nav-ghost" title="Hành trình đã lưu của <%= currentVisitor.full_name %>">
           <i class="fa-solid fa-user-check"></i> <%= (currentVisitor.full_name || 'Du khách').split(' ').pop() %>
         </a>
         <a href="/dang-xuat" class="admin-nav-link" title="Đăng xuất (<%= currentVisitor.full_name %>)" aria-label="Đăng xuất">

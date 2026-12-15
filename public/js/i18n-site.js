@@ -331,7 +331,24 @@
     'Muốn đổi gì? VD: Giảm ngân sách xuống 900k, thêm Cần Giờ...': 'Refine trip? e.g. Lower budget to 900k, add Can Gio...',
     '💸 Tiết kiệm hơn': '💸 More Budget-Friendly',
     '✳ Thêm OCOP': '✳ Add OCOP Stops',
-    '🗓️ Thành 2 ngày': '🗓️ Extend to 2 Days'
+    '🗓️ Thành 2 ngày': '🗓️ Extend to 2 Days',
+    '🌸 Bình Lợi & Quận 1 · 2 ngày · 1.5tr': '🌸 Binh Loi & District 1 · 2 Days · 1.5M',
+    '🌿 Cần Giờ sinh thái · 1 ngày · 1.2tr': '🌿 Can Gio Eco · 1 Day · 1.2M',
+    '🏛️ Quận 1 & Củ Chi · Gia đình 4 người': '🏛️ District 1 & Cu Chi · Family of 4',
+    '🍜 Ẩm thực Quận 4 · Nửa ngày · 700k': '🍜 District 4 Food · Half Day · 700k',
+    'Đăng nhập để lưu': 'Sign In to Save',
+    'Cập nhật hành trình': 'Update Journey',
+    'Thêm điểm đến': 'Add Stop',
+    'Chỉ đường Google Maps': 'Google Maps Directions',
+    'Đăng nhập để lưu & quản lý hành trình cá nhân': 'Sign in to save & manage your personal journeys',
+    'Đăng nhập ngay': 'Sign In Now',
+    'Đăng ký miễn phí': 'Sign Up Free',
+    'Đăng nhập để lưu hành trình': 'Sign In to Save Journey',
+    'Đăng nhập & Lưu ngay': 'Sign In & Save Now',
+    'Chưa có tài khoản? Đăng ký miễn phí': 'New here? Create a free account',
+    'Thêm điểm đến vào hành trình': 'Add Verified Stop to Journey',
+    'Đánh dấu đã đi': 'Mark Visited',
+    'Đã đi': 'Visited'
   };
 
   // Partial pattern replacements for dynamic strings (counts, dates, partner names, reviews)

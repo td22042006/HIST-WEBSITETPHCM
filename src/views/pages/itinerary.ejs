@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="/css/itinerary.css?v=1" />
+<link rel="stylesheet" href="/css/itinerary.css?v=2" />
 
 <main id="main-content" class="ai-planner-page">
 
@@ -156,7 +156,7 @@
           </div>
           <div class="ai-result-actions">
             <button type="button" class="ai-action-btn ai-action-btn--primary" id="btn-save-trip">
-              <i class="fa-regular fa-bookmark"></i> <span>Lưu hành trình</span>
+              <i class="fa-regular fa-bookmark"></i> <span id="btn-save-trip-label"><%= isLoggedIn ? 'Lưu hành trình' : 'Đăng nhập để lưu' %></span>
             </button>
             <button type="button" class="ai-action-btn" id="btn-copy-trip">
               <i class="fa-regular fa-copy"></i> <span>Sao chép</span>
@@ -164,6 +164,24 @@
             <button type="button" class="ai-action-btn" id="btn-print-trip">
               <i class="fa-solid fa-print"></i> <span>In / PDF</span>
             </button>
+          </div>
+        </div>
+
+        <!-- Personal Journey Progress & Custom Editing Toolbar -->
+        <div class="ai-progress-strip">
+          <div class="ai-progress-left">
+            <span class="ai-progress-text" id="res-progress-text"><i class="fa-solid fa-flag-checkered text-danger me-1"></i> Tiến độ: 0/0 điểm đã đi</span>
+            <div class="ai-progress-track">
+              <div class="ai-progress-fill" id="res-progress-fill" style="width:0%;"></div>
+            </div>
+          </div>
+          <div class="ai-progress-tools">
+            <button type="button" class="ai-tool-pill ai-tool-pill--accent" id="btn-open-spot-picker">
+              <i class="fa-solid fa-plus"></i> Thêm điểm đến
+            </button>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="ai-tool-pill" id="btn-google-maps-route">
+              <i class="fa-solid fa-diamond-turn-right"></i> Chỉ đường Google Maps
+            </a>
           </div>
         </div>
 
@@ -328,7 +346,21 @@
       </div>
 
       <div class="ai-saved-grid" id="ai-saved-grid">
-        <% if (savedTrips && savedTrips.length > 0) { %>
+        <% if (!isLoggedIn) { %>
+          <div class="ai-saved-empty" id="ai-saved-login-gate">
+            <i class="fa-solid fa-lock" aria-hidden="true"></i>
+            <strong>Đăng nhập để lưu &amp; quản lý hành trình cá nhân</strong>
+            <span>Bạn có thể thoải mái tạo và tùy chỉnh lộ trình ở trên. Hãy đăng nhập tài khoản LECO-LINK để lưu hành trình, đánh dấu tiến độ check-in và mở lại trên mọi thiết bị!</span>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px;">
+              <a href="/dang-nhap?next=%2Fhanh-trinh%23ai-saved-section" class="ai-modal-primary" style="padding:10px 22px;font-size:0.86rem;">
+                <i class="fa-solid fa-right-to-bracket"></i> Đăng nhập ngay
+              </a>
+              <a href="/dang-nhap?tab=register&next=%2Fhanh-trinh%23ai-saved-section" class="ai-modal-secondary" style="padding:9px 20px;font-size:0.84rem;">
+                Đăng ký miễn phí
+              </a>
+            </div>
+          </div>
+        <% } else if (savedTrips && savedTrips.length > 0) { %>
           <% savedTrips.forEach((trip) => { %>
             <article class="ai-saved-card" data-saved-id="<%= trip.id %>">
               <div class="ai-saved-meta">
@@ -361,9 +393,46 @@
 
 </main>
 
+<!-- Login Gate Modal (when guest clicks "Lưu hành trình") -->
+<div class="ai-modal-backdrop" id="ai-login-modal" hidden role="dialog" aria-modal="true" aria-labelledby="ai-login-modal-title">
+  <div class="ai-modal-box">
+    <button type="button" class="ai-modal-close" id="ai-login-modal-close" aria-label="Đóng">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <div class="ai-login-orb"><i class="fa-solid fa-bookmark"></i></div>
+    <h3 id="ai-login-modal-title">Đăng nhập để lưu hành trình</h3>
+    <p>Lộ trình AI bạn vừa thiết kế sẽ được <strong>giữ nguyên và tự động lưu vào tài khoản</strong> ngay sau khi bạn đăng nhập thành công!</p>
+    <div class="ai-modal-btns">
+      <a href="/dang-nhap?next=%2Fhanh-trinh%3Fautosave%3D1" class="ai-modal-primary">
+        <i class="fa-solid fa-right-to-bracket"></i> Đăng nhập &amp; Lưu ngay
+      </a>
+      <a href="/dang-nhap?tab=register&next=%2Fhanh-trinh%3Fautosave%3D1" class="ai-modal-secondary">
+        <i class="fa-solid fa-user-plus"></i> Chưa có tài khoản? Đăng ký miễn phí
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Add Verified Stop Picker Modal -->
+<div class="ai-modal-backdrop" id="ai-spot-modal" hidden role="dialog" aria-modal="true" aria-labelledby="ai-spot-modal-title">
+  <div class="ai-modal-box ai-modal-box--wide">
+    <button type="button" class="ai-modal-close" id="ai-spot-modal-close" aria-label="Đóng">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <h3 id="ai-spot-modal-title">Thêm điểm đến vào hành trình</h3>
+    <p style="margin-bottom:12px;">Chọn thêm bất kỳ địa điểm kiểm duyệt chính thống nào tại TP.HCM để gắn vào lịch trình &amp; bản đồ.</p>
+    <div class="ai-spot-picker-tools">
+      <input type="text" id="ai-picker-search" placeholder="Tìm theo tên địa điểm, Quận 1, Bình Lợi, Cần Giờ, Củ Chi..." />
+      <select id="ai-picker-day" aria-label="Chọn ngày thêm vào"></select>
+    </div>
+    <div class="ai-spot-picker-list" id="ai-picker-list"></div>
+  </div>
+</div>
+
 <!-- Toast Notification -->
 <div class="ai-toast" id="ai-toast" role="status" aria-live="polite"></div>
 
 <script id="ai-saved-bootstrap" type="application/json"><%- JSON.stringify(savedTrips || []) %></script>
-<script id="ai-init-config" type="application/json"><%- JSON.stringify({ initialPrompt: initialPrompt || '', initialMode: initialMode || 'tours-ocop' }) %></script>
-<script src="/js/itinerary.js?v=1"></script>
+<script id="ai-spots-catalog" type="application/json"><%- JSON.stringify(verifiedSpots || []) %></script>
+<script id="ai-init-config" type="application/json"><%- JSON.stringify({ initialPrompt: initialPrompt || '', initialMode: initialMode || 'tours-ocop', isLoggedIn: Boolean(isLoggedIn), autoSave: Boolean(autoSave) }) %></script>
+<script src="/js/itinerary.js?v=2"></script>

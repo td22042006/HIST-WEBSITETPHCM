@@ -368,6 +368,57 @@ function seedBaseMicrositeData() {
     }
   }
 
+  // Always ensure Bình Lợi / Bình Chánh signature spots exist with full detail pages
+  const binhLoiSpots = [
+    {
+      locality_id: 'binh-chanh', name: 'Làng Mai Vàng Bình Lợi', slug: 'lang-mai-vang-binh-loi', type: 'craft',
+      cover_image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Hoa_mai.jpg?width=900',
+      description: 'Thủ phủ mai vàng hơn 600 ha thanh bình giữa ngoại thành TP.HCM — trải nghiệm nhà vườn cùng nghệ nhân bản địa.',
+      highlight: 'Vườn mai vàng trải dài ngút ngàn cùng các workshop chăm sóc mai, uống trà vườn và check-in sắc xuân rực rỡ.',
+      story: 'Làng nghề trồng mai vàng xã Bình Lợi (Bình Chánh) là thủ phủ mai vàng lớn nhất TP.HCM với hàng trăm hộ nghệ nhân gắn bó hơn 20 năm, cung ứng mai đẹp đi khắp cả nước mỗi dịp Tết.',
+      open_hours: '07:00 – 17:30 hàng ngày', cost: 'Miễn phí tham quan • Trải nghiệm nhà vườn: 60.000đ/người', best_time: 'Sáng sớm (7:00–10:00) hoặc Chiều mát',
+      checkin_tip: 'Ghé trò chuyện cùng các nghệ nhân HTX Hoa Mai Vàng Bình Lợi và trải nghiệm thưởng trà ngay tại vườn.',
+      points: 80, lat: 10.7536, lng: 106.5055, sort_order: 1
+    },
+    {
+      locality_id: 'binh-chanh', name: 'Chùa Thanh Tâm (Phật Cô Đơn)', slug: 'chua-thanh-tam', type: 'temple',
+      cover_image: 'https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&q=80',
+      description: 'Ngôi cổ tự uy nghiêm với bảo tượng Phật Thích Ca cao lớn giữa khuôn viên xanh mát thanh bình tại Bình Lợi.',
+      highlight: 'Bảo tượng Đức Phật Thích Ca uy nghiêm ngoài trời, khuôn viên thiền tịnh rộng lớn và không gian tâm linh đặc biệt linh thiêng.',
+      story: 'Chùa Thanh Tâm (quen gọi là Chùa Phật Cô Đơn) tọa lạc tại xã Lê Minh Xuân – Bình Lợi, nổi tiếng với bức tượng Phật Thích Ca cao hơn 7m vẫn đứng vững vẹn nguyên qua bao thăng trầm lịch sử.',
+      open_hours: '06:00 – 18:00 hàng ngày', cost: 'Miễn phí', best_time: 'Buổi sáng thanh tịnh (6:30–10:00)',
+      checkin_tip: 'Mặc trang phục lịch sự, kín đáo; dạo quanh khuôn viên xanh mát và kết hợp ghé Làng Mai Bình Lợi cách đó chỉ vài phút.',
+      points: 70, lat: 10.7428, lng: 106.5194, sort_order: 2
+    },
+    {
+      locality_id: 'binh-chanh', name: 'Làng Nhang Lê Minh Xuân', slug: 'lang-nhang-le-minh-xuan', type: 'craft',
+      cover_image: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=900&q=80',
+      description: 'Làng nghề se nhang truyền thống hơn 90 năm tuổi rực rỡ sắc đỏ vàng dưới nắng ngoại thành.',
+      highlight: 'Hàng nghìn bó chân nhang đỏ rực phơi nắng cùng workshop tự tay se nhang thảo mộc thơm dịu cùng nghệ nhân.',
+      story: 'Làng nghề se nhang Lê Minh Xuân (Bình Chánh) tồn tại gần một thế kỷ, lưu giữ bí quyết pha bột thảo mộc tự nhiên và là điểm check-in văn hóa làng nghề độc đáo bậc nhất TP.HCM.',
+      open_hours: '07:30 – 16:30 hàng ngày', cost: 'Tham quan miễn phí • Workshop se nhang: 50.000đ/người', best_time: 'Sáng nắng đẹp (8:00–11:00)',
+      checkin_tip: 'Chọn ngày nắng để chiêm ngưỡng sân phơi nhang rực rỡ và mua nhang trầm thảo mộc chuẩn OCOP tại xưởng.',
+      points: 70, lat: 10.7312, lng: 106.5131, sort_order: 3
+    },
+    {
+      locality_id: 'binh-chanh', name: 'Công viên Văn hóa Láng Le – Bàu Cò', slug: 'lang-le-bau-co', type: 'nature',
+      cover_image: '/images/destinations/can-gio.jpg',
+      description: 'Khu sinh thái xanh rợp bóng cây với hồ nước, di tích lịch sử và ẩm thực đồng quê chuẩn vị miền Tây giữa TP.HCM.',
+      highlight: 'Hồ nước trong xanh, đường dạo bộ rợp bóng cây cổ thụ và khu di tích lịch sử Láng Le – Bàu Cò.',
+      story: 'Công viên Văn hóa Láng Le – Bàu Cò là lá phổi xanh phía Tây TP.HCM gắn liền chiến thắng lịch sử năm 1948, lý tưởng cho dã ngoại cuối tuần và thưởng thức ẩm thực dân dã.',
+      open_hours: '07:00 – 18:00 hàng ngày', cost: 'Miễn phí vào cổng • Ẩm thực vườn: 120.000đ/người', best_time: 'Trưa mát hoặc Chiều (11:00–16:30)',
+      checkin_tip: 'Rất hợp làm điểm dừng nghỉ trưa sau buổi sáng tham quan Chùa Thanh Tâm và Làng Mai Bình Lợi.',
+      points: 60, lat: 10.7395, lng: 106.5262, sort_order: 4
+    }
+  ];
+  const blStmt = db.prepare(`
+    INSERT OR IGNORE INTO locality_spots (id, locality_id, name, slug, type, cover_image, description, short_desc, story, highlight, open_hours, cost, best_time, checkin_tip, points, lat, lng, sort_order, is_active)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)
+  `);
+  for (const s of binhLoiSpots) {
+    blStmt.run(uuidv4(), s.locality_id, s.name, s.slug, s.type, s.cover_image, s.description, s.description, s.story, s.highlight, s.open_hours, s.cost, s.best_time, s.checkin_tip, s.points, s.lat, s.lng, s.sort_order);
+  }
+
   const posterCount = get('SELECT COUNT(*) as total FROM locality_posters');
   if (!posterCount || posterCount.total === 0) {
     const posters = [
