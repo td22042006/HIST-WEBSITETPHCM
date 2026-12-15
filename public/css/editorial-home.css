@@ -105,8 +105,8 @@
   border-radius: 999px;
   background: transparent !important;
   color: var(--yc-ink);
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-size: 0.86rem;
+  font-weight: 500;
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -257,9 +257,9 @@ body.page-home-editorial .reviews-section {
   background: #ffffff;
   border: 1px solid rgba(146, 39, 36, 0.22);
   color: var(--yc-crimson);
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
 }
@@ -269,7 +269,7 @@ body.page-home-editorial .reviews-section {
   font-size: clamp(2rem, 3.4vw, 3rem);
   font-weight: 800;
   line-height: 1.15;
-  letter-spacing: -0.028em;
+  letter-spacing: -0.024em;
   color: var(--yc-ink);
   margin: 12px 0 8px;
 }
@@ -277,16 +277,16 @@ body.page-home-editorial .reviews-section {
 .yc-section-title-sm {
   font-family: var(--font-heading);
   font-size: clamp(1.5rem, 2.3vw, 2.05rem);
-  font-weight: 800;
+  font-weight: 700;
   color: var(--yc-ink);
-  letter-spacing: -0.024em;
+  letter-spacing: -0.02em;
   margin: 0 0 24px;
 }
 
 .yc-section-sub {
   font-size: 0.96rem;
   font-weight: 400;
-  line-height: 1.62;
+  line-height: 1.65;
   color: var(--yc-muted);
   max-width: 640px;
   margin: 0;
@@ -838,10 +838,10 @@ body.page-home-editorial .reviews-section {
   margin-top: auto;
 }
 
-/* Ô 3: Sáng xám nhạt, số rất lớn (như "1 день" ở Ảnh 1) */
+/* Ô 3: Nền trắng tinh, số rất lớn nổi bật trên nền xanh nhạt Bento */
 .yc-bento-card--light {
-  background: var(--yc-soft);
-  border: 1px solid var(--yc-border);
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
   color: var(--yc-ink);
 }
 
@@ -858,8 +858,9 @@ body.page-home-editorial .reviews-section {
 }
 
 .yc-bento-card--light p {
-  font-size: 0.84rem;
-  line-height: 1.55;
+  font-size: 0.85rem;
+  font-weight: 400;
+  line-height: 1.58;
   color: var(--yc-muted);
   margin: 0;
 }
@@ -869,8 +870,8 @@ body.page-home-editorial .reviews-section {
   width: 38px;
   height: 38px;
   border-radius: 12px;
-  background: #ffffff;
-  border: 1px solid var(--yc-border);
+  background: #fdf2f2;
+  border: 1px solid rgba(146, 39, 36, 0.14);
   color: var(--yc-crimson);
   display: inline-flex;
   align-items: center;
@@ -878,125 +879,22 @@ body.page-home-editorial .reviews-section {
   font-size: 1rem;
 }
 
-/* 6. SECTION 4 — GIỮ NGUYÊN THEO ẢNH 2: 3D COVERFLOW + MOTION BG
+/* 6. SECTION 4 — CAROUSEL 3D COVERFLOW TRÊN NỀN NAVY ĐẬM NGUYÊN KHỐI (KHÔNG NỀN ĐỘNG)
    ------------------------------------------------------------ */
 .ed-coverflow-section {
   position: relative;
-  background: #ffffff;
+  background: linear-gradient(180deg, #102552 0%, #16336e 100%);
   padding: 52px 0 56px;
   overflow: hidden;
-  border-top: 1px solid var(--yc-border);
-  border-bottom: 1px solid var(--yc-border);
+  border-top: none;
+  border-bottom: none;
 }
 
-.ed-cf-motion-bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.ed-cf-blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(82px);
-  opacity: 0.3;
-  will-change: transform;
-}
-
-.ed-cf-blob--1 {
-  width: 440px;
-  height: 440px;
-  top: -110px;
-  left: -80px;
-  background: radial-gradient(circle, rgba(225, 77, 67, 0.42) 0%, rgba(146, 39, 36, 0.06) 70%, transparent 100%);
-  animation: edCfDrift1 16s ease-in-out infinite alternate;
-}
-
-.ed-cf-blob--2 {
-  width: 460px;
-  height: 460px;
-  bottom: -140px;
-  right: -70px;
-  background: radial-gradient(circle, rgba(240, 165, 0, 0.36) 0%, rgba(255, 200, 71, 0.06) 70%, transparent 100%);
-  animation: edCfDrift2 19s ease-in-out infinite alternate;
-}
-
-.ed-cf-blob--3 {
-  width: 360px;
-  height: 360px;
-  top: 22%;
-  left: 44%;
-  background: radial-gradient(circle, rgba(59, 130, 246, 0.16) 0%, transparent 70%);
-  animation: edCfDrift3 22s ease-in-out infinite alternate;
-}
-
-@keyframes edCfDrift1 {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(80px, 40px, 0) scale(1.1); }
-  100% { transform: translate3d(35px, -20px, 0) scale(0.96); }
-}
-
-@keyframes edCfDrift2 {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(-80px, -36px, 0) scale(1.12); }
-  100% { transform: translate3d(-25px, 26px, 0) scale(0.98); }
-}
-
-@keyframes edCfDrift3 {
-  0% { transform: translate3d(0, 0, 0) scale(0.96); }
-  50% { transform: translate3d(-60px, 30px, 0) scale(1.1); }
-  100% { transform: translate3d(60px, -24px, 0) scale(1.02); }
-}
-
-.ed-cf-waves {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0.45;
-}
-
-.ed-wave-line {
-  fill: none;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-dasharray: 10 10;
-}
-
-.ed-wave-line--1 {
-  stroke: rgba(146, 39, 36, 0.25);
-  animation: edWaveFlow 26s linear infinite;
-}
-
-.ed-wave-line--2 {
-  stroke: rgba(240, 165, 0, 0.3);
-  animation: edWaveFlowRev 32s linear infinite;
-}
-
-.ed-wave-line--3 {
-  stroke: rgba(11, 27, 58, 0.18);
-  animation: edWaveFlow 38s linear infinite;
-}
-
-@keyframes edWaveFlow {
-  0% { stroke-dashoffset: 0; }
-  100% { stroke-dashoffset: -440; }
-}
-
-@keyframes edWaveFlowRev {
-  0% { stroke-dashoffset: 0; }
-  100% { stroke-dashoffset: 440; }
-}
-
-.ed-cf-grid-dots {
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(rgba(15, 23, 42, 0.06) 1px, transparent 1px);
-  background-size: 26px 26px;
-  -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 35%, transparent 82%);
-  mask-image: radial-gradient(ellipse at 50% 50%, #000 35%, transparent 82%);
+.ed-coverflow-section .yc-badge-pill {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #bfdbfe;
+  box-shadow: none;
 }
 
 .ed-center-head--compact {
@@ -1010,9 +908,13 @@ body.page-home-editorial .reviews-section {
   font-size: clamp(1.95rem, 3.2vw, 2.95rem);
   font-weight: 800;
   line-height: 1.18;
-  letter-spacing: -0.03em;
-  color: var(--yc-ink);
+  letter-spacing: -0.025em;
+  color: #ffffff;
   margin: 12px 0 0;
+}
+
+.ed-coverflow-section .yc-crimson-text {
+  color: #60a5fa;
 }
 
 .ed-coverflow-stage {
@@ -1122,8 +1024,8 @@ body.page-home-editorial .reviews-section {
   gap: 5px;
   padding: 5px 11px;
   border-radius: 999px;
-  font-size: 0.68rem;
-  font-weight: 700;
+  font-size: 0.69rem;
+  font-weight: 500;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
@@ -1173,9 +1075,10 @@ body.page-home-editorial .reviews-section {
 }
 
 .ed-cf-desc {
-  font-size: 0.78rem;
-  line-height: 1.48;
-  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.86);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -1199,9 +1102,9 @@ body.page-home-editorial .reviews-section {
   background: rgba(255, 255, 255, 0.16);
   border: 1px solid rgba(255, 255, 255, 0.2);
   backdrop-filter: blur(8px);
-  font-size: 0.68rem;
-  font-weight: 600;
-  color: #ffffff;
+  font-size: 0.69rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.94);
 }
 
 .ed-cf-btn {
@@ -1214,8 +1117,8 @@ body.page-home-editorial .reviews-section {
   border-radius: 12px;
   background: #ffffff;
   color: var(--yc-ink);
-  font-size: 0.84rem;
-  font-weight: 700;
+  font-size: 0.85rem;
+  font-weight: 600;
   margin-top: 2px;
   transition: transform 0.22s ease, background 0.22s ease, color 0.22s ease;
 }
@@ -1238,9 +1141,9 @@ body.page-home-editorial .reviews-section {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 1.5px solid rgba(15, 23, 42, 0.2);
-  background: #ffffff;
-  color: var(--yc-ink);
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1249,35 +1152,37 @@ body.page-home-editorial .reviews-section {
 }
 
 .ed-cf-arrow:hover {
-  border-color: var(--yc-navy);
-  background: var(--yc-navy);
-  color: #ffffff;
+  border-color: #ffffff;
+  background: #ffffff;
+  color: #102552;
   transform: scale(1.06);
 }
 
 .ed-cf-arrow--navy {
-  border-color: var(--yc-navy);
-  background: var(--yc-navy);
-  color: #ffffff;
-  box-shadow: 0 8px 20px rgba(11, 27, 58, 0.22);
+  border-color: #ffffff;
+  background: #ffffff;
+  color: #102552;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
 }
 
 .ed-cf-arrow--navy:hover {
-  background: var(--yc-crimson);
-  border-color: var(--yc-crimson);
+  background: #60a5fa;
+  border-color: #60a5fa;
+  color: #0b1b3a;
 }
 
 .ed-cf-more-link {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--yc-ink);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #ffffff;
   padding-bottom: 4px;
-  border-bottom: 2px solid var(--yc-crimson);
-  transition: color 0.2s ease;
+  border-bottom: 2px solid #60a5fa;
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
 
 .ed-cf-more-link:hover {
-  color: var(--yc-crimson);
+  color: #93c5fd;
+  border-color: #ffffff;
 }
 
 .ed-cf-dots {
@@ -1292,7 +1197,7 @@ body.page-home-editorial .reviews-section {
   width: 8px;
   height: 8px;
   border-radius: 999px;
-  background: #cbd5e1;
+  background: rgba(255, 255, 255, 0.32);
   border: none;
   padding: 0;
   cursor: pointer;
@@ -1301,7 +1206,7 @@ body.page-home-editorial .reviews-section {
 
 .ed-cf-dot.active {
   width: 28px;
-  background: var(--yc-crimson);
+  background: #60a5fa;
 }
 
 /* 7. SECTION 5 — 5 CATEGORY TILES (ẢNH 1 "Подберите своё устройство")
@@ -1360,22 +1265,25 @@ body.page-home-editorial .reviews-section {
 .yc-cat-visual--rose { background: #fcebf0; color: #be123c; }
 
 .yc-cat-tile strong {
-  font-size: 0.92rem;
-  font-weight: 800;
+  font-size: 0.94rem;
+  font-weight: 700;
   color: var(--yc-ink);
   line-height: 1.3;
 }
 
 .yc-cat-tile span {
-  font-size: 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 400;
   color: var(--yc-muted);
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
-/* 8. SECTION 6 — 4-COLUMN OCOP PRODUCT GRID + HEART BUTTON (ẢNH 1)
+/* 8. SECTION 6 — 4-COLUMN OCOP PRODUCT GRID (NỀN KEM ẤM PHÂN TÁCH RÕ)
    ------------------------------------------------------------ */
 .yc-ocop-section {
-  background: #ffffff;
+  background: #faf4f2;
+  border-top: 1px solid rgba(146, 39, 36, 0.09);
+  border-bottom: 1px solid rgba(146, 39, 36, 0.09);
   padding: 40px 0 64px;
 }
 
@@ -1456,8 +1364,8 @@ body.page-home-editorial .reviews-section {
 }
 
 .yc-product-origin {
-  font-size: 0.74rem;
-  font-weight: 700;
+  font-size: 0.76rem;
+  font-weight: 500;
   color: #1e5a3e;
   display: inline-flex;
   align-items: center;
@@ -1465,8 +1373,8 @@ body.page-home-editorial .reviews-section {
 }
 
 .yc-product-title {
-  font-size: 1rem;
-  font-weight: 800;
+  font-size: 1.02rem;
+  font-weight: 700;
   color: var(--yc-ink);
   line-height: 1.32;
   margin: 0;
@@ -1477,8 +1385,9 @@ body.page-home-editorial .reviews-section {
 }
 
 .yc-product-desc {
-  font-size: 0.8rem;
-  line-height: 1.5;
+  font-size: 0.82rem;
+  font-weight: 400;
+  line-height: 1.54;
   color: var(--yc-muted);
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -1522,12 +1431,12 @@ body.page-home-editorial .reviews-section {
   transform: scale(1.08);
 }
 
-/* 9. SECTION 7 — DIGITAL ECOSYSTEM 2-COLUMN SHOWCASE
+/* 9. SECTION 7 — DIGITAL ECOSYSTEM 2-COLUMN SHOWCASE (NỀN XANH BĂNG NHẠT)
    ------------------------------------------------------------ */
 .yc-eco-section {
-  background: var(--yc-soft);
-  border-top: 1px solid var(--yc-border);
-  border-bottom: 1px solid var(--yc-border);
+  background: #eef4fb;
+  border-top: 1px solid #dbe6f4;
+  border-bottom: 1px solid #dbe6f4;
 }
 
 .yc-eco-grid {
@@ -1539,6 +1448,7 @@ body.page-home-editorial .reviews-section {
 
 .yc-eco-desc {
   font-size: 0.98rem;
+  font-weight: 400;
   line-height: 1.68;
   color: var(--yc-muted);
   margin: 12px 0 22px;
@@ -1571,14 +1481,14 @@ body.page-home-editorial .reviews-section {
 }
 
 .yc-bar-head span {
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--yc-ink);
+  font-size: 0.84rem;
+  font-weight: 400;
+  color: var(--yc-muted);
 }
 
 .yc-bar-head strong {
-  font-size: 0.84rem;
-  font-weight: 800;
+  font-size: 0.86rem;
+  font-weight: 700;
   color: var(--yc-crimson);
 }
 
@@ -1659,11 +1569,11 @@ body.page-home-editorial .reviews-section {
 
 .yc-eco-float-stat span {
   display: block;
-  font-size: 0.74rem;
-  font-weight: 600;
-  color: var(--yc-ink);
+  font-size: 0.76rem;
+  font-weight: 400;
+  color: var(--yc-muted);
   margin-top: 3px;
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
 .yc-eco-float-glass {
@@ -1745,13 +1655,13 @@ body.page-home-editorial .reviews-section {
 
 .yc-stat-box span {
   display: block;
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-size: 0.82rem;
+  font-weight: 400;
   color: var(--yc-muted);
   margin-top: 5px;
 }
 
-/* 10. SECTION 8, 9, 10 — MAP, NEWS, REVIEWS
+/* 10. SECTION 8, 9, 10 — MAP (TRẮNG), NEWS (XÁM XANH), REVIEWS (TRẮNG)
    ------------------------------------------------------------ */
 .yc-map-section {
   background: #ffffff;
@@ -1759,8 +1669,8 @@ body.page-home-editorial .reviews-section {
 
 .yc-map-panel {
   border-radius: 28px;
-  border: 1px solid var(--yc-border);
-  background: var(--yc-soft);
+  border: 1px solid #e2e8f0;
+  background: #f4f7fb;
   box-shadow: 0 18px 46px rgba(15, 23, 42, 0.05);
 }
 
@@ -1770,6 +1680,11 @@ body.page-home-editorial .reviews-section {
   border-radius: 18px;
   padding: 14px 16px;
   transition: transform 0.24s ease, box-shadow 0.24s ease;
+}
+
+.yc-feature-card p {
+  font-weight: 400;
+  color: var(--yc-muted);
 }
 
 .yc-feature-card:hover {
@@ -1805,25 +1720,27 @@ body.page-home-editorial .reviews-section {
 .yc-map-float-card strong {
   display: block;
   font-size: 0.88rem;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--yc-ink);
 }
 
 .yc-map-float-card p {
-  font-size: 0.76rem;
+  font-size: 0.78rem;
+  font-weight: 400;
   color: var(--yc-muted);
   margin: 2px 0 0;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 .yc-news-section {
-  background: var(--yc-soft);
-  border-top: 1px solid var(--yc-border);
+  background: #f1f5f9;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .yc-news-card {
   border-radius: 24px;
-  border: 1px solid var(--yc-border);
+  border: 1px solid #e2e8f0;
   overflow: hidden;
   background: #ffffff;
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
@@ -1838,13 +1755,13 @@ body.page-home-editorial .reviews-section {
   background: #ffffff;
 }
 
-/* 11. SECTION 11 — PARTNERS & TRUST COMMITMENT STRIP
+/* 11. SECTION 11 — PARTNERS & TRUST COMMITMENT STRIP (HỒNG PHẤN ẤM NỐI FOOTER ĐỎ)
    ------------------------------------------------------------ */
 .ed-partners-light {
-  background: var(--yc-soft) !important;
+  background: #faf2f2 !important;
   padding: clamp(52px, 6vw, 76px) 0 !important;
-  border-top: 1px solid var(--yc-border) !important;
-  border-bottom: 1px solid var(--yc-border) !important;
+  border-top: 1px solid rgba(146, 39, 36, 0.1) !important;
+  border-bottom: none !important;
   overflow: hidden;
 }
 
@@ -1967,7 +1884,7 @@ body.page-home-editorial .reviews-section {
 .ed-partner-name-bright {
   display: block;
   font-size: 0.94rem;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--yc-ink);
   white-space: nowrap;
   overflow: hidden;
@@ -1976,7 +1893,8 @@ body.page-home-editorial .reviews-section {
 
 .ed-partner-desc-bright {
   display: block;
-  font-size: 0.75rem;
+  font-size: 0.77rem;
+  font-weight: 400;
   color: var(--yc-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -2019,7 +1937,7 @@ body.page-home-editorial .reviews-section {
   align-items: center;
   gap: 8px;
   font-size: 0.84rem;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--yc-ink);
 }
 
@@ -2103,8 +2021,6 @@ body.page-home-editorial .reviews-section {
    ------------------------------------------------------------ */
 @media (prefers-reduced-motion: reduce) {
   .yc-hero-bg-img,
-  .ed-cf-blob,
-  .ed-wave-line,
   .ed-partners-track {
     animation: none !important;
   }
@@ -2332,7 +2248,8 @@ body.page-home-editorial .reviews-section {
 .yc-bento-has-waves {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, #ffffff 0%, #f8fafd 62%, #f4f7fc 100%);
+  background: linear-gradient(180deg, #f2f6fc 0%, #ebf2fb 100%);
+  border-top: 1px solid #e2eaf6;
   padding-bottom: clamp(145px, 21vh, 230px) !important;
   --wave-swell: 1;
 }
@@ -2401,8 +2318,8 @@ body.page-home-editorial .reviews-section {
 }
 
 .yc-wave-base {
-  fill: #0b1b3a;
-  opacity: 0.96;
+  fill: #102552;
+  opacity: 1;
 }
 
 @keyframes ycHistSeaBreathe {
