@@ -1,0 +1,369 @@
+<link rel="stylesheet" href="/css/itinerary.css?v=1" />
+
+<main id="main-content" class="ai-planner-page">
+
+  <!-- ============================================================
+       1. DREAMY CRIMSON-CLOUD AI PROMPT CANVAS (Reference Video 00:06-00:13)
+       ============================================================ -->
+  <section class="ai-cloud-hero" id="ai-prompt-hero" aria-label="Trợ lý AI thiết kế hành trình LECO-LINK">
+    <div class="ai-cloud-sky" aria-hidden="true">
+      <div class="ai-cloud-layer ai-cloud-layer--1"></div>
+      <div class="ai-cloud-layer ai-cloud-layer--2"></div>
+      <div class="ai-cloud-layer ai-cloud-layer--3"></div>
+    </div>
+
+    <div class="container yc-container ai-cloud-inner">
+      <div class="ai-brand-eyebrow">
+        <span class="ai-starburst-dot" aria-hidden="true">✳</span>
+        <span>LECO-LINK AI TRAVEL COMPANION</span>
+      </div>
+
+      <h1 class="ai-cloud-title">Du lịch sâu hơn, sống trọn bản địa</h1>
+      <p class="ai-cloud-subtitle">
+        Nhập mong muốn của bạn — AI tự phân tích điểm đến kiểm duyệt chính thống, đặc sản OCOP 4–5★ và dự toán ngân sách tại TP. Hồ Chí Minh.
+      </p>
+
+      <!-- Signature Translucent Maroon Glass Prompt Box -->
+      <form class="ai-glass-prompt-box" id="ai-planner-form" autocomplete="off">
+        <div class="ai-prompt-input-row">
+          <textarea
+            id="ai-prompt-input"
+            name="prompt"
+            rows="2"
+            placeholder="VD: Lên lịch trình 2 ngày khám phá Bình Lợi & Quận 1 cho 2 người, ngân sách 1.5 triệu, thích làng nghề & OCOP..."
+            aria-label="Mô tả hành trình du lịch bạn mong muốn"
+          ><%= initialPrompt || '' %></textarea>
+
+          <button type="submit" class="ai-plane-submit" id="ai-submit-btn" aria-label="Tạo lịch trình AI ngay" title="Thiết kế hành trình ngay">
+            <i class="fa-solid fa-plane" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div class="ai-prompt-toolbar">
+          <div class="ai-toolbar-left">
+            <button type="button" class="ai-plus-btn" id="ai-prefs-toggle" aria-expanded="false" aria-controls="ai-prefs-popover" title="Tùy chỉnh số ngày, số người & ngân sách">
+              <i class="fa-solid fa-plus" aria-hidden="true"></i>
+            </button>
+
+            <div class="ai-mode-switcher" role="group" aria-label="Chọn phong cách hành trình">
+              <button type="button" class="ai-mode-pill <%= (!initialMode || initialMode === 'tours-ocop') ? 'active' : '' %>" data-mode="tours-ocop">
+                <span class="ai-mode-star" aria-hidden="true">✳</span> Tours &amp; OCOP
+              </button>
+              <button type="button" class="ai-mode-pill <%= initialMode === 'eco' ? 'active' : '' %>" data-mode="eco">
+                <i class="fa-solid fa-leaf" aria-hidden="true"></i> Sinh thái &amp; Làng nghề
+              </button>
+              <button type="button" class="ai-mode-pill <%= initialMode === 'heritage' ? 'active' : '' %>" data-mode="heritage">
+                <i class="fa-solid fa-landmark" aria-hidden="true"></i> Di sản &amp; Văn hóa
+              </button>
+              <button type="button" class="ai-mode-pill <%= initialMode === 'food-ocop' ? 'active' : '' %>" data-mode="food-ocop">
+                <i class="fa-solid fa-utensils" aria-hidden="true"></i> Ẩm thực &amp; OCOP
+              </button>
+            </div>
+          </div>
+
+          <div class="ai-active-prefs-tags" id="ai-active-prefs-tags" aria-live="polite"></div>
+        </div>
+
+        <!-- Expandable Quick Preference Controls (+ button) -->
+        <div class="ai-prefs-popover" id="ai-prefs-popover" hidden>
+          <div class="ai-pref-group">
+            <label for="pref-days"><i class="fa-regular fa-clock"></i> Thời lượng</label>
+            <select id="pref-days">
+              <option value="">Tự nhận diện theo câu hỏi</option>
+              <option value="0.5">Nửa ngày (3–4 giờ)</option>
+              <option value="1">1 ngày trọn vẹn</option>
+              <option value="2">2 ngày (Cuối tuần)</option>
+              <option value="3">3 ngày khám phá sâu</option>
+            </select>
+          </div>
+          <div class="ai-pref-group">
+            <label for="pref-people"><i class="fa-solid fa-user-group"></i> Số du khách</label>
+            <select id="pref-people">
+              <option value="">Tự nhận diện</option>
+              <option value="1">1 người (Đi một mình)</option>
+              <option value="2">2 người (Cặp đôi / Bạn bè)</option>
+              <option value="4">4 người (Gia đình)</option>
+              <option value="6">6 người (Nhóm bạn)</option>
+            </select>
+          </div>
+          <div class="ai-pref-group">
+            <label for="pref-budget"><i class="fa-solid fa-wallet"></i> Ngân sách mục tiêu</label>
+            <select id="pref-budget">
+              <option value="">Tự cân đối tối ưu</option>
+              <option value="600000">Tiết kiệm — 600.000đ</option>
+              <option value="1000000">Vừa phải — 1.000.000đ</option>
+              <option value="1500000">Phổ biến — 1.500.000đ</option>
+              <option value="2500000">Thoải mái — 2.500.000đ</option>
+              <option value="4000000">Nhóm / Gia đình — 4.000.000đ</option>
+            </select>
+          </div>
+        </div>
+      </form>
+
+      <!-- Sample Inspiration Prompts -->
+      <div class="ai-sample-prompts" aria-label="Gợi ý mẫu nhanh">
+        <span class="ai-sample-label">Thử nhanh:</span>
+        <button type="button" class="ai-sample-chip" data-sample="Lên lịch trình 2 ngày khám phá Bình Lợi và Quận 1 cho 2 người, ngân sách 1.5 triệu, thích làng nghề và sản phẩm OCOP">
+          🌸 Bình Lợi &amp; Quận 1 · 2 ngày · 1.5tr
+        </button>
+        <button type="button" class="ai-sample-chip" data-sample="Đi Cần Giờ 1 ngày cho 2 người, ngân sách 1.2 triệu, khám phá rừng ngập mặn và mua mật ong OCOP">
+          🌿 Cần Giờ sinh thái · 1 ngày · 1.2tr
+        </button>
+        <button type="button" class="ai-sample-chip" data-sample="Khám phá di sản Quận 1 và Địa đạo Củ Chi 2 ngày cho gia đình 4 người, ngân sách 3 triệu">
+          🏛️ Quận 1 &amp; Củ Chi · Gia đình 4 người
+        </button>
+        <button type="button" class="ai-sample-chip" data-sample="Nửa ngày ăn ngon Quận 4 Bến Nhà Rồng, phố Vĩnh Khánh và mua quà OCOP cho 2 người dưới 700k">
+          🍜 Ẩm thực Quận 4 · Nửa ngày · 700k
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       2. AI THINKING / LOADING STREAM OVERLAY
+       ============================================================ -->
+  <section class="ai-thinking-band" id="ai-thinking-band" hidden aria-live="polite">
+    <div class="container yc-container">
+      <div class="ai-thinking-card">
+        <div class="ai-thinking-orb" aria-hidden="true">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+        </div>
+        <div class="ai-thinking-body">
+          <strong>LECO-LINK AI đang thiết kế lộ trình cho riêng bạn...</strong>
+          <ul class="ai-thinking-steps" id="ai-thinking-steps">
+            <li data-step="1"><i class="fa-solid fa-circle-notch fa-spin"></i> Phân tích yêu cầu, thời lượng, số du khách &amp; ngân sách mục tiêu</li>
+            <li data-step="2"><i class="fa-regular fa-circle"></i> Lọc điểm đến &amp; đặc sản OCOP 4–5★ được kiểm duyệt chính thống địa phương</li>
+            <li data-step="3"><i class="fa-regular fa-circle"></i> Sắp xếp cung đường GPS tối ưu &amp; tính toán chi phí minh bạch</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       3. GENERATED ITINERARY WORKSPACE (Timeline + Map + OCOP + Budget)
+       ============================================================ -->
+  <div id="ai-results-root" hidden>
+
+    <!-- 3A. Overview + LECO-LINK AI Insight Banner -->
+    <section class="ai-overview-band">
+      <div class="container yc-container">
+        <div class="ai-overview-top">
+          <div>
+            <span class="yc-badge-pill"><i class="fa-solid fa-sparkles"></i> LỘ TRÌNH ĐƯỢC AI ĐỀ XUẤT</span>
+            <h2 class="ai-result-title" id="res-title">Hành trình TP.HCM</h2>
+            <div class="ai-meta-pills" id="res-meta-pills"></div>
+          </div>
+          <div class="ai-result-actions">
+            <button type="button" class="ai-action-btn ai-action-btn--primary" id="btn-save-trip">
+              <i class="fa-regular fa-bookmark"></i> <span>Lưu hành trình</span>
+            </button>
+            <button type="button" class="ai-action-btn" id="btn-copy-trip">
+              <i class="fa-regular fa-copy"></i> <span>Sao chép</span>
+            </button>
+            <button type="button" class="ai-action-btn" id="btn-print-trip">
+              <i class="fa-solid fa-print"></i> <span>In / PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Dark Glass LECO-LINK AI Insight + Spotlight (Reference Video 00:20) -->
+        <div class="ai-insight-grid">
+          <div class="ai-insight-bubble">
+            <div class="ai-insight-head">
+              <span class="ai-insight-badge">✳ LECO-LINK AI</span>
+              <span class="ai-verified-pill"><i class="fa-solid fa-circle-check"></i> Dữ liệu kết nối chính quyền địa phương</span>
+            </div>
+            <p id="res-ai-insight"></p>
+          </div>
+          <div class="ai-spotlight-card" id="res-spotlight" hidden>
+            <img id="res-spotlight-img" src="" alt="" loading="lazy" />
+            <div class="ai-spotlight-scrim"></div>
+            <div class="ai-spotlight-content">
+              <span class="ai-spotlight-tag" id="res-spotlight-area"></span>
+              <strong id="res-spotlight-name"></strong>
+              <p id="res-spotlight-msg"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3B. Split Workspace: Day-by-Day Verified Stops (Left) + Interactive Route Map & Refine Bar (Right) -->
+    <section class="ai-workspace-band">
+      <div class="container yc-container">
+        <div class="ai-workspace-grid">
+
+          <!-- Left Column: Day Tabs + Curated Place Cards -->
+          <div class="ai-timeline-col">
+            <div class="ai-timeline-header">
+              <div>
+                <h3>Điểm đến không thể bỏ lỡ</h3>
+                <p>Bấm vào từng thẻ để định vị trên bản đồ, hoặc bỏ tích để tùy chỉnh ngân sách trực tiếp.</p>
+              </div>
+              <div class="ai-day-tabs" id="res-day-tabs" role="tablist"></div>
+            </div>
+
+            <div class="ai-stops-list" id="res-stops-list"></div>
+          </div>
+
+          <!-- Right Column: Sticky Live Verified Route Map + Bottom Refine Bar (Reference Video 00:24) -->
+          <aside class="ai-map-col">
+            <div class="ai-map-card">
+              <div class="ai-map-card-top">
+                <div class="ai-map-verified-banner">
+                  <span class="ai-verified-dot"></span>
+                  <span id="res-map-caption">Đã định vị các điểm đến &amp; điểm dừng OCOP chính thống tại TP.HCM</span>
+                </div>
+                <button type="button" class="ai-map-fit-btn" id="btn-map-fit" title="Thu gọn xem toàn tuyến">
+                  <i class="fa-solid fa-expand"></i>
+                </button>
+              </div>
+
+              <div id="ai-route-map" class="ai-route-map" aria-label="Bản đồ tuyến đường hành trình AI"></div>
+
+              <!-- Live Conversational Refinement Prompt right on Map (Reference Video 00:24) -->
+              <form class="ai-map-refine-bar" id="ai-refine-form">
+                <div class="ai-refine-row">
+                  <input
+                    type="text"
+                    id="ai-refine-input"
+                    placeholder="Muốn đổi gì? VD: Giảm ngân sách xuống 900k, thêm Cần Giờ..."
+                    aria-label="Yêu cầu AI điều chỉnh lộ trình"
+                  />
+                  <button type="submit" class="ai-refine-plane" id="ai-refine-btn" aria-label="Cập nhật lộ trình">
+                    <i class="fa-solid fa-plane"></i>
+                  </button>
+                </div>
+                <div class="ai-refine-quick">
+                  <button type="button" class="ai-refine-chip" data-refine="Giảm ngân sách xuống tiết kiệm hơn">💸 Tiết kiệm hơn</button>
+                  <button type="button" class="ai-refine-chip" data-refine="Thêm điểm trải nghiệm làng nghề và mua đặc sản OCOP">✳ Thêm OCOP</button>
+                  <button type="button" class="ai-refine-chip" data-refine="Mở rộng hành trình thành 2 ngày trọn vẹn">🗓️ Thành 2 ngày</button>
+                </div>
+              </form>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3C. OCOP Products You Can't Miss (Reference Video 00:26 — Warm Blush Surface) -->
+    <section class="ai-ocop-band">
+      <div class="container yc-container">
+        <div class="ai-band-head">
+          <div>
+            <span class="yc-badge-pill">GỢI Ý THEO TUYẾN HÀNH TRÌNH</span>
+            <h2>Đặc sản <span class="yc-crimson-text">OCOP 4–5★</span> bạn không thể bỏ lỡ</h2>
+            <p>Các sản phẩm đạt chuẩn từ hợp tác xã &amp; làng nghề dọc tuyến đường. Tích chọn để cộng trực tiếp vào dự toán chuyến đi.</p>
+          </div>
+          <a href="/ocop" class="yc-link-arrow">Xem tất cả OCOP <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="ai-ocop-grid" id="res-ocop-grid"></div>
+      </div>
+    </section>
+
+    <!-- 3D. Smart Budget Tracker (Reference Video 00:28 — Deep Navy Block) -->
+    <section class="ai-budget-band">
+      <div class="container yc-container">
+        <div class="ai-budget-grid">
+          <div class="ai-budget-left">
+            <span class="ai-navy-badge"><i class="fa-solid fa-shield-heart"></i> GIỮ TRỌN TRONG NGÂN SÁCH</span>
+            <h2>Dự toán chi phí <span>thông minh &amp; minh bạch</span></h2>
+            <p>Mọi chi phí vé tham quan, ẩm thực địa phương, di chuyển và quà OCOP đều được tính toán tự động theo số người và cập nhật ngay khi bạn bật/tắt điểm dừng.</p>
+
+            <div class="ai-budget-slider-box">
+              <div class="ai-budget-slider-head">
+                <label for="live-budget-slider">Điều chỉnh ngân sách mục tiêu của bạn:</label>
+                <strong id="res-budget-target-label">1.500.000đ</strong>
+              </div>
+              <input type="range" id="live-budget-slider" min="300000" max="6000000" step="100000" value="1500000" />
+              <div class="ai-budget-slider-scale">
+                <span>300k</span>
+                <span>1.5tr</span>
+                <span>3tr</span>
+                <span>6tr</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ai-budget-card">
+            <div class="ai-budget-summary-row">
+              <div>
+                <span class="ai-budget-label">Tổng dự toán chuyến đi</span>
+                <strong class="ai-budget-total" id="res-budget-total">0đ</strong>
+                <span class="ai-budget-per-person" id="res-budget-per-person">~ 0đ / người</span>
+              </div>
+              <div class="ai-budget-status" id="res-budget-status"></div>
+            </div>
+
+            <div class="ai-budget-progress-wrap">
+              <div class="ai-budget-progress-bar">
+                <div class="ai-budget-progress-fill" id="res-budget-fill" style="width: 0%;"></div>
+              </div>
+              <div class="ai-budget-progress-meta">
+                <span>Chi phí ước tính</span>
+                <span id="res-budget-pct">0% ngân sách</span>
+              </div>
+            </div>
+
+            <div class="ai-budget-breakdown" id="res-budget-breakdown"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============================================================
+       4. SAVED ITINERARIES (SQLite Persisted)
+       ============================================================ -->
+  <section class="ai-saved-band" id="ai-saved-section">
+    <div class="container yc-container">
+      <div class="ai-band-head">
+        <div>
+          <span class="yc-badge-pill">HỘ CHIẾU HÀNH TRÌNH</span>
+          <h2>Hành trình <span class="yc-crimson-text">đã lưu của bạn</span></h2>
+          <p>Mở lại nhanh các lịch trình đã tạo trước đó hoặc chỉnh sửa tiếp với LECO-LINK AI.</p>
+        </div>
+      </div>
+
+      <div class="ai-saved-grid" id="ai-saved-grid">
+        <% if (savedTrips && savedTrips.length > 0) { %>
+          <% savedTrips.forEach((trip) => { %>
+            <article class="ai-saved-card" data-saved-id="<%= trip.id %>">
+              <div class="ai-saved-meta">
+                <span><i class="fa-regular fa-clock"></i> <%= trip.days < 1 ? 'Nửa ngày' : (trip.days + ' ngày') %></span>
+                <span><i class="fa-solid fa-user-group"></i> <%= trip.people %> người</span>
+                <span class="ai-saved-price"><%= Number(trip.budget_estimated || 0).toLocaleString('vi-VN') %>đ</span>
+              </div>
+              <h3><%= trip.title %></h3>
+              <p><%= trip.prompt %></p>
+              <div class="ai-saved-actions">
+                <button type="button" class="ai-saved-open-btn" data-open-saved="<%= trip.id %>">
+                  <i class="fa-solid fa-route"></i> Mở lại lộ trình
+                </button>
+                <button type="button" class="ai-saved-del-btn" data-del-saved="<%= trip.id %>" aria-label="Xóa hành trình này">
+                  <i class="fa-regular fa-trash-can"></i>
+                </button>
+              </div>
+            </article>
+          <% }) %>
+        <% } else { %>
+          <div class="ai-saved-empty" id="ai-saved-empty">
+            <i class="fa-regular fa-compass" aria-hidden="true"></i>
+            <strong>Chưa có hành trình nào được lưu</strong>
+            <span>Hãy nhập mong muốn ở khung trên để LECO-LINK AI thiết kế lộ trình đầu tiên và bấm "Lưu hành trình"!</span>
+          </div>
+        <% } %>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Toast Notification -->
+<div class="ai-toast" id="ai-toast" role="status" aria-live="polite"></div>
+
+<script id="ai-saved-bootstrap" type="application/json"><%- JSON.stringify(savedTrips || []) %></script>
+<script id="ai-init-config" type="application/json"><%- JSON.stringify({ initialPrompt: initialPrompt || '', initialMode: initialMode || 'tours-ocop' }) %></script>
+<script src="/js/itinerary.js?v=1"></script>

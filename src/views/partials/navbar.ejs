@@ -7,6 +7,7 @@
 
     <nav class="navbar-nav navbar-nav--coca" aria-label="Điều hướng chính">
       <a href="/" class="nav-link <%= page === 'home' ? 'active' : '' %>">Trang Chủ</a>
+      <a href="/hanh-trinh" class="nav-link <%= page === 'itinerary' ? 'active' : '' %>">Hành Trình AI</a>
       <a href="/ocop" class="nav-link <%= page === 'ocop' ? 'active' : '' %>">Sản Phẩm OCOP</a>
       <a href="/dia-phuong" class="nav-link <%= page === 'localities' ? 'active' : '' %>">Địa Phương <i class="fa-solid fa-chevron-right nav-chev" aria-hidden="true"></i></a>
       <a href="/ban-do" class="nav-link <%= page === 'map' ? 'active' : '' %>">Bản Đồ</a>
@@ -38,7 +39,7 @@
           Đăng Nhập
         </a>
       <% } %>
-      <a href="<%= page === 'home' ? '#dia-phuong' : '/#dia-phuong' %>" class="btn btn-nav-cta btn-nav-navy btn-shimmer">
+      <a href="/hanh-trinh" class="btn btn-nav-cta btn-nav-navy btn-shimmer">
         <span>Khám phá hành trình ngay</span>
         <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
       </a>
@@ -56,6 +57,7 @@
 
 <nav class="nav-mobile-menu" id="mobile-drawer" aria-label="Menu di động">
   <a href="/" class="mobile-nav-link <%= page === 'home' ? 'active' : '' %>">Trang Chủ</a>
+  <a href="/hanh-trinh" class="mobile-nav-link <%= page === 'itinerary' ? 'active' : '' %>">Thiết Kế Hành Trình AI</a>
   <a href="/ocop" class="mobile-nav-link <%= page === 'ocop' ? 'active' : '' %>">Sản Phẩm OCOP</a>
   <a href="/dia-phuong" class="mobile-nav-link <%= page === 'localities' ? 'active' : '' %>">Địa Phương Du Lịch</a>
   <a href="/ban-do" class="mobile-nav-link <%= page === 'map' ? 'active' : '' %>">Bản Đồ TP.HCM</a>

@@ -141,6 +141,21 @@ function initSchema() {
       is_read INTEGER DEFAULT 0,
       created_at TEXT DEFAULT CURRENT_TIMESTAMP
     );
+
+    CREATE TABLE IF NOT EXISTS city_itineraries (
+      id TEXT PRIMARY KEY,
+      owner_key TEXT NOT NULL,
+      owner_name TEXT DEFAULT 'Du khách',
+      title TEXT NOT NULL,
+      prompt TEXT NOT NULL,
+      mode TEXT DEFAULT 'tours-ocop',
+      days REAL DEFAULT 1,
+      people INTEGER DEFAULT 2,
+      budget_target INTEGER DEFAULT 1500000,
+      budget_estimated INTEGER DEFAULT 0,
+      plan_json TEXT NOT NULL,
+      created_at TEXT DEFAULT CURRENT_TIMESTAMP
+    );
   `);
 }
 
@@ -842,6 +857,41 @@ function getAllCitySupportThreads() {
   }));
 }
 
+function saveCityItinerary({ ownerKey, ownerName, title, prompt, mode, days, people, budgetTarget, budgetEstimated, plan }) {
+  const id = uuidv4();
+  run(
+    `INSERT INTO city_itineraries (id, owner_key, owner_name, title, prompt, mode, days, people, budget_target, budget_estimated, plan_json)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    [
+      id,
+      ownerKey,
+      ownerName || 'Du khách',
+      title || 'Hành trình TP.HCM',
+      prompt || '',
+      mode || 'tours-ocop',
+      Number(days) || 1,
+      Number(people) || 2,
+      Number(budgetTarget) || 1500000,
+      Number(budgetEstimated) || 0,
+      JSON.stringify(plan || {})
+    ]
+  );
+  return get('SELECT * FROM city_itineraries WHERE id = ?', [id]);
+}
+
+function getCityItineraries(ownerKey) {
+  const rows = all('SELECT * FROM city_itineraries WHERE owner_key = ? ORDER BY created_at DESC LIMIT 20', [ownerKey]);
+  return rows.map((r) => {
+    let plan = {};
+    try { plan = JSON.parse(r.plan_json || '{}'); } catch (_) { plan = {}; }
+    return { ...r, plan };
+  });
+}
+
+function deleteCityItinerary(id, ownerKey) {
+  return run('DELETE FROM city_itineraries WHERE id = ? AND owner_key = ?', [id, ownerKey]);
+}
+
 module.exports = {
   db,
   run,
@@ -851,5 +901,8 @@ module.exports = {
   getPublicSiteData,
   getCitySupportMessages,
   addCitySupportMessage,
-  getAllCitySupportThreads
+  getAllCitySupportThreads,
+  saveCityItinerary,
+  getCityItineraries,
+  deleteCityItinerary
 };
