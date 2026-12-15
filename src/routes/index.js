@@ -144,6 +144,7 @@ router.get('/admin/logout', AuthController.logout);
 
 // ─── City-Level Admin Protected Views & APIs ─────────────────────
 router.get('/admin', ensureAdmin, AdminController.dashboard);
+router.get('/admin/media', ensureAdmin, AdminController.mediaPage);
 router.get('/admin/settings', ensureAdmin, AdminController.settingsPage);
 router.get('/admin/ocop', ensureAdmin, AdminController.ocopPage);
 router.get('/admin/localities', ensureAdmin, AdminController.localitiesPage);
@@ -155,6 +156,8 @@ router.get('/admin/users', ensureAdmin, ensureSuperAdmin, AdminController.usersP
 
 router.post('/api/admin/upload', ensureAdmin, upload.single('image'), AdminController.uploadImage);
 router.post('/api/admin/upload-video', ensureAdmin, upload.uploadMedia.single('video'), AdminController.uploadVideo);
+router.post('/api/admin/media/assign', ensureAdmin, upload.uploadMedia.single('file'), AdminController.assignMedia);
+router.post('/api/admin/media/delete-file', ensureAdmin, AdminController.deleteMediaFile);
 router.post('/api/admin/settings', ensureAdmin, AdminController.updateSettings);
 
 router.post('/api/admin/ocop/save', ensureAdmin, AdminController.saveOcop);

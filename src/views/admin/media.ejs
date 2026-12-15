@@ -1,0 +1,630 @@
+<style>
+  .media-hub-tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; }
+  .media-hub-tab {
+    padding: 9px 18px; border-radius: 999px; border: 1px solid var(--admin-border);
+    background: #fff; color: var(--admin-text); font-size: 0.84rem; font-weight: 600;
+    cursor: pointer; transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 7px;
+  }
+  .media-hub-tab.active {
+    background: var(--admin-primary); border-color: var(--admin-primary); color: #fff;
+    box-shadow: 0 6px 16px rgba(146,39,36,0.22);
+  }
+  .media-pane { display: none; }
+  .media-pane.active { display: block; }
+  .media-slot-card {
+    background: #fff; border: 1px solid var(--admin-border); border-radius: 18px;
+    padding: 16px; height: 100%; display: flex; flex-direction: column; gap: 10px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .media-slot-card:hover { border-color: rgba(146,39,36,0.38); box-shadow: 0 10px 26px rgba(146,39,36,0.07); }
+  .media-slot-card.is-dragover { border: 2px dashed var(--admin-primary); background: #fff7f7; }
+  .media-preview-box {
+    position: relative; width: 100%; height: 155px; border-radius: 14px; overflow: hidden;
+    background: #f1f5f9; border: 1px solid rgba(15,23,42,0.08);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .media-preview-box img,
+  .media-preview-box video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .media-preview-box--contain img { object-fit: contain; padding: 14px; background: #fff; }
+  .media-preview-empty { text-align: center; color: #64748b; font-size: 0.78rem; padding: 12px; }
+  .media-preview-empty i { font-size: 1.7rem; display: block; margin-bottom: 4px; color: var(--admin-primary); }
+  .media-slot-badge {
+    position: absolute; top: 8px; left: 8px; padding: 3px 9px; border-radius: 999px;
+    background: rgba(15,23,42,0.75); color: #fff; font-size: 0.68rem; font-weight: 600;
+  }
+  .media-lib-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 14px; }
+  .media-lib-item { background:#fff; border:1px solid var(--admin-border); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
+  .media-lib-thumb { height:120px; background:#0f172a; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .media-lib-thumb img, .media-lib-thumb video { width:100%; height:100%; object-fit:cover; }
+</style>
+
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+  <div>
+    <h4 class="fw-bold mb-1"><i class="bi bi-cloud-arrow-up-fill me-2" style="color:var(--admin-primary);"></i>Trung Tâm Upload Ảnh &amp; Video Toàn Web</h4>
+    <p class="mb-0" style="color: var(--admin-muted); font-size: 0.85rem;">
+      Chọn file hoặc kéo thả vào bất kỳ vị trí nào — hệ thống <strong>tự động tải lên &amp; áp dụng ngay lên website</strong> mà không cần bấm Lưu thêm bước nào!
+    </p>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="/" target="_blank" class="btn btn-light border rounded-pill px-3 fw-semibold">
+      <i class="bi bi-eye me-1"></i>Xem Trang Chủ
+    </a>
+    <a href="/admin/settings" class="btn btn-admin-outline rounded-pill px-3 fw-semibold">
+      <i class="bi bi-sliders me-1"></i>Chỉnh chữ &amp; Số liệu
+    </a>
+  </div>
+</div>
+
+<!-- Tabs -->
+<div class="media-hub-tabs" role="tablist">
+  <button type="button" class="media-hub-tab active" data-media-tab="home">
+    <i class="bi bi-house-heart-fill"></i> Trang Chủ &amp; Bento Video
+  </button>
+  <button type="button" class="media-hub-tab" data-media-tab="localities">
+    <i class="bi bi-geo-alt-fill"></i> Địa Phương (<%= localities.length %>)
+  </button>
+  <button type="button" class="media-hub-tab" data-media-tab="ocop">
+    <i class="bi bi-award-fill"></i> Sản Phẩm OCOP (<%= ocopProducts.length %>)
+  </button>
+  <button type="button" class="media-hub-tab" data-media-tab="news-partners">
+    <i class="bi bi-newspaper"></i> Tin Tức &amp; Đối Tác (<%= newsArticles.length + partners.length %>)
+  </button>
+  <button type="button" class="media-hub-tab" data-media-tab="library">
+    <i class="bi bi-collection-play-fill"></i> Kho File Đã Upload (<%= uploadedFiles.length %>)
+  </button>
+</div>
+
+<!-- =========================================================
+     TAB 1: TRANG CHỦ (HERO, 3 Ô BENTO + VIDEO, HỆ SINH THÁI, BẢN ĐỒ, LOGO)
+     ========================================================= -->
+<div class="media-pane active" data-media-pane="home">
+  <div class="row g-3">
+
+    <!-- 1. Hero Background Image -->
+    <div class="col-md-6 col-xl-4">
+      <div class="media-slot-card" data-drop-type="setting" data-drop-key="hero_bg_image" data-drop-kind="image">
+        <div class="d-flex justify-content-between align-items-center gap-2">
+          <strong class="small">1. Ảnh Nền Hero (Đầu Trang Chủ)</strong>
+          <span class="img-size-badge">1920×800px (12:5)</span>
+        </div>
+        <div class="media-preview-box" id="prev_setting_hero_bg_image">
+          <span class="media-slot-badge">Sáng nguyên bản</span>
+          <img src="<%= settings.hero_bg_image || '/images/hero/hcmc-skyline.jpg' %>" alt="Hero BG" />
+        </div>
+        <div class="d-flex gap-2">
+          <input type="text" id="url_setting_hero_bg_image" class="form-control form-control-sm admin-input" value="<%= settings.hero_bg_image || '' %>" placeholder="Dán link ảnh hoặc bấm Upload..." />
+          <button type="button" class="btn btn-sm btn-light border rounded-pill px-2 text-nowrap" onclick="assignUrlDirect('setting','hero_bg_image','url_setting_hero_bg_image','image')">Lưu URL</button>
+        </div>
+        <div class="d-flex gap-2 mt-auto">
+          <button type="button" class="btn btn-sm btn-admin-primary rounded-pill flex-grow-1" onclick="triggerMediaUpload(this, 'setting', 'hero_bg_image', 'image')">
+            <i class="bi bi-upload me-1"></i>Upload Ảnh Hero
+          </button>
+          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" title="Về mặc định" onclick="clearMediaSlot('setting','hero_bg_image','image','/images/hero/hcmc-skyline.jpg')">
+            <i class="bi bi-arrow-counterclockwise"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Bento Ô 2: KHUNG VIDEO NỔI BẬT -->
+    <div class="col-md-6 col-xl-4">
+      <div class="media-slot-card" style="border-color:rgba(146,39,36,0.34);background:#fffbfa;" data-drop-type="setting" data-drop-key="bento_video_url" data-drop-kind="video">
+        <div class="d-flex justify-content-between align-items-center gap-2">
+          <strong class="small text-danger"><i class="bi bi-camera-reels-fill me-1"></i>2. Bento Ô Giữa — KHUNG VIDEO</strong>
+          <span class="img-size-badge">MP4/WebM ≤80MB hoặc YouTube</span>
+        </div>
+        <div class="media-preview-box" id="prev_setting_bento_video_url">
+          <span class="media-slot-badge">Ô 2 • Về LECO-LINK</span>
+          <% if (settings.bento_video_url && !settings.bento_video_url.includes('youtu')) { %>
+            <video src="<%= settings.bento_video_url %>" muted loop autoplay playsinline controls></video>
+          <% } else if (settings.bento_video_url) { %>
+            <div class="media-preview-empty"><i class="bi bi-youtube text-danger"></i><strong>Đã gắn Link YouTube</strong><div class="text-truncate" style="max-width:240px;"><%= settings.bento_video_url %></div></div>
+          <% } else { %>
+            <div class="media-preview-empty"><i class="bi bi-play-btn-fill"></i>Chưa có video — hãy bấm Upload MP4 hoặc dán link YouTube bên dưới</div>
+          <% } %>
+        </div>
+        <div class="d-flex gap-2">
+          <input type="text" id="url_setting_bento_video_url" class="form-control form-control-sm admin-input" value="<%= settings.bento_video_url || '' %>" placeholder="Dán link YouTube hoặc URL MP4..." />
+          <button type="button" class="btn btn-sm btn-light border rounded-pill px-2 text-nowrap" onclick="assignUrlDirect('setting','bento_video_url','url_setting_bento_video_url','video')">Lưu Link</button>
+        </div>
+        <div class="d-flex gap-2 mt-auto">
+          <button type="button" class="btn btn-sm btn-admin-primary rounded-pill flex-grow-1" onclick="triggerMediaUpload(this, 'setting', 'bento_video_url', 'video')">
+            <i class="bi bi-camera-video me-1"></i>Upload Video MP4
+          </button>
+          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" title="Xóa video" onclick="clearMediaSlot('setting','bento_video_url','video','')">
+            <i class="bi bi-trash"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Bento Ô 2 Poster -->
+    <div class="col-md-6 col-xl-4">
+      <div class="media-slot-card" data-drop-type="setting" data-drop-key="bento_video_poster" data-drop-kind="image">
+        <div class="d-flex justify-content-between align-items-center gap-2">
+          <strong class="small">3. Ảnh Bìa Khung Video Bento</strong>
+          <span class="img-size-badge">16:9 hoặc 4:3</span>
+        </div>
+        <div class="media-preview-box" id="prev_setting_bento_video_poster">
+          <span class="media-slot-badge">Ảnh bìa Video</span>
+          <img src="<%= settings.bento_video_poster || settings.mosaic_4_image || '/images/destinations/can-gio.jpg' %>" alt="Bento Video Poster" />
+        </div>
+        <div class="d-flex gap-2">
+          <input type="text" id="url_setting_bento_video_poster" class="form-control form-control-sm admin-input" value="<%= settings.bento_video_poster || '' %>" placeholder="URL ảnh bìa..." />
+          <button type="button" class="btn btn-sm btn-light border rounded-pill px-2 text-nowrap" onclick="assignUrlDirect('setting','bento_video_poster','url_setting_bento_video_poster','image')">Lưu URL</button>
+        </div>
+        <div class="d-flex gap-2 mt-auto">
+          <button type="button" class="btn btn-sm btn-admin-outline rounded-pill flex-grow-1" onclick="triggerMediaUpload(this, 'setting', 'bento_video_poster', 'image')">
+            <i class="bi bi-upload me-1"></i>Upload Ảnh Bìa Video
+          </button>
+          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" onclick="clearMediaSlot('setting','bento_video_poster','image','/images/destinations/can-gio.jpg')">
+            <i class="bi bi-arrow-counterclockwise"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Bento Ô 1: Điểm đến (Optional BG) -->
+    <div class="col-md-6 col-xl-4">
+      <div class="media-slot-card" data-drop-type="setting" data-drop-key="bento_dest_image" data-drop-kind="image">
+        <div class="d-flex justify-content-between align-items-center gap-2">
+          <strong class="small">4. Bento Ô 1 — Điểm Đến (Ảnh nền)</strong>
+          <span class="img-size-badge">Tùy chọn (4:3)</span>
+        </div>
+        <div class="media-preview-box" id="prev_setting_bento_dest_image">
+          <span class="media-slot-badge">500+ Điểm đến</span>
+          <% if (settings.bento_dest_image) { %>
+            <img src="<%= settings.bento_dest_image %>" alt="Bento Dest" />
+          <% } else { %>
+            <div class="media-preview-empty"><i class="bi bi-map"></i>Đang dùng nền Navy đậm mặc định (bấm Upload để gắn ảnh nền)</div>
+          <% } %>
+        </div>
+        <div class="d-flex gap-2 mt-auto">
+          <button type="button" class="btn btn-sm btn-admin-outline rounded-pill flex-grow-1" onclick="triggerMediaUpload(this, 'setting', 'bento_dest_image', 'image')">
+            <i class="bi bi-upload me-1"></i>Upload Ảnh Ô Điểm Đến
+          </button>
+          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" title="Về nền Navy mặc định" onclick="clearMediaSlot('setting','bento_dest_image','image','')">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Bento Ô 3: Sản phẩm OCOP (Optional BG) -->
+    <div class="col-md-6 col-xl-4">
+      <div class="media-slot-card" data-drop-type="setting" data-drop-key="bento_ocop_image" data-drop-kind="image">
+        <div class="d-flex justify-content-between align-items-center gap-2">
+          <strong class="small">5. Bento Ô 3 — Sản Phẩm OCOP (Ảnh nền)</strong>
+          <span class="img-size-badge">Tùy chọn (4:3)</span>
+        </div>
+        <div class="media-preview-box" id="prev_setting_bento_ocop_image">
+          <span class="media-slot-badge">120+ OCOP 4–5★</span>
+          <% if (settings.bento_ocop_image) { %>
+            <img src="<%= settings.bento_ocop_image %>" alt="Bento OCOP" />
+          <% } else { %>
+            <div class="media-preview-empty"><i class="bi bi-award"></i>Đang dùng nền trắng tinh mặc định (bấm Upload để gắn ảnh nền)</div>
+          <% } %>
+        </div>
+        <div class="d-flex gap-2 mt-auto">
+          <button type="button" class="btn btn-sm btn-admin-outline rounded-pill flex-grow-1" onclick="triggerMediaUpload(this, 'setting', 'bento_ocop_image', 'image')">
+            <i class="bi bi-upload me-1"></i>Upload Ảnh Ô OCOP
+          </button>
+          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" title="Về nền trắng mặc định" onclick="clearMediaSlot('setting','bento_ocop_image','image','')">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Video Nền Hero (Tùy chọn) -->
+    <div class="col-md-6 col-xl-4">
+      <div class="media-slot-card" data-drop-type="setting" data-drop-key="hero_video_url" data-drop-kind="video">
+        <div class="d-flex justify-content-between align-items-center gap-2">
+          <strong class="small">6. Video Nền Hero Toàn Khung (Tùy chọn)</strong>
+          <span class="img-size-badge">MP4/YouTube</span>
+        </div>
+        <div class="media-preview-box" id="prev_setting_hero_video_url">
+          <span class="media-slot-badge">Phát nền Hero</span>
+          <% if (settings.hero_video_url && !settings.hero_video_url.includes('youtu')) { %>
+            <video src="<%= settings.hero_video_url %>" muted loop autoplay playsinline controls></video>
+          <% } else if (settings.hero_video_url) { %>
+            <div class="media-preview-empty"><i class="bi bi-youtube text-danger"></i><strong>Đã gắn YouTube Hero</strong></div>
+          <% } else { %>
+            <div class="media-preview-empty"><i class="bi bi-film"></i>Đang hiển thị Ảnh nền Hero tĩnh (để trống nếu không dùng video)</div>
+          <% } %>
+        </div>
+        <div class="d-flex gap-2 mt-auto">
+          <button type="button" class="btn btn-sm btn-admin-outline rounded-pill flex-grow-1" onclick="triggerMediaUpload(this, 'setting', 'hero_video_url', 'video')">
+            <i class="bi bi-camera-video me-1"></i>Upload Video Hero
+          </button>
+          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" title="Tắt video Hero" onclick="clearMediaSlot('setting','hero_video_url','video','')">
+            <i class="bi bi-trash"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. Ảnh Hệ Sinh Thái Số (Section 7) -->
+    <div class="col-md-6 col-xl-4">
+      <div class="media-slot-card" data-drop-type="setting" data-drop-key="eco_showcase_image" data-drop-kind="image">
+        <div class="d-flex justify-content-between align-items-center gap-2">
+          <strong class="small">7. Ảnh Mục "Hệ Sinh Thái Số"</strong>
+          <span class="img-size-badge">1200×900px (4:3)</span>
+        </div>
+        <div class="media-preview-box" id="prev_setting_eco_showcase_image">
+          <span class="media-slot-badge">Section 7</span>
+          <img src="<%= settings.eco_showcase_image || settings.mosaic_4_image || '/images/destinations/can-gio.jpg' %>" alt="Ecosystem Showcase" />
+        </div>
+        <div class="d-flex gap-2 mt-auto">
+          <button type="button" class="btn btn-sm btn-admin-outline rounded-pill flex-grow-1" onclick="triggerMediaUpload(this, 'setting', 'eco_showcase_image', 'image')">
+            <i class="bi bi-upload me-1"></i>Upload Ảnh Hệ Sinh Thái
+          </button>
+          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" onclick="clearMediaSlot('setting','eco_showcase_image','image','/images/destinations/can-gio.jpg')">
+            <i class="bi bi-arrow-counterclockwise"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. Ảnh Toàn Cảnh Thành Phố (Section 8 Bản đồ) -->
+    <div class="col-md-6 col-xl-4">
+      <div class="media-slot-card" data-drop-type="setting" data-drop-key="city_photo_image" data-drop-kind="image">
+        <div class="d-flex justify-content-between align-items-center gap-2">
+          <strong class="small">8. Ảnh Toàn Cảnh TP.HCM (Mục Bản Đồ)</strong>
+          <span class="img-size-badge">1400×900px</span>
+        </div>
+        <div class="media-preview-box" id="prev_setting_city_photo_image">
+          <span class="media-slot-badge">Section 8</span>
+          <img src="<%= settings.city_photo_image || '/images/hero/hcmc-skyline.jpg' %>" alt="City Photo" />
+        </div>
+        <div class="d-flex gap-2 mt-auto">
+          <button type="button" class="btn btn-sm btn-admin-outline rounded-pill flex-grow-1" onclick="triggerMediaUpload(this, 'setting', 'city_photo_image', 'image')">
+            <i class="bi bi-upload me-1"></i>Upload Ảnh Thành Phố
+          </button>
+          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" onclick="clearMediaSlot('setting','city_photo_image','image','/images/hero/hcmc-skyline.jpg')">
+            <i class="bi bi-arrow-counterclockwise"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9. Logo Thương Hiệu -->
+    <div class="col-md-6 col-xl-4">
+      <div class="media-slot-card" data-drop-type="setting" data-drop-key="brand_logo" data-drop-kind="image">
+        <div class="d-flex justify-content-between align-items-center gap-2">
+          <strong class="small">9. Logo Thương Hiệu (Menu &amp; Footer)</strong>
+          <span class="img-size-badge">PNG nền trong</span>
+        </div>
+        <div class="media-preview-box media-preview-box--contain" id="prev_setting_brand_logo">
+          <img src="<%= settings.brand_logo || '/images/leco-link-logo.png' %>" alt="Brand Logo" />
+        </div>
+        <div class="d-flex gap-2 mt-auto">
+          <button type="button" class="btn btn-sm btn-admin-outline rounded-pill flex-grow-1" onclick="triggerMediaUpload(this, 'setting', 'brand_logo', 'image')">
+            <i class="bi bi-upload me-1"></i>Upload Logo Mới
+          </button>
+          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" onclick="clearMediaSlot('setting','brand_logo','image','/images/leco-link-logo.png')">
+            <i class="bi bi-arrow-counterclockwise"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =========================================================
+     TAB 2: ĐỊA PHƯƠNG (CAROUSEL 3D & TRANG ĐỊA PHƯƠNG)
+     ========================================================= -->
+<div class="media-pane" data-media-pane="localities">
+  <div class="row g-3">
+    <% localities.forEach(loc => { %>
+      <div class="col-md-6 col-lg-4">
+        <div class="media-slot-card" data-drop-type="locality" data-drop-key="<%= loc.id %>" data-drop-kind="image">
+          <div class="d-flex justify-content-between align-items-center gap-2">
+            <strong class="small text-truncate"><%= loc.name %></strong>
+            <span class="img-size-badge">700×800px</span>
+          </div>
+          <div class="media-preview-box" id="prev_locality_<%= loc.id %>">
+            <span class="media-slot-badge"><%= loc.area %></span>
+            <img src="<%= loc.image || '/images/hero/hcmc-skyline.jpg' %>" alt="<%= loc.name %>" onerror="this.src='/images/hero/hcmc-skyline.jpg';" />
+          </div>
+          <div class="d-flex gap-2 mt-auto">
+            <button type="button" class="btn btn-sm btn-admin-primary rounded-pill flex-grow-1" onclick="triggerMediaUpload(this, 'locality', '<%= loc.id %>', 'image')">
+              <i class="bi bi-upload me-1"></i>Đổi Ảnh Địa Phương
+            </button>
+            <a href="/admin/localities" class="btn btn-sm btn-light border rounded-pill px-3" title="Sửa chi tiết">
+              <i class="bi bi-pencil"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</div>
+
+<!-- =========================================================
+     TAB 3: SẢN PHẨM OCOP
+     ========================================================= -->
+<div class="media-pane" data-media-pane="ocop">
+  <div class="row g-3">
+    <% ocopProducts.forEach(p => { %>
+      <div class="col-md-6 col-lg-4">
+        <div class="media-slot-card" data-drop-type="ocop" data-drop-key="<%= p.id %>" data-drop-kind="image">
+          <div class="d-flex justify-content-between align-items-center gap-2">
+            <strong class="small text-truncate"><%= p.name %></strong>
+            <span class="img-size-badge">Ảnh vuông 1:1</span>
+          </div>
+          <div class="media-preview-box" id="prev_ocop_<%= p.id %>">
+            <span class="media-slot-badge"><%= p.badge || ('OCOP ' + p.stars + '★') %></span>
+            <img src="<%= p.image || '/images/hero/hcmc-skyline.jpg' %>" alt="<%= p.name %>" onerror="this.src='/images/hero/hcmc-skyline.jpg';" />
+          </div>
+          <div class="d-flex gap-2 mt-auto">
+            <button type="button" class="btn btn-sm btn-admin-primary rounded-pill flex-grow-1" onclick="triggerMediaUpload(this, 'ocop', '<%= p.id %>', 'image')">
+              <i class="bi bi-upload me-1"></i>Đổi Ảnh OCOP
+            </button>
+            <a href="/admin/ocop" class="btn btn-sm btn-light border rounded-pill px-3" title="Sửa chi tiết">
+              <i class="bi bi-pencil"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</div>
+
+<!-- =========================================================
+     TAB 4: TIN TỨC & ĐỐI TÁC
+     ========================================================= -->
+<div class="media-pane" data-media-pane="news-partners">
+  <h6 class="fw-bold mb-3"><i class="bi bi-newspaper me-2 text-primary"></i>Ảnh Bài Viết Tin Tức</h6>
+  <div class="row g-3 mb-4">
+    <% newsArticles.forEach(n => { %>
+      <div class="col-md-6 col-lg-4">
+        <div class="media-slot-card" data-drop-type="news" data-drop-key="<%= n.id %>" data-drop-kind="image">
+          <strong class="small text-truncate" title="<%= n.title %>"><%= n.title %></strong>
+          <div class="media-preview-box" id="prev_news_<%= n.id %>">
+            <span class="media-slot-badge"><%= n.category || 'TIN TỨC' %></span>
+            <img src="<%= n.image || '/images/hero/hcmc-skyline.jpg' %>" alt="<%= n.title %>" onerror="this.src='/images/hero/hcmc-skyline.jpg';" />
+          </div>
+          <button type="button" class="btn btn-sm btn-admin-primary rounded-pill w-100 mt-auto" onclick="triggerMediaUpload(this, 'news', '<%= n.id %>', 'image')">
+            <i class="bi bi-upload me-1"></i>Đổi Ảnh Bài Viết
+          </button>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+
+  <h6 class="fw-bold mb-3"><i class="bi bi-building-check me-2" style="color:var(--admin-primary);"></i>Logo Đối Tác &amp; HTX</h6>
+  <div class="row g-3">
+    <% partners.forEach(pt => { %>
+      <div class="col-md-6 col-lg-3">
+        <div class="media-slot-card" data-drop-type="partner" data-drop-key="<%= pt.id %>" data-drop-kind="image">
+          <strong class="small text-truncate"><%= pt.name %></strong>
+          <div class="media-preview-box media-preview-box--contain" style="height:110px;" id="prev_partner_<%= pt.id %>">
+            <% if (pt.logo) { %>
+              <img src="<%= pt.logo %>" alt="<%= pt.name %>" />
+            <% } else { %>
+              <div class="media-preview-empty"><i class="bi bi-building"></i>Chưa có Logo</div>
+            <% } %>
+          </div>
+          <button type="button" class="btn btn-sm btn-admin-outline rounded-pill w-100 mt-auto" onclick="triggerMediaUpload(this, 'partner', '<%= pt.id %>', 'image')">
+            <i class="bi bi-upload me-1"></i>Đổi Logo
+          </button>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</div>
+
+<!-- =========================================================
+     TAB 5: KHO FILE ĐÃ UPLOAD
+     ========================================================= -->
+<div class="media-pane" data-media-pane="library">
+  <div class="chart-card mb-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <div>
+      <strong class="d-block">Kho Ảnh &amp; Video Đã Tải Lên Server (<code>/uploads/media/</code>)</strong>
+      <small class="text-muted">Bấm "Copy URL" để dán nhanh vào bất kỳ bài viết, địa phương hoặc sản phẩm nào.</small>
+    </div>
+    <div>
+      <button type="button" class="btn btn-sm btn-admin-primary rounded-pill px-3" onclick="document.getElementById('libQuickUpload').click()">
+        <i class="bi bi-cloud-upload me-1"></i>Tải thêm ảnh/video vào kho
+      </button>
+      <input type="file" id="libQuickUpload" class="d-none" accept="image/*,video/mp4,video/webm,video/quicktime" onchange="uploadToLibraryOnly(this)" />
+    </div>
+  </div>
+
+  <% if (uploadedFiles.length === 0) { %>
+    <div class="chart-card text-center py-5 text-muted">
+      <i class="bi bi-images fs-1 d-block mb-2"></i>
+      Chưa có tệp nào được tải lên. Hãy upload ảnh hoặc video ở các tab bên cạnh!
+    </div>
+  <% } else { %>
+    <div class="media-lib-grid" id="mediaLibGrid">
+      <% uploadedFiles.forEach(f => { %>
+        <div class="media-lib-item" data-file-item="<%= f.name %>">
+          <div class="media-lib-thumb">
+            <% if (f.isVideo) { %>
+              <video src="<%= f.url %>" muted playsinline preload="metadata"></video>
+            <% } else { %>
+              <img src="<%= f.url %>" alt="<%= f.name %>" loading="lazy" />
+            <% } %>
+          </div>
+          <div class="p-2 d-flex flex-column gap-1">
+            <div class="small fw-semibold text-truncate" title="<%= f.name %>"><%= f.name %></div>
+            <div style="font-size:0.7rem;color:var(--admin-muted);"><%= f.isVideo ? 'VIDEO' : 'IMAGE' %> • <%= (f.size / 1024).toFixed(0) %> KB</div>
+            <div class="d-flex gap-1 mt-1">
+              <button type="button" class="btn btn-xs btn-light border rounded-pill flex-grow-1 py-1" style="font-size:0.72rem;" onclick="copyMediaUrl('<%= f.url %>')">
+                <i class="bi bi-clipboard"></i> Copy URL
+              </button>
+              <button type="button" class="btn btn-xs btn-outline-danger rounded-pill px-2 py-1" style="font-size:0.72rem;" onclick="deleteLibFile('<%= f.name %>')">
+                <i class="bi bi-trash"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+</div>
+
+<!-- Shared Hidden File Picker -->
+<input type="file" id="globalMediaFileInput" class="d-none" />
+
+<script>
+  // Tab switching
+  document.querySelectorAll('.media-hub-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const t = btn.dataset.mediaTab;
+      document.querySelectorAll('.media-hub-tab').forEach(b => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('.media-pane').forEach(p => p.classList.toggle('active', p.dataset.mediaPane === t));
+    });
+  });
+
+  function renderSlotPreview(type, key, kind, url, fallback) {
+    const box = document.getElementById(`prev_${type}_${key}`);
+    if (!box) return;
+    const badge = box.querySelector('.media-slot-badge');
+    const badgeHtml = badge ? badge.outerHTML : '';
+    const displayUrl = url || fallback || '';
+
+    if (!displayUrl) {
+      box.innerHTML = `${badgeHtml}<div class="media-preview-empty"><i class="bi bi-image"></i>Đã xóa về mặc định</div>`;
+      return;
+    }
+    if (kind === 'video') {
+      if (displayUrl.includes('youtu')) {
+        box.innerHTML = `${badgeHtml}<div class="media-preview-empty"><i class="bi bi-youtube text-danger"></i><strong>Đã gắn Link YouTube</strong><div class="text-truncate" style="max-width:240px;">${displayUrl}</div></div>`;
+      } else {
+        box.innerHTML = `${badgeHtml}<video src="${displayUrl}" muted loop autoplay playsinline controls></video>`;
+      }
+    } else {
+      box.innerHTML = `${badgeHtml}<img src="${displayUrl}" alt="Preview" />`;
+    }
+  }
+
+  let _pendingSlot = null;
+  const globalInput = document.getElementById('globalMediaFileInput');
+
+  window.triggerMediaUpload = function (btn, type, key, kind) {
+    _pendingSlot = { btn, type, key, kind };
+    globalInput.accept = kind === 'video' ? 'video/mp4,video/webm,video/quicktime' : 'image/*';
+    globalInput.value = '';
+    globalInput.click();
+  };
+
+  async function uploadAndAssignFile(file, type, key, kind, btn) {
+    const oldHtml = btn ? btn.innerHTML : '';
+    if (btn) {
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Đang tải lên...';
+    }
+    try {
+      let fileToSend = file;
+      if (kind === 'image' && typeof window.compressImage === 'function') {
+        fileToSend = await window.compressImage(file, 2000, 0.88);
+      }
+      const fd = new FormData();
+      fd.append('file', fileToSend);
+      fd.append('target_type', type);
+      fd.append('target_key', key);
+
+      const res = await fetch('/api/admin/media/assign', { method: 'POST', body: fd });
+      const data = await res.json();
+      if (!data.success) throw new Error(data.message || 'Lỗi tải lên');
+
+      const urlInput = document.getElementById(`url_${type}_${key}`);
+      if (urlInput) urlInput.value = data.url;
+      renderSlotPreview(type, key, kind, data.url);
+      window.showAdminToast(data.message || 'Đã cập nhật lên web!', 'success');
+    } catch (err) {
+      window.showAdminToast(err.message || 'Không thể tải lên', 'error');
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.innerHTML = oldHtml;
+      }
+    }
+  }
+
+  globalInput.addEventListener('change', () => {
+    if (!_pendingSlot || !globalInput.files || !globalInput.files[0]) return;
+    const { btn, type, key, kind } = _pendingSlot;
+    uploadAndAssignFile(globalInput.files[0], type, key, kind, btn);
+  });
+
+  // Drag & Drop support on EVERY media card
+  document.querySelectorAll('.media-slot-card[data-drop-type]').forEach(card => {
+    card.addEventListener('dragover', e => { e.preventDefault(); card.classList.add('is-dragover'); });
+    card.addEventListener('dragleave', () => card.classList.remove('is-dragover'));
+    card.addEventListener('drop', e => {
+      e.preventDefault();
+      card.classList.remove('is-dragover');
+      const file = e.dataTransfer?.files?.[0];
+      if (!file) return;
+      const btn = card.querySelector('button[onclick*="triggerMediaUpload"]');
+      uploadAndAssignFile(file, card.dataset.dropType, card.dataset.dropKey, card.dataset.dropKind, btn);
+    });
+  });
+
+  window.assignUrlDirect = async function (type, key, inputId, kind) {
+    const url = (document.getElementById(inputId)?.value || '').trim();
+    try {
+      const data = await window.postAdminJson('/api/admin/media/assign', { target_type: type, target_key: key, url });
+      renderSlotPreview(type, key, kind, data.url);
+      window.showAdminToast(data.message || 'Đã lưu URL!', 'success');
+    } catch (err) {
+      window.showAdminToast(err.message || 'Lỗi lưu URL', 'error');
+    }
+  };
+
+  window.clearMediaSlot = async function (type, key, kind, fallback) {
+    try {
+      await window.postAdminJson('/api/admin/media/assign', { target_type: type, target_key: key, url: '' });
+      const urlInput = document.getElementById(`url_${type}_${key}`);
+      if (urlInput) urlInput.value = '';
+      renderSlotPreview(type, key, kind, '', fallback);
+      window.showAdminToast('Đã đặt lại về mặc định!', 'success');
+    } catch (err) {
+      window.showAdminToast(err.message || 'Lỗi đặt lại', 'error');
+    }
+  };
+
+  window.copyMediaUrl = async function (url) {
+    try {
+      await navigator.clipboard.writeText(url);
+      window.showAdminToast('Đã sao chép URL: ' + url, 'success');
+    } catch (_) {
+      window.showAdminToast(url, 'success');
+    }
+  };
+
+  window.deleteLibFile = function (filename) {
+    window.showAdminConfirm('Xóa vĩnh viễn tệp ' + filename + ' khỏi server?', async () => {
+      try {
+        await window.postAdminJson('/api/admin/media/delete-file', { filename });
+        document.querySelector(`[data-file-item="${CSS.escape(filename)}"]`)?.remove();
+        window.showAdminToast('Đã xóa tệp!', 'success');
+      } catch (err) {
+        window.showAdminToast(err.message || 'Lỗi xóa tệp', 'error');
+      }
+    });
+  };
+
+  window.uploadToLibraryOnly = async function (input) {
+    if (!input.files || !input.files[0]) return;
+    const f = input.files[0];
+    const isVid = f.type.startsWith('video/');
+    const fd = new FormData();
+    fd.append(isVid ? 'video' : 'image', f);
+    try {
+      const res = await fetch(isVid ? '/api/admin/upload-video' : '/api/admin/upload', { method: 'POST', body: fd });
+      const data = await res.json();
+      if (!data.success) throw new Error(data.message);
+      window.showAdminToast('Đã tải tệp lên kho! Đang làm mới...', 'success');
+      setTimeout(() => location.reload(), 700);
+    } catch (err) {
+      window.showAdminToast(err.message || 'Lỗi tải lên', 'error');
+    } finally {
+      input.value = '';
+    }
+  };
+</script>

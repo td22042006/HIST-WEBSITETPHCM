@@ -8,16 +8,23 @@
   const heroBg = s.hero_bg_image || '/images/hero/hcmc-skyline.jpg';
   const heroVideoUrl = (s.hero_video_url || '').trim();
   const heroVideoPoster = (s.hero_video_poster || heroBg).trim();
-  const bentoPhoto = s.mosaic_4_image || '/images/destinations/can-gio.jpg';
+  const bentoDestImg = (s.bento_dest_image || '').trim();
+  const bentoOcopImg = (s.bento_ocop_image || '').trim();
+  const bentoVideoUrl = (s.bento_video_url || '').trim();
+  const bentoVideoPoster = (s.bento_video_poster || s.mosaic_4_image || '/images/destinations/can-gio.jpg').trim();
+  const ecoPhoto = (s.eco_showcase_image || s.mosaic_4_image || '/images/destinations/can-gio.jpg').trim();
 
-  let youtubeEmbedUrl = '';
-  if (heroVideoUrl) {
-    const ytMatch = heroVideoUrl.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
-    if (ytMatch && ytMatch[1]) {
-      const vid = ytMatch[1];
-      youtubeEmbedUrl = `https://www.youtube.com/embed/${vid}?autoplay=1&mute=1&loop=1&playlist=${vid}&controls=0&rel=0&modestbranding=1&playsinline=1`;
+  function toYoutubeEmbed(url) {
+    if (!url) return '';
+    const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+    if (m && m[1]) {
+      return `https://www.youtube.com/embed/${m[1]}?autoplay=1&mute=1&loop=1&playlist=${m[1]}&controls=1&rel=0&modestbranding=1&playsinline=1`;
     }
+    return '';
   }
+
+  const youtubeEmbedUrl = toYoutubeEmbed(heroVideoUrl);
+  const bentoYoutubeUrl = toYoutubeEmbed(bentoVideoUrl);
 %>
 
 <main id="main-content" class="yc-main">
@@ -139,39 +146,87 @@
       </div>
 
       <div class="yc-bento-3 ed-bento-grid">
-        <!-- Ô 1: Navy đậm -->
-        <article class="yc-bento-card yc-bento-card--navy ed-tilt-card" data-reveal style="--reveal-delay: 50ms;">
-          <div class="yc-bento-icon-box" aria-hidden="true">
-            <i class="fa-solid fa-map-location-dot"></i>
+        <!-- Ô 1: ĐIỂM ĐẾN (500+ Điểm đến văn hóa & sinh thái — có thể up ảnh nền từ Dashboard) -->
+        <article class="yc-bento-card yc-bento-card--navy <%= bentoDestImg ? 'yc-bento-has-bg' : '' %> ed-tilt-card" data-reveal style="--reveal-delay: 50ms;">
+          <% if (bentoDestImg) { %>
+            <img class="yc-bento-custom-bg" src="<%= bentoDestImg %>" alt="Điểm đến du lịch TP.HCM" loading="lazy"
+                 onerror="this.style.display='none';" />
+            <div class="yc-bento-bg-scrim yc-bento-bg-scrim--navy" aria-hidden="true"></div>
+          <% } %>
+          <div class="yc-bento-top-row">
+            <div class="yc-bento-icon-box" aria-hidden="true">
+              <i class="fa-solid fa-map-location-dot"></i>
+            </div>
+            <a href="/dia-phuong" class="yc-bento-mini-link">Khám phá <i class="fa-solid fa-arrow-right"></i></a>
           </div>
-          <div class="yc-bento-body">
-            <strong class="yc-bento-num" data-count-raw="<%= s.hero_metric_1_num || '22' %>"><%= s.hero_metric_1_num || '22' %></strong>
-            <h3><%= s.hero_metric_1_label || 'Quận/Huyện & Thủ Đức' %></h3>
-            <p>Kết nối trọn vẹn từ trung tâm đô thị đến vùng sinh thái ngoại thành.</p>
-          </div>
-        </article>
-
-        <!-- Ô 2: Ảnh nền Cần Giờ + overlay xanh -->
-        <article class="yc-bento-card yc-bento-card--photo ed-tilt-card" data-reveal style="--reveal-delay: 120ms;">
-          <img src="<%= bentoPhoto %>" alt="Rừng ngập mặn Cần Giờ — Điểm văn hóa sinh thái TP.HCM" loading="lazy"
-               onerror="this.onerror=null;this.src='/images/hero/hcmc-skyline.jpg';" />
-          <div class="yc-bento-photo-overlay" aria-hidden="true"></div>
           <div class="yc-bento-body yc-bento-body--over">
             <strong class="yc-bento-num" data-count-raw="<%= s.hero_metric_3_num || '500+' %>"><%= s.hero_metric_3_num || '500+' %></strong>
-            <h3><%= s.hero_metric_3_label || 'Điểm văn hóa – sinh thái' %></h3>
-            <p>Được kiểm duyệt chính thống cùng các quận/huyện, làng nghề và HTX.</p>
+            <h3><%= s.hero_metric_3_label || 'Điểm đến Văn hóa & Sinh thái' %></h3>
+            <p>Kết nối 22 Quận/Huyện &amp; TP. Thủ Đức — kiểm duyệt chính thống cùng địa phương, làng nghề và HTX.</p>
           </div>
         </article>
 
-        <!-- Ô 3: Nền sáng xám nhạt, số rất lớn -->
-        <article class="yc-bento-card yc-bento-card--light ed-tilt-card" data-reveal style="--reveal-delay: 190ms;">
-          <div class="yc-bento-body">
+        <!-- Ô 2: KHUNG VIDEO NỔI BẬT (Upload MP4/WebM hoặc dán link YouTube ngay trong Admin Dashboard) -->
+        <article class="yc-bento-card yc-bento-card--video" data-reveal style="--reveal-delay: 120ms;">
+          <% if (bentoYoutubeUrl) { %>
+            <iframe class="yc-bento-video-iframe"
+                    src="<%= bentoYoutubeUrl %>"
+                    title="Video giới thiệu LECO-LINK TP.HCM"
+                    allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                    allowfullscreen></iframe>
+          <% } else if (bentoVideoUrl) { %>
+            <video id="yc-bento-video"
+                   class="yc-bento-video-el"
+                   autoplay muted loop playsinline
+                   poster="<%= bentoVideoPoster %>">
+              <source src="<%= bentoVideoUrl %>" type="video/mp4" />
+            </video>
+            <div class="yc-bento-video-scrim" aria-hidden="true"></div>
+            <div class="yc-bento-video-bar">
+              <span class="yc-bento-video-pill"><i class="fa-solid fa-film"></i> Video giới thiệu</span>
+              <div class="yc-bento-video-actions">
+                <button type="button" class="yc-bv-btn" id="yc-bento-play-btn" aria-label="Phát hoặc tạm dừng video">
+                  <i class="fa-solid fa-pause"></i>
+                </button>
+                <button type="button" class="yc-bv-btn" id="yc-bento-mute-btn" aria-label="Bật hoặc tắt âm thanh">
+                  <i class="fa-solid fa-volume-xmark"></i>
+                </button>
+              </div>
+            </div>
+          <% } else { %>
+            <img class="yc-bento-video-poster" src="<%= bentoVideoPoster %>" alt="Khung Video giới thiệu LECO-LINK TP.HCM" loading="lazy"
+                 onerror="this.onerror=null;this.src='/images/hero/hcmc-skyline.jpg';" />
+            <div class="yc-bento-video-scrim" aria-hidden="true"></div>
+            <div class="yc-bento-video-placeholder">
+              <a href="/hanh-trinh" class="yc-bento-play-orb" aria-label="Khám phá trải nghiệm LECO-LINK">
+                <i class="fa-solid fa-play"></i>
+              </a>
+              <div class="yc-bento-video-caption">
+                <span class="yc-bento-video-pill"><i class="fa-solid fa-video"></i> Khung Video LECO-LINK</span>
+                <strong>Khám phá TP.HCM sống động</strong>
+                <small>Tải video MP4 hoặc dán link YouTube trong Admin → Ảnh &amp; Video Toàn Web</small>
+              </div>
+            </div>
+          <% } %>
+        </article>
+
+        <!-- Ô 3: SẢN PHẨM OCOP (120+ Sản phẩm OCOP 4-5★ — có thể up ảnh nền từ Dashboard) -->
+        <article class="yc-bento-card yc-bento-card--light <%= bentoOcopImg ? 'yc-bento-has-bg yc-bento-light-with-photo' : '' %> ed-tilt-card" data-reveal style="--reveal-delay: 190ms;">
+          <% if (bentoOcopImg) { %>
+            <img class="yc-bento-custom-bg" src="<%= bentoOcopImg %>" alt="Sản phẩm OCOP 4–5 sao TP.HCM" loading="lazy"
+                 onerror="this.style.display='none';" />
+            <div class="yc-bento-bg-scrim yc-bento-bg-scrim--warm" aria-hidden="true"></div>
+          <% } %>
+          <div class="yc-bento-body yc-bento-body--over">
             <strong class="yc-bento-num yc-bento-num--giant" data-count-raw="<%= s.hero_metric_2_num || '120+' %>"><%= s.hero_metric_2_num || '120+' %></strong>
             <h3><%= s.hero_metric_2_label || 'Sản phẩm OCOP 4–5★' %></h3>
-            <p>Đặc sản bản địa đạt chuẩn chất lượng, truy xuất nguồn gốc minh bạch.</p>
+            <p>Đặc sản bản địa đạt chuẩn chất lượng, truy xuất nguồn gốc minh bạch từ HTX &amp; làng nghề.</p>
           </div>
-          <div class="yc-bento-corner-icon" aria-hidden="true">
-            <i class="fa-solid fa-award"></i>
+          <div class="yc-bento-bottom-row yc-bento-body--over">
+            <div class="yc-bento-corner-icon" aria-hidden="true">
+              <i class="fa-solid fa-award"></i>
+            </div>
+            <a href="/ocop" class="yc-bento-mini-link yc-bento-mini-link--crimson">Xem OCOP <i class="fa-solid fa-arrow-right"></i></a>
           </div>
         </article>
       </div>
@@ -429,7 +484,7 @@
         <!-- Right Visual Photo + Floating Cards -->
         <div class="yc-eco-right" data-reveal style="--reveal-delay: 100ms;">
           <div class="yc-eco-photo-frame">
-            <img src="<%= bentoPhoto %>" alt="Bản Sắc Sài Gòn – TP.HCM từ trung tâm di sản đến sinh thái ngoại thành" loading="lazy"
+            <img src="<%= ecoPhoto %>" alt="Bản Sắc Sài Gòn – TP.HCM từ trung tâm di sản đến sinh thái ngoại thành" loading="lazy"
                  onerror="this.onerror=null;this.src='/images/hero/hcmc-skyline.jpg';" />
             <div class="yc-eco-photo-scrim" aria-hidden="true"></div>
 

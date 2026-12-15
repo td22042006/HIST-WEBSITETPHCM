@@ -167,28 +167,70 @@
       </div>
     </div>
 
-    <!-- 3. BỐN ẢNH HERO MOSAIC + ẢNH THÀNH PHỐ -->
+    <!-- 3. 3 Ô BENTO (ĐIỂM ĐẾN · VIDEO · OCOP) + HỆ SINH THÁI & ẢNH THÀNH PHỐ -->
     <div class="col-12">
       <div class="chart-card">
         <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-          <h6 class="fw-bold mb-0"><i class="bi bi-images me-2" style="color:var(--admin-primary);"></i>4 Ảnh Hero Mosaic &amp; Ảnh Thành phố</h6>
-          <span class="img-size-badge"><i class="bi bi-aspect-ratio"></i> Mosaic #1/#3/#4: 800×1000px (4:5) • Mosaic #2: 800×600px (4:3) • Ảnh TP: 1400×900px</span>
+          <h6 class="fw-bold mb-0"><i class="bi bi-images me-2" style="color:var(--admin-primary);"></i>3 Ô Bento (Điểm đến · Video · OCOP), Hệ Sinh Thái &amp; Ảnh Thành Phố</h6>
+          <a href="/admin/media" class="btn btn-sm btn-admin-primary rounded-pill px-3">
+            <i class="bi bi-cloud-arrow-up me-1"></i>Mở Trung Tâm Upload Toàn Web
+          </a>
         </div>
         <div class="row g-3">
-          <% [1, 2, 3, 4].forEach(i => { %>
-            <div class="col-md-6 col-lg-3">
-              <div class="p-3 rounded-4 border bg-light h-100">
-                <label class="form-label small fw-bold">Ảnh Mosaic #<%= i %></label>
-                <img id="mosaic_<%= i %>_prev" src="<%= settings['mosaic_' + i + '_image'] || '/images/hero/hcmc-skyline.jpg' %>" class="w-100 rounded-3 mb-2" style="height:120px;object-fit:cover;" />
-                <input type="text" id="mosaic_<%= i %>_image" name="mosaic_<%= i %>_image" class="form-control admin-input form-control-sm mb-2" value="<%= settings['mosaic_' + i + '_image'] || '' %>" placeholder="URL ảnh..." />
-                <button type="button" class="btn btn-sm btn-admin-outline rounded-pill w-100 mb-2" onclick="document.getElementById('mosaicFile<%= i %>').click()">
-                  <i class="bi bi-upload me-1"></i>Đổi ảnh #<%= i %>
+          <div class="col-md-6 col-lg-3">
+            <div class="p-3 rounded-4 border bg-light h-100">
+              <label class="form-label small fw-bold">Bento Ô 1: Điểm đến (Ảnh nền tùy chọn)</label>
+              <img id="bento_dest_prev" src="<%= settings.bento_dest_image || '/images/destinations/can-gio.jpg' %>" class="w-100 rounded-3 mb-2" style="height:110px;object-fit:cover;" />
+              <input type="text" id="bento_dest_image" name="bento_dest_image" class="form-control admin-input form-control-sm mb-2" value="<%= settings.bento_dest_image || '' %>" placeholder="Để trống = nền Navy đậm" />
+              <button type="button" class="btn btn-sm btn-admin-outline rounded-pill w-100" onclick="document.getElementById('bentoDestFile').click()">
+                <i class="bi bi-upload me-1"></i>Upload Ảnh Ô 1
+              </button>
+              <input type="file" id="bentoDestFile" class="d-none" accept="image/*" onchange="uploadAdminImage(this, 'bento_dest_image', 'bento_dest_prev')" />
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="p-3 rounded-4 border h-100" style="background:#fff9f8;border-color:rgba(146,39,36,0.3)!important;">
+              <label class="form-label small fw-bold text-danger"><i class="bi bi-camera-reels-fill me-1"></i>Bento Ô 2: Khung Video</label>
+              <img id="bento_vid_poster_prev" src="<%= settings.bento_video_poster || '/images/destinations/can-gio.jpg' %>" class="w-100 rounded-3 mb-2" style="height:110px;object-fit:cover;" />
+              <input type="text" id="bento_video_url" name="bento_video_url" class="form-control admin-input form-control-sm mb-2" value="<%= settings.bento_video_url || '' %>" placeholder="Link YouTube hoặc MP4..." />
+              <div class="d-flex gap-1">
+                <button type="button" class="btn btn-sm btn-admin-primary rounded-pill flex-grow-1" onclick="document.getElementById('bentoVideoFile').click()">
+                  <i class="bi bi-camera-video me-1"></i>Up Video
                 </button>
-                <input type="file" id="mosaicFile<%= i %>" class="d-none" accept="image/*" onchange="uploadAdminImage(this, 'mosaic_<%= i %>_image', 'mosaic_<%= i %>_prev')" />
-                <input type="text" name="mosaic_<%= i %>_caption" class="form-control admin-input form-control-sm" value="<%= settings['mosaic_' + i + '_caption'] || '' %>" placeholder="Chú thích ảnh..." />
+                <input type="file" id="bentoVideoFile" class="d-none" accept="video/mp4,video/webm,video/quicktime" onchange="uploadAdminVideo(this, 'bento_video_url')" />
+                <button type="button" class="btn btn-sm btn-light border rounded-pill px-2" title="Đổi ảnh bìa" onclick="document.getElementById('bentoPosterFile').click()">
+                  <i class="bi bi-image"></i>
+                </button>
+                <input type="file" id="bentoPosterFile" class="d-none" accept="image/*" onchange="uploadAdminImage(this, 'bento_video_poster', 'bento_vid_poster_prev')" />
+                <input type="hidden" id="bento_video_poster" name="bento_video_poster" value="<%= settings.bento_video_poster || '' %>" />
               </div>
             </div>
-          <% }) %>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="p-3 rounded-4 border bg-light h-100">
+              <label class="form-label small fw-bold">Bento Ô 3: OCOP (Ảnh nền tùy chọn)</label>
+              <img id="bento_ocop_prev" src="<%= settings.bento_ocop_image || '/images/hero/hcmc-skyline.jpg' %>" class="w-100 rounded-3 mb-2" style="height:110px;object-fit:cover;" />
+              <input type="text" id="bento_ocop_image" name="bento_ocop_image" class="form-control admin-input form-control-sm mb-2" value="<%= settings.bento_ocop_image || '' %>" placeholder="Để trống = nền trắng tinh" />
+              <button type="button" class="btn btn-sm btn-admin-outline rounded-pill w-100" onclick="document.getElementById('bentoOcopFile').click()">
+                <i class="bi bi-upload me-1"></i>Upload Ảnh Ô 3
+              </button>
+              <input type="file" id="bentoOcopFile" class="d-none" accept="image/*" onchange="uploadAdminImage(this, 'bento_ocop_image', 'bento_ocop_prev')" />
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="p-3 rounded-4 border bg-light h-100">
+              <label class="form-label small fw-bold">Ảnh Mục "Hệ Sinh Thái Số"</label>
+              <img id="eco_showcase_prev" src="<%= settings.eco_showcase_image || settings.mosaic_4_image || '/images/destinations/can-gio.jpg' %>" class="w-100 rounded-3 mb-2" style="height:110px;object-fit:cover;" />
+              <input type="text" id="eco_showcase_image" name="eco_showcase_image" class="form-control admin-input form-control-sm mb-2" value="<%= settings.eco_showcase_image || '' %>" placeholder="URL ảnh..." />
+              <button type="button" class="btn btn-sm btn-admin-outline rounded-pill w-100" onclick="document.getElementById('ecoShowcaseFile').click()">
+                <i class="bi bi-upload me-1"></i>Upload Ảnh
+              </button>
+              <input type="file" id="ecoShowcaseFile" class="d-none" accept="image/*" onchange="uploadAdminImage(this, 'eco_showcase_image', 'eco_showcase_prev')" />
+            </div>
+          </div>
         </div>
 
         <div class="row g-3 mt-3 pt-3 border-top align-items-center">

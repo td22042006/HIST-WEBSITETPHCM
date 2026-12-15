@@ -125,8 +125,11 @@
         </a>
 
         <div class="sb-label">Giao diện &amp; Media</div>
+        <a href="/admin/media" class="sb-link <%= adminPage === 'media' ? 'active' : '' %>">
+          <i class="bi bi-cloud-arrow-up-fill"></i> Ảnh &amp; Video Toàn Web
+        </a>
         <a href="/admin/settings" class="sb-link <%= adminPage === 'settings' ? 'active' : '' %>">
-          <i class="bi bi-image-fill"></i> Nền, Hero, Logo &amp; Liên hệ
+          <i class="bi bi-image-fill"></i> Nội dung, Logo &amp; Liên hệ
         </a>
 
         <div class="sb-label">Quản lý Dữ liệu</div>
@@ -202,7 +205,8 @@
     <div class="offcanvas-body d-flex flex-column">
       <nav class="flex-grow-1">
         <a href="/admin" class="sb-link <%= adminPage === 'dashboard' ? 'active' : '' %>"><i class="bi bi-grid-1x2-fill"></i> Dashboard</a>
-        <a href="/admin/settings" class="sb-link <%= adminPage === 'settings' ? 'active' : '' %>"><i class="bi bi-image-fill"></i> Nền, Hero &amp; Content</a>
+        <a href="/admin/media" class="sb-link <%= adminPage === 'media' ? 'active' : '' %>"><i class="bi bi-cloud-arrow-up-fill"></i> Ảnh &amp; Video Toàn Web</a>
+        <a href="/admin/settings" class="sb-link <%= adminPage === 'settings' ? 'active' : '' %>"><i class="bi bi-image-fill"></i> Nội dung, Logo &amp; Liên hệ</a>
         <a href="/admin/ocop" class="sb-link <%= adminPage === 'ocop' ? 'active' : '' %>"><i class="bi bi-award-fill"></i> Sản phẩm OCOP</a>
         <a href="/admin/localities" class="sb-link <%= adminPage === 'localities' ? 'active' : '' %>"><i class="bi bi-geo-alt-fill"></i> Địa phương &amp; Bản đồ</a>
         <a href="/admin/news" class="sb-link <%= adminPage === 'news' ? 'active' : '' %>"><i class="bi bi-newspaper"></i> Tin tức &amp; Sự kiện</a>

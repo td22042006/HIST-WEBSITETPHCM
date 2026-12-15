@@ -1,7 +1,10 @@
+const fs = require('fs');
+const path = require('path');
 const bcrypt = require('bcryptjs');
 const { v4: uuidv4 } = require('uuid');
 const db = require('../core/database');
 const microsite = require('../core/microsite');
+const upload = require('../middleware/upload');
 
 function slugify(str) {
   if (!str) return `item-${Date.now()}`;
@@ -42,6 +45,7 @@ const AdminController = {
     const recentNews = db.all('SELECT id, title, published_date, day_badge, month_badge, image FROM news_articles ORDER BY published_date DESC LIMIT 4');
     const recentLocalities = db.all('SELECT id, name, area, category, image, lat, lng, external_url FROM localities ORDER BY sort_order ASC LIMIT 4');
     const localityOverview = microsite.getAllLocalityOverviewStats();
+    const settings = db.getSettingsMap();
 
     res.render('admin/dashboard', {
       layout: 'layouts/admin',
@@ -51,7 +55,8 @@ const AdminController = {
       stats: { ocopCount, ocopTotal, locCount, locTotal, newsCount, reviewCount, userCount, partnerCount, unreadSupport },
       recentNews,
       recentLocalities,
-      localityOverview
+      localityOverview,
+      settings
     });
   },
 
@@ -501,6 +506,126 @@ const AdminController = {
     return res.json({ success: true, message: 'Đã gửi phản hồi cho du khách!' });
   },
 
+  // ==================== SITEWIDE MEDIA & IMAGE HUB ====================
+  mediaPage: (req, res) => {
+    const settings = db.getSettingsMap();
+    const localities = db.all('SELECT id, name, area, category, image, external_url FROM localities ORDER BY sort_order ASC, created_at DESC');
+    const ocopProducts = db.all('SELECT id, name, origin, stars, badge, image FROM ocop_products ORDER BY sort_order ASC, created_at DESC');
+    const newsArticles = db.all('SELECT id, title, category, published_date, image FROM news_articles ORDER BY published_date DESC');
+    const partners = db.all('SELECT id, name, partner_type, logo FROM partners ORDER BY sort_order ASC, created_at DESC');
+
+    let uploadedFiles = [];
+    try {
+      const dir = upload.uploadDir;
+      if (fs.existsSync(dir)) {
+        uploadedFiles = fs.readdirSync(dir)
+          .filter((name) => !name.startsWith('.'))
+          .map((name) => {
+            const fullPath = path.join(dir, name);
+            const stat = fs.statSync(fullPath);
+            const ext = path.extname(name).toLowerCase();
+            const isVideo = ['.mp4', '.webm', '.mov', '.m4v', '.ogg'].includes(ext);
+            return {
+              name,
+              url: `/uploads/media/${name}`,
+              size: stat.size,
+              mtime: stat.mtimeMs,
+              isVideo
+            };
+          })
+          .sort((a, b) => b.mtime - a.mtime);
+      }
+    } catch (_) {
+      uploadedFiles = [];
+    }
+
+    res.render('admin/media', {
+      layout: 'layouts/admin',
+      title: 'Trung Tâm Ảnh & Video Toàn Web',
+      adminPage: 'media',
+      user: req.user,
+      settings,
+      localities,
+      ocopProducts,
+      newsArticles,
+      partners,
+      uploadedFiles
+    });
+  },
+
+  assignMedia: (req, res) => {
+    try {
+      const targetType = String(req.body.target_type || '').trim();
+      const targetKey = String(req.body.target_key || '').trim();
+      let url = String(req.body.url || '').trim();
+      if (req.file) {
+        url = `/uploads/media/${req.file.filename}`;
+      }
+
+      if (!targetType || !targetKey) {
+        return res.status(400).json({ success: false, message: 'Thiếu thông tin vị trí hiển thị cần cập nhật.' });
+      }
+
+      if (targetType === 'setting') {
+        const allowedKeys = new Set([
+          'hero_bg_image', 'hero_video_url', 'hero_video_poster',
+          'bento_dest_image', 'bento_video_url', 'bento_video_poster', 'bento_ocop_image',
+          'eco_showcase_image', 'city_photo_image', 'brand_logo', 'page_bg_image',
+          'mosaic_1_image', 'mosaic_2_image', 'mosaic_3_image', 'mosaic_4_image'
+        ]);
+        if (!allowedKeys.has(targetKey)) {
+          return res.status(400).json({ success: false, message: 'Khóa cấu hình không hợp lệ.' });
+        }
+        db.run(
+          `INSERT INTO settings (key_name, key_value) VALUES (?, ?)
+           ON CONFLICT(key_name) DO UPDATE SET key_value = excluded.key_value`,
+          [targetKey, url]
+        );
+        return res.json({ success: true, url, message: url ? 'Đã cập nhật & lưu lên web ngay lập tức!' : 'Đã xóa media khỏi vị trí này!' });
+      }
+
+      if (targetType === 'locality') {
+        db.run('UPDATE localities SET image = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?', [url, targetKey]);
+        return res.json({ success: true, url, message: 'Đã cập nhật ảnh Địa phương lên web!' });
+      }
+
+      if (targetType === 'ocop') {
+        db.run('UPDATE ocop_products SET image = ?, fallback_image = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?', [url, url, targetKey]);
+        return res.json({ success: true, url, message: 'Đã cập nhật ảnh Sản phẩm OCOP lên web!' });
+      }
+
+      if (targetType === 'news') {
+        db.run('UPDATE news_articles SET image = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?', [url, targetKey]);
+        return res.json({ success: true, url, message: 'Đã cập nhật ảnh Bài viết Tin tức!' });
+      }
+
+      if (targetType === 'partner') {
+        db.run('UPDATE partners SET logo = ? WHERE id = ?', [url, targetKey]);
+        return res.json({ success: true, url, message: 'Đã cập nhật Logo Đối tác!' });
+      }
+
+      return res.status(400).json({ success: false, message: 'Loại đích cập nhật không hợp lệ.' });
+    } catch (err) {
+      return res.status(500).json({ success: false, message: 'Lỗi cập nhật media: ' + err.message });
+    }
+  },
+
+  deleteMediaFile: (req, res) => {
+    try {
+      const filename = path.basename(String(req.body.filename || '').trim());
+      if (!filename || filename.includes('..')) {
+        return res.status(400).json({ success: false, message: 'Tên tệp không hợp lệ.' });
+      }
+      const targetPath = path.join(upload.uploadDir, filename);
+      if (fs.existsSync(targetPath)) {
+        fs.unlinkSync(targetPath);
+      }
+      return res.json({ success: true, message: 'Đã xóa tệp khỏi thư viện.' });
+    } catch (err) {
+      return res.status(500).json({ success: false, message: 'Lỗi xóa tệp: ' + err.message });
+    }
+  },
+
   // ==================== MEDIA UPLOAD ====================
   uploadImage: (req, res) => {
     if (!req.file) {
@@ -521,7 +646,7 @@ const AdminController = {
     const publicUrl = `/uploads/media/${req.file.filename}`;
     return res.json({
       success: true,
-      message: 'Tải video Hero lên thành công!',
+      message: 'Tải video lên thành công!',
       url: publicUrl
     });
   }

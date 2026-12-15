@@ -1,11 +1,16 @@
 <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
   <div>
     <h4 class="fw-bold mb-1">Dashboard</h4>
-    <p class="mb-0" style="color: var(--admin-muted); font-size: 0.85rem;">Tổng quan hệ thống quản trị nội dung LECO-LINK TP.HCM</p>
+    <p class="mb-0" style="color: var(--admin-muted); font-size: 0.85rem;">Tổng quan hệ thống quản trị nội dung &amp; media LECO-LINK TP.HCM</p>
   </div>
-  <a href="/admin/settings" class="btn btn-admin-primary rounded-pill px-4 py-2">
-    <i class="bi bi-palette-fill me-1"></i> Chỉnh Nền &amp; Ảnh Hero
-  </a>
+  <div class="d-flex gap-2 flex-wrap">
+    <a href="/admin/media" class="btn btn-admin-primary rounded-pill px-4 py-2">
+      <i class="bi bi-cloud-arrow-up-fill me-1"></i> Upload Ảnh &amp; Video Toàn Web
+    </a>
+    <a href="/admin/settings" class="btn btn-admin-outline rounded-pill px-3 py-2">
+      <i class="bi bi-sliders me-1"></i> Chỉnh Nội dung &amp; Số liệu
+    </a>
+  </div>
 </div>
 
 <!-- Stats Row -->
@@ -55,6 +60,123 @@
     </div>
   </div>
 </div>
+
+<!-- Quick Upload Studio right on Dashboard (Instant Auto-Save!) -->
+<div class="chart-card mb-4">
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+    <div>
+      <h6 class="fw-bold mb-0"><i class="bi bi-images me-2" style="color:var(--admin-primary);"></i>Upload Ảnh &amp; Video Nhanh Cho Trang Chủ (Tự Lưu Ngay)</h6>
+      <small class="text-muted">Bấm chọn ảnh/video là cập nhật ngay lên trang chủ — hoặc mở <a href="/admin/media" class="fw-bold" style="color:var(--admin-primary);">Trung Tâm Media Toàn Web →</a> để đổi ảnh mọi mục.</small>
+    </div>
+    <a href="/admin/media" class="btn btn-sm btn-admin-outline rounded-pill px-3">
+      <i class="bi bi-grid-fill me-1"></i>Quản lý toàn bộ ảnh web
+    </a>
+  </div>
+  <div class="row g-3">
+    <div class="col-md-6 col-xl-3">
+      <div class="p-3 rounded-4 border bg-light h-100 d-flex flex-column gap-2">
+        <div class="d-flex justify-content-between align-items-center">
+          <span class="small fw-bold">Ảnh Nền Hero</span>
+          <span class="img-size-badge">1920×800</span>
+        </div>
+        <img id="dash_prev_hero" src="<%= (settings && settings.hero_bg_image) || '/images/hero/hcmc-skyline.jpg' %>" class="w-100 rounded-3 border" style="height:105px;object-fit:cover;" />
+        <button type="button" class="btn btn-sm btn-admin-primary rounded-pill mt-auto" onclick="dashQuickUpload(this,'setting','hero_bg_image','image','dash_prev_hero')">
+          <i class="bi bi-upload me-1"></i>Up Ảnh Hero
+        </button>
+      </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+      <div class="p-3 rounded-4 border h-100 d-flex flex-column gap-2" style="background:#fff9f8;border-color:rgba(146,39,36,0.3)!important;">
+        <div class="d-flex justify-content-between align-items-center">
+          <span class="small fw-bold text-danger"><i class="bi bi-camera-reels-fill me-1"></i>Bento Ô 2: Video</span>
+          <span class="img-size-badge">MP4 / YT</span>
+        </div>
+        <div id="dash_prev_bento_vid" class="w-100 rounded-3 border bg-dark text-white d-flex align-items-center justify-content-center overflow-hidden" style="height:105px;font-size:0.74rem;">
+          <% if (settings && settings.bento_video_url && !settings.bento_video_url.includes('youtu')) { %>
+            <video src="<%= settings.bento_video_url %>" muted autoplay loop playsinline style="width:100%;height:100%;object-fit:cover;"></video>
+          <% } else if (settings && settings.bento_video_url) { %>
+            <span class="px-2 text-center"><i class="bi bi-youtube text-danger fs-4 d-block"></i>Đã gắn YouTube</span>
+          <% } else { %>
+            <span class="px-2 text-center text-white-50"><i class="bi bi-play-circle fs-4 d-block mb-1"></i>Chưa có Video</span>
+          <% } %>
+        </div>
+        <button type="button" class="btn btn-sm btn-admin-primary rounded-pill mt-auto" onclick="dashQuickUpload(this,'setting','bento_video_url','video','dash_prev_bento_vid')">
+          <i class="bi bi-camera-video me-1"></i>Up Video Bento
+        </button>
+      </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+      <div class="p-3 rounded-4 border bg-light h-100 d-flex flex-column gap-2">
+        <div class="d-flex justify-content-between align-items-center">
+          <span class="small fw-bold">Bento Ô 1: Điểm đến</span>
+          <span class="img-size-badge">Tùy chọn</span>
+        </div>
+        <img id="dash_prev_bento1" src="<%= (settings && settings.bento_dest_image) || '/images/destinations/can-gio.jpg' %>" class="w-100 rounded-3 border" style="height:105px;object-fit:cover;" />
+        <button type="button" class="btn btn-sm btn-admin-outline rounded-pill mt-auto" onclick="dashQuickUpload(this,'setting','bento_dest_image','image','dash_prev_bento1')">
+          <i class="bi bi-upload me-1"></i>Up Ảnh Điểm Đến
+        </button>
+      </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+      <div class="p-3 rounded-4 border bg-light h-100 d-flex flex-column gap-2">
+        <div class="d-flex justify-content-between align-items-center">
+          <span class="small fw-bold">Bento Ô 3: OCOP</span>
+          <span class="img-size-badge">Tùy chọn</span>
+        </div>
+        <img id="dash_prev_bento3" src="<%= (settings && settings.bento_ocop_image) || '/images/hero/hcmc-skyline.jpg' %>" class="w-100 rounded-3 border" style="height:105px;object-fit:cover;" />
+        <button type="button" class="btn btn-sm btn-admin-outline rounded-pill mt-auto" onclick="dashQuickUpload(this,'setting','bento_ocop_image','image','dash_prev_bento3')">
+          <i class="bi bi-upload me-1"></i>Up Ảnh OCOP
+        </button>
+      </div>
+    </div>
+  </div>
+  <input type="file" id="dashQuickFile" class="d-none" />
+</div>
+
+<script>
+  let _dashPending = null;
+  const _dashInput = document.getElementById('dashQuickFile');
+  window.dashQuickUpload = function (btn, type, key, kind, prevId) {
+    _dashPending = { btn, type, key, kind, prevId };
+    _dashInput.accept = kind === 'video' ? 'video/mp4,video/webm,video/quicktime' : 'image/*';
+    _dashInput.value = '';
+    _dashInput.click();
+  };
+  _dashInput.addEventListener('change', async () => {
+    if (!_dashPending || !_dashInput.files || !_dashInput.files[0]) return;
+    const { btn, type, key, kind, prevId } = _dashPending;
+    const oldHtml = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Đang tải...';
+    try {
+      let file = _dashInput.files[0];
+      if (kind === 'image' && typeof window.compressImage === 'function') {
+        file = await window.compressImage(file, 2000, 0.88);
+      }
+      const fd = new FormData();
+      fd.append('file', file);
+      fd.append('target_type', type);
+      fd.append('target_key', key);
+      const res = await fetch('/api/admin/media/assign', { method: 'POST', body: fd });
+      const data = await res.json();
+      if (!data.success) throw new Error(data.message || 'Lỗi tải lên');
+      const prevEl = document.getElementById(prevId);
+      if (prevEl) {
+        if (kind === 'video') {
+          prevEl.innerHTML = `<video src="${data.url}" muted autoplay loop playsinline style="width:100%;height:100%;object-fit:cover;"></video>`;
+        } else {
+          prevEl.src = data.url;
+        }
+      }
+      window.showAdminToast('Đã tải lên & cập nhật trực tiếp lên Trang Chủ!', 'success');
+    } catch (err) {
+      window.showAdminToast(err.message || 'Không thể tải lên', 'error');
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = oldHtml;
+    }
+  });
+</script>
 
 <!-- Quick Shortcuts + Recent Lists -->
 <div class="row g-4">

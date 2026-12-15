@@ -956,3 +956,29 @@ function initFavoriteHearts() {
     });
   });
 }
+
+// Bento Card #2 Video Play/Pause & Mute controls
+document.addEventListener('DOMContentLoaded', () => {
+  const bv = document.getElementById('yc-bento-video');
+  const bPlay = document.getElementById('yc-bento-play-btn');
+  const bMute = document.getElementById('yc-bento-mute-btn');
+  if (bv && bPlay) {
+    bPlay.addEventListener('click', () => {
+      if (bv.paused) {
+        bv.play().catch(() => {});
+        bPlay.innerHTML = '<i class="fa-solid fa-pause"></i>';
+      } else {
+        bv.pause();
+        bPlay.innerHTML = '<i class="fa-solid fa-play"></i>';
+      }
+    });
+  }
+  if (bv && bMute) {
+    bMute.addEventListener('click', () => {
+      bv.muted = !bv.muted;
+      bMute.innerHTML = bv.muted
+        ? '<i class="fa-solid fa-volume-xmark"></i>'
+        : '<i class="fa-solid fa-volume-high"></i>';
+    });
+  }
+});
