@@ -490,66 +490,14 @@ function openDetailModal(payload) {
 }
 
 /* ============================================================
-   9. BILINGUAL SWITCHER (VN / EN)
+   9. BILINGUAL SWITCHER (VN / EN — powered by i18n-site.js)
    ============================================================ */
-function initLangSwitcher(settings) {
-  const pills = document.querySelectorAll('.lang-pill');
-  if (pills.length === 0) return;
-
-  const dict = {
-    vi: {
-      heroHeadlineClean: 'Hệ sinh thái kết nối du lịch và thương mại OCOP địa phương tại Thành phố Hồ Chí Minh',
-      heroCtaPrimary: 'Khám phá hành trình ngay',
-      searchBtn: 'Tìm',
-      destTitleLead: 'Khám Phá',
-      destTitleItalic: 'Những Địa Phương',
-      destTitleTail: 'Nổi Bật Nhất TP.HCM',
-      ocopTitle: 'Sản Phẩm',
-      ocopSub: 'Đặc sản địa phương đạt chuẩn 4–5 sao của Thành phố Hồ Chí Minh, minh bạch nguồn gốc từ HTX & làng nghề.',
-      destTitle: 'Các Địa Phương Du Lịch',
-      destSub: 'Khám phá bản sắc riêng của từng quận, huyện và thành phố Thủ Đức.',
-      infoItem1Title: 'Giới Thiệu Hệ Sinh Thái LECO-LINK',
-      infoItem2Title: 'Kết Nối Sản Phẩm OCOP 4–5 Sao',
-      infoItem3Title: 'Bản Đồ & Hành Trình 22 Quận/Huyện',
-      newsTitle: settings.news_title || 'Nhịp Sống & Trải Nghiệm',
-      reviewsTitle: 'Cảm Nhận',
-      reviewsSub: 'Chia sẻ thực tế từ những du khách đã trải nghiệm Thành phố Hồ Chí Minh.'
-    },
-    en: {
-      heroHeadlineClean: 'Local Tourism & OCOP Commerce Ecosystem in Ho Chi Minh City',
-      heroCtaPrimary: 'Start your journey now',
-      searchBtn: 'Search',
-      destTitleLead: 'Discover',
-      destTitleItalic: 'Our Most Popular',
-      destTitleTail: 'Local Destinations',
-      ocopTitle: 'Signature',
-      ocopSub: 'Certified 4–5 star local specialties from Ho Chi Minh City cooperatives and heritage villages.',
-      destTitle: 'Tourism Localities',
-      destSub: 'Explore the distinct charm of districts across Ho Chi Minh City & Thu Duc.',
-      infoItem1Title: 'About LECO-LINK Ecosystem',
-      infoItem2Title: '4–5 Star OCOP Showcase',
-      infoItem3Title: '22 Districts & Interactive Map',
-      newsTitle: 'City Pulse & Stories',
-      reviewsTitle: 'Traveler Stories',
-      reviewsSub: 'Real experiences shared by visitors exploring Ho Chi Minh City.'
-    }
-  };
-
-  pills.forEach((pill) => {
-    pill.addEventListener('click', () => {
-      const lang = pill.dataset.lang;
-      const texts = dict[lang];
-      if (!texts) return;
-
-      pills.forEach((p) => p.classList.toggle('active', p.dataset.lang === lang));
-      document.documentElement.lang = lang;
-
-      document.querySelectorAll('[data-i18n]').forEach((el) => {
-        const key = el.dataset.i18n;
-        if (texts[key]) el.textContent = texts[key];
-      });
-    });
-  });
+function initLangSwitcher() {
+  // Handled globally by public/js/i18n-site.js (full sitewide VN ⇄ EN + persistence)
+  if (window.LecoI18n && typeof window.LecoI18n.getLanguage === 'function') {
+    const lang = window.LecoI18n.getLanguage();
+    if (lang === 'en') window.LecoI18n.setLanguage('en', false);
+  }
 }
 
 /* ============================================================

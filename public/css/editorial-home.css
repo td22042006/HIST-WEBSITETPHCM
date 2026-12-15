@@ -2447,29 +2447,23 @@ body.page-home-editorial .reviews-section {
     height: clamp(280px, 47vh, 400px);
   }
 
-  /* Section 9: News */
+  /* Section 9: News — snug natural height (no excess whitespace before marquee) */
   .yc-news-section {
-    min-height: calc(100svh - 76px);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: clamp(16px, 2.4vh, 38px) 0;
+    min-height: auto;
+    padding: clamp(42px, 5.2vh, 64px) 0;
   }
   .yc-news-card .news-card-media {
-    height: clamp(145px, 23vh, 210px);
+    height: clamp(160px, 23vh, 210px);
     aspect-ratio: auto;
   }
   .yc-news-card .news-card-body {
-    padding: clamp(12px, 1.8vh, 18px);
+    padding: clamp(14px, 1.8vh, 18px);
   }
 
-  /* Section 10: Reviews */
+  /* Section 10: Reviews — snug natural height right below marquee */
   .yc-reviews-section {
-    min-height: calc(100svh - 76px);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: clamp(16px, 2.4vh, 38px) 0;
+    min-height: auto;
+    padding: clamp(42px, 5.2vh, 64px) 0;
   }
 }
 
