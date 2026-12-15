@@ -670,6 +670,24 @@
   </section>
 
   <!-- ============================================================
+       MARQUEE RIBBON — THANH CHẠY CHỮ THƯƠNG HIỆU LECO-LINK
+       ============================================================ -->
+  <div class="yc-brand-marquee" aria-label="Hệ sinh thái LECO-LINK TP.HCM">
+    <div class="yc-brand-marquee-track">
+      <% for (let m = 0; m < 2; m++) { %>
+        <div class="yc-brand-marquee-group" <%- m === 1 ? 'aria-hidden="true"' : '' %>>
+          <span>LECO-LINK TP.HCM</span><i class="yc-mq-star">✳</i>
+          <span>LOCAL ECOSYSTEM LINK</span><i class="yc-mq-star">✳</i>
+          <span>DU LỊCH BẢN ĐỊA 22 QUẬN/HUYỆN</span><i class="yc-mq-star">✳</i>
+          <span>ĐẶC SẢN OCOP 4–5★</span><i class="yc-mq-star">✳</i>
+          <span>HÀNH TRÌNH AI CÁ NHÂN HÓA</span><i class="yc-mq-star">✳</i>
+          <span>TRẢI NGHIỆM LÀNG NGHỀ &amp; SINH THÁI</span><i class="yc-mq-star">✳</i>
+        </div>
+      <% } %>
+    </div>
+  </div>
+
+  <!-- ============================================================
        SECTION 10: CẢM NHẬN DU KHÁCH
        ============================================================ -->
   <section class="yc-section yc-reviews-section" id="cam-nhan" aria-labelledby="reviews-heading">
@@ -785,16 +803,6 @@
             </a>
           <% }) %>
         <% } %>
-      </div>
-    </div>
-
-    <!-- Trust Commitment Strip -->
-    <div class="container yc-container">
-      <div class="yc-trust-strip" data-reveal style="--reveal-delay: 80ms;">
-        <span><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Thông tin kiểm duyệt chính thống</span>
-        <span><i class="fa-solid fa-headset" aria-hidden="true"></i> Hỗ trợ du khách 24/7</span>
-        <span><i class="fa-solid fa-leaf" aria-hidden="true"></i> Du lịch xanh bền vững</span>
-        <span><i class="fa-solid fa-award" aria-hidden="true"></i> Đặc sản OCOP 4–5 sao</span>
       </div>
     </div>
   </section>

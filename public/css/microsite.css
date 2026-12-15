@@ -27,7 +27,7 @@
 
 /* ── Reset & Base ──────────────────────────────────────────────── */
 .ms-body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
   color: var(--ms-text);
   background: var(--ms-bg);
 }
@@ -45,7 +45,7 @@
   z-index: 1030;
 }
 .ms-navbar .navbar-brand {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-weight: 900;
   color: var(--ms-primary) !important;
   letter-spacing: 0.5px;
@@ -146,7 +146,7 @@
   font-size: 2rem;
   font-weight: 900;
   color: #fff;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Archivo', sans-serif;
 }
 .ms-stat-label {
   font-size: 0.72rem;
@@ -176,7 +176,7 @@
   margin-bottom: 10px;
 }
 .ms-section-title {
-  font-family: 'Inter', sans-serif;
+  font-family: 'Archivo', sans-serif;
   font-weight: 900;
   font-size: 1.75rem;
   color: var(--ms-dark);
