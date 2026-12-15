@@ -1502,6 +1502,8 @@ h1, h2, h3, h4 {
   z-index: 1;
   width: 210px;
   height: 210px;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
   border-radius: 50%;
   object-fit: cover;
   border: 5px solid #ffffff;
@@ -1579,6 +1581,8 @@ h1, h2, h3, h4 {
 .review-avatar {
   width: 48px;
   height: 48px;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid var(--color-primary);
