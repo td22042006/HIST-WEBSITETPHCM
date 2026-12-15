@@ -366,13 +366,14 @@ body.page-home-editorial .reviews-section {
   gap: 8px;
   padding: 12px 24px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(11, 27, 58, 0.36);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
   color: #ffffff;
   font-size: 0.9rem;
   font-weight: 700;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.28);
   transition: all 0.24s ease;
   white-space: nowrap;
 }
@@ -430,36 +431,36 @@ body.page-home-editorial .reviews-section {
 .yc-hero-video-el,
 .yc-hero-video-iframe {
   position: absolute;
-  inset: -4%;
-  width: 108%;
-  height: 108%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
+  object-position: center center;
   background-size: cover;
-  background-position: center 42%;
+  background-position: center center;
   border: 0;
 }
 
 .yc-hero-bg-img {
-  animation: ycKenBurns 22s ease-in-out infinite alternate;
+  animation: ycKenBurns 24s ease-in-out infinite alternate;
 }
 
 @keyframes ycKenBurns {
-  0% { transform: scale(1.02) translate3d(0, 0, 0); }
-  100% { transform: scale(1.09) translate3d(0, -1.2%, 0); }
+  0% { transform: scale(1) translate3d(0, 0, 0); }
+  100% { transform: scale(1.035) translate3d(0, 0, 0); }
 }
 
 .yc-hero-video-iframe {
-  transform: scale(1.18);
+  transform: scale(1.16);
   pointer-events: none;
 }
 
+/* Keep Hero image/video 100% bright & original colors (no dark tint overlay) */
 .yc-hero-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg,
-    rgba(11, 27, 58, 0.56) 0%,
-    rgba(11, 27, 58, 0.34) 46%,
-    rgba(11, 27, 58, 0.72) 100%);
+  background: transparent;
+  pointer-events: none;
 }
 
 .yc-hero-center {
@@ -479,7 +480,7 @@ body.page-home-editorial .reviews-section {
   line-height: 1.2;
   letter-spacing: -0.028em;
   color: #ffffff;
-  text-shadow: 0 8px 28px rgba(0, 0, 0, 0.34);
+  text-shadow: 0 2px 14px rgba(11, 27, 58, 0.5), 0 6px 28px rgba(0, 0, 0, 0.32);
   margin: 0;
 }
 
@@ -2147,7 +2148,8 @@ body.page-home-editorial .reviews-section {
     font-size: clamp(2.1rem, 4.4vh, 3.5rem);
   }
   .yc-search-dock {
-    margin-top: 12px;
+    max-width: 940px;
+    margin: 12px auto 0;
     padding: 8px 8px 8px 10px;
   }
 
