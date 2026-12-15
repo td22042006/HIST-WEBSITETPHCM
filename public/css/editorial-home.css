@@ -231,6 +231,13 @@ body.page-home-editorial .reviews-section {
 .yc-section {
   padding: clamp(48px, 5.8vw, 80px) 0;
   position: relative;
+  scroll-margin-top: 76px;
+}
+
+.ed-coverflow-section,
+.yc-hero-section,
+.ed-partners-light {
+  scroll-margin-top: 76px;
 }
 
 .yc-crimson-text {
@@ -2111,5 +2118,204 @@ body.page-home-editorial .reviews-section {
   .yc-product-card,
   .yc-news-card {
     transition: none !important;
+  }
+}
+
+
+/* 15. DESKTOP ONE-SCREEN-PER-SECTION FIT (1280×720, 1366×768, 1440×900, 1920×1080)
+   ------------------------------------------------------------ */
+@media (min-width: 1025px) and (min-height: 520px) {
+  /* Hero + Search fits 100% inside viewport 1 */
+  .yc-hero-section {
+    min-height: calc(100svh - 76px);
+    display: flex;
+    align-items: center;
+    padding: clamp(10px, 1.8vh, 22px) 0;
+  }
+  .yc-hero-section > .container {
+    width: 100%;
+  }
+  .yc-hero-card {
+    min-height: clamp(330px, 60vh, 520px);
+    padding: clamp(28px, 4.5vh, 64px) 44px clamp(68px, 9.5vh, 92px);
+  }
+  .yc-hero-title {
+    font-size: clamp(1.75rem, 4.2vh, 3rem);
+  }
+  .yc-search-dock {
+    margin-top: clamp(10px, 1.8vh, 16px);
+    padding: 8px 8px 8px 10px;
+  }
+
+  /* Bento 3-card section centered cleanly */
+  .yc-bento-section {
+    min-height: calc(100svh - 76px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(20px, 3vh, 42px) 0;
+  }
+  .yc-bento-card {
+    min-height: clamp(210px, 34vh, 280px);
+    padding: clamp(20px, 2.8vh, 28px);
+  }
+
+  /* Section 4: 3D Coverflow — Badge + 2-Line Title + 5 Cards + Arrows + Dots ALL inside 1 screen */
+  .ed-coverflow-section {
+    min-height: calc(100svh - 76px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(12px, 2vh, 28px) 0;
+  }
+  .ed-center-head--compact {
+    margin: 0 auto clamp(8px, 1.6vh, 18px);
+  }
+  .ed-display-title--compact {
+    font-size: clamp(1.48rem, 3.2vh, 2.55rem);
+    margin-top: 6px;
+    line-height: 1.15;
+  }
+  .ed-coverflow-stage {
+    height: clamp(296px, 49vh, 404px);
+  }
+  .ed-cf-card {
+    width: clamp(256px, 39vh, 336px);
+    height: clamp(280px, 46vh, 382px);
+    padding: clamp(12px, 1.7vh, 16px);
+  }
+  .ed-cf-title {
+    font-size: clamp(1rem, 2vh, 1.22rem);
+  }
+  .ed-cf-desc {
+    font-size: clamp(0.7rem, 1.25vh, 0.78rem);
+  }
+  .ed-cf-btn {
+    padding: clamp(7px, 1.2vh, 10px) 14px;
+    font-size: clamp(0.76rem, 1.3vh, 0.84rem);
+  }
+  .ed-cf-controls {
+    margin-top: clamp(10px, 1.6vh, 18px);
+  }
+  .ed-cf-arrow {
+    width: clamp(36px, 5.2vh, 44px);
+    height: clamp(36px, 5.2vh, 44px);
+  }
+  .ed-cf-dots {
+    margin-top: clamp(8px, 1.2vh, 12px);
+  }
+
+  /* Section 5: 5 Categories — sleek compact band */
+  .yc-categories-section {
+    padding: clamp(26px, 4vh, 46px) 0 clamp(18px, 2.6vh, 30px);
+  }
+
+  /* Section 6: OCOP 4-Col Grid — compact clean fit */
+  .yc-ocop-section {
+    min-height: calc(100svh - 76px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(16px, 2.6vh, 38px) 0;
+  }
+  .yc-section-bar {
+    margin-bottom: clamp(14px, 2.2vh, 26px);
+  }
+  .yc-section-title {
+    font-size: clamp(1.65rem, 3.3vh, 2.65rem);
+    margin: 8px 0 6px;
+  }
+  .yc-product-card {
+    padding: clamp(10px, 1.4vh, 14px);
+  }
+  .yc-product-body {
+    padding: 10px 4px 2px;
+    gap: 4px;
+  }
+
+  /* Section 7: Digital Ecosystem 2-Col Showcase + 4 Stats */
+  .yc-eco-section {
+    min-height: calc(100svh - 76px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(16px, 2.4vh, 38px) 0;
+  }
+  .yc-eco-desc {
+    margin: 8px 0 14px;
+    font-size: clamp(0.86rem, 1.45vh, 0.96rem);
+  }
+  .yc-eco-bars {
+    margin-top: clamp(14px, 2vh, 24px);
+    padding: clamp(12px, 1.8vh, 18px) 18px;
+    gap: 10px;
+  }
+  .yc-eco-photo-frame {
+    min-height: clamp(275px, 42vh, 405px);
+  }
+  .yc-stats-strip {
+    margin-top: clamp(16px, 2.4vh, 30px);
+    padding-top: clamp(14px, 2vh, 24px);
+  }
+  .yc-stat-box {
+    padding: clamp(12px, 1.8vh, 18px) 14px;
+  }
+  .yc-stat-box strong {
+    font-size: clamp(1.5rem, 2.8vh, 2.25rem);
+  }
+
+  /* Section 8: Map Explorer */
+  .yc-map-section {
+    min-height: calc(100svh - 76px);
+    display: flex;
+    align-items: center;
+    padding: clamp(14px, 2.2vh, 32px) 0;
+  }
+  .yc-map-section > .container {
+    width: 100%;
+  }
+  .yc-map-panel {
+    padding: clamp(16px, 2.5vh, 28px);
+  }
+  .yc-feature-card {
+    padding: clamp(10px, 1.4vh, 14px) 14px;
+  }
+  .yc-visual-box {
+    height: clamp(280px, 47vh, 400px);
+  }
+
+  /* Section 9: News */
+  .yc-news-section {
+    min-height: calc(100svh - 76px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(16px, 2.4vh, 38px) 0;
+  }
+  .yc-news-card .news-card-media {
+    height: clamp(145px, 23vh, 210px);
+    aspect-ratio: auto;
+  }
+  .yc-news-card .news-card-body {
+    padding: clamp(12px, 1.8vh, 18px);
+  }
+
+  /* Section 10: Reviews */
+  .yc-reviews-section {
+    min-height: calc(100svh - 76px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(16px, 2.4vh, 38px) 0;
+  }
+}
+
+/* Extra-compact OCOP media ratio on shorter laptop screens (≤ 800px height) */
+@media (min-width: 1025px) and (max-height: 820px) {
+  .yc-product-media {
+    aspect-ratio: 4 / 3;
+  }
+  .yc-product-desc {
+    margin-bottom: 6px;
   }
 }
