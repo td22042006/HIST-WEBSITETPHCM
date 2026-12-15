@@ -136,17 +136,30 @@
     el.classList.add('active');
     selectedPace = val;
   }
+  const isVisitorLoggedIn = <%= visitor ? 'true' : 'false' %>;
   async function submitOnboarding() {
     const spot_ids = Array.from(document.querySelectorAll('.spot-check:checked')).map(cb => cb.value);
     const btn = document.getElementById('btnGenerateJourney');
     btn.disabled = true;
     btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> Đang khởi tạo lộ trình...';
+
+    // Nếu khách chưa đăng nhập: mở ngay trình tạo lộ trình AI (cho phép tạo & xem miễn phí; chỉ yêu cầu đăng nhập khi Lưu!)
+    if (!isVisitorLoggedIn) {
+      const vibeLabels = { explore: 'khám phá văn hóa', chill: 'sinh thái thư giãn', food: 'ẩm thực & OCOP', craft: 'làng nghề & OCOP' };
+      const locName = '<%= (locality.name || "").split("—")[0].trim() %>';
+      const prompt = `Lên lịch trình ${selectedDuration} khám phá ${locName} theo phong cách ${vibeLabels[selectedVibe] || 'bản địa & OCOP'} cho 2 người`;
+      window.location.href = '/hanh-trinh?prompt=' + encodeURIComponent(prompt);
+      return;
+    }
+
     const res = await fetch('<%= base %>/api/journey/generate', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ vibe: selectedVibe, duration: selectedDuration, pace: selectedPace, spot_ids })
     }).then(r => r.json());
     if (res.success && res.redirectUrl) {
       window.location.href = res.redirectUrl;
+    } else if (res.loginUrl) {
+      window.location.href = res.loginUrl;
     } else {
       btn.disabled = false;
       btn.innerHTML = '<i class="bi bi-magic me-2"></i> TẠO HÀNH TRÌNH CỦA TÔI NGAY';
