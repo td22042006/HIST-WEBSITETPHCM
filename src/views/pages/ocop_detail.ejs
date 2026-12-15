@@ -10,7 +10,8 @@
 %>
 <style>
   .pg-ocop-detail-wrap {
-    padding: 32px 0 64px;
+    padding-top: 28px;
+    padding-bottom: 56px;
   }
   .pg-detail-breadcrumb {
     display: flex;
@@ -160,7 +161,7 @@
     .pg-ocop-related-grid { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 580px) {
-    .pg-ocop-related-grid { grid-template-columns: 1fr; }
+    .pg-ocop-related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   }
 </style>
 
