@@ -515,7 +515,7 @@
     const oldHtml = btn ? btn.innerHTML : '';
     if (btn) {
       btn.disabled = true;
-      btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Đang tải lên...';
+      btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Đang tải 0%...';
     }
     try {
       let fileToSend = file;
@@ -527,9 +527,13 @@
       fd.append('target_type', type);
       fd.append('target_key', key);
 
-      const res = await fetch('/api/admin/media/assign', { method: 'POST', body: fd });
-      const data = await res.json();
-      if (!data.success) throw new Error(data.message || 'Lỗi tải lên');
+      const data = await window.uploadAdminFormWithProgress('/api/admin/media/assign', fd, (pct) => {
+        if (btn) {
+          btn.innerHTML = pct >= 99
+            ? '<span class="spinner-border spinner-border-sm me-1"></span>Đang lưu...'
+            : `<span class="spinner-border spinner-border-sm me-1"></span>Đang tải ${pct}%...`;
+        }
+      });
 
       const urlInput = document.getElementById(`url_${type}_${key}`);
       if (urlInput) urlInput.value = data.url;

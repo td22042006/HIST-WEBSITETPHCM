@@ -389,6 +389,8 @@ function seedDefaults() {
     mosaic_3_caption: 'Dinh Độc Lập',
     mosaic_4_image: '/images/destinations/can-gio.jpg',
     mosaic_4_caption: 'Rừng Cần Giờ',
+    bento_video_url: '/videos/leco-link-bento.mp4',
+    bento_video_poster: '/images/destinations/can-gio.jpg',
     city_photo_image: '/images/hero/hcmc-skyline.jpg',
     city_photo_caption: 'Toàn cảnh TP. Hồ Chí Minh & Sông Sài Gòn',
     city_photo_badge: '300+ năm lịch sử',
@@ -417,6 +419,8 @@ function seedDefaults() {
   for (const [k, v] of Object.entries(defaultSettings)) {
     insertSetting.run(k, v);
   }
+  // Ensure default Bento showcase video is wired if key was left empty
+  run(`UPDATE settings SET key_value = '/videos/leco-link-bento.mp4' WHERE key_name = 'bento_video_url' AND (key_value IS NULL OR TRIM(key_value) = '')`);
 
   // 2. Default Admin User
   const existingUsers = get('SELECT COUNT(*) as total FROM users');

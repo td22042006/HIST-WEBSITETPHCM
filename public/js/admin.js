@@ -150,6 +150,48 @@ window.uploadAdminImage = async function (input, targetInputId, previewImgId, on
   }
 };
 
+window.uploadAdminFormWithProgress = function (url, formData, onProgress) {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', url, true);
+    xhr.timeout = 180000; // 3 minutes for large video files
+
+    xhr.upload.onprogress = (ev) => {
+      if (ev.lengthComputable && typeof onProgress === 'function') {
+        const pct = Math.min(99, Math.round((ev.loaded / ev.total) * 100));
+        onProgress(pct);
+      }
+    };
+
+    xhr.onload = () => {
+      let data = null;
+      try {
+        data = JSON.parse(xhr.responseText || '{}');
+      } catch (_) {
+        if (xhr.status === 413) {
+          return reject(new Error('Tệp quá dung lượng cho phép của máy chủ. Hãy nén nhỏ hơn hoặc dán link YouTube / Google Drive!'));
+        }
+        if (xhr.status >= 500) {
+          return reject(new Error(`Máy chủ đang khởi động lại hoặc quá tải (${xhr.status}). Vui lòng thử lại sau 15 giây!`));
+        }
+        return reject(new Error(`Phản hồi không hợp lệ từ máy chủ (HTTP ${xhr.status}).`));
+      }
+      if (xhr.status === 401) {
+        return reject(new Error('Phiên đăng nhập Admin đã hết hạn. Vui lòng tải lại trang và đăng nhập lại!'));
+      }
+      if (xhr.status < 200 || xhr.status >= 300 || !data.success) {
+        return reject(new Error(data.message || `Tải lên thất bại (HTTP ${xhr.status}).`));
+      }
+      if (typeof onProgress === 'function') onProgress(100);
+      resolve(data);
+    };
+
+    xhr.onerror = () => reject(new Error('Mất kết nối mạng khi đang tải tệp lên. Vui lòng kiểm tra mạng hoặc dán link YouTube / Google Drive!'));
+    xhr.ontimeout = () => reject(new Error('Tải tệp lên quá lâu (quá 3 phút). Hãy nén video nhẹ hơn hoặc dán link YouTube / Google Drive!'));
+    xhr.send(formData);
+  });
+};
+
 window.uploadAdminVideo = async function (input, targetInputId, onDone) {
   if (!input.files || !input.files[0]) return;
   const formData = new FormData();
@@ -159,20 +201,20 @@ window.uploadAdminVideo = async function (input, targetInputId, onDone) {
   const oldHtml = btn ? btn.innerHTML : '';
   if (btn) {
     btn.disabled = true;
-    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Đang tải video...';
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Đang tải 0%...';
   }
 
   try {
-    const res = await fetch('/api/admin/upload-video', { method: 'POST', body: formData });
-    const data = await res.json();
-    if (!data.success) throw new Error(data.message || 'Lỗi tải video');
+    const data = await window.uploadAdminFormWithProgress('/api/admin/upload-video', formData, (pct) => {
+      if (btn) btn.innerHTML = `<span class="spinner-border spinner-border-sm me-1"></span>Đang tải ${pct}%...`;
+    });
 
     if (targetInputId) {
       const inputEl = document.getElementById(targetInputId);
       if (inputEl) inputEl.value = data.url;
     }
     if (typeof onDone === 'function') onDone(data.url);
-    window.showAdminToast('Tải video Hero thành công! Bấm Lưu Tất Cả để hiển thị trên Trang chủ.', 'success');
+    window.showAdminToast('Tải video thành công! Bấm Lưu Tất Cả để hiển thị trên Trang chủ.', 'success');
   } catch (err) {
     window.showAdminToast(err.message || 'Không thể tải video lên', 'error');
   } finally {

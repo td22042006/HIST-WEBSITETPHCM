@@ -157,9 +157,9 @@
       fd.append('file', file);
       fd.append('target_type', type);
       fd.append('target_key', key);
-      const res = await fetch('/api/admin/media/assign', { method: 'POST', body: fd });
-      const data = await res.json();
-      if (!data.success) throw new Error(data.message || 'Lỗi tải lên');
+      const data = await window.uploadAdminFormWithProgress('/api/admin/media/assign', fd, (pct) => {
+        btn.innerHTML = `<span class="spinner-border spinner-border-sm me-1"></span>Đang tải ${pct}%...`;
+      });
       const prevEl = document.getElementById(prevId);
       if (prevEl) {
         if (kind === 'video') {

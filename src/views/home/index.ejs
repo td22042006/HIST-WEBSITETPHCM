@@ -14,17 +14,21 @@
   const bentoVideoPoster = (s.bento_video_poster || s.mosaic_4_image || '/images/destinations/can-gio.jpg').trim();
   const ecoPhoto = (s.eco_showcase_image || s.mosaic_4_image || '/images/destinations/can-gio.jpg').trim();
 
-  function toYoutubeEmbed(url) {
+  function toVideoEmbed(url) {
     if (!url) return '';
-    const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
-    if (m && m[1]) {
-      return `https://www.youtube.com/embed/${m[1]}?autoplay=1&mute=1&loop=1&playlist=${m[1]}&controls=1&rel=0&modestbranding=1&playsinline=1`;
+    const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+    if (yt && yt[1]) {
+      return `https://www.youtube.com/embed/${yt[1]}?autoplay=1&mute=1&loop=1&playlist=${yt[1]}&controls=1&rel=0&modestbranding=1&playsinline=1`;
+    }
+    const gd = url.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
+    if (gd && gd[1]) {
+      return `https://drive.google.com/file/d/${gd[1]}/preview`;
     }
     return '';
   }
 
-  const youtubeEmbedUrl = toYoutubeEmbed(heroVideoUrl);
-  const bentoYoutubeUrl = toYoutubeEmbed(bentoVideoUrl);
+  const youtubeEmbedUrl = toVideoEmbed(heroVideoUrl);
+  const bentoYoutubeUrl = toVideoEmbed(bentoVideoUrl);
 %>
 
 <main id="main-content" class="yc-main">
@@ -177,10 +181,9 @@
           <% } else if (bentoVideoUrl) { %>
             <video id="yc-bento-video"
                    class="yc-bento-video-el"
-                   autoplay muted loop playsinline
-                   poster="<%= bentoVideoPoster %>">
-              <source src="<%= bentoVideoUrl %>" type="video/mp4" />
-            </video>
+                   src="<%= bentoVideoUrl %>"
+                   autoplay muted loop playsinline preload="metadata"
+                   poster="<%= bentoVideoPoster %>"></video>
             <div class="yc-bento-video-scrim" aria-hidden="true"></div>
             <div class="yc-bento-video-bar">
               <span class="yc-bento-video-pill"><i class="fa-solid fa-film"></i> Video giới thiệu</span>
