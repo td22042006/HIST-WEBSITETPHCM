@@ -225,8 +225,11 @@ body.page-home-editorial .reviews-section {
 
 /* 3. SHARED TOKENS, TYPOGRAPHY & BUTTONS
    ------------------------------------------------------------ */
-.yc-container {
-  max-width: 1240px;
+.navbar-main.navbar-coca .container,
+.yc-container,
+.footer-main > .container {
+  max-width: 1720px;
+  padding-inline: clamp(14px, 1.8vw, 26px);
 }
 
 .yc-section {
@@ -2125,25 +2128,26 @@ body.page-home-editorial .reviews-section {
 /* 15. DESKTOP ONE-SCREEN-PER-SECTION FIT (1280×720, 1366×768, 1440×900, 1920×1080)
    ------------------------------------------------------------ */
 @media (min-width: 1025px) and (min-height: 520px) {
-  /* Hero + Search fits 100% inside viewport 1 */
+  /* Hero + Search fits BIG & near full-bleed inside viewport 1 (like Reference #2) */
   .yc-hero-section {
     min-height: calc(100svh - 76px);
     display: flex;
     align-items: center;
-    padding: clamp(10px, 1.8vh, 22px) 0;
+    padding: 8px 0 14px;
   }
   .yc-hero-section > .container {
     width: 100%;
   }
   .yc-hero-card {
-    min-height: clamp(330px, 60vh, 520px);
-    padding: clamp(28px, 4.5vh, 64px) 44px clamp(68px, 9.5vh, 92px);
+    min-height: clamp(460px, 72vh, 760px);
+    border-radius: 30px;
+    padding: clamp(36px, 5.5vh, 78px) 48px clamp(74px, 10vh, 104px);
   }
   .yc-hero-title {
-    font-size: clamp(1.75rem, 4.2vh, 3rem);
+    font-size: clamp(2.1rem, 4.4vh, 3.5rem);
   }
   .yc-search-dock {
-    margin-top: clamp(10px, 1.8vh, 16px);
+    margin-top: 12px;
     padding: 8px 8px 8px 10px;
   }
 
