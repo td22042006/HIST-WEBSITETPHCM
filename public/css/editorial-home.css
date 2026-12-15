@@ -124,9 +124,9 @@
   left: 12px;
   right: 12px;
   bottom: 2px;
-  height: 2px;
+  height: 2.5px;
   border-radius: 999px;
-  background: var(--yc-crimson);
+  background: var(--yc-navy);
   transform: scaleX(0);
   transform-origin: center;
   transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
@@ -134,7 +134,8 @@
 
 .navbar-nav--coca .nav-link:hover,
 .navbar-nav--coca .nav-link.active {
-  color: var(--yc-crimson);
+  color: var(--yc-navy);
+  font-weight: 700;
 }
 
 .navbar-nav--coca .nav-link:hover::after,
@@ -175,10 +176,10 @@
 }
 
 .navbar-coca .btn-nav-navy:hover {
-  background: var(--yc-crimson) !important;
-  border-color: var(--yc-crimson);
+  background: var(--yc-navy-hover) !important;
+  border-color: var(--yc-navy-hover);
   transform: translateY(-1px);
-  box-shadow: 0 10px 22px rgba(146, 39, 36, 0.25);
+  box-shadow: 0 10px 22px rgba(11, 27, 58, 0.28);
 }
 
 .navbar-coca .lang-switcher {
@@ -2026,7 +2027,7 @@ body.page-home-editorial .reviews-section {
    ------------------------------------------------------------ */
 .footer-main.footer-navy {
   background: linear-gradient(160deg, #0b1b3a 0%, #071228 100%) !important;
-  border-top: 3px solid var(--yc-crimson);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 /* 13. RESPONSIVE BREAKPOINTS
