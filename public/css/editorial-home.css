@@ -2250,7 +2250,7 @@ body.page-home-editorial .reviews-section {
   overflow: hidden;
   background: linear-gradient(180deg, #f2f6fc 0%, #ebf2fb 100%);
   border-top: 1px solid #e2eaf6;
-  padding-bottom: clamp(145px, 21vh, 230px) !important;
+  padding-bottom: clamp(148px, 20vh, 205px) !important;
   --wave-swell: 1;
 }
 
@@ -2268,7 +2268,7 @@ body.page-home-editorial .reviews-section {
   right: 0;
   bottom: 0;
   z-index: 1;
-  height: clamp(165px, 24vh, 245px);
+  height: clamp(185px, 25vh, 248px);
   pointer-events: none;
   overflow: hidden;
 }
@@ -2333,16 +2333,16 @@ body.page-home-editorial .reviews-section {
 
 @media (min-width: 1025px) and (min-height: 520px) {
   .yc-bento-section.yc-bento-has-waves {
-    min-height: calc(100svh - 76px);
+    min-height: auto;
     justify-content: flex-start;
-    padding-top: clamp(32px, 5.5vh, 66px) !important;
-    padding-bottom: clamp(165px, 24vh, 235px) !important;
+    padding-top: clamp(36px, 5vh, 62px) !important;
+    padding-bottom: clamp(148px, 20vh, 205px) !important;
   }
 }
 
 @media (max-width: 680px) {
   .yc-bento-has-waves {
-    padding-bottom: 145px !important;
+    padding-bottom: 125px !important;
   }
   .yc-hist-waves {
     height: 145px;
