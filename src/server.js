@@ -9,6 +9,8 @@ const expressLayouts = require('express-ejs-layouts');
 const config = require('./config/env');
 require('./core/database'); // Initialize SQLite schema & seed data
 require('./core/microsite'); // Initialize Microsite tables & seed data
+const cloudSync = require('./core/cloudSync');
+const upload = require('./middleware/upload');
 const { attachLocals } = require('./middleware/auth');
 const routes = require('./routes');
 
@@ -23,6 +25,7 @@ app.set('layout', 'layouts/main');
 
 app.use(cors());
 app.use(compression());
+app.use('/uploads/media', express.static(upload.uploadDir, { maxAge: '1d' }));
 app.use(express.static(path.join(ROOT_DIR, 'public'), { maxAge: '1d' }));
 
 app.use(express.json({ limit: '10mb' }));
@@ -44,8 +47,25 @@ app.use(session({
 
 app.use(attachLocals);
 
+// Trigger debounced Supabase Cloud sync after any mutating request finishes
+app.use((req, res, next) => {
+  if (req.method !== 'GET' && req.method !== 'HEAD' && req.method !== 'OPTIONS') {
+    res.on('finish', () => {
+      if (cloudSync.isConfigured() && res.statusCode < 500) {
+        cloudSync.scheduleSync(200);
+      }
+    });
+  }
+  next();
+});
+
 app.get('/api/health', (_req, res) => {
-  res.json({ status: 'ok', app: 'LECO-LINK HCMC', timestamp: new Date().toISOString() });
+  res.json({
+    status: 'ok',
+    app: 'LECO-LINK HCMC',
+    cloud: cloudSync.getStatus(),
+    timestamp: new Date().toISOString()
+  });
 });
 
 app.use('/', routes);
@@ -57,9 +77,24 @@ app.use((err, _req, res, _next) => {
 });
 
 if (require.main === module) {
-  app.listen(config.port, () => {
-    console.log(`LECO-LINK server running at http://localhost:${config.port}`);
-    console.log(`Admin portal: http://localhost:${config.port}/admin`);
+  (async () => {
+    await cloudSync.initAndRestore();
+    const server = app.listen(config.port, () => {
+      const cs = cloudSync.getStatus();
+      console.log(`LECO-LINK server running at http://localhost:${config.port} [storage=${cs.mode}${cs.connected ? ':connected' : ''}]`);
+      console.log(`Admin portal: http://localhost:${config.port}/admin`);
+    });
+
+    const gracefulShutdown = async (signal) => {
+      console.log(`[server] Received ${signal}, flushing cloud DB sync...`);
+      await cloudSync.flushNow(5000);
+      server.close(() => process.exit(0));
+    };
+    process.on('SIGTERM', () => gracefulShutdown('SIGTERM'));
+    process.on('SIGINT', () => gracefulShutdown('SIGINT'));
+  })().catch((err) => {
+    console.error('Failed to start server:', err);
+    process.exit(1);
   });
 }
 

@@ -1,7 +1,7 @@
 <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
   <div>
     <h4 class="fw-bold mb-1">Nền, Ảnh Hero &amp; Nội dung Web</h4>
-    <p class="mb-0" style="color: var(--admin-muted); font-size: 0.85rem;">Upload ảnh nền mờ, đổi ảnh 4 ô Hero Mosaic và chỉnh nội dung trang chủ tức thì.</p>
+    <p class="mb-0" style="color: var(--admin-muted); font-size: 0.85rem;">Sau khi upload ảnh/video hoặc sửa chữ ở trang này, nhớ bấm <strong>Lưu Tất Cả</strong> ở cuối/đầu trang (hoặc dùng <a href="/admin/media" class="fw-semibold">Trung Tâm Media</a> để tự động lưu ngay).</p>
   </div>
   <button type="button" class="btn btn-admin-primary rounded-pill px-4 py-2" onclick="document.getElementById('settingsForm').requestSubmit()">
     <i class="bi bi-check-circle me-1"></i> Lưu Tất Cả
@@ -146,15 +146,15 @@
                 <input type="text" name="brand_subtext" class="form-control admin-input" value="<%= settings.brand_subtext || 'Local Ecosystem Link' %>" />
               </div>
               <div class="col-md-6">
-                <label class="form-label small fw-bold text-muted">Tiêu đề Hero dòng 1</label>
+                <label class="form-label small fw-bold text-muted">Tiêu đề Hero dòng 1 <span class="fw-normal">(SEO &amp; tab trình duyệt)</span></label>
                 <input type="text" name="hero_title_line1" class="form-control admin-input" value="<%= settings.hero_title_line1 || 'LECO-LINK:' %>" oninput="document.getElementById('previewTitle1').textContent=this.value" />
               </div>
               <div class="col-md-6">
-                <label class="form-label small fw-bold text-muted">Tiêu đề Hero dòng 2 (Màu đỏ mận)</label>
+                <label class="form-label small fw-bold text-muted">Tiêu đề Hero dòng 2 <span class="fw-normal">(SEO &amp; tab trình duyệt)</span></label>
                 <input type="text" name="hero_title_highlight" class="form-control admin-input" value="<%= settings.hero_title_highlight || 'LOCAL ECOSYSTEM LINK' %>" oninput="document.getElementById('previewTitle2').textContent=this.value" />
               </div>
               <div class="col-12">
-                <label class="form-label small fw-bold text-muted">Mô tả Hero (Tiếng Việt)</label>
+                <label class="form-label small fw-bold text-muted">Mô tả Hero (SEO Google meta description - Tiếng Việt)</label>
                 <textarea name="hero_desc" class="form-control admin-input" rows="2"><%= settings.hero_desc || '' %></textarea>
               </div>
               <div class="col-12">

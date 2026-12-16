@@ -5,15 +5,37 @@ const bcrypt = require('bcryptjs');
 const { v4: uuidv4 } = require('uuid');
 const config = require('../config/env');
 
-const DB_PATH = path.join(__dirname, '..', '..', 'data_app.sqlite');
+const ROOT_DIR = path.join(__dirname, '..', '..');
+const DB_PATH = config.dbPath
+  ? path.resolve(config.dbPath)
+  : (config.dataDir
+    ? path.join(path.resolve(config.dataDir), 'data_app.sqlite')
+    : path.join(ROOT_DIR, 'data_app.sqlite'));
+const dbDir = path.dirname(DB_PATH);
+if (!fs.existsSync(dbDir)) {
+  fs.mkdirSync(dbDir, { recursive: true });
+}
 const db = new DatabaseSync(DB_PATH);
 
 db.exec('PRAGMA journal_mode = WAL;');
 db.exec('PRAGMA foreign_keys = ON;');
 
+let _writeListener = null;
+function setWriteListener(fn) {
+  _writeListener = typeof fn === 'function' ? fn : null;
+}
+
+function notifyWrite() {
+  if (_writeListener) {
+    try { _writeListener(); } catch (_) {}
+  }
+}
+
 function run(sql, params = []) {
   const stmt = db.prepare(sql);
-  return stmt.run(...params);
+  const res = stmt.run(...params);
+  notifyWrite();
+  return res;
 }
 
 function all(sql, params = []) {
@@ -930,9 +952,12 @@ function deleteCityItinerary(id, ownerKey) {
 
 module.exports = {
   db,
+  DB_PATH,
   run,
   all,
   get,
+  setWriteListener,
+  notifyWrite,
   getSettingsMap,
   getPublicSiteData,
   getCitySupportMessages,

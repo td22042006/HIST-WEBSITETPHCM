@@ -111,7 +111,7 @@
       <div class="media-slot-card" style="border-color:rgba(146,39,36,0.34);background:#fffbfa;" data-drop-type="setting" data-drop-key="bento_video_url" data-drop-kind="video">
         <div class="d-flex justify-content-between align-items-center gap-2">
           <strong class="small text-danger"><i class="bi bi-camera-reels-fill me-1"></i>2. Bento Ô Giữa - KHUNG VIDEO</strong>
-          <span class="img-size-badge">MP4/WebM ≤80MB hoặc YouTube</span>
+          <span class="img-size-badge">MP4/WebM ≤50MB hoặc YouTube</span>
         </div>
         <div class="media-preview-box" id="prev_setting_bento_video_url">
           <span class="media-slot-badge">Ô 2 • Về LECO-LINK</span>
@@ -221,7 +221,7 @@
       <div class="media-slot-card" data-drop-type="setting" data-drop-key="hero_video_url" data-drop-kind="video">
         <div class="d-flex justify-content-between align-items-center gap-2">
           <strong class="small">6. Video Nền Hero Toàn Khung (Tùy chọn)</strong>
-          <span class="img-size-badge">MP4/YouTube</span>
+          <span class="img-size-badge">MP4 ≤50MB / YouTube</span>
         </div>
         <div class="media-preview-box" id="prev_setting_hero_video_url">
           <span class="media-slot-badge">Phát nền Hero</span>
@@ -232,6 +232,10 @@
           <% } else { %>
             <div class="media-preview-empty"><i class="bi bi-film"></i>Đang hiển thị Ảnh nền Hero tĩnh (để trống nếu không dùng video)</div>
           <% } %>
+        </div>
+        <div class="d-flex gap-2">
+          <input type="text" id="url_setting_hero_video_url" class="form-control form-control-sm admin-input" value="<%= settings.hero_video_url || '' %>" placeholder="Dán link YouTube hoặc URL MP4..." />
+          <button type="button" class="btn btn-sm btn-light border rounded-pill px-2 text-nowrap" onclick="assignUrlDirect('setting','hero_video_url','url_setting_hero_video_url','video')">Lưu Link</button>
         </div>
         <div class="d-flex gap-2 mt-auto">
           <button type="button" class="btn btn-sm btn-admin-outline rounded-pill flex-grow-1" onclick="triggerMediaUpload(this, 'setting', 'hero_video_url', 'video')">
@@ -255,6 +259,10 @@
           <span class="media-slot-badge">Section 7</span>
           <img src="<%= settings.eco_showcase_image || settings.mosaic_4_image || '/images/destinations/can-gio.jpg' %>" alt="Ecosystem Showcase" />
         </div>
+        <div class="d-flex gap-2">
+          <input type="text" id="url_setting_eco_showcase_image" class="form-control form-control-sm admin-input" value="<%= settings.eco_showcase_image || '' %>" placeholder="Dán link ảnh hoặc Upload..." />
+          <button type="button" class="btn btn-sm btn-light border rounded-pill px-2 text-nowrap" onclick="assignUrlDirect('setting','eco_showcase_image','url_setting_eco_showcase_image','image')">Lưu URL</button>
+        </div>
         <div class="d-flex gap-2 mt-auto">
           <button type="button" class="btn btn-sm btn-admin-outline rounded-pill flex-grow-1" onclick="triggerMediaUpload(this, 'setting', 'eco_showcase_image', 'image')">
             <i class="bi bi-upload me-1"></i>Upload Ảnh Hệ Sinh Thái
@@ -277,6 +285,10 @@
           <span class="media-slot-badge">Section 8</span>
           <img src="<%= settings.city_photo_image || '/images/hero/hcmc-skyline.jpg' %>" alt="City Photo" />
         </div>
+        <div class="d-flex gap-2">
+          <input type="text" id="url_setting_city_photo_image" class="form-control form-control-sm admin-input" value="<%= settings.city_photo_image || '' %>" placeholder="Dán link ảnh hoặc Upload..." />
+          <button type="button" class="btn btn-sm btn-light border rounded-pill px-2 text-nowrap" onclick="assignUrlDirect('setting','city_photo_image','url_setting_city_photo_image','image')">Lưu URL</button>
+        </div>
         <div class="d-flex gap-2 mt-auto">
           <button type="button" class="btn btn-sm btn-admin-outline rounded-pill flex-grow-1" onclick="triggerMediaUpload(this, 'setting', 'city_photo_image', 'image')">
             <i class="bi bi-upload me-1"></i>Upload Ảnh Thành Phố
@@ -298,11 +310,41 @@
         <div class="media-preview-box media-preview-box--contain" id="prev_setting_brand_logo">
           <img src="<%= settings.brand_logo || '/images/leco-link-logo.png' %>" alt="Brand Logo" />
         </div>
+        <div class="d-flex gap-2">
+          <input type="text" id="url_setting_brand_logo" class="form-control form-control-sm admin-input" value="<%= settings.brand_logo || '' %>" placeholder="Dán link logo hoặc Upload..." />
+          <button type="button" class="btn btn-sm btn-light border rounded-pill px-2 text-nowrap" onclick="assignUrlDirect('setting','brand_logo','url_setting_brand_logo','image')">Lưu URL</button>
+        </div>
         <div class="d-flex gap-2 mt-auto">
           <button type="button" class="btn btn-sm btn-admin-outline rounded-pill flex-grow-1" onclick="triggerMediaUpload(this, 'setting', 'brand_logo', 'image')">
             <i class="bi bi-upload me-1"></i>Upload Logo Mới
           </button>
           <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" onclick="clearMediaSlot('setting','brand_logo','image','/images/leco-link-logo.png')">
+            <i class="bi bi-arrow-counterclockwise"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10. Ảnh Tròn Mục Cảm Nhận Du Khách (Section 10) -->
+    <div class="col-md-6 col-xl-4">
+      <div class="media-slot-card" data-drop-type="setting" data-drop-key="reviews_cover_image" data-drop-kind="image">
+        <div class="d-flex justify-content-between align-items-center gap-2">
+          <strong class="small">10. Ảnh Tròn Mục "Cảm Nhận Du Khách"</strong>
+          <span class="img-size-badge">800×800px (1:1)</span>
+        </div>
+        <div class="media-preview-box" id="prev_setting_reviews_cover_image">
+          <span class="media-slot-badge">Section 10</span>
+          <img src="<%= settings.reviews_cover_image || '/images/hero/hcmc-skyline.jpg' %>" alt="Reviews Cover" />
+        </div>
+        <div class="d-flex gap-2">
+          <input type="text" id="url_setting_reviews_cover_image" class="form-control form-control-sm admin-input" value="<%= settings.reviews_cover_image || '' %>" placeholder="Dán link ảnh hoặc Upload..." />
+          <button type="button" class="btn btn-sm btn-light border rounded-pill px-2 text-nowrap" onclick="assignUrlDirect('setting','reviews_cover_image','url_setting_reviews_cover_image','image')">Lưu URL</button>
+        </div>
+        <div class="d-flex gap-2 mt-auto">
+          <button type="button" class="btn btn-sm btn-admin-outline rounded-pill flex-grow-1" onclick="triggerMediaUpload(this, 'setting', 'reviews_cover_image', 'image')">
+            <i class="bi bi-upload me-1"></i>Upload Ảnh Đánh Giá
+          </button>
+          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" onclick="clearMediaSlot('setting','reviews_cover_image','image','/images/hero/hcmc-skyline.jpg')">
             <i class="bi bi-arrow-counterclockwise"></i>
           </button>
         </div>
@@ -421,7 +463,7 @@
 <div class="media-pane" data-media-pane="library">
   <div class="chart-card mb-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
     <div>
-      <strong class="d-block">Kho Ảnh &amp; Video Đã Tải Lên Server (<code>/uploads/media/</code>)</strong>
+      <strong class="d-block">Kho Ảnh &amp; Video Đã Tải Lên (<%= (typeof cloudStatus !== 'undefined' && cloudStatus.connected) ? 'Supabase Cloud' : '/uploads/media/' %>)</strong>
       <small class="text-muted">Bấm "Copy URL" để dán nhanh vào bất kỳ bài viết, địa phương hoặc sản phẩm nào.</small>
     </div>
     <div>
@@ -450,7 +492,7 @@
           </div>
           <div class="p-2 d-flex flex-column gap-1">
             <div class="small fw-semibold text-truncate" title="<%= f.name %>"><%= f.name %></div>
-            <div style="font-size:0.7rem;color:var(--admin-muted);"><%= f.isVideo ? 'VIDEO' : 'IMAGE' %> • <%= (f.size / 1024).toFixed(0) %> KB</div>
+            <div style="font-size:0.7rem;color:var(--admin-muted);"><%= f.isVideo ? 'VIDEO' : 'IMAGE' %> • <%= (f.size / 1024).toFixed(0) %> KB • <%= f.source === 'supabase' ? 'Cloud' : 'Local' %></div>
             <div class="d-flex gap-1 mt-1">
               <button type="button" class="btn btn-xs btn-light border rounded-pill flex-grow-1 py-1" style="font-size:0.72rem;" onclick="copyMediaUrl('<%= f.url %>')">
                 <i class="bi bi-clipboard"></i> Copy URL

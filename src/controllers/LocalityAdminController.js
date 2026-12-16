@@ -7,6 +7,7 @@ const bcrypt = require('bcryptjs');
 const { v4: uuidv4 } = require('uuid');
 const db = require('../core/database');
 const microsite = require('../core/microsite');
+const upload = require('../middleware/upload');
 
 function slugify(str) {
   if (!str) return `item-${Date.now()}`;
@@ -30,15 +31,20 @@ function getLocalityOr404(req, res) {
 
 const LocalityAdminController = {
   // ── 0. Image Upload for Locality Admin & Merchant ───────────────
-  uploadImage: (req, res) => {
-    if (!req.file) {
-      return res.status(400).json({ success: false, message: 'Chưa chọn tệp hình ảnh để tải lên.' });
+  uploadImage: async (req, res) => {
+    try {
+      if (!req.file) {
+        return res.status(400).json({ success: false, message: 'Chưa chọn tệp hình ảnh để tải lên.' });
+      }
+      const url = await upload.persistUploadedFile(req.file);
+      return res.json({
+        success: true,
+        message: 'Tải ảnh lên thành công!',
+        url
+      });
+    } catch (err) {
+      return res.status(500).json({ success: false, message: err.message || 'Lỗi tải ảnh lên.' });
     }
-    return res.json({
-      success: true,
-      message: 'Tải ảnh lên thành công!',
-      url: `/uploads/media/${req.file.filename}`
-    });
   },
 
   // ── 1. Dashboard (Bình Lợi Admin Style) ─────────────────────────

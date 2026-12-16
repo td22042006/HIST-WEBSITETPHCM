@@ -4,6 +4,7 @@ const bcrypt = require('bcryptjs');
 const { v4: uuidv4 } = require('uuid');
 const db = require('../core/database');
 const microsite = require('../core/microsite');
+const cloudSync = require('../core/cloudSync');
 const upload = require('../middleware/upload');
 
 function slugify(str) {
@@ -56,7 +57,8 @@ const AdminController = {
       recentNews,
       recentLocalities,
       localityOverview,
-      settings
+      settings,
+      cloudStatus: cloudSync.getStatus()
     });
   },
 
@@ -71,7 +73,7 @@ const AdminController = {
     });
   },
 
-  updateSettings: (req, res) => {
+  updateSettings: async (req, res) => {
     try {
       const entries = Object.entries(req.body || {});
       const upsert = db.db.prepare(`
@@ -84,6 +86,8 @@ const AdminController = {
           upsert.run(k.trim(), v === null || v === undefined ? '' : String(v));
         }
       }
+      db.notifyWrite();
+      await cloudSync.flushNow();
       return res.json({ success: true, message: 'Đã lưu toàn bộ cấu hình giao diện & nội dung!' });
     } catch (err) {
       return res.status(500).json({ success: false, message: 'Lỗi lưu cấu hình: ' + err.message });
@@ -507,7 +511,7 @@ const AdminController = {
   },
 
   // ==================== SITEWIDE MEDIA & IMAGE HUB ====================
-  mediaPage: (req, res) => {
+  mediaPage: async (req, res) => {
     const settings = db.getSettingsMap();
     const localities = db.all('SELECT id, name, area, category, image, external_url FROM localities ORDER BY sort_order ASC, created_at DESC');
     const ocopProducts = db.all('SELECT id, name, origin, stars, badge, image FROM ocop_products ORDER BY sort_order ASC, created_at DESC');
@@ -515,29 +519,37 @@ const AdminController = {
     const partners = db.all('SELECT id, name, partner_type, logo FROM partners ORDER BY sort_order ASC, created_at DESC');
 
     let uploadedFiles = [];
+    const seenNames = new Set();
+    try {
+      const cloudFiles = await cloudSync.listCloudMediaFiles();
+      for (const cf of cloudFiles) {
+        seenNames.add(cf.name);
+        uploadedFiles.push(cf);
+      }
+    } catch (_) {}
+
     try {
       const dir = upload.uploadDir;
       if (fs.existsSync(dir)) {
-        uploadedFiles = fs.readdirSync(dir)
-          .filter((name) => !name.startsWith('.'))
-          .map((name) => {
+        fs.readdirSync(dir)
+          .filter((name) => !name.startsWith('.') && !seenNames.has(name))
+          .forEach((name) => {
             const fullPath = path.join(dir, name);
             const stat = fs.statSync(fullPath);
             const ext = path.extname(name).toLowerCase();
             const isVideo = ['.mp4', '.webm', '.mov', '.m4v', '.ogg'].includes(ext);
-            return {
+            uploadedFiles.push({
               name,
               url: `/uploads/media/${name}`,
               size: stat.size,
               mtime: stat.mtimeMs,
-              isVideo
-            };
-          })
-          .sort((a, b) => b.mtime - a.mtime);
+              isVideo,
+              source: 'local'
+            });
+          });
       }
-    } catch (_) {
-      uploadedFiles = [];
-    }
+      uploadedFiles.sort((a, b) => (b.mtime || 0) - (a.mtime || 0));
+    } catch (_) {}
 
     res.render('admin/media', {
       layout: 'layouts/admin',
@@ -549,17 +561,18 @@ const AdminController = {
       ocopProducts,
       newsArticles,
       partners,
-      uploadedFiles
+      uploadedFiles,
+      cloudStatus: cloudSync.getStatus()
     });
   },
 
-  assignMedia: (req, res) => {
+  assignMedia: async (req, res) => {
     try {
       const targetType = String(req.body.target_type || '').trim();
       const targetKey = String(req.body.target_key || '').trim();
       let url = String(req.body.url || '').trim();
       if (req.file) {
-        url = `/uploads/media/${req.file.filename}`;
+        url = await upload.persistUploadedFile(req.file);
       }
 
       if (!targetType || !targetKey) {
@@ -570,7 +583,7 @@ const AdminController = {
         const allowedKeys = new Set([
           'hero_bg_image', 'hero_video_url', 'hero_video_poster',
           'bento_dest_image', 'bento_video_url', 'bento_video_poster', 'bento_ocop_image',
-          'eco_showcase_image', 'city_photo_image', 'brand_logo', 'page_bg_image',
+          'eco_showcase_image', 'city_photo_image', 'reviews_cover_image', 'brand_logo', 'page_bg_image',
           'mosaic_1_image', 'mosaic_2_image', 'mosaic_3_image', 'mosaic_4_image'
         ]);
         if (!allowedKeys.has(targetKey)) {
@@ -581,26 +594,31 @@ const AdminController = {
            ON CONFLICT(key_name) DO UPDATE SET key_value = excluded.key_value`,
           [targetKey, url]
         );
+        await cloudSync.flushNow();
         return res.json({ success: true, url, message: url ? 'Đã cập nhật & lưu lên web ngay lập tức!' : 'Đã xóa media khỏi vị trí này!' });
       }
 
       if (targetType === 'locality') {
         db.run('UPDATE localities SET image = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?', [url, targetKey]);
+        await cloudSync.flushNow();
         return res.json({ success: true, url, message: 'Đã cập nhật ảnh Địa phương lên web!' });
       }
 
       if (targetType === 'ocop') {
         db.run('UPDATE ocop_products SET image = ?, fallback_image = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?', [url, url, targetKey]);
+        await cloudSync.flushNow();
         return res.json({ success: true, url, message: 'Đã cập nhật ảnh Sản phẩm OCOP lên web!' });
       }
 
       if (targetType === 'news') {
         db.run('UPDATE news_articles SET image = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?', [url, targetKey]);
+        await cloudSync.flushNow();
         return res.json({ success: true, url, message: 'Đã cập nhật ảnh Bài viết Tin tức!' });
       }
 
       if (targetType === 'partner') {
         db.run('UPDATE partners SET logo = ? WHERE id = ?', [url, targetKey]);
+        await cloudSync.flushNow();
         return res.json({ success: true, url, message: 'Đã cập nhật Logo Đối tác!' });
       }
 
@@ -610,7 +628,7 @@ const AdminController = {
     }
   },
 
-  deleteMediaFile: (req, res) => {
+  deleteMediaFile: async (req, res) => {
     try {
       const filename = path.basename(String(req.body.filename || '').trim());
       if (!filename || filename.includes('..')) {
@@ -620,6 +638,9 @@ const AdminController = {
       if (fs.existsSync(targetPath)) {
         fs.unlinkSync(targetPath);
       }
+      try {
+        await cloudSync.deleteCloudMediaFile(filename);
+      } catch (_) {}
       return res.json({ success: true, message: 'Đã xóa tệp khỏi thư viện.' });
     } catch (err) {
       return res.status(500).json({ success: false, message: 'Lỗi xóa tệp: ' + err.message });
@@ -627,28 +648,64 @@ const AdminController = {
   },
 
   // ==================== MEDIA UPLOAD ====================
-  uploadImage: (req, res) => {
-    if (!req.file) {
-      return res.status(400).json({ success: false, message: 'Chưa chọn tệp hình ảnh để tải lên.' });
+  uploadImage: async (req, res) => {
+    try {
+      if (!req.file) {
+        return res.status(400).json({ success: false, message: 'Chưa chọn tệp hình ảnh để tải lên.' });
+      }
+      const publicUrl = await upload.persistUploadedFile(req.file);
+      return res.json({
+        success: true,
+        message: 'Tải ảnh lên thành công!',
+        url: publicUrl
+      });
+    } catch (err) {
+      return res.status(500).json({ success: false, message: err.message || 'Lỗi tải ảnh lên.' });
     }
-    const publicUrl = `/uploads/media/${req.file.filename}`;
-    return res.json({
-      success: true,
-      message: 'Tải ảnh lên thành công!',
-      url: publicUrl
-    });
   },
 
-  uploadVideo: (req, res) => {
-    if (!req.file) {
-      return res.status(400).json({ success: false, message: 'Chưa chọn tệp video để tải lên.' });
+  uploadVideo: async (req, res) => {
+    try {
+      if (!req.file) {
+        return res.status(400).json({ success: false, message: 'Chưa chọn tệp video để tải lên.' });
+      }
+      const publicUrl = await upload.persistUploadedFile(req.file);
+      return res.json({
+        success: true,
+        message: 'Tải video lên thành công!',
+        url: publicUrl
+      });
+    } catch (err) {
+      return res.status(500).json({ success: false, message: err.message || 'Lỗi tải video lên.' });
     }
-    const publicUrl = `/uploads/media/${req.file.filename}`;
-    return res.json({
-      success: true,
-      message: 'Tải video lên thành công!',
-      url: publicUrl
-    });
+  },
+
+  // ==================== DATABASE BACKUP / RESTORE ====================
+  exportBackup: (_req, res) => {
+    try {
+      const snapshot = cloudSync.dumpSnapshot();
+      const stamp = new Date().toISOString().slice(0, 10);
+      res.setHeader('Content-Disposition', `attachment; filename="leco-link-backup-${stamp}.json"`);
+      res.setHeader('Content-Type', 'application/json; charset=utf-8');
+      return res.send(JSON.stringify(snapshot, null, 2));
+    } catch (err) {
+      return res.status(500).json({ success: false, message: 'Lỗi xuất sao lưu: ' + err.message });
+    }
+  },
+
+  importBackup: async (req, res) => {
+    try {
+      const snapshot = req.body && req.body.snapshot ? req.body.snapshot : req.body;
+      if (!snapshot || !snapshot.tables || typeof snapshot.tables !== 'object') {
+        return res.status(400).json({ success: false, message: 'File sao lưu JSON không đúng định dạng.' });
+      }
+      const restored = cloudSync.restoreSnapshot(snapshot);
+      db.notifyWrite();
+      await cloudSync.flushNow();
+      return res.json({ success: true, message: `Đã khôi phục ${restored} bản ghi từ file sao lưu!` });
+    } catch (err) {
+      return res.status(500).json({ success: false, message: 'Lỗi khôi phục sao lưu: ' + err.message });
+    }
   }
 };
 

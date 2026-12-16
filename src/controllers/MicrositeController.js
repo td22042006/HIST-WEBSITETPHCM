@@ -3,6 +3,7 @@
  */
 const microsite = require('../core/microsite');
 const db = require('../core/database');
+const upload = require('../middleware/upload');
 
 function resolveLocalityOrRedirect(req, res, opts = {}) {
   const locality = microsite.getLocalityBySlug(req.params.slug);
@@ -196,7 +197,7 @@ const MicrositeController = {
     res.render('microsite/reviews', { ...ctx, reviews, destinations });
   },
 
-  createReview: (req, res) => {
+  createReview: async (req, res) => {
     try {
       const locality = microsite.getLocalityBySlug(req.params.slug);
       if (!locality) return res.status(404).json({ success: false, message: 'Không tìm thấy địa phương.' });
@@ -207,7 +208,7 @@ const MicrositeController = {
       }
       const images = [];
       if (image_url && image_url.trim()) images.push(image_url.trim());
-      if (req.file) images.push('/uploads/media/' + req.file.filename);
+      if (req.file) images.push(await upload.persistUploadedFile(req.file));
 
       const created = microsite.createReview({
         locality_id: locality.id,

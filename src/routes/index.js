@@ -158,6 +158,8 @@ router.post('/api/admin/upload', ensureAdmin, upload.single('image'), AdminContr
 router.post('/api/admin/upload-video', ensureAdmin, upload.uploadMedia.single('video'), AdminController.uploadVideo);
 router.post('/api/admin/media/assign', ensureAdmin, upload.uploadMedia.single('file'), AdminController.assignMedia);
 router.post('/api/admin/media/delete-file', ensureAdmin, AdminController.deleteMediaFile);
+router.get('/api/admin/backup', ensureAdmin, AdminController.exportBackup);
+router.post('/api/admin/restore', ensureAdmin, AdminController.importBackup);
 router.post('/api/admin/settings', ensureAdmin, AdminController.updateSettings);
 
 router.post('/api/admin/ocop/save', ensureAdmin, AdminController.saveOcop);

@@ -13,6 +13,52 @@
   </div>
 </div>
 
+<!-- Cloud Persistence Status Banner -->
+<% const cs = typeof cloudStatus !== 'undefined' && cloudStatus ? cloudStatus : { enabled: false, connected: false }; %>
+<div class="rounded-4 border p-3 mb-4 d-flex justify-content-between align-items-center flex-wrap gap-2"
+     style="background:<%= cs.connected ? '#ecfdf5' : '#fffbeb' %>;border-color:<%= cs.connected ? '#a7f3d0' : '#fde68a' %> !important;">
+  <div class="d-flex align-items-center gap-2">
+    <i class="bi <%= cs.connected ? 'bi-cloud-check-fill text-success' : 'bi-exclamation-triangle-fill text-warning' %> fs-5"></i>
+    <div class="small">
+      <% if (cs.connected) { %>
+        <strong class="text-success">Đã kết nối Supabase Cloud (Lưu vĩnh viễn)</strong>
+        <span class="text-muted ms-1">• Toàn bộ dữ liệu SQLite &amp; ảnh/video upload tự động đồng bộ, deploy lại không bị mất.</span>
+      <% } else if (cs.enabled) { %>
+        <strong class="text-danger">Supabase Cloud chưa đồng bộ được</strong>
+        <span class="text-muted ms-1">• <%= cs.lastError || 'Kiểm tra lại SUPABASE_URL & SUPABASE_SERVICE_ROLE_KEY' %></span>
+      <% } else { %>
+        <strong class="text-warning-emphasis">Đang lưu tạm trên máy / container</strong>
+        <span class="text-muted ms-1">• Trên Render Free, cần thêm <code>SUPABASE_URL</code> &amp; <code>SUPABASE_SERVICE_ROLE_KEY</code> vào Environment Variables để không mất dữ liệu khi deploy.</span>
+      <% } %>
+    </div>
+  </div>
+  <div class="d-flex gap-2 flex-wrap">
+    <a href="/api/admin/backup" class="btn btn-sm btn-light border rounded-pill px-3 fw-semibold">
+      <i class="bi bi-download me-1"></i>Tải Backup DB (.json)
+    </a>
+    <button type="button" class="btn btn-sm btn-light border rounded-pill px-3 fw-semibold" onclick="document.getElementById('dashRestoreFile').click()">
+      <i class="bi bi-upload me-1"></i>Khôi phục Backup
+    </button>
+    <input type="file" id="dashRestoreFile" class="d-none" accept="application/json,.json" onchange="restoreBackupJson(this)" />
+  </div>
+</div>
+<script>
+  window.restoreBackupJson = async function (input) {
+    if (!input.files || !input.files[0]) return;
+    try {
+      const txt = await input.files[0].text();
+      const snapshot = JSON.parse(txt);
+      const res = await window.postAdminJson('/api/admin/restore', { snapshot });
+      window.showAdminToast(res.message || 'Đã khôi phục dữ liệu!', 'success');
+      setTimeout(() => location.reload(), 600);
+    } catch (err) {
+      window.showAdminToast(err.message || 'File backup JSON không hợp lệ', 'error');
+    } finally {
+      input.value = '';
+    }
+  };
+</script>
+
 <!-- Stats Row -->
 <div class="row g-3 mb-4">
   <div class="col-md-3 col-6">
