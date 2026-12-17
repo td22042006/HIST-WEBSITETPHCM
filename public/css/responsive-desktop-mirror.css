@@ -344,39 +344,51 @@ html, body {
     font-size: 0.56rem !important;
   }
 
-  /* SEARCH DOCK (Ảnh 1): Clean 2-row balanced bar, zero orphan button */
+  /* SEARCH DOCK (Ảnh 1): Clean 2x2 grid, zero orphan row */
   .yc-search-dock {
     margin-top: 10px !important;
     padding: 8px !important;
     border-radius: 18px !important;
     gap: 7px !important;
-    display: flex !important;
-    flex-wrap: wrap !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
     align-items: center !important;
-    justify-content: space-between !important;
   }
   .yc-search-tabs {
-    order: 1 !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    justify-self: start !important;
     padding: 2px !important;
-    flex: 0 1 auto !important;
+    gap: 1px !important;
+    max-width: 100% !important;
   }
   .yc-search-tab {
-    padding: 5px 10px !important;
-    font-size: 0.7rem !important;
+    padding: 4px 8px !important;
+    font-size: clamp(0.62rem, 2.7vw, 0.72rem) !important;
   }
   .yc-search-select-wrap {
-    order: 2 !important;
-    flex: 0 0 auto !important;
-    padding: 0 9px !important;
-    height: 32px !important;
-    margin-left: auto !important;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    justify-self: end !important;
+    width: 100% !important;
+    justify-content: center !important;
+    padding: 0 8px !important;
+    gap: 4px !important;
+    height: 30px !important;
+    margin-left: 0 !important;
+  }
+  .yc-search-select-wrap i {
+    font-size: 0.72rem !important;
   }
   .yc-search-select-wrap select {
-    font-size: 0.7rem !important;
+    font-size: clamp(0.62rem, 2.7vw, 0.72rem) !important;
+    padding: 4px 0 !important;
   }
   .yc-search-input-wrap {
-    order: 3 !important;
-    flex: 1 1 calc(100% - 88px) !important;
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    width: 100% !important;
+    min-width: 0 !important;
     padding: 0 11px !important;
     height: 36px !important;
   }
@@ -385,9 +397,10 @@ html, body {
     padding: 6px 0 !important;
   }
   .yc-search-submit {
-    order: 4 !important;
-    flex: 0 0 auto !important;
-    padding: 0 15px !important;
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    width: 100% !important;
+    padding: 0 14px !important;
     font-size: 0.74rem !important;
     height: 36px !important;
   }
