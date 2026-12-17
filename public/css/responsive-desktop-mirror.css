@@ -300,8 +300,12 @@ html, body {
     padding: 8px 0 12px !important;
   }
   .yc-hero-card {
+    min-height: 0 !important;
     border-radius: 16px !important;
     padding: 0 !important;
+  }
+  .yc-hero-card--image .yc-hero-media {
+    height: auto !important;
   }
   .yc-hero-card--video {
     min-height: clamp(190px, 52vw, 280px) !important;
@@ -312,15 +316,15 @@ html, body {
     max-height: none !important;
   }
   .yc-hero-actions--inside {
-    bottom: 8px !important;
-    gap: 7px !important;
+    bottom: 6px !important;
+    gap: 6px !important;
     flex-wrap: nowrap !important;
-    max-width: calc(100% - 16px) !important;
+    max-width: calc(100% - 14px) !important;
   }
   .yc-hero-actions--inside .yc-btn-navy,
   .yc-hero-actions--inside .yc-btn-outline-white {
-    padding: 6px 11px !important;
-    font-size: clamp(0.6rem, 2.3vw, 0.74rem) !important;
+    padding: 5px 10px !important;
+    font-size: clamp(0.56rem, 2.2vw, 0.7rem) !important;
     gap: 4px !important;
   }
   .yc-hero-support-cluster {

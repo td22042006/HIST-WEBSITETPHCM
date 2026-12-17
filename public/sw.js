@@ -4,7 +4,7 @@
  * - Network-First for HTML navigations (fresh CMS data when online, cached/offline fallback when offline)
  * - Stale-While-Revalidate for CSS, JS, and images
  */
-const CACHE_VERSION = 'lecolink-pwa-v1';
+const CACHE_VERSION = 'lecolink-pwa-v2';
 const APP_SHELL = [
   '/offline.html',
   '/site.webmanifest',
@@ -13,9 +13,9 @@ const APP_SHELL = [
   '/images/leco-link-icon-512.png',
   '/images/leco-link-icon.svg',
   '/css/tokens.css?v=4',
-  '/css/main.css?v=13',
-  '/css/editorial-home.css?v=16',
-  '/css/responsive-desktop-mirror.css?v=1'
+  '/css/main.css?v=15',
+  '/css/editorial-home.css?v=22',
+  '/css/responsive-desktop-mirror.css?v=11'
 ];
 
 self.addEventListener('install', (event) => {

@@ -420,11 +420,19 @@ body.page-home-editorial .reviews-section {
   background: var(--yc-navy);
 }
 
+.yc-hero-card--image {
+  background: #fdf6f6;
+}
+
 .yc-hero-card--image .yc-hero-media {
   position: relative;
   width: 100%;
   z-index: 0;
   overflow: hidden;
+}
+
+.yc-hero-ambient-bg {
+  display: none;
 }
 
 .yc-hero-card--video .yc-hero-media {
@@ -435,6 +443,8 @@ body.page-home-editorial .reviews-section {
 }
 
 .yc-hero-bg-photo {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   height: auto;
@@ -2281,9 +2291,12 @@ body.page-home-editorial .reviews-section {
 
 @media (max-width: 680px) {
   .yc-hero-card {
-    min-height: 410px;
-    border-radius: 22px;
-    padding-bottom: 102px;
+    min-height: 0;
+    border-radius: 18px;
+    padding-bottom: 0;
+  }
+  .yc-hero-card--video {
+    min-height: clamp(200px, 52vw, 290px);
   }
   .yc-hero-support-cluster {
     left: 50%;
@@ -2353,16 +2366,36 @@ body.page-home-editorial .reviews-section {
     width: 100%;
   }
   .yc-hero-card--image {
+    height: clamp(360px, calc(100svh - 172px), 550px);
     border-radius: 30px;
+  }
+  .yc-hero-card--image .yc-hero-media {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .yc-hero-card--image .yc-hero-ambient-bg {
+    display: block;
+    position: absolute;
+    inset: -24px;
+    background-size: cover;
+    background-position: center center;
+    filter: blur(26px) saturate(1.04);
+    transform: scale(1.08);
+    opacity: 0.96;
+    z-index: 0;
   }
   .yc-hero-card--image .yc-hero-bg-photo {
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: contain;
+    object-position: center center;
     display: block;
   }
   .yc-hero-card--video {
-    min-height: clamp(380px, 60vh, 620px);
-    max-height: calc(100svh - 166px);
+    min-height: clamp(360px, calc(100svh - 172px), 550px);
+    max-height: calc(100svh - 172px);
     border-radius: 30px;
   }
   .yc-search-dock {
