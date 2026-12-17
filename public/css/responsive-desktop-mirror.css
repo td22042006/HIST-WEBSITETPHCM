@@ -300,20 +300,16 @@ html, body {
     padding: 8px 0 12px !important;
   }
   .yc-hero-card {
-    min-height: clamp(220px, 54vw, 310px) !important;
+    min-height: clamp(190px, 50vw, 290px) !important;
     border-radius: 18px !important;
-    padding: 26px 16px 56px !important;
-  }
-  .yc-hero-center {
-    gap: 12px !important;
-  }
-  .yc-hero-title {
-    font-size: clamp(1.05rem, 4.4vw, 1.55rem) !important;
-    line-height: 1.22 !important;
+    padding: 16px 14px 48px !important;
   }
   .yc-hero-actions {
     gap: 8px !important;
     flex-wrap: nowrap !important;
+  }
+  .yc-hero-actions--below {
+    margin-top: 10px !important;
   }
   .yc-hero-actions .yc-btn-navy,
   .yc-hero-actions .yc-btn-outline-white {

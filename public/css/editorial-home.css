@@ -407,15 +407,15 @@ body.page-home-editorial .reviews-section {
 .yc-hero-card {
   position: relative;
   width: 100%;
-  min-height: clamp(440px, 60vh, 540px);
+  min-height: clamp(360px, 54vh, 520px);
   border-radius: 28px;
   overflow: hidden;
   background: var(--yc-navy);
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: clamp(44px, 6vw, 72px) clamp(20px, 4vw, 56px) 92px;
+  justify-content: flex-end;
+  padding: 24px 28px 68px;
   text-align: center;
   box-shadow: 0 22px 60px rgba(11, 27, 58, 0.16);
 }
@@ -490,6 +490,27 @@ body.page-home-editorial .reviews-section {
   justify-content: center;
   gap: 12px;
   flex-wrap: wrap;
+}
+
+.yc-hero-actions--below {
+  margin-top: 14px;
+}
+
+.yc-btn-outline-white.yc-btn-pill-light {
+  background: #ffffff;
+  color: var(--yc-navy);
+  border: 1.5px solid rgba(11, 27, 58, 0.16);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+  text-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.yc-btn-outline-white.yc-btn-pill-light:hover {
+  background: #fff7f7;
+  color: var(--yc-crimson);
+  border-color: rgba(146, 39, 36, 0.36);
+  box-shadow: 0 12px 26px rgba(146, 39, 36, 0.14);
 }
 
 /* Bottom-left avatar support cluster (exact Ảnh 1 detail) */
@@ -2307,12 +2328,12 @@ body.page-home-editorial .reviews-section {
     width: 100%;
   }
   .yc-hero-card {
-    min-height: clamp(460px, 72vh, 760px);
+    min-height: clamp(410px, 59vh, 620px);
     border-radius: 30px;
-    padding: clamp(36px, 5.5vh, 78px) 48px clamp(74px, 10vh, 104px);
+    padding: 28px 40px;
   }
-  .yc-hero-title {
-    font-size: clamp(2.1rem, 4.4vh, 3.5rem);
+  .yc-hero-actions--below {
+    margin-top: 14px;
   }
   .yc-search-dock {
     max-width: 940px;
