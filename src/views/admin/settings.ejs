@@ -264,8 +264,8 @@
       <div class="chart-card">
         <h6 class="fw-bold mb-3"><i class="bi bi-sliders me-2" style="color:#10b981;"></i>Số liệu Hero, Tiêu đề Tin tức &amp; Chân trang</h6>
         <div class="row g-3">
-          <div class="col-md-2"><label class="form-label small fw-bold text-muted">Số liệu 1</label><input type="text" name="hero_metric_1_num" class="form-control admin-input" value="<%= settings.hero_metric_1_num || '22' %>" /></div>
-          <div class="col-md-2"><label class="form-label small fw-bold text-muted">Nhãn 1</label><input type="text" name="hero_metric_1_label" class="form-control admin-input" value="<%= settings.hero_metric_1_label || '' %>" /></div>
+          <div class="col-md-2"><label class="form-label small fw-bold text-muted">Số liệu 1</label><input type="text" name="hero_metric_1_num" class="form-control admin-input" value="<%= settings.hero_metric_1_num || '168' %>" /></div>
+          <div class="col-md-2"><label class="form-label small fw-bold text-muted">Nhãn 1</label><input type="text" name="hero_metric_1_label" class="form-control admin-input" value="<%= settings.hero_metric_1_label || 'Phường, Xã & Đặc Khu' %>" /></div>
           <div class="col-md-2"><label class="form-label small fw-bold text-muted">Số liệu 2</label><input type="text" name="hero_metric_2_num" class="form-control admin-input" value="<%= settings.hero_metric_2_num || '120+' %>" /></div>
           <div class="col-md-2"><label class="form-label small fw-bold text-muted">Nhãn 2</label><input type="text" name="hero_metric_2_label" class="form-control admin-input" value="<%= settings.hero_metric_2_label || '' %>" /></div>
           <div class="col-md-2"><label class="form-label small fw-bold text-muted">Số liệu 3</label><input type="text" name="hero_metric_3_num" class="form-control admin-input" value="<%= settings.hero_metric_3_num || '500+' %>" /></div>
@@ -276,6 +276,63 @@
 
           <div class="col-md-5"><label class="form-label small fw-bold text-muted">Tên Footer</label><input type="text" name="footer_brand" class="form-control admin-input" value="<%= settings.footer_brand || '' %>" /></div>
           <div class="col-md-7"><label class="form-label small fw-bold text-muted">Bản quyền Footer</label><input type="text" name="footer_copyright" class="form-control admin-input" value="<%= settings.footer_copyright || '' %>" /></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4B. NỘI DUNG CÁC KHỐI TRANG CHỦ (MỚI - CHO PHÉP CHỈNH SỬA TOÀN BỘ) -->
+    <div class="col-12">
+      <div class="chart-card">
+        <h6 class="fw-bold mb-3"><i class="bi bi-pencil-square me-2" style="color:var(--admin-primary);"></i>Nội dung Các Khối Trang Chủ (Tìm kiếm · Bento · Hệ Sinh Thái · Bản Đồ)</h6>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label small fw-bold text-muted">Gợi ý ô Tìm kiếm Trang chủ</label>
+            <input type="text" name="search_placeholder" class="form-control admin-input" value="<%= settings.search_placeholder || 'Tìm Phường Bến Thành, Xã Cần Giờ, Xã Củ Chi, mật ong OCOP...' %>" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-bold text-muted">Nhãn phụ thẻ "Địa Phương Du Lịch"</label>
+            <input type="text" name="cat_loc_sub" class="form-control admin-input" value="<%= settings.cat_loc_sub || '168 Phường, Xã & Đặc Khu' %>" />
+          </div>
+          <div class="col-12">
+            <label class="form-label small fw-bold text-muted">Mô tả Ô Bento 500+ (Khối Về LECO-LINK TP.HCM)</label>
+            <textarea name="bento_dest_desc" class="form-control admin-input" rows="2"><%= settings.bento_dest_desc || 'Kết nối 168 phường, xã và đặc khu - kiểm duyệt chính thống cùng địa phương, làng nghề và HTX.' %></textarea>
+          </div>
+          <div class="col-12">
+            <label class="form-label small fw-bold text-muted">Mô tả khối "Hệ Sinh Thái Số - Hành trình cá nhân hóa"</label>
+            <textarea name="eco_desc" class="form-control admin-input" rows="2"><%= settings.eco_desc || 'Khám phá theo nhịp điệu riêng của bạn - quét QR Check-in tích điểm Hộ chiếu Du khách, mua sắm đặc sản trực tiếp từ HTX & hộ kinh doanh chuẩn OCOP tại 168 phường, xã và đặc khu.' %></textarea>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-bold text-muted">Tiêu đề khối Bản đồ (Phần đầu)</label>
+            <input type="text" name="map_heading_prefix" class="form-control admin-input" value="<%= settings.map_heading_prefix || 'Kết Nối' %>" />
+          </div>
+          <div class="col-md-8">
+            <label class="form-label small fw-bold text-muted">Tiêu đề khối Bản đồ (Chữ đỏ nổi bật)</label>
+            <input type="text" name="map_heading_highlight" class="form-control admin-input" value="<%= settings.map_heading_highlight || '168 Phường, Xã & Đặc Khu' %>" />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-bold text-muted">Thẻ Sứ mệnh 1 - Tiêu đề</label>
+            <input type="text" name="info_item1_title" class="form-control admin-input" value="<%= settings.info_item1_title || 'Giới Thiệu Hệ Sinh Thái LECO-LINK' %>" />
+          </div>
+          <div class="col-md-8">
+            <label class="form-label small fw-bold text-muted">Thẻ Sứ mệnh 1 - Mô tả</label>
+            <input type="text" name="info_item1_desc" class="form-control admin-input" value="<%= settings.info_item1_desc || 'Nền tảng thông tin trực quan tổng hợp di sản, lễ hội, ẩm thực và bản đồ hành trình du lịch Thành phố Hồ Chí Minh theo mô hình chuẩn hóa địa phương.' %>" />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-bold text-muted">Thẻ Sứ mệnh 2 - Tiêu đề</label>
+            <input type="text" name="info_item2_title" class="form-control admin-input" value="<%= settings.info_item2_title || 'Kết Nối Sản Phẩm OCOP 4-5 Sao' %>" />
+          </div>
+          <div class="col-md-8">
+            <label class="form-label small fw-bold text-muted">Thẻ Sứ mệnh 2 - Mô tả</label>
+            <input type="text" name="info_item2_desc" class="form-control admin-input" value="<%= settings.info_item2_desc || 'Quảng bá trực tiếp đặc sản Xã Cần Giờ, Xã Củ Chi, Xã Bình Lợi và các làng nghề truyền thống giúp du khách tìm hiểu nguồn gốc và trải nghiệm bản địa.' %>" />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-bold text-muted">Thẻ Sứ mệnh 3 - Tiêu đề</label>
+            <input type="text" name="info_item3_title" class="form-control admin-input" value="<%= settings.info_item3_title || 'Bản Đồ & Hành Trình 168 Phường, Xã & Đặc Khu' %>" />
+          </div>
+          <div class="col-md-8">
+            <label class="form-label small fw-bold text-muted">Thẻ Sứ mệnh 3 - Mô tả</label>
+            <input type="text" name="info_item3_desc" class="form-control admin-input" value="<%= settings.info_item3_desc || 'Trải nghiệm trọn vẹn từ trung tâm đô thị hiện đại đến vùng sinh thái, biển đảo qua bản đồ số thực tế phân vùng từng phường, xã, đặc khu.' %>" />
+          </div>
         </div>
       </div>
     </div>

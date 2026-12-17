@@ -4,7 +4,7 @@
  * - Network-First for HTML navigations (fresh CMS data when online, cached/offline fallback when offline)
  * - Stale-While-Revalidate for CSS, JS, and images
  */
-const CACHE_VERSION = 'lecolink-pwa-v3';
+const CACHE_VERSION = 'lecolink-pwa-v4';
 const APP_SHELL = [
   '/offline.html',
   '/site.webmanifest',

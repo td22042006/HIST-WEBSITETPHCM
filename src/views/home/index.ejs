@@ -116,7 +116,7 @@
 
         <div class="yc-search-input-wrap">
           <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-          <input id="search-destination" name="destination" type="text" placeholder="Tìm Quận 1, Cần Giờ, Củ Chi, mật ong OCOP..." />
+          <input id="search-destination" name="destination" type="text" placeholder="<%= s.search_placeholder || 'Tìm Phường Bến Thành, Xã Cần Giờ, Xã Củ Chi, mật ong OCOP...' %>" />
         </div>
 
         <div class="yc-search-select-wrap">
@@ -166,7 +166,7 @@
           <div class="yc-bento-body yc-bento-body--over">
             <strong class="yc-bento-num" data-count-raw="<%= s.hero_metric_3_num || '500+' %>"><%= s.hero_metric_3_num || '500+' %></strong>
             <h3><%= s.hero_metric_3_label || 'Điểm đến Văn hóa & Sinh thái' %></h3>
-            <p>Kết nối 22 Quận/Huyện &amp; TP. Thủ Đức - kiểm duyệt chính thống cùng địa phương, làng nghề và HTX.</p>
+            <p><%= s.bento_dest_desc || 'Kết nối 168 phường, xã và đặc khu - kiểm duyệt chính thống cùng địa phương, làng nghề và HTX.' %></p>
           </div>
         </article>
 
@@ -342,7 +342,7 @@
             <i class="fa-solid fa-compass" aria-hidden="true"></i>
           </div>
           <strong>Địa Phương Du Lịch</strong>
-          <span>22 Quận/Huyện &amp; Thủ Đức</span>
+          <span><%= s.cat_loc_sub || '168 Phường, Xã & Đặc Khu' %></span>
         </a>
 
         <a href="/ocop" class="yc-cat-tile">
@@ -448,7 +448,7 @@
             Hành trình <span class="yc-crimson-text">cá nhân hóa</span>
           </h2>
           <p class="yc-eco-desc">
-            Khám phá theo nhịp điệu riêng của bạn - quét QR Check-in tích điểm Hộ chiếu Du khách, mua sắm đặc sản trực tiếp từ HTX &amp; hộ kinh doanh chuẩn OCOP tại 22 quận/huyện.
+            <%= s.eco_desc || 'Khám phá theo nhịp điệu riêng của bạn - quét QR Check-in tích điểm Hộ chiếu Du khách, mua sắm đặc sản trực tiếp từ HTX & hộ kinh doanh chuẩn OCOP tại 168 phường, xã và đặc khu.' %>
           </p>
 
           <div class="yc-eco-cta">
@@ -514,8 +514,8 @@
       <!-- 4 Impact Stats Row -->
       <div class="yc-stats-strip" data-reveal style="--reveal-delay: 120ms;">
         <div class="yc-stat-box">
-          <strong data-count-raw="<%= s.hero_metric_1_num || '22' %>"><%= s.hero_metric_1_num || '22' %></strong>
-          <span>Quận/Huyện &amp; Thủ Đức</span>
+          <strong data-count-raw="<%= s.hero_metric_1_num || '168' %>"><%= s.hero_metric_1_num || '168' %></strong>
+          <span><%= s.hero_metric_1_label || 'Phường, Xã & Đặc Khu' %></span>
         </div>
         <div class="yc-stat-box">
           <strong data-count-raw="<%= s.hero_metric_2_num || '120+' %>"><%= s.hero_metric_2_num || '120+' %></strong>
@@ -534,7 +534,7 @@
   </section>
 
   <!-- ============================================================
-       SECTION 8: BẢN ĐỒ SỐ - "KẾT NỐI 22 QUẬN/HUYỆN"
+       SECTION 8: BẢN ĐỒ SỐ - "KẾT NỐI 168 PHƯỜNG, XÃ & ĐẶC KHU"
        ============================================================ -->
   <section class="yc-section yc-map-section" id="ban-do-truc-quan" aria-labelledby="info-heading">
     <div class="container yc-container">
@@ -542,7 +542,7 @@
         <div class="info-left">
           <span class="yc-badge-pill" data-i18n="missionBadge" style="align-self:flex-start;">SỨ MỆNH CỦA CHÚNG TÔI</span>
           <h2 id="info-heading" class="yc-section-title" style="margin-top:10px;margin-bottom:4px;">
-            Kết Nối <span class="yc-crimson-text">22 Quận/Huyện</span>
+            <%= s.map_heading_prefix || 'Kết Nối' %> <span class="yc-crimson-text"><%= s.map_heading_highlight || '168 Phường, Xã & Đặc Khu' %></span>
           </h2>
 
           <article class="info-item yc-feature-card">
@@ -550,8 +550,8 @@
               <i class="fa-solid fa-shield-halved"></i>
             </div>
             <div class="info-text">
-              <h3 data-i18n="infoItem1Title">Giới Thiệu Hệ Sinh Thái LECO-LINK</h3>
-              <p>Nền tảng thông tin trực quan tổng hợp di sản, lễ hội, ẩm thực và bản đồ hành trình du lịch Thành phố Hồ Chí Minh theo mô hình chuẩn hóa địa phương.</p>
+              <h3 data-i18n="infoItem1Title"><%= s.info_item1_title || 'Giới Thiệu Hệ Sinh Thái LECO-LINK' %></h3>
+              <p><%= s.info_item1_desc || 'Nền tảng thông tin trực quan tổng hợp di sản, lễ hội, ẩm thực và bản đồ hành trình du lịch Thành phố Hồ Chí Minh theo mô hình chuẩn hóa địa phương.' %></p>
             </div>
           </article>
 
@@ -560,8 +560,8 @@
               <i class="fa-solid fa-award"></i>
             </div>
             <div class="info-text">
-              <h3 data-i18n="infoItem2Title">Kết Nối Sản Phẩm OCOP 4-5 Sao</h3>
-              <p>Quảng bá trực tiếp đặc sản Cần Giờ, Củ Chi, Bình Chánh và các làng nghề truyền thống giúp du khách tìm hiểu nguồn gốc và trải nghiệm bản địa.</p>
+              <h3 data-i18n="infoItem2Title"><%= s.info_item2_title || 'Kết Nối Sản Phẩm OCOP 4-5 Sao' %></h3>
+              <p><%= s.info_item2_desc || 'Quảng bá trực tiếp đặc sản Xã Cần Giờ, Xã Củ Chi, Xã Bình Lợi và các làng nghề truyền thống giúp du khách tìm hiểu nguồn gốc và trải nghiệm bản địa.' %></p>
             </div>
           </article>
 
@@ -570,8 +570,8 @@
               <i class="fa-solid fa-map-location-dot"></i>
             </div>
             <div class="info-text">
-              <h3 data-i18n="infoItem3Title">Bản Đồ &amp; Hành Trình 22 Quận/Huyện</h3>
-              <p>Trải nghiệm trọn vẹn từ trung tâm đô thị hiện đại đến vùng sinh thái ngoại thành qua bản đồ số thực tế phân vùng từng địa phương.</p>
+              <h3 data-i18n="infoItem3Title"><%= s.info_item3_title || 'Bản Đồ & Hành Trình 168 Phường, Xã & Đặc Khu' %></h3>
+              <p><%= s.info_item3_desc || 'Trải nghiệm trọn vẹn từ trung tâm đô thị hiện đại đến vùng sinh thái, biển đảo qua bản đồ số thực tế phân vùng từng phường, xã, đặc khu.' %></p>
             </div>
           </article>
         </div>
@@ -613,7 +613,7 @@
 
             <div class="yc-map-float-card">
               <div>
-                <strong id="map-pin-title"><%= defaultLoc.pin_title || 'Quận 1 & Trung tâm' %></strong>
+                <strong id="map-pin-title"><%= defaultLoc.pin_title || 'Phường Bến Thành' %></strong>
                 <p id="map-pin-desc"><%= defaultLoc.pin_desc || 'Dinh Độc Lập, Nhà thờ Đức Bà, Chợ Bến Thành, Phố đi bộ Nguyễn Huệ.' %></p>
               </div>
               <span class="badge-green" id="map-pin-tag"><%= defaultLoc.pin_tag || defaultLoc.category || 'Trung tâm Di sản' %></span>

@@ -217,13 +217,13 @@ function migrateSchema() {
   const localityRichData = [
     {
       id: 'quan-1',
-      story: `Quận 1 là trái tim đập nhịp sống của Thành phố Hồ Chí Minh - nơi lịch sử 300 năm Sài Gòn kết tinh vào từng con phố, mái ngói và góc vỉa hè.
+      story: `Phường Bến Thành là trái tim đập nhịp sống của Thành phố Hồ Chí Minh - nơi lịch sử 300 năm Sài Gòn kết tinh vào từng con phố, mái ngói và góc vỉa hè.
 
 Bước chân xuống Phố đi bộ Nguyễn Huệ vào buổi chiều tà, bạn sẽ cảm nhận làn gió sông Sài Gòn mang theo hơi thở của một thành phố không bao giờ ngủ. Dinh Độc Lập hiện ra uy nghiêm giữa vòm cây xanh mát, lưu giữ ký ức về những tháng ngày lịch sử trọng đại nhất của dân tộc.
 
 Chợ Bến Thành - biểu tượng 100 năm tuổi - vẫn rộn ràng tiếng mặc cả, hương thơm đặc sản và sắc màu hàng thủ công từ khắp vùng đất phương Nam. Nhà thờ Đức Bà và Bưu điện Thành phố là hai kiệt tác kiến trúc Pháp vẫn đứng vững sau bao biến cố, nhắc nhở về giao thoa văn hóa độc đáo của vùng đất này.
 
-Về đêm, Bùi Viện bừng sáng như một bức tranh sống động: âm nhạc đường phố, craft beer, ánh đèn neon và tiếng cười của du khách bốn phương hòa quyện thành bản nhạc đô thị riêng có của Sài Gòn.`,
+Về đêm, khu trung tâm bừng sáng như một bức tranh sống động: âm nhạc đường phố, ẩm thực đêm, ánh đèn neon và tiếng cười của du khách bốn phương hòa quyện thành bản nhạc đô thị riêng có của TP.HCM.`,
       open_hours: '24/7 - Phố đi bộ: 19:00-23:00 T6-CN',
       cost: 'Miễn phí tham quan phố đi bộ\nDinh Độc Lập: 40.000đ/người',
       best_time: 'Chiều tà (17:00-19:00) & Đêm (20:00-22:00)',
@@ -277,7 +277,7 @@ Các nông trại sinh thái Củ Chi mở cửa đón khách tham quan mô hìn
     },
     {
       id: 'quan-4',
-      story: `Quận 4 - mảnh đất nhỏ bé bên bờ sông Sài Gòn - lưu giữ trong mình hai linh hồn đối lập nhưng bổ sung cho nhau: lịch sử thiêng liêng và ẩm thực bình dân phong phú bậc nhất Thành phố.
+      story: `Phường Khánh Hội - mảnh đất giàu bản sắc bên bờ sông Sài Gòn - lưu giữ trong mình hai linh hồn đối lập nhưng bổ sung cho nhau: lịch sử thiêng liêng và ẩm thực bình dân phong phú bậc nhất Thành phố.
 
 Bến Nhà Rồng - nơi ngày 5 tháng 6 năm 1911, người thanh niên Nguyễn Tất Thành bắt đầu hành trình 30 năm tìm đường cứu nước - nay là Bảo tàng Hồ Chí Minh Chi nhánh TP.HCM. Đứng bên mạn thuyền cũ nhìn ra dòng sông Sài Gòn lộng gió, cảm giác kính phục và tự hào dân tộc dâng lên mãnh liệt.
 
@@ -297,13 +297,13 @@ Cầu Mống - cây cầu sắt Pháp hơn 100 năm tuổi - giờ là điểm c
     },
     {
       id: 'binh-chanh',
-      story: `Bình Chánh - vùng ngoại ô xanh mướt phía Tây Thành phố Hồ Chí Minh - là nơi nhịp sống chậm rãi, thiên nhiên bình yên và truyền thống làng nghề vẫn còn hiện diện giữa vùng đô thị hoá nhanh chóng.
+      story: `Xã Bình Lợi - vùng sinh thái xanh mướt phía Tây Thành phố Hồ Chí Minh - là nơi nhịp sống chậm rãi, thiên nhiên bình yên và truyền thống làng nghề vẫn còn hiện diện giữa vùng đô thị hoá nhanh chóng.
 
 Làng Mai Vàng Bình Lợi nổi tiếng khắp Nam Bộ với những vườn mai cổ thụ hàng chục năm tuổi, cành nhánh uốn lượn nghệ thuật, nụ hoa vàng rực rỡ mỗi dịp Tết đến xuân về. Nghề trồng mai ở đây không chỉ là mưu sinh - đó là nghệ thuật, là tình yêu được trao truyền qua nhiều thế hệ.
 
 Chùa Thanh Tâm ẩn mình trong cây xanh, là chốn bình yên để tĩnh tâm và chiêm ngưỡng kiến trúc Phật giáo truyền thống Nam Bộ. Công viên văn hóa Láng Le - Bàu Cò là điểm sinh thái nước ngọt với hàng chục loài chim quý, lý tưởng cho những ai yêu thiên nhiên và nhiếp ảnh.
 
-Trải nghiệm đặc biệt nhất tại Bình Chánh là các workshop trồng mai, làm đèn lồng và nấu ăn theo công thức gia truyền - những hoạt động du lịch cộng đồng được dàn dựng bởi chính những người dân bản địa, giúp du khách thực sự "chạm" vào văn hóa địa phương.`,
+Trải nghiệm đặc biệt nhất tại Xã Bình Lợi là các workshop trồng mai, làm đèn lồng và nấu ăn theo công thức gia truyền - những hoạt động du lịch cộng đồng được dàn dựng bởi chính những người dân bản địa, giúp du khách thực sự "chạm" vào văn hóa địa phương.`,
       open_hours: 'Làng mai: 6:00-18:00\nChùa Thanh Tâm: 6:00-17:00\nCông viên Láng Le: 6:00-18:00',
       cost: 'Vào cửa: Miễn phí - 30.000đ\nWorkshop: 150.000-300.000đ/người',
       best_time: 'Tháng 11 - tháng 2 (mùa mai nở)\nSáng sớm để ngắm chim tại Láng Le',
@@ -317,7 +317,7 @@ Trải nghiệm đặc biệt nhất tại Bình Chánh là các workshop trồn
     },
     {
       id: 'thu-duc',
-      story: `TP. Thủ Đức - đô thị mới sáng tạo phía Đông Thành phố Hồ Chí Minh - là nơi tương lai được kiến tạo ngay trong hiện tại, nơi văn hóa truyền thống và sáng tạo đương đại song hành độc đáo.
+      story: `Phường Thủ Đức - không gian đô thị sáng tạo phía Đông Thành phố Hồ Chí Minh - là nơi tương lai được kiến tạo ngay trong hiện tại, nơi văn hóa truyền thống và sáng tạo đương đại song hành độc đáo.
 
 Bờ sông Sài Gòn đoạn Thủ Thiêm đang trở thành không gian công cộng đẹp nhất thành phố: công viên dải ven sông với view trực tiếp ra khu đô thị Thủ Thiêm lung linh ánh đèn về đêm, cầu Ba Son và cầu Thủ Thiêm 2 thanh thoát bắc qua dòng sông - tất cả tạo nên bức tranh đô thị hiện đại tráng lệ.
 
@@ -397,12 +397,24 @@ function seedDefaults() {
     page_bg_image: '',
     page_bg_opacity: '0.10',
     page_bg_blur: '4',
-    hero_metric_1_num: '22',
-    hero_metric_1_label: 'Quận/Huyện & Thủ Đức',
+    hero_metric_1_num: '168',
+    hero_metric_1_label: 'Phường, Xã & Đặc Khu',
     hero_metric_2_num: '120+',
     hero_metric_2_label: 'Sản phẩm OCOP 4-5★',
     hero_metric_3_num: '500+',
     hero_metric_3_label: 'Điểm văn hóa - sinh thái',
+    search_placeholder: 'Tìm Phường Bến Thành, Xã Cần Giờ, Xã Củ Chi, mật ong OCOP...',
+    bento_dest_desc: 'Kết nối 168 phường, xã và đặc khu - kiểm duyệt chính thống cùng địa phương, làng nghề và HTX.',
+    cat_loc_sub: '168 Phường, Xã & Đặc Khu',
+    eco_desc: 'Khám phá theo nhịp điệu riêng của bạn - quét QR Check-in tích điểm Hộ chiếu Du khách, mua sắm đặc sản trực tiếp từ HTX & hộ kinh doanh chuẩn OCOP tại 168 phường, xã và đặc khu.',
+    map_heading_prefix: 'Kết Nối',
+    map_heading_highlight: '168 Phường, Xã & Đặc Khu',
+    info_item1_title: 'Giới Thiệu Hệ Sinh Thái LECO-LINK',
+    info_item1_desc: 'Nền tảng thông tin trực quan tổng hợp di sản, lễ hội, ẩm thực và bản đồ hành trình du lịch Thành phố Hồ Chí Minh theo mô hình chuẩn hóa địa phương.',
+    info_item2_title: 'Kết Nối Sản Phẩm OCOP 4-5 Sao',
+    info_item2_desc: 'Quảng bá trực tiếp đặc sản Xã Cần Giờ, Xã Củ Chi, Xã Bình Lợi và các làng nghề truyền thống giúp du khách tìm hiểu nguồn gốc và trải nghiệm bản địa.',
+    info_item3_title: 'Bản Đồ & Hành Trình 168 Phường, Xã & Đặc Khu',
+    info_item3_desc: 'Trải nghiệm trọn vẹn từ trung tâm đô thị hiện đại đến vùng sinh thái, biển đảo qua bản đồ số thực tế phân vùng từng phường, xã, đặc khu.',
     mosaic_1_image: '/images/hero/hcmc-skyline.jpg',
     mosaic_1_caption: 'TP. Hồ Chí Minh',
     mosaic_2_image: '/images/destinations/ben-nha-rong.jpg',
@@ -425,11 +437,11 @@ function seedDefaults() {
     footer_brand: 'LECO-LINK: LOCAL ECOSYSTEM LINK',
     footer_copyright: '© 2026 LECO-LINK TP.HCM - Hệ sinh thái Du lịch & OCOP Địa phương',
     about_title: 'Về Hệ Sinh Thái LECO-LINK TP.HCM',
-    about_short: 'LECO-LINK (Local Ecosystem Link) là nền tảng số kết nối du lịch bản địa, sản phẩm OCOP 4-5 sao, hợp tác xã và hộ kinh doanh tại 22 quận/huyện & TP. Thủ Đức.',
+    about_short: 'LECO-LINK (Local Ecosystem Link) là nền tảng số kết nối du lịch bản địa, sản phẩm OCOP 4-5 sao, hợp tác xã và hộ kinh doanh tại 168 phường, xã và đặc khu TP.HCM.',
     about_content: 'LECO-LINK được xây dựng với sứ mệnh số hóa và lan tỏa giá trị văn hóa, di sản, sinh thái cùng các sản phẩm OCOP đặc trưng của Thành phố Hồ Chí Minh.\n\nThông qua mô hình liên kết đa tầng giữa Cổng Thành phố, các trang địa phương chuyên biệt và mạng lưới Hợp tác xã (HTX), Doanh nghiệp vừa & nhỏ (SMEs), Hộ kinh doanh (HKD), LECO-LINK giúp du khách dễ dàng khám phá hành trình chuẩn bản địa, đặt mua đặc sản chính gốc và kết nối trực tiếp với cộng đồng địa phương.',
     contact_hotline: '1900 6868',
     contact_email: 'hotro@lecolink.vn',
-    contact_address: '140 Nguyễn Đình Chiểu, Phường Võ Thị Sáu, Quận 3, TP. Hồ Chí Minh',
+    contact_address: '140 Nguyễn Đình Chiểu, Phường Xuân Hòa, TP. Hồ Chí Minh',
     contact_hours: 'Hỗ trợ trực tuyến 24/7 • Văn phòng: 08:00 - 17:30 (T2-T7)',
     social_facebook: 'https://facebook.com/lecolink.hcmc',
     social_instagram: 'https://instagram.com/lecolink.hcmc',
@@ -461,7 +473,7 @@ function seedDefaults() {
       {
         id: 'mat-ong-can-gio',
         name: 'Mật ong rừng Cần Giờ',
-        origin: 'Huyện Cần Giờ',
+        origin: 'Xã Cần Giờ',
         stars: 5,
         badge: 'OCOP 5★',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Honey_from_jar.jpg?width=500',
@@ -473,7 +485,7 @@ function seedDefaults() {
       {
         id: 'rau-vietgap-cu-chi',
         name: 'Rau sạch VietGAP',
-        origin: 'Huyện Củ Chi',
+        origin: 'Xã Củ Chi',
         stars: 4,
         badge: 'OCOP 4★',
         image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=400&q=80',
@@ -485,7 +497,7 @@ function seedDefaults() {
       {
         id: 'ca-phe-rang-xay',
         name: 'Cà phê rang xay',
-        origin: 'Quận 1 & TP. Thủ Đức',
+        origin: 'Phường Bến Thành & Phường Thủ Đức',
         stars: 5,
         badge: 'OCOP 5★',
         image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=400&q=80',
@@ -497,7 +509,7 @@ function seedDefaults() {
       {
         id: 'kho-ca-dua-can-gio',
         name: 'Khô cá dứa Cần Giờ',
-        origin: 'Huyện Cần Giờ',
+        origin: 'Xã Cần Giờ',
         stars: 4,
         badge: 'OCOP 4★',
         image: 'https://images.unsplash.com/photo-1534604973900-c43ab4c2e0ab?auto=format&fit=crop&w=400&q=80',
@@ -509,7 +521,7 @@ function seedDefaults() {
       {
         id: 'thu-cong-my-nghe',
         name: 'Thủ công mỹ nghệ',
-        origin: 'Bình Chánh & Quận 5',
+        origin: 'Xã Bình Lợi & Phường Chợ Lớn',
         stars: 4,
         badge: 'OCOP 4★',
         image: 'https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=400&q=80',
@@ -521,7 +533,7 @@ function seedDefaults() {
       {
         id: 'banh-trang-cu-chi',
         name: 'Bánh tráng Củ Chi',
-        origin: 'Huyện Củ Chi',
+        origin: 'Xã Củ Chi',
         stars: 5,
         badge: 'OCOP 5★',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Vietnamese_%22banh_trang_tron%22.JPG?width=500',
@@ -547,7 +559,7 @@ function seedDefaults() {
     const locSeed = [
       {
         id: 'quan-1',
-        name: 'Quận 1 - Trung Tâm Di Sản',
+        name: 'Phường Bến Thành',
         area: 'Trung tâm Thành phố',
         category: 'Di sản & Đô thị',
         duration: '1 - 2 ngày • 25+ điểm đến',
@@ -558,15 +570,15 @@ function seedDefaults() {
         spots: ['Dinh Độc Lập', 'Chợ Bến Thành', 'Phố đi bộ Nguyễn Huệ', 'Nhà hát Thành phố'],
         lat: 10.7769,
         lng: 106.7009,
-        pin_title: 'Quận 1 & Trung tâm',
+        pin_title: 'Phường Bến Thành',
         pin_tag: 'Trung tâm Di sản',
         pin_desc: 'Dinh Độc Lập, Nhà thờ Đức Bà, Chợ Bến Thành, Phố đi bộ Nguyễn Huệ.',
         sort_order: 1
       },
       {
         id: 'can-gio',
-        name: 'Cần Giờ - Rừng Ngập Mặn',
-        area: 'Huyện Cần Giờ',
+        name: 'Xã Cần Giờ',
+        area: 'Xã Cần Giờ',
         category: 'Du lịch Sinh thái',
         duration: '1 ngày • 12+ điểm sinh thái',
         highlight_label: 'Khu dự trữ sinh quyển',
@@ -576,15 +588,15 @@ function seedDefaults() {
         spots: ['Khu du lịch Vàm Sát', 'Đảo Khỉ Cần Giờ', 'Chợ Hàng Dương', 'Lăng Ông Thủy Tướng'],
         lat: 10.4114,
         lng: 106.9547,
-        pin_title: 'Huyện Cần Giờ',
+        pin_title: 'Xã Cần Giờ',
         pin_tag: 'Sinh quyển Thế giới',
         pin_desc: 'Rừng ngập mặn Vàm Sát, Đảo Khỉ, mật ong rừng và khô cá dứa OCOP.',
         sort_order: 2
       },
       {
         id: 'cu-chi',
-        name: 'Củ Chi - Đất Thép Thành Đồng',
-        area: 'Huyện Củ Chi',
+        name: 'Xã Củ Chi',
+        area: 'Xã Củ Chi',
         category: 'Lịch sử & Làng nghề',
         duration: 'Nửa ngày - 1 ngày',
         highlight_label: 'Di tích Quốc gia đặc biệt',
@@ -594,15 +606,15 @@ function seedDefaults() {
         spots: ['Địa đạo Bến Dược', 'Địa đạo Bến Đình', 'Làng bánh tráng Phú Hòa Đông', 'Nông trại sinh thái'],
         lat: 11.1424,
         lng: 106.4626,
-        pin_title: 'Huyện Củ Chi',
+        pin_title: 'Xã Củ Chi',
         pin_tag: 'Di tích & OCOP',
         pin_desc: 'Địa đạo Củ Chi, làng nghề bánh tráng 100 năm và nông sản VietGAP.',
         sort_order: 3
       },
       {
         id: 'quan-4',
-        name: 'Quận 4 - Bến Nhà Rồng',
-        area: 'Quận 4',
+        name: 'Phường Khánh Hội',
+        area: 'Phường Khánh Hội',
         category: 'Văn hóa & Ẩm thực',
         duration: '3 - 4 giờ • Ven sông Sài Gòn',
         highlight_label: 'Bảo tàng Hồ Chí Minh',
@@ -612,15 +624,15 @@ function seedDefaults() {
         spots: ['Bến Nhà Rồng', 'Phố ẩm thực Vĩnh Khánh', 'Cầu Mống', 'Công viên ven sông'],
         lat: 10.7682,
         lng: 106.7068,
-        pin_title: 'Quận 4 - Bến Nhà Rồng',
+        pin_title: 'Phường Khánh Hội',
         pin_tag: 'Di sản & Ẩm thực',
         pin_desc: 'Bến Nhà Rồng bên sông Sài Gòn và phố ẩm thực Vĩnh Khánh.',
         sort_order: 4
       },
       {
         id: 'binh-chanh',
-        name: 'Bình Chánh - Làng Mai Bình Lợi',
-        area: 'Bình Chánh',
+        name: 'Xã Bình Lợi',
+        area: 'Xã Bình Lợi',
         category: 'Làng nghề & Sinh thái',
         duration: '1 ngày • Miền Tây giữa Sài Gòn',
         highlight_label: 'Mô hình du lịch cộng đồng',
@@ -630,7 +642,7 @@ function seedDefaults() {
         spots: ['Làng Mai Vàng Bình Lợi', 'Chùa Thanh Tâm', 'Công viên Láng Le', 'Vườn dừa Bonsai'],
         lat: 10.7536,
         lng: 106.5055,
-        pin_title: 'Bình Chánh (Bình Lợi)',
+        pin_title: 'Xã Bình Lợi',
         pin_tag: 'Sinh thái & Làng nghề',
         pin_desc: 'Làng Mai Vàng Bình Lợi, Chùa Thanh Tâm, Công viên văn hóa Láng Le.',
         external_url: 'https://dulichbinhloi.com',
@@ -638,8 +650,8 @@ function seedDefaults() {
       },
       {
         id: 'thu-duc',
-        name: 'TP. Thủ Đức - Đô Thị Sáng Tạo',
-        area: 'TP. Thủ Đức',
+        name: 'Phường Thủ Đức',
+        area: 'Phường Thủ Đức',
         category: 'Văn hóa & Sáng tạo',
         duration: '1 ngày • Phía Đông Thành phố',
         highlight_label: 'Công viên bờ sông & Bảo tàng',
@@ -649,7 +661,7 @@ function seedDefaults() {
         spots: ['Công viên Bờ sông Sài Gòn', 'Bảo tàng Áo Dài', 'Khu du lịch Suối Tiên', 'Chùa Bửu Long'],
         lat: 10.8494,
         lng: 106.7537,
-        pin_title: 'TP. Thủ Đức',
+        pin_title: 'Phường Thủ Đức',
         pin_tag: 'Đô thị Sáng tạo',
         pin_desc: 'Bảo tàng Áo Dài, Công viên bờ sông Sài Gòn, Khu du lịch Suối Tiên.',
         sort_order: 6
@@ -678,7 +690,7 @@ function seedDefaults() {
         month_badge: 'TH11',
         image: '/images/hero/hcmc-skyline.jpg',
         excerpt: 'LECO-LINK kết nối các điểm đến di sản nội đô, vùng sinh thái Cần Giờ - Bình Lợi và hệ thống sản phẩm OCOP đặc trưng của TP.HCM.',
-        content: 'Hệ sinh thái du lịch TP.HCM mang đến những hành trình đa sắc màu: từ di sản kiến trúc 300 năm ở Quận 1, ẩm thực đường phố Quận 4 - Chợ Lớn đến trải nghiệm sinh thái xanh tại Cần Giờ, Củ Chi và Làng Mai Bình Lợi.\n\nThông qua LECO-LINK (Local Ecosystem Link), du khách và cộng đồng có thể dễ dàng tra cứu điểm đến chuẩn bản địa, khám phá đặc sản OCOP 4-5 sao và theo dõi các sự kiện văn hóa nổi bật trong thành phố.',
+        content: 'Hệ sinh thái du lịch TP.HCM mang đến những hành trình đa sắc màu: từ di sản kiến trúc 300 năm ở Phường Bến Thành, ẩm thực đường phố Phường Khánh Hội - Chợ Lớn đến trải nghiệm sinh thái xanh tại Xã Cần Giờ, Xã Củ Chi và Xã Bình Lợi.\n\nThông qua LECO-LINK (Local Ecosystem Link), du khách và cộng đồng có thể dễ dàng tra cứu điểm đến chuẩn bản địa, khám phá đặc sản OCOP 4-5 sao và theo dõi các sự kiện văn hóa nổi bật trong thành phố.',
         is_featured: 1,
         sort_order: 1
       },
@@ -690,7 +702,7 @@ function seedDefaults() {
         day_badge: '06',
         month_badge: 'TH11',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Tan_Dinh_Church_2022.jpg?width=700',
-        excerpt: 'Công trình kiến trúc Gothic - Romanesque hơn 140 năm tuổi nổi bật với gam màu hồng đặc trưng giữa lòng Quận 3.',
+        excerpt: 'Công trình kiến trúc Gothic - Romanesque hơn 140 năm tuổi nổi bật với gam màu hồng đặc trưng tại Phường Tân Định.',
         content: 'Tọa lạc trên đường Hai Bà Trưng, Nhà thờ Tân Định là một trong những công trình tôn giáo lâu đời và thu hút nhiều du khách quốc tế nhất tại Thành phố Hồ Chí Minh.\n\nKhánh thành từ năm 1876 và được khoác lên lớp sơn hồng từ năm 1957, công trình gây ấn tượng với tháp chuông cao vút, hàng cột vòm Gothic thanh thoát và không gian nội thất trang nghiêm.',
         is_featured: 1,
         sort_order: 2
@@ -703,7 +715,7 @@ function seedDefaults() {
         day_badge: '06',
         month_badge: 'TH11',
         image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ho_Chi_Minh_City_Museum_of_Fine_Arts_2018.jpg?width=700',
-        excerpt: 'Ngôi biệt thự cổ giao thoa kiến trúc Á - Âu giữa trung tâm Quận 1, lưu giữ hàng nghìn tác phẩm hội họa và điêu khắc quý giá.',
+        excerpt: 'Ngôi biệt thự cổ giao thoa kiến trúc Á - Âu tại trung tâm Phường Bến Thành, lưu giữ hàng nghìn tác phẩm hội họa và điêu khắc quý giá.',
         content: 'Bảo tàng Mỹ thuật Thành phố Hồ Chí Minh được xây dựng vào đầu thế kỷ 20 với lối kiến trúc Art Deco kết hợp hài hòa nét chạm khắc phương Đông.\n\nĐây là điểm dừng chân không thể bỏ qua cho người yêu nghệ thuật, nhiếp ảnh và lịch sử đô thị Sài Gòn - Gia Định.',
         is_featured: 1,
         sort_order: 3
@@ -741,7 +753,7 @@ function seedDefaults() {
         name: 'Nguyễn Thị Lan',
         city: 'Du khách từ Hà Nội',
         stars: 5,
-        text: 'Thành phố Hồ Chí Minh thật sự sôi động và ấm áp! Từ trung tâm Quận 1 hiện đại đến làng mai Bình Lợi, địa đạo Củ Chi - thông tin trên hệ thống rất rõ ràng và dễ tra cứu.',
+        text: 'Thành phố Hồ Chí Minh thật sự sôi động và ấm áp! Từ trung tâm Phường Bến Thành hiện đại đến Xã Bình Lợi, Xã Củ Chi - thông tin trên hệ thống rất rõ ràng và dễ tra cứu.',
         avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&q=80',
         sort_order: 1
       },
@@ -780,7 +792,7 @@ function seedDefaults() {
       { id: 'pt-so-du-lich', name: 'Sở Du lịch TP.HCM', partner_type: 'Đơn vị đồng hành', logo: '', website: 'https://visithcmc.vn', description: 'Cơ quan đồng hành xúc tiến du lịch địa phương', sort_order: 1 },
       { id: 'pt-ocop-hcmc', name: 'Hội đồng OCOP TP.HCM', partner_type: 'Đơn vị bảo trợ', logo: '', website: '/ocop', description: 'Chứng nhận & kết nối đặc sản OCOP 4-5 sao', sort_order: 2 },
       { id: 'pt-htx-can-gio', name: 'HTX Nông nghiệp & Thủy sản Cần Giờ', partner_type: 'Hợp tác xã (HTX)', logo: '', website: '/dia-phuong/can-gio', description: 'Mật ong rừng ngập mặn, khô cá dứa & tổ yến OCOP', sort_order: 3 },
-      { id: 'pt-htx-binh-loi', name: 'HTX Hoa Mai Vàng Bình Lợi', partner_type: 'Hợp tác xã (HTX)', logo: '', website: 'https://dulichbinhloi.com', description: 'Làng nghề mai vàng & du lịch cộng đồng Bình Chánh', sort_order: 4 },
+      { id: 'pt-htx-binh-loi', name: 'HTX Hoa Mai Vàng Bình Lợi', partner_type: 'Hợp tác xã (HTX)', logo: '', website: 'https://dulichbinhloi.com', description: 'Làng nghề mai vàng & du lịch cộng đồng Xã Bình Lợi', sort_order: 4 },
       { id: 'pt-lang-banh-trang', name: 'Làng Nghề Bánh Tráng Phú Hòa Đông', partner_type: 'Hộ kinh doanh (HKD)', logo: '', website: '/dia-phuong/cu-chi', description: 'Di sản làng nghề truyền thống hơn 100 năm Củ Chi', sort_order: 5 },
       { id: 'pt-saigon-coffee', name: 'Saigon Heritage Roastery', partner_type: 'Doanh nghiệp SME', logo: '', website: '/dia-phuong/quan-1/shop', description: 'Cà phê đặc sản & workshop văn hóa cà phê Sài Gòn', sort_order: 6 },
       { id: 'pt-eco-vamsat', name: 'KDL Sinh thái Vàm Sát', partner_type: 'Nhà tài trợ', logo: '', website: '/dia-phuong/can-gio', description: 'Khu dự trữ sinh quyển thế giới UNESCO Cần Giờ', sort_order: 7 },
@@ -808,11 +820,61 @@ function normalizeShortDashesInDb() {
   clean(`UPDATE partners SET name = REPLACE(REPLACE(name, '—', '-'), '–', '-'), description = REPLACE(REPLACE(description, '—', '-'), '–', '-')`);
 }
 
+function normalizeAdministrativeUnitsInDb() {
+  let changed = 0;
+  const apply = (sql, params = []) => {
+    try {
+      const info = db.prepare(sql).run(...params);
+      changed += info.changes || 0;
+    } catch (_) {}
+  };
+
+  // Settings (including already-saved Supabase snapshots from before 168-unit transition)
+  apply(`UPDATE settings SET key_value = '168' WHERE key_name = 'hero_metric_1_num' AND TRIM(key_value) = '22'`);
+  apply(`UPDATE settings SET key_value = 'Phường, Xã & Đặc Khu' WHERE key_name = 'hero_metric_1_label' AND key_value IN ('Quận/Huyện & Thủ Đức', 'Quận/Huyện & TP. Thủ Đức')`);
+  apply(`UPDATE settings SET key_value = REPLACE(REPLACE(key_value, '22 quận/huyện & TP. Thủ Đức', '168 phường, xã và đặc khu TP.HCM'), 'tại 168 phường, xã và đặc khu nha', 'tại 168 phường, xã và đặc khu TP.HCM.') WHERE key_name = 'about_short' AND (key_value LIKE '%22 quận/huyện%' OR key_value LIKE '%đặc khu nha%')`);
+  apply(`UPDATE settings SET key_value = REPLACE(REPLACE(key_value, 'Phường Võ Thị Sáu, Quận 3', 'Phường Xuân Hòa'), ', Quận 3,', ', Phường Xuân Hòa,') WHERE key_name = 'contact_address' AND key_value LIKE '%Quận 3%'`);
+
+  // Legacy text pairs across content tables (order matters: longer phrases first)
+  const textPairs = [
+    ['tại Cần Giờ, Củ Chi và Làng Mai Bình Lợi', 'tại Xã Cần Giờ, Xã Củ Chi và Xã Bình Lợi'],
+    ['Quận 1 & TP. Thủ Đức', 'Phường Bến Thành & Phường Thủ Đức'],
+    ['Bình Chánh & Quận 5', 'Xã Bình Lợi & Phường Chợ Lớn'],
+    ['giữa lòng Quận 3', 'tại Phường Tân Định'],
+    ['Bình Chánh (Bình Lợi)', 'Xã Bình Lợi'],
+    ['Huyện Cần Giờ', 'Xã Cần Giờ'],
+    ['Huyện Củ Chi', 'Xã Củ Chi'],
+    ['tại Bình Chánh', 'tại Xã Bình Lợi'],
+    ['TP. Thủ Đức', 'Phường Thủ Đức'],
+    ['Quận 1', 'Phường Bến Thành'],
+    ['Quận 4', 'Phường Khánh Hội'],
+    ['Quận 3', 'Phường Xuân Hòa']
+  ];
+
+  for (const [oldStr, newStr] of textPairs) {
+    apply(`UPDATE ocop_products SET origin = REPLACE(origin, ?, ?), description = REPLACE(description, ?, ?) WHERE origin LIKE ? OR description LIKE ?`, [oldStr, newStr, oldStr, newStr, `%${oldStr}%`, `%${oldStr}%`]);
+    apply(`UPDATE localities SET name = REPLACE(name, ?, ?), area = REPLACE(area, ?, ?), description = REPLACE(description, ?, ?), story = REPLACE(story, ?, ?), pin_title = REPLACE(pin_title, ?, ?), pin_desc = REPLACE(pin_desc, ?, ?) WHERE name LIKE ? OR area LIKE ? OR description LIKE ? OR story LIKE ? OR pin_title LIKE ? OR pin_desc LIKE ?`, [oldStr, newStr, oldStr, newStr, oldStr, newStr, oldStr, newStr, oldStr, newStr, oldStr, newStr, `%${oldStr}%`, `%${oldStr}%`, `%${oldStr}%`, `%${oldStr}%`, `%${oldStr}%`, `%${oldStr}%`]);
+    apply(`UPDATE news_articles SET title = REPLACE(title, ?, ?), excerpt = REPLACE(excerpt, ?, ?), content = REPLACE(content, ?, ?) WHERE title LIKE ? OR excerpt LIKE ? OR content LIKE ?`, [oldStr, newStr, oldStr, newStr, oldStr, newStr, `%${oldStr}%`, `%${oldStr}%`, `%${oldStr}%`]);
+    apply(`UPDATE reviews SET text = REPLACE(text, ?, ?), city = REPLACE(city, ?, ?) WHERE text LIKE ? OR city LIKE ?`, [oldStr, newStr, oldStr, newStr, `%${oldStr}%`, `%${oldStr}%`]);
+    apply(`UPDATE partners SET description = REPLACE(description, ?, ?) WHERE description LIKE ?`, [oldStr, newStr, `%${oldStr}%`]);
+    apply(`UPDATE locality_spots SET description = REPLACE(description, ?, ?), story = REPLACE(story, ?, ?), checkin_tip = REPLACE(checkin_tip, ?, ?) WHERE description LIKE ? OR story LIKE ? OR checkin_tip LIKE ?`, [oldStr, newStr, oldStr, newStr, oldStr, newStr, `%${oldStr}%`, `%${oldStr}%`, `%${oldStr}%`]);
+    apply(`UPDATE locality_posters SET title = REPLACE(title, ?, ?) WHERE title LIKE ?`, [oldStr, newStr, `%${oldStr}%`]);
+    apply(`UPDATE locality_reviews SET content = REPLACE(content, ?, ?) WHERE content LIKE ?`, [oldStr, newStr, `%${oldStr}%`]);
+    apply(`UPDATE locality_shops SET title = REPLACE(title, ?, ?), description = REPLACE(description, ?, ?) WHERE title LIKE ? OR description LIKE ?`, [oldStr, newStr, oldStr, newStr, `%${oldStr}%`, `%${oldStr}%`]);
+    apply(`UPDATE locality_events SET title = REPLACE(title, ?, ?), description = REPLACE(description, ?, ?), location = REPLACE(location, ?, ?) WHERE title LIKE ? OR description LIKE ? OR location LIKE ?`, [oldStr, newStr, oldStr, newStr, oldStr, newStr, `%${oldStr}%`, `%${oldStr}%`, `%${oldStr}%`]);
+  }
+
+  apply(`UPDATE localities SET area = 'Xã Bình Lợi' WHERE id = 'binh-chanh' AND TRIM(area) = 'Bình Chánh'`);
+  apply(`UPDATE ocop_products SET origin = 'Xã Hòa Hiệp' WHERE origin = 'xã Hòa Hiệp'`);
+  return changed;
+}
+
 initSchema();
 migrateSchema();
 seedDefaults();
 migrateSchema();
 normalizeShortDashesInDb();
+normalizeAdministrativeUnitsInDb();
 
 function getSettingsMap() {
   const rows = all('SELECT key_name, key_value FROM settings');
@@ -959,6 +1021,7 @@ module.exports = {
   setWriteListener,
   notifyWrite,
   getSettingsMap,
+  normalizeAdministrativeUnitsInDb,
   getPublicSiteData,
   getCitySupportMessages,
   addCitySupportMessage,

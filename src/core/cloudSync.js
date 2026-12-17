@@ -249,6 +249,12 @@ async function initAndRestore() {
     if (res.ok) {
       const snapshot = await res.json();
       const restored = restoreSnapshot(snapshot);
+      const normalizedRows = typeof dbModule.normalizeAdministrativeUnitsInDb === 'function'
+        ? dbModule.normalizeAdministrativeUnitsInDb()
+        : 0;
+      if (normalizedRows > 0) {
+        try { await uploadSnapshotToCloud(); } catch (_) {}
+      }
       status.connected = true;
       status.restoredRows = restored;
       status.lastSyncAt = snapshot.updatedAt || new Date().toISOString();

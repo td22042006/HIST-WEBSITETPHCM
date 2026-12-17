@@ -205,12 +205,12 @@ function parsePrompt(rawPrompt, explicitOpts = {}) {
 
   // 4. Localities detected
   const detectedLocalities = [];
-  if (/(binh loi|binh chanh|lang mai|lang nhang|thanh tam|lang le)/.test(norm)) detectedLocalities.push('binh-chanh');
-  if (/(can gio|rung ngap man|dao khi|rung sac|bien 30|mat ong|ca dua)/.test(norm)) detectedLocalities.push('can-gio');
-  if (/(cu chi|dia dao|phu hoa dong|banh trang|ben duoc)/.test(norm)) detectedLocalities.push('cu-chi');
-  if (/(quan 1|q1|trung tam|ben thanh|duc ba|dinh doc lap|nguyen hue|sai gon|district 1)/.test(norm)) detectedLocalities.push('quan-1');
-  if (/(quan 4|q4|nha rong|vinh khanh|cau mong|district 4)/.test(norm)) detectedLocalities.push('quan-4');
-  if (/(thu duc|thu thiem|ao dai|suoi tien)/.test(norm)) detectedLocalities.push('thu-duc');
+  if (/(binh loi|binh chanh|lang mai|lang nhang|thanh tam|lang le|xa binh loi)/.test(norm)) detectedLocalities.push('binh-chanh');
+  if (/(can gio|rung ngap man|dao khi|rung sac|bien 30|mat ong|ca dua|xa can gio)/.test(norm)) detectedLocalities.push('can-gio');
+  if (/(cu chi|dia dao|phu hoa dong|banh trang|ben duoc|xa cu chi)/.test(norm)) detectedLocalities.push('cu-chi');
+  if (/(quan 1|q1|trung tam|ben thanh|duc ba|dinh doc lap|nguyen hue|sai gon|phuong ben thanh|district 1)/.test(norm)) detectedLocalities.push('quan-1');
+  if (/(quan 4|q4|nha rong|vinh khanh|cau mong|khanh hoi|phuong khanh hoi|district 4)/.test(norm)) detectedLocalities.push('quan-4');
+  if (/(thu duc|thu thiem|ao dai|suoi tien|phuong thu duc)/.test(norm)) detectedLocalities.push('thu-duc');
 
   // 5. Mode / Vibe
   let mode = explicitOpts.mode || 'tours-ocop';
@@ -457,12 +457,12 @@ function generateItinerary(rawPrompt, explicitOpts = {}) {
     });
 
     const themeNames = {
-      'binh-chanh': 'Bình Lợi - Làng Nghề, Vườn Mai & Thanh Bình Ngoại Thành',
-      'can-gio': 'Cần Giờ - Rừng Ngập Mặn, Biển Xanh & Đặc Sản Biển Rừng',
-      'cu-chi': 'Củ Chi - Huyền Thoại Địa Đạo & Làng Nghề Bánh Tráng',
-      'quan-1': 'Quận 1 - Dấu Ấn Di Sản 300 Năm & Nhịp Sống Trung Tâm',
-      'quan-4': 'Quận 4 - Di Tích Bến Nhà Rồng & Thiên Đường Ẩm Thực',
-      'thu-duc': 'TP. Thủ Đức - Không Gian Văn Hóa, Áo Dài & Bờ Sông Sáng Tạo'
+      'binh-chanh': 'Xã Bình Lợi - Làng Nghề, Vườn Mai & Thanh Bình Ngoại Thành',
+      'can-gio': 'Xã Cần Giờ - Rừng Ngập Mặn, Biển Xanh & Đặc Sản Biển Rừng',
+      'cu-chi': 'Xã Củ Chi - Huyền Thoại Địa Đạo & Làng Nghề Bánh Tráng',
+      'quan-1': 'Phường Bến Thành - Dấu Ấn Di Sản 300 Năm & Nhịp Sống Trung Tâm',
+      'quan-4': 'Phường Khánh Hội - Di Tích Bến Nhà Rồng & Thiên Đường Ẩm Thực',
+      'thu-duc': 'Phường Thủ Đức - Không Gian Văn Hóa, Áo Dài & Bờ Sông Sáng Tạo'
     };
 
     daysPlan.push({

@@ -30,7 +30,7 @@
             id="ai-prompt-input"
             name="prompt"
             rows="1"
-            placeholder="VD: Bình Lợi & Quận 1, 2 ngày cho 2 người, ngân sách 1.5tr..."
+            placeholder="VD: Xã Bình Lợi & Phường Bến Thành, 2 ngày cho 2 người, ngân sách 1.5tr..."
             aria-label="Mô tả hành trình du lịch bạn mong muốn"
           ><%= initialPrompt || '' %></textarea>
 
@@ -103,17 +103,17 @@
       <!-- Sample Inspiration Prompts -->
       <div class="ai-sample-prompts" aria-label="Gợi ý mẫu nhanh">
         <span class="ai-sample-label">Thử nhanh:</span>
-        <button type="button" class="ai-sample-chip" data-sample="Lên lịch trình 2 ngày khám phá Bình Lợi và Quận 1 cho 2 người, ngân sách 1.5 triệu, thích làng nghề và sản phẩm OCOP">
-          🌸 Bình Lợi &amp; Quận 1 · 2 ngày · 1.5tr
+        <button type="button" class="ai-sample-chip" data-sample="Lên lịch trình 2 ngày khám phá Xã Bình Lợi và Phường Bến Thành cho 2 người, ngân sách 1.5 triệu, thích làng nghề và sản phẩm OCOP">
+          🌸 Xã Bình Lợi &amp; Bến Thành · 2 ngày · 1.5tr
         </button>
-        <button type="button" class="ai-sample-chip" data-sample="Đi Cần Giờ 1 ngày cho 2 người, ngân sách 1.2 triệu, khám phá rừng ngập mặn và mua mật ong OCOP">
-          🌿 Cần Giờ sinh thái · 1 ngày · 1.2tr
+        <button type="button" class="ai-sample-chip" data-sample="Đi Xã Cần Giờ 1 ngày cho 2 người, ngân sách 1.2 triệu, khám phá rừng ngập mặn và mua mật ong OCOP">
+          🌿 Xã Cần Giờ sinh thái · 1 ngày · 1.2tr
         </button>
-        <button type="button" class="ai-sample-chip" data-sample="Khám phá di sản Quận 1 và Địa đạo Củ Chi 2 ngày cho gia đình 4 người, ngân sách 3 triệu">
-          🏛️ Quận 1 &amp; Củ Chi · Gia đình 4 người
+        <button type="button" class="ai-sample-chip" data-sample="Khám phá di sản Phường Bến Thành và Xã Củ Chi 2 ngày cho gia đình 4 người, ngân sách 3 triệu">
+          🏛️ Bến Thành &amp; Xã Củ Chi · Gia đình 4 người
         </button>
-        <button type="button" class="ai-sample-chip" data-sample="Nửa ngày ăn ngon Quận 4 Bến Nhà Rồng, phố Vĩnh Khánh và mua quà OCOP cho 2 người dưới 700k">
-          🍜 Ẩm thực Quận 4 · Nửa ngày · 700k
+        <button type="button" class="ai-sample-chip" data-sample="Nửa ngày ăn ngon Phường Khánh Hội Bến Nhà Rồng, phố Vĩnh Khánh và mua quà OCOP cho 2 người dưới 700k">
+          🍜 Ẩm thực Phường Khánh Hội · Nửa ngày · 700k
         </button>
       </div>
     </div>
@@ -422,7 +422,7 @@
     <h3 id="ai-spot-modal-title">Thêm điểm đến vào hành trình</h3>
     <p style="margin-bottom:12px;">Chọn thêm bất kỳ địa điểm kiểm duyệt chính thống nào tại TP.HCM để gắn vào lịch trình &amp; bản đồ.</p>
     <div class="ai-spot-picker-tools">
-      <input type="text" id="ai-picker-search" placeholder="Tìm theo tên địa điểm, Quận 1, Bình Lợi, Cần Giờ, Củ Chi..." />
+      <input type="text" id="ai-picker-search" placeholder="Tìm theo tên địa điểm, Phường Bến Thành, Xã Bình Lợi, Xã Cần Giờ..." />
       <select id="ai-picker-day" aria-label="Chọn ngày thêm vào"></select>
     </div>
     <div class="ai-spot-picker-list" id="ai-picker-list"></div>
