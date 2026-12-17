@@ -567,7 +567,7 @@ function initScrollProgress() {
 function initHeroParallax() {
   const hero = document.getElementById('hero');
   const bg = document.getElementById('ed-hero-bg');
-  if (!hero || !bg || prefersReducedMotion()) return;
+  if (!hero || !bg || bg.classList.contains('yc-hero-bg-photo') || prefersReducedMotion()) return;
 
   let mouseX = 0;
   let mouseY = 0;

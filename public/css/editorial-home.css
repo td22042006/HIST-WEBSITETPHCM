@@ -407,24 +407,37 @@ body.page-home-editorial .reviews-section {
 .yc-hero-card {
   position: relative;
   width: 100%;
-  min-height: clamp(360px, 54vh, 520px);
   border-radius: 28px;
   overflow: hidden;
-  background: var(--yc-navy);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  padding: 24px 28px 68px;
-  text-align: center;
-  box-shadow: 0 22px 60px rgba(11, 27, 58, 0.16);
+  background: #ffffff;
+  box-shadow: 0 22px 60px rgba(11, 27, 58, 0.14);
 }
 
-.yc-hero-media {
+.yc-hero-card--video {
+  aspect-ratio: 16 / 9;
+  min-height: clamp(320px, 52vh, 560px);
+  max-height: 76vh;
+  background: var(--yc-navy);
+}
+
+.yc-hero-card--image .yc-hero-media {
+  position: relative;
+  width: 100%;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.yc-hero-card--video .yc-hero-media {
   position: absolute;
   inset: 0;
   z-index: 0;
   overflow: hidden;
+}
+
+.yc-hero-bg-photo {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .yc-hero-bg-img,
@@ -492,8 +505,20 @@ body.page-home-editorial .reviews-section {
   flex-wrap: wrap;
 }
 
-.yc-hero-actions--below {
-  margin-top: 14px;
+.yc-hero-actions--inside {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(14px, 2.2vw, 24px);
+  transform: translateX(-50%);
+  z-index: 4;
+  width: max-content;
+  max-width: calc(100% - 32px);
+}
+
+@media (max-width: 1099px) {
+  .yc-hero-support-cluster {
+    display: none;
+  }
 }
 
 .yc-btn-outline-white.yc-btn-pill-light {
@@ -2327,13 +2352,18 @@ body.page-home-editorial .reviews-section {
   .yc-hero-section > .container {
     width: 100%;
   }
-  .yc-hero-card {
-    min-height: clamp(410px, 59vh, 620px);
+  .yc-hero-card--image {
     border-radius: 30px;
-    padding: 28px 40px;
   }
-  .yc-hero-actions--below {
-    margin-top: 14px;
+  .yc-hero-card--image .yc-hero-bg-photo {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .yc-hero-card--video {
+    min-height: clamp(380px, 60vh, 620px);
+    max-height: calc(100svh - 166px);
+    border-radius: 30px;
   }
   .yc-search-dock {
     max-width: 940px;

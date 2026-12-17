@@ -300,29 +300,31 @@ html, body {
     padding: 8px 0 12px !important;
   }
   .yc-hero-card {
-    min-height: clamp(190px, 50vw, 290px) !important;
-    border-radius: 18px !important;
-    padding: 16px 14px 48px !important;
+    border-radius: 16px !important;
+    padding: 0 !important;
   }
-  .yc-hero-actions {
-    gap: 8px !important;
+  .yc-hero-card--video {
+    min-height: clamp(190px, 52vw, 280px) !important;
+  }
+  .yc-hero-bg-photo {
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+  .yc-hero-actions--inside {
+    bottom: 8px !important;
+    gap: 7px !important;
     flex-wrap: nowrap !important;
+    max-width: calc(100% - 16px) !important;
   }
-  .yc-hero-actions--below {
-    margin-top: 10px !important;
-  }
-  .yc-hero-actions .yc-btn-navy,
-  .yc-hero-actions .yc-btn-outline-white {
-    padding: 8px 13px !important;
-    font-size: clamp(0.66rem, 2.5vw, 0.78rem) !important;
-    gap: 5px !important;
+  .yc-hero-actions--inside .yc-btn-navy,
+  .yc-hero-actions--inside .yc-btn-outline-white {
+    padding: 6px 11px !important;
+    font-size: clamp(0.6rem, 2.3vw, 0.74rem) !important;
+    gap: 4px !important;
   }
   .yc-hero-support-cluster {
-    left: 12px !important;
-    bottom: 10px !important;
-    transform: none !important;
-    padding: 4px 10px 4px 6px !important;
-    gap: 7px !important;
+    display: none !important;
   }
   .yc-avatar-stack img {
     width: 22px !important;

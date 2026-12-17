@@ -38,8 +38,8 @@
        ============================================================ -->
   <section class="yc-hero-section ed-hero" id="hero" aria-label="LECO-LINK: Local Ecosystem Link TP.HCM">
     <div class="container yc-container">
-      <div class="yc-hero-card" data-reveal>
-        <div class="yc-hero-media" aria-hidden="true">
+      <div class="yc-hero-card <%= (heroVideoUrl || youtubeEmbedUrl) ? 'yc-hero-card--video' : 'yc-hero-card--image' %>" data-reveal>
+        <div class="yc-hero-media">
           <% if (youtubeEmbedUrl) { %>
             <iframe class="yc-hero-video-iframe"
                     src="<%= youtubeEmbedUrl %>"
@@ -54,16 +54,28 @@
               <source src="<%= heroVideoUrl %>" type="video/mp4" />
             </video>
           <% } else { %>
-            <div class="yc-hero-bg-img" id="ed-hero-bg" style="background-image: url('<%= heroBg %>');"></div>
+            <img class="yc-hero-bg-photo" id="ed-hero-bg" src="<%= heroBg %>" alt="LECO-LINK: Local Ecosystem Link TP.HCM" />
           <% } %>
-          <div class="yc-hero-scrim"></div>
+          <div class="yc-hero-scrim" aria-hidden="true"></div>
         </div>
 
         <h1 class="sr-only" data-i18n="heroHeadlineClean">
           Hệ sinh thái kết nối du lịch và thương mại OCOP địa phương tại Thành phố Hồ Chí Minh
         </h1>
 
-        <!-- Bottom-left avatar support cluster (exact Reference #1 detail) -->
+        <!-- 2 Centered Hero CTA buttons anchored cleanly inside the bottom-center of the Hero image -->
+        <div class="yc-hero-actions yc-hero-actions--inside">
+          <a href="#dia-phuong" class="yc-btn-navy btn-shimmer">
+            <span data-i18n="heroCtaPrimary">Khám phá hành trình ngay</span>
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+          <a href="/ocop" class="yc-btn-outline-white yc-btn-pill-light">
+            <i class="fa-solid fa-award" aria-hidden="true"></i>
+            <span>Đặc sản OCOP 4-5★</span>
+          </a>
+        </div>
+
+        <!-- Bottom-left avatar support cluster -->
         <button type="button" class="yc-hero-support-cluster" onclick="window.openLecoSupport && window.openLecoSupport()" aria-label="Mở hộp hỗ trợ du khách 24/7">
           <span class="yc-avatar-stack" aria-hidden="true">
             <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=96&q=75" alt="" loading="lazy" />
@@ -86,18 +98,6 @@
             </button>
           </div>
         <% } %>
-      </div>
-
-      <!-- 2 Centered Hero CTA buttons placed cleanly below the Hero banner -->
-      <div class="yc-hero-actions yc-hero-actions--below" data-reveal style="--reveal-delay: 40ms;">
-        <a href="#dia-phuong" class="yc-btn-navy btn-shimmer">
-          <span data-i18n="heroCtaPrimary">Khám phá hành trình ngay</span>
-          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-        </a>
-        <a href="/ocop" class="yc-btn-outline-white yc-btn-pill-light">
-          <i class="fa-solid fa-award" aria-hidden="true"></i>
-          <span>Đặc sản OCOP 4-5★</span>
-        </a>
       </div>
 
       <!-- Compact Search Bar directly below Hero -->
